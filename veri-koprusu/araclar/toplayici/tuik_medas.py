@@ -98,8 +98,10 @@ def topla(katalog, oturum, klasor=None):
         g = {'kod': kod, 'ad': ad, 'kategori': 'Tarım', 'alttema': GRUP_AD[grup], 'birim': birim, 'kaynak': 'TÜİK',
              'toplanabilir': True, 'ondalik': 0, 'aciklama': f'TÜİK, {ack} Kaynak: Merkezi Dağıtım Sistemi (MEDAS), CİP üzerinden.'}
         p.kodlar.add(kod)
-        p.il_gosterge(dict(g), topla_yil([il[k] for k in kodlar]), None, en_az_il=60)
-        p.ilce_gosterge(dict(g, kod=kod.replace('trm_', 'trm_ilce_', 1)), topla_yil([ilce[k] for k in kodlar]), en_az=150)
+        # Ürünler her ilde yetişmez: az sayıda il/ilçede üretilen ürünler de alınır.
+        en_az = (60, 150) if grup in ('H', 'TR', 'BD', 'AL') else (3, 10)
+        p.il_gosterge(dict(g), topla_yil([il[k] for k in kodlar]), None, en_az_il=en_az[0])
+        p.ilce_gosterge(dict(g, kod=kod.replace('trm_', 'trm_ilce_', 1)), topla_yil([ilce[k] for k in kodlar]), en_az=en_az[1])
 
     for x in kat:
         if x['grup'] == 'H':
@@ -114,8 +116,15 @@ def topla(katalog, oturum, klasor=None):
                  'bitkisel üretim istatistikleri, üretim miktarı' + (f' ({", ".join(adlar)} toplamı).' if len(adlar) > 1 else '.'))
 
     # Ek: katalog ve il başına son yılın bütün dökümü
-    son = max(y for v in il.values() for y in v)
-    p.ek('katalog', {'yil': son, 'gruplar': GRUP_AD, 'kodlar': [{'k': x['kod'], 'a': x['ad'], 'b': x['birim'], 'g': x['grup']} for x in kat if x['kod'] in il]})
+    # Son yıl: verisi büyük ölçüde yayımlanmış en yeni yıl (yayımlanmamış/eksik yılın il sayısı düşük kalır)
+    sayi = {}
+    for v in il.values():
+        for y, kv in v.items():
+            sayi[y] = sayi.get(y, 0) + len(kv)
+    son = max(y for y, n in sayi.items() if n >= 0.6 * max(sayi.values()))
+    kapsam = {k: [max((len(x) for x in il[k].values()), default=0), max((len(x) for x in ilce[k].values()), default=0),
+                  min(il[k], default=None), max(il[k], default=None)] for k in il}
+    p.ek('katalog', {'yil': son, 'gruplar': GRUP_AD, 'kapsam': kapsam, 'kodlar': [{'k': x['kod'], 'a': x['ad'], 'b': x['birim'], 'g': x['grup']} for x in kat if x['kod'] in il]})
     sira = {x['kod']: i for i, x in enumerate([x for x in kat if x['kod'] in il])}
     for pl in range(1, 82):
         d = {'yil': son, 'il': {}, 'ilce': {}}
