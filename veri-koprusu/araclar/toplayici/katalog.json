@@ -37,7 +37,10 @@
    "kat": "Eğitim",
    "kod": "ulusal_egitim_istati",
    "ayir": "Eğitim Seviyesi",
-   "toplanabilir": true
+   "toplanabilir": true,
+   "filtre": {
+    "Düzey Seviye": "IBBS-3 (İller)"
+   }
   },
   {
    "id": "DF_BD_DOGUM_OLUM+V1.1",
@@ -60,7 +63,10 @@
    "kat": "Nüfus ve Demografi",
    "kod": "nufus_t4",
    "ayir": "Doğum Yeri Durum",
-   "toplanabilir": true
+   "toplanabilir": true,
+   "filtre": {
+    "ADNKS Gösterge": "Nüfus oranı (%)"
+   }
   },
   {
    "id": "DF_ADNKS_T14+V1.1",
@@ -234,7 +240,9 @@
    "ad": "Yabancılara konut satışı (uyruğa göre)",
    "kat": "Kısa Dönemli Ekonomik Göstergeler",
    "kod": "uyruklara_gore_ililc",
-   "toplam": true
+   "toplam": true,
+   "kapali": true,
+   "not": "Çok ayrıntılı kırılım (ülke / NACE alt faaliyet); il toplamı başka veri setinde var"
   },
   {
    "id": "DF_YABANCILARA_SATILAR_ILILCE_V3+V1.0",
@@ -275,14 +283,18 @@
    "ad": "Girişim sayısı (2020 öncesi)",
    "kat": "Yapısal Ekonomik Göstergeler ve İş Demografisi",
    "kod": "br_faaliyet_girisim_",
-   "toplanabilir": true
+   "toplanabilir": true,
+   "kapali": true,
+   "not": "Çok ayrıntılı kırılım (ülke / NACE alt faaliyet); il toplamı başka veri setinde var"
   },
   {
    "id": "DF_BR_FAALIYET_GIRISIM_V1+V1.0",
    "ad": "Girişim sayısı (2020 ve sonrası)",
    "kat": "Yapısal Ekonomik Göstergeler ve İş Demografisi",
    "kod": "br_faaliyet_girisim_",
-   "toplanabilir": true
+   "toplanabilir": true,
+   "kapali": true,
+   "not": "Çok ayrıntılı kırılım (ülke / NACE alt faaliyet); il toplamı başka veri setinde var"
   },
   {
    "id": "DF_EVLENME_KARSILIKLI_YASGR_IL+V1.0",
@@ -361,7 +373,10 @@
    "id": "DF_BESERI_KALKINMA_ENDEKS+V1.0",
    "ad": "Beşeri kalkınma endeksi",
    "kat": "Çok Boyutlu İstatistikler",
-   "kod": "beseri_kalkinma_ende"
+   "kod": "beseri_kalkinma_ende",
+   "filtre": {
+    "Endeks-Değişim": "Endeks"
+   }
   },
   {
    "id": "DF_EVLENME_AKRABA_EVLILIK+V1.0",
