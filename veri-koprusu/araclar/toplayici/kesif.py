@@ -83,6 +83,42 @@ def kesfet(sayfa, ad, baslar, desen, sinir=25):
     return {'kaynak': ad, 'sayfalar': sayfalar, 'dosyalar': [{'url': k, **v} for k, v in dosyalar.items()], 'istekler': istekler}
 
 
+def meb_etkilesim(sayfa, hedef):
+    """MEB formunu bir kullanıcı gibi doldurur; oluşan istekleri ve yanıtları kaydeder."""
+    kayit = []
+    sayfa.on('request', lambda r: kayit.append({'url': r.url, 'yontem': r.method, 'veri': (r.post_data or '')[:3000]}) if r.resource_type in ('xhr', 'fetch') else None)
+    yanitlar = {}
+
+    def yanit(r):
+        if r.request.resource_type in ('xhr', 'fetch'):
+            try:
+                yanitlar[r.url + ' ' + (r.request.post_data or '')[:60]] = r.text()[:6000]
+            except Exception:  # noqa: BLE001
+                pass
+    sayfa.on('response', yanit)
+    out = {}
+    for konu in ('OgrenciSayisi', 'KurumSayisi'):
+        sayfa.goto(f'https://istatistik.meb.gov.tr/{konu}/Index', wait_until='networkidle', timeout=60000)
+        sayfa.select_option('#egitim_yili_id', index=1)
+        time.sleep(3)
+        kademe = sayfa.evaluate('() => [...document.querySelectorAll("#egitim_kademesi_id option")].map(o => [o.value, o.text])')
+        if len(kademe) > 1:
+            sayfa.select_option('#egitim_kademesi_id', index=1)
+            time.sleep(3)
+        tur = sayfa.evaluate('() => [...document.querySelectorAll("#okul_turu_id option")].map(o => [o.value, o.text])')
+        sayfa.evaluate('() => { const s = document.querySelector("select[name=\'sehir_id[]\']"); [...s.options].forEach(o => o.selected = true); s.dispatchEvent(new Event("change", {bubbles: true})); }')
+        try:
+            sayfa.click('button[type=submit], input[type=submit]', timeout=10000)
+        except Exception as e:  # noqa: BLE001
+            out[konu + '_tik'] = str(e)[:200]
+        time.sleep(12)
+        out[konu] = {'kademe': kademe, 'tur': tur, 'sonuc_html': sayfa.evaluate('() => (document.querySelector(".IstatistikSorguSonucu") || document.body).innerHTML.slice(0, 8000)')}
+    out['istekler'] = kayit
+    out['yanitlar'] = yanitlar
+    json.dump(out, open(os.path.join(hedef, 'meb3.json'), 'w'), ensure_ascii=False, indent=1)
+    print('meb3', len(kayit), 'istek', flush=True)
+
+
 def main():
     hedef = sys.argv[1]
     secili = sys.argv[2:] or list(KAYNAKLAR)
@@ -90,6 +126,14 @@ def main():
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         for ad in secili:
+            if ad == 'meb3':
+                s = b.new_page(locale='tr-TR')
+                try:
+                    meb_etkilesim(s, hedef)
+                except Exception as e:  # noqa: BLE001
+                    print('meb3 hata', e)
+                s.screenshot(path=os.path.join(hedef, 'meb3.png'), full_page=True)
+                continue
             baslar, desen = KAYNAKLAR[ad]
             s = b.new_page(locale='tr-TR')
             t0 = time.time()

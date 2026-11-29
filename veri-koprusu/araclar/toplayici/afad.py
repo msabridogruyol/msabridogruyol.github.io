@@ -42,9 +42,23 @@ def yil_olaylari(oturum, yil, mag):
     out, skip = [], 0
     son = f'{yil}-12-31' if yil < dt.date.today().year else dt.date.today().isoformat()
     while True:
-        r = getir(oturum, UC, method='POST', json=govde(f'{yil}-01-01', son, mag, skip),
-                  headers={'Referer': TABAN + '/event-instrumental', 'Content-Type': 'application/json'}, timeout=90)
-        j = r.json()
+        j = None
+        for i in range(4):
+            r = getir(oturum, UC, method='POST', json=govde(f'{yil}-01-01', son, mag, skip),
+                      headers={'Referer': TABAN + '/event-instrumental', 'Content-Type': 'application/json',
+                               'Accept': 'application/json, text/plain, */*', 'Origin': TABAN}, timeout=90)
+            try:
+                j = r.json()
+                break
+            except ValueError:
+                print(f'    {yil}: JSON değil (HTTP {r.status_code}): {r.text[:200]!r}', flush=True)
+                time.sleep(15 * (i + 1))
+                try:
+                    getir(oturum, TABAN + '/Session/Init')
+                except Exception:  # noqa: BLE001
+                    pass
+        if j is None:
+            raise RuntimeError('servis JSON döndürmedi')
         lst = j.get('eventList') or []
         out += lst
         if len(lst) < 500:
@@ -72,10 +86,15 @@ def topla(katalog, oturum, klasor=None):
             p.mesaj(f'{y}: alınamadı ({str(e)[:120]})', hata=True)
             continue
         si, sc, ei, ec = {pl: 0 for pl in range(1, 82)}, {}, {}, {}
+        if y == int(ayar.get('en_eski_yil', 2000)) and olaylar:
+            print('    örnek olaylar: ' + ' | '.join(f"{o.get('location')!r} {o.get('eventType')!r} {o.get('province')!r} {o.get('district')!r}" for o in olaylar[:6]), flush=True)
         for o in olaylar:
-            if (o.get('eventType') or 'Deprem') != 'Deprem':
+            if norm(o.get('eventType') or 'deprem') not in ('deprem', 'earthquake'):
                 continue
             pl, k = yer(o.get('location'))
+            if not pl and o.get('province'):
+                pl = il_plaka(o['province'])
+                k = ilce_bul(pl, o['district']) if pl and o.get('district') else None
             if not pl:
                 eslesmeyen.add(re.sub(r'\s*\(.*', '', o.get('location') or '')[:30])
                 continue
@@ -88,7 +107,7 @@ def topla(katalog, oturum, klasor=None):
         sayi_il[y], enb_il[y] = si, ei
         sayi_ilce[y], enb_ilce[y] = sc, ec
         print(f'  {y}: {len(olaylar)} olay, {sum(si.values())} il eşleşti', flush=True)
-        time.sleep(0.5)
+        time.sleep(2)
     if not sayi_il:
         raise RuntimeError('AFAD deprem kataloğundan veri alınamadı.')
     p.mesaj(f'Deniz, yurt dışı ya da adı eşleşmeyen yerler (alınmadı): {len(eslesmeyen)} farklı yer.')
