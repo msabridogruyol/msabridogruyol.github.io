@@ -6,6 +6,7 @@ Kaynak sayfalar (yigm.ktb.gov.tr):
   Tesis istatistikleri: "yıllık bülten" Excel — "İl" sayfası: yatırım ve işletme belgeli tesis/oda/yatak
 Yalnızca bakanlığın sayfalarında bağlantısı bulunan yıllar alınır; önceki dönem sayfaları da taranır.
 """
+import html as _h
 import re
 
 from ortak import Paket, excel_sayfalar, getir, hucre_metin, ilce_bul, il_plaka, norm, sayi, sayfa_bul
@@ -23,7 +24,7 @@ def baglantilar(htmls):
     """{'konaklama': {yıl: url}, 'tesis': {yıl: url}}"""
     out = {'konaklama': {}, 'tesis': {}}
     for html in htmls:
-        for href, metin in re.findall(r'<a[^>]+href="([^"]+\.xlsx?[^"]*)"[^>]*>(.*?)</a>', html, re.S | re.I):
+        for href, metin in re.findall(r'<a[^>]+href="([^"]+\.xlsx?[^"]*)"[^>]*>(.*?)</a>', _h.unescape(html), re.S | re.I):
             t = norm(re.sub(r'<[^>]+>', ' ', metin) + ' ' + href)
             u = href if href.startswith('http') else TABAN + href
             m = re.search(r'(20\d\d)', t)

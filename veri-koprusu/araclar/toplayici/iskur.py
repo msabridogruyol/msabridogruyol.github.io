@@ -16,8 +16,11 @@ SAYFA = 'https://www.iskur.gov.tr/kurumsal/istatistikler/istatistik-yilliklari/'
 
 def baglantilar(html):
     """{yıl: url} — 'Yıllık Tabloları' dosyaları."""
+    import html as _h
+    from urllib.parse import quote
     out = {}
     for href, metin in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', html, re.S | re.I):
+        href = quote(_h.unescape(href), safe=':/?&=%#.,-_~')
         t = re.sub(r'<[^>]+>', ' ', metin)
         m = re.search(r'(\d{4})\s*Y[ıi]ll[ıi]k\s*Tablolar', t, re.I) or re.search(r'/(\d{4})-y[^/]*tablolar', href, re.I)
         if m and re.search(r'\.(xlsx?|zip)(\?|$)', href, re.I):

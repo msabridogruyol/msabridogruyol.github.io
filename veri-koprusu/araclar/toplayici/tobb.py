@@ -9,6 +9,7 @@ Site sertifika zincirini eksik gönderdiği için dosyalar gerçek tarayıcıyla
 indirilir (doğrulama kapatılmaz).
 """
 import base64
+import html as _h
 import re
 import time
 
@@ -24,7 +25,7 @@ OKU = """async (u) => { const r = await fetch(u, {credentials: 'same-origin'}); 
 
 def baglantilar(html):
     out = {}
-    for u, y, a in DOSYA.findall(html):
+    for u, y, a in DOSYA.findall(_h.unescape(html)):
         if not u.startswith('http'):
             u = 'https://www.tobb.org.tr' + (u if u.startswith('/') else '/' + u)
         out.setdefault(int(y), {})[int(a)] = u

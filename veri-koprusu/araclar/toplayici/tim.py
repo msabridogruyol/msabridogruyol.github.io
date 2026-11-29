@@ -14,13 +14,16 @@ import re
 from ortak import Paket, getir, il_plaka, norm
 
 SAYFA = 'https://tim.org.tr/tr/ihracat-rakamlari'
-DOSYA = re.compile(r'(https?://[^"\'\s>]*?/rakamlar/(\d{4})/(\d{1,2})/\d{4}-\d{2}-iller-bazinda-rakamlar\.xlsx[^"\'\s>]*)', re.I)
+DOSYA = re.compile(r'((?:https?://[^"\'\s>]*?)?/files/downloads/rakamlar/(\d{4})/(\d{1,2})/\d{4}-\d{2}-iller-bazinda-rakamlar\.xlsx[^"\'\s>]*)', re.I)
 
 
 def baglantilar(html):
     """{yıl: {ay: url}}"""
     out = {}
-    for u, y, a in DOSYA.findall(html.replace('&amp;', '&')):
+    import html as _h
+    for u, y, a in DOSYA.findall(_h.unescape(html)):
+        if not u.startswith('http'):
+            u = 'https://tim.org.tr' + u
         out.setdefault(int(y), {})[int(a)] = u
     return out
 
