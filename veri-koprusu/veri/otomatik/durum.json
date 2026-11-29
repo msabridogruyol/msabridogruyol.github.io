@@ -17,8 +17,63 @@
    ],
    "dosya": "sgk.json",
    "boyut": 524806,
-   "sure_sn": null
+   "sure_sn": null,
+   "son_deneme": "2026-11-29T08:06:17Z",
+   "son_hata": "'cat'"
+  },
+  "tuik_sdmx": {
+   "kaynak_id": "tuik_sdmx",
+   "kaynak": "TÜİK Veri Portalı",
+   "son_deneme": "2026-11-29T07:29:55Z",
+   "son_hata": "DF_ADNKS_T25+V1.1: indirilemedi (HTTP 200).; DF_TRAFIK_KAZA_OLU_YARALI_V2+V1.0: indirilemedi (HTTP 200).; DF_ADNKS_T24+V1.1: indirilemedi (HTTP 200).",
+   "durum": "hata"
+  },
+  "tuik_cip": {
+   "kaynak_id": "tuik_cip",
+   "kaynak": "TÜİK Coğrafi İstatistik Portalı",
+   "url": "https://cip.tuik.gov.tr",
+   "alindi": "2026-11-29T07:33:38Z",
+   "durum": "tamam",
+   "il_gosterge": 77,
+   "ilce_gosterge": 7,
+   "yillar": [
+    "1995",
+    "2025"
+   ],
+   "mesajlar": [
+    "Ortalama Sosyoekonomik Seviye Skorları: il düzeyinde yeterli veri yok, alınmadı.",
+    "Ortalama Sosyoekonomik Seviye Skorları: ilçe düzeyinde yeterli veri yok, alınmadı."
+   ],
+   "dosya": "tuik_cip.json",
+   "boyut": 2321745,
+   "sure_sn": 223
+  },
+  "bddk": {
+   "kaynak_id": "bddk",
+   "kaynak": "BDDK FinTürk",
+   "url": "https://www.bddk.org.tr/BultenFinturk",
+   "alindi": "2026-11-29T07:35:51Z",
+   "durum": "kismi",
+   "il_gosterge": 76,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2007",
+    "2025"
+   ],
+   "mesajlar": [
+    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2007-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
+    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2008-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
+    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2009-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
+    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2010-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
+    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2011-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
+    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2012-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
+    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2013-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
+    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2014-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir"
+   ],
+   "dosya": "bddk.json",
+   "boyut": 755697,
+   "sure_sn": 133
   }
  },
- "guncelleme": "2026-11-28T16:20:00Z"
+ "guncelleme": "2026-11-29T08:06:17Z"
 }
