@@ -1,0 +1,65 @@
+# Kaynak keşfi: toplayıcı yazmadan önce kaynak sitelerin yapısını çıkarır (veri işlemez).
+# Sonucu "kesif" dalına yazar; ana dala dokunmaz.
+name: Kaynak keşfi
+
+on:
+  workflow_dispatch:
+    inputs:
+      kaynaklar:
+        description: 'Kaynaklar (boşlukla ayrılmış; boş = hepsi)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  hazirla:
+    runs-on: ubuntu-latest
+    outputs:
+      liste: ${{ steps.l.outputs.liste }}
+    steps:
+      - id: l
+        run: |
+          K="${{ github.event.inputs.kaynaklar }}"
+          [ -z "$K" ] && K="meb tobb iskur ktb tim muhasebat gib tbb epdk saglik sbb medas afad"
+          echo "liste=$(echo $K | jq -R -c 'split(" ")')" >> "$GITHUB_OUTPUT"
+  kesif:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        kaynak: ${{ fromJson(needs.hazirla.outputs.liste) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - run: python veri-koprusu/araclar/toplayici/kesif.py /tmp/kesif ${{ matrix.kaynak }}
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kesif-${{ matrix.kaynak }}
+          path: /tmp/kesif/
+          retention-days: 3
+  yaz:
+    needs: kesif
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kesif-*
+          merge-multiple: true
+          path: kesif/
+      - run: |
+          cd kesif
+          git init -q -b kesif
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Kaynak keşfi"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" kesif

@@ -1,0 +1,88 @@
+"""Kaynak keşfi: her kaynağın sitesinde veri sayfalarını ve indirilebilir dosya bağlantılarını bulur.
+Toplayıcı yazmadan önce sitenin yapısını görmek için kullanılır; veri işlemez.
+Kullanım: python3 kesif.py <çıktı_klasörü> [kaynak ...]"""
+import json
+import os
+import re
+import sys
+import time
+from urllib.parse import urljoin, urlparse
+
+from playwright.sync_api import sync_playwright
+
+KAYNAKLAR = {
+    'meb': (['https://sgb.meb.gov.tr/www/resmi-istatistikler/kategori/64'], r'istatisti|örgün|orgun|yaygın'),
+    'tobb': (['https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/KurulanKapananSirketistatistikleri.php',
+              'https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/Istatistikler.php'], r'kurulan|kapanan|istatisti'),
+    'iskur': (['https://www.iskur.gov.tr/kurumsal-bilgi/istatistikler/', 'https://www.iskur.gov.tr/'], r'istatisti|bülten|bulten|aylık'),
+    'ktb': (['https://yigm.ktb.gov.tr/TR-201120/konaklama-istatistikleri.html', 'https://yigm.ktb.gov.tr/'], r'konaklama|istatisti|belgeli'),
+    'tim': (['https://tim.org.tr/tr/ihracat-rakamlari', 'https://tim.org.tr/tr/'], r'ihracat|rakam|il bazında|iller'),
+    'muhasebat': (['https://muhasebat.hmb.gov.tr/'], r'il bazında|il bazinda|istatisti|bütçe'),
+    'gib': (['https://www.gib.gov.tr/yardim-ve-kaynaklar/istatistikler', 'https://www.gib.gov.tr/'], r'istatisti|il bazında|tahsilat'),
+    'tbb': (['https://www.tbb.org.tr/tr/bankacilik/banka-ve-sektor-bilgileri/istatistiki-raporlar/59', 'https://www.tbb.org.tr/'], r'il |iller|istatisti|şube'),
+    'epdk': (['https://www.epdk.gov.tr/Detay/Icerik/3-0-24/elektrikaylik-sektor-raporlar', 'https://www.epdk.gov.tr/'], r'rapor|sektör|istatisti|il bazında'),
+    'saglik': (['https://www.saglik.gov.tr/TR-11588/istatistik-yilliklari.html', 'https://sgb.saglik.gov.tr/'], r'yıllı|istatisti'),
+    'sbb': (['https://www.sbb.gov.tr/kamu-yatirim-programlari/', 'https://www.sbb.gov.tr/'], r'yatırım|il bazında|program'),
+    'medas': (['https://biruni.tuik.gov.tr/medas/?locale=tr'], r'.'),
+    'afad': (['https://deprem.afad.gov.tr/event-catalog'], r'katalog|catalog|event'),
+}
+DOSYA = re.compile(r'\.(xlsx?|csv|zip|rar|pdf|ods)(\?|$)', re.I)
+
+
+def kesfet(sayfa, ad, baslar, desen, sinir=25):
+    rx = re.compile(desen, re.I)
+    host = urlparse(baslar[0]).netloc
+    gorulen, kuyruk, sayfalar, dosyalar = set(), [(u, 0) for u in baslar], [], {}
+    while kuyruk and len(sayfalar) < sinir:
+        u, d = kuyruk.pop(0)
+        if u in gorulen:
+            continue
+        gorulen.add(u)
+        try:
+            r = sayfa.goto(u, wait_until='domcontentloaded', timeout=45000)
+            time.sleep(2.5)
+            durum = r.status if r else None
+            baslik = sayfa.title()
+            metin = sayfa.evaluate('() => (document.body ? document.body.innerText : "").slice(0, 3000)')
+            linkler = sayfa.evaluate('() => [...document.querySelectorAll("a[href]")].map(a => [a.href, (a.innerText || a.title || "").trim().replace(/\\s+/g, " ").slice(0, 160)])')
+        except Exception as e:  # noqa: BLE001
+            sayfalar.append({'url': u, 'hata': str(e)[:200]})
+            continue
+        sayfalar.append({'url': u, 'durum': durum, 'baslik': baslik, 'metin': metin, 'link_sayisi': len(linkler)})
+        for h, t in linkler:
+            if not h.startswith('http'):
+                continue
+            if DOSYA.search(h):
+                dosyalar.setdefault(h, {'metin': t, 'sayfa': u})
+            elif d < 2 and urlparse(h).netloc.endswith(host.split('.', 1)[-1]) and (rx.search(t) or rx.search(h)):
+                kuyruk.append((urljoin(u, h.split('#')[0]), d + 1))
+    return {'kaynak': ad, 'sayfalar': sayfalar, 'dosyalar': [{'url': k, **v} for k, v in dosyalar.items()]}
+
+
+def main():
+    hedef = sys.argv[1]
+    secili = sys.argv[2:] or list(KAYNAKLAR)
+    os.makedirs(hedef, exist_ok=True)
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for ad in secili:
+            baslar, desen = KAYNAKLAR[ad]
+            s = b.new_page(locale='tr-TR')
+            t0 = time.time()
+            try:
+                out = kesfet(s, ad, baslar, desen)
+            except Exception as e:  # noqa: BLE001
+                out = {'kaynak': ad, 'hata': str(e)[:300]}
+            out['sure'] = round(time.time() - t0)
+            try:
+                s.screenshot(path=os.path.join(hedef, ad + '.png'), full_page=False)
+            except Exception:  # noqa: BLE001
+                pass
+            s.close()
+            json.dump(out, open(os.path.join(hedef, ad + '.json'), 'w'), ensure_ascii=False, indent=1)
+            print(ad, len(out.get('sayfalar', [])), 'sayfa', len(out.get('dosyalar', [])), 'dosya', out['sure'], 'sn', flush=True)
+        b.close()
+
+
+if __name__ == '__main__':
+    main()
