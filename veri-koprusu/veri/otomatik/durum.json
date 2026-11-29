@@ -194,7 +194,7 @@
    "kaynak_id": "meb",
    "kaynak": "MEB Milli Eğitim İstatistikleri",
    "url": "https://istatistik.meb.gov.tr",
-   "alindi": "2026-11-29T10:52:06Z",
+   "alindi": "2026-11-29T12:09:33Z",
    "durum": "tamam",
    "il_gosterge": 12,
    "ilce_gosterge": 0,
@@ -204,9 +204,9 @@
    ],
    "mesajlar": [],
    "dosya": "meb.json",
-   "boyut": 78661,
+   "boyut": 78677,
    "ekler": [],
-   "sure_sn": 72
+   "sure_sn": 76
   },
   "afad": {
    "kaynak_id": "afad",
@@ -229,5 +229,5 @@
    "sure_sn": 1629
   }
  },
- "guncelleme": "2026-11-29T11:20:14Z"
+ "guncelleme": "2026-11-29T12:09:33Z"
 }
