@@ -94,7 +94,8 @@ def oku(ham):
     out = {}
     for key, tb in ham['tablolar'].items():
         _, bi, _ = key.split('|')
-        cat = batches[int(bi)]['cat']
+        b = batches[int(bi)]
+        cat = b.get('cat') or b.get('kat')
         donemler = tb['h'][6:]
         for r in tb['r']:
             il, gost, birim = r[0], r[1], r[2]

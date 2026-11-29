@@ -7,7 +7,7 @@ Yıllık değer: Aralık dönemi (yıl sonu stoku). Aralığı yayımlanmamış 
 """
 import re
 
-from ortak import Paket, getir, il_plaka, norm, sayi, turkiye_mi
+from ortak import Paket, Ulasilamiyor, getir, il_plaka, norm, sayi, turkiye_mi
 
 TABAN = 'https://www.bddk.org.tr/BultenFinturk'
 TABLOLAR = {1: 'Krediler', 2: 'Mevduat', 3: 'Bireysel Bankacılık', 4: 'Seçilmiş Sektörel Krediler', 5: 'Oranlar',
@@ -65,6 +65,9 @@ def topla(katalog, oturum, klasor=None):
             yil = int(d[:4])
             try:
                 cols, rows = tablo_getir(oturum, no, d, token)
+            except Ulasilamiyor as e:
+                p.mesaj(str(e), True)
+                return p.yaz(klasor) if klasor else p.yaz()
             except Exception as e:  # noqa: BLE001
                 p.mesaj(f'{tad} {d}: {e}', True)
                 continue

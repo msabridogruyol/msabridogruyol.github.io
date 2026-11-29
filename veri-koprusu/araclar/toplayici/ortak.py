@@ -226,16 +226,33 @@ def oturum():
     return s
 
 
-def getir(s, url, method='GET', deneme=3, timeout=60, **kw):
-    """Basit yeniden deneme (5xx, bağlantı hatası, zaman aşımı)."""
+class Ulasilamiyor(Exception):
+    """Kaynağın sunucusuna art arda bağlanılamadı; kaynağın kalanı atlanır."""
+
+
+_HATA = {}
+
+
+def getir(s, url, method='GET', deneme=2, timeout=40, **kw):
+    """Basit yeniden deneme (5xx, bağlantı hatası, zaman aşımı).
+    Aynı sunucuya 3 istek üst üste bağlanılamazsa Ulasilamiyor fırlatır (yurt dışı engeli vb.)."""
+    from urllib.parse import urlparse
+    host = urlparse(url).netloc
+    if _HATA.get(host, 0) >= 3:
+        raise Ulasilamiyor(f'{host} sunucusuna ulaşılamıyor (art arda bağlantı hatası).')
     son = None
     for i in range(deneme):
         try:
             r = s.request(method, url, timeout=timeout, **kw)
+            _HATA[host] = 0
             if r.status_code < 500:
                 return r
             son = Exception(f'HTTP {r.status_code}: {url}')
         except Exception as e:  # noqa: BLE001
             son = e
+            if i == deneme - 1:
+                _HATA[host] = _HATA.get(host, 0) + 1
         time.sleep(2 * (i + 1))
+    if _HATA.get(host, 0) >= 3:
+        raise Ulasilamiyor(f'{host} sunucusuna ulaşılamıyor: {son}')
     raise son

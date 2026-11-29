@@ -92,7 +92,7 @@ def topla(katalog, oturum=None, klasor=None):
                 page.add_script_tag(content=js)
                 onceki = None
                 continue
-            ham['batches'].append(gr)
+            ham['batches'].append({'cat': gr['kat'], 'ids': gr['ids']})
             for ti, t in enumerate(res['tablolar']):
                 ham['tablolar'][f'sgk|{len(ham["batches"]) - 1}|{ti}'] = t
             print(f'  {gr["kat"]} {",".join(gr["ids"])}: ' + '; '.join(res['log']), flush=True)

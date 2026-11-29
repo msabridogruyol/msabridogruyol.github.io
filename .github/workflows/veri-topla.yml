@@ -1,7 +1,8 @@
 # Veri Köprüsü otomatik veri toplama
 # Ayda bir (her ayın 3'ünde, 06:17 UTC) ve istenince (Actions > "Veri topla" > Run workflow) çalışır.
-# Kaynaklardan veriyi çeker, veri-koprusu/veri/otomatik/ klasörüne yazar ve depoya işler.
-# Yayına alma yönetici panelinden, onayla yapılır; bu iş Supabase'e yazmaz ve gizli anahtar kullanmaz.
+# Her kaynak ayrı işte, paralel çekilir; biri hata verse de diğerleri yazılır.
+# Sonuç veri-koprusu/veri/otomatik/ klasörüne işlenir. Yayına alma yönetici panelinden, onayla yapılır;
+# bu iş Supabase'e yazmaz ve gizli anahtar kullanmaz.
 name: Veri topla
 
 on:
@@ -10,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       kaynaklar:
-        description: 'Kaynaklar (boşluklu; boş = hepsi): tuik_sdmx tuik_cip bddk sgk'
+        description: 'Kaynaklar (virgüllü; boş = hepsi): tuik_sdmx,tuik_cip,bddk,sgk'
         required: false
         default: ''
 
@@ -22,29 +23,64 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  topla:
+  hazirla:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    outputs:
+      liste: ${{ steps.l.outputs.liste }}
+    steps:
+      - id: l
+        run: |
+          K="${{ github.event.inputs.kaynaklar }}"
+          [ -z "$K" ] && K="tuik_sdmx,tuik_cip,bddk,sgk"
+          echo "liste=$(echo "$K" | tr -d ' ' | jq -R -c 'split(",")')" >> "$GITHUB_OUTPUT"
+
+  topla:
+    needs: hazirla
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        kaynak: ${{ fromJson(needs.hazirla.outputs.liste) }}
     steps:
       - uses: actions/checkout@v4
-
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
       - name: Bağımlılıklar
         run: |
           pip install -r veri-koprusu/araclar/toplayici/requirements.txt
-          python -m playwright install --with-deps chromium
-
+          if [ "${{ matrix.kaynak }}" = "sgk" ]; then python -m playwright install --with-deps chromium; fi
       - name: Birim testleri
         run: python veri-koprusu/araclar/toplayici/test_toplayici.py
-
-      - name: Topla
-        id: topla
+      - name: Topla (${{ matrix.kaynak }})
         continue-on-error: true
-        run: python veri-koprusu/araclar/toplayici/topla.py ${{ github.event.inputs.kaynaklar }}
+        run: python veri-koprusu/araclar/toplayici/topla.py ${{ matrix.kaynak }} --cikti cikti/${{ matrix.kaynak }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cikti-${{ matrix.kaynak }}
+          path: cikti/
+          retention-days: 7
+          if-no-files-found: warn
 
+  isle:
+    needs: topla
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cikti-*
+          merge-multiple: true
+          path: cikti/
+      - name: Birleştir
+        run: |
+          ls -R cikti | head -50
+          cd veri-koprusu/araclar/toplayici && python durum_birlestir.py "$GITHUB_WORKSPACE/cikti"
       - name: Değişiklikleri işle
         run: |
           git config user.name "veri-toplayici"
@@ -54,11 +90,6 @@ jobs:
             echo "Yeni veri yok."
           else
             git commit -m "Otomatik veri: $(date -u +%Y-%m-%d)"
+            git pull --rebase --depth=1 origin main || true
             git push
           fi
-
-      - name: Sonuç
-        if: steps.topla.outcome == 'failure'
-        run: |
-          echo "Hiçbir kaynaktan veri alınamadı; ayrıntılar yukarıda ve veri-koprusu/veri/otomatik/durum.json dosyasında."
-          exit 1

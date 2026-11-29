@@ -25,8 +25,10 @@ def kontrol(ad, kosul, detay=''):
 
 
 class Yanit:
-    def __init__(self, metin, durum=200):
+    def __init__(self, metin, durum=200, bom=False):
         self.text, self.status_code = metin, durum
+        self.content = (b'\xef\xbb\xbf' if bom else b'') + metin.encode('utf-8')
+        self.headers = {'content-type': 'text/csv'}
 
     def json(self):
         return json.loads(self.text)
@@ -117,7 +119,7 @@ def test_sdmx():
 
     # topla(): indirme ve hata yolu
     def yanit(m, url, kw):
-        return Yanit(csv_il()) if 'T20' in url else Yanit('Sayfa bulunamadı', 404)
+        return Yanit(csv_il(), bom=True) if 'T20' in url else Yanit('Sayfa bulunamadı', 404)
     s = Oturum({'/file/csv': yanit})
     with tempfile.TemporaryDirectory() as t:
         out = tuik_sdmx.topla({'tuik_sdmx': [{'id': 'DF_ADNKS_T20+V1.1', 'ad': 'Yoğunluk'}, {'id': 'DF_YOK+V1.0', 'ad': 'Yok'}, {'id': 'DF_K+V1', 'kapali': True}]}, s, t)
@@ -125,6 +127,19 @@ def test_sdmx():
     kontrol('sdmx topla: kısmi', d['durum'] == 'kismi' and len(d['gostergeler']) == 1, d['durum'])
     kontrol('sdmx topla: + kodlanır', any('%2B' in c[1] for c in s.cagri))
     kontrol('sdmx topla: kapalı atlanır', not any('DF_K' in c[1] for c in s.cagri))
+
+    # sunucuya hiç ulaşılamıyorsa kalan veri setleri denenmeden durur
+    import ortak
+    ortak.time.sleep = lambda *_: None
+    class Kopuk(Oturum):
+        def request(self, method, url, **kw):
+            self.cagri.append(url)
+            raise ConnectionError('bağlantı reddedildi')
+    k = Kopuk({})
+    with tempfile.TemporaryDirectory() as t:
+        d = json.load(open(tuik_sdmx.topla({'tuik_sdmx': [{'id': f'DF_{i}+V1', 'ad': str(i)} for i in range(20)]}, k, t), encoding='utf-8'))
+    kontrol('ulaşılamayan sunucuda erken durma', len(k.cagri) <= 6 and any('ulaşılamıyor' in m for m in d['mesajlar']), (len(k.cagri), d['mesajlar'][-1:]))
+    ortak._HATA.clear()
 
 
 def test_cip():

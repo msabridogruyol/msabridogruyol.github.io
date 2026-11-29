@@ -11,9 +11,18 @@ TÜİK ilçe kodu site ilçe koduna şöyle eşlenir: ilçenin İBBS-2 bölgesin
 """
 import math
 
-from ortak import Paket, getir, ilce_bul, ilceler, norm, sayi
+from ortak import Paket, Ulasilamiyor, getir, ilce_bul, ilceler, norm, sayi
 
 TABAN = 'https://cip.tuik.gov.tr'
+# gösterge numarasının ön ekine göre tema
+TEMA_ON = {'ADNKS': 'Nüfus', 'DGM': 'Nüfus', 'OLM': 'Nüfus', 'EVL': 'Nüfus', 'BSM': 'Nüfus', 'DMG': 'Nüfus', 'NFS': 'Nüfus',
+           'ULE': 'Eğitim', 'EGT': 'Eğitim', 'SNM': 'Kültür', 'SGL': 'Sağlık', 'ISGD': 'İstihdam', 'ISKYT': 'Ekonomi',
+           'UHS': 'Ekonomi', 'INS': 'Konut', 'ENR': 'Enerji', 'CVRBA': 'Çevre', 'CVRAS': 'Çevre', 'CVRBS': 'Çevre',
+           'BTUR': 'Tarım', 'HYV': 'Tarım', 'TRM': 'Tarım', 'ULS': 'Ulaşım', 'KAZA': 'Ulaşım'}
+
+
+def tema_bul(no, ayar):
+    return ayar.get(no) or TEMA_ON.get(str(no).split('-')[0].upper(), 'Genel')
 
 
 def gostergeler(menu):
@@ -100,6 +109,7 @@ def coz(j):
 
 def birim_ad(ad):
     import re
+    ad = re.sub(r'\s+', ' ', str(ad).replace('\xa0', ' ')).strip()
     m = re.search(r'\(([^)]+)\)\s*$', ad)
     return (ad[:m.start()].strip(), m.group(1)) if m else (ad, '')
 
@@ -126,7 +136,7 @@ def topla(katalog, oturum, klasor=None):
     tema = ayar.get('tema', {})
     for g in gl:
         ad, birim = birim_ad(g.get('gostergeAdi', g['gostergeNo']))
-        kat = tema.get(g['gostergeNo'], 'Genel')
+        kat = tema_bul(g['gostergeNo'], tema)
         dz = g.get('duzeyler') or []
         try:
             if 3 in dz:
@@ -142,6 +152,9 @@ def topla(katalog, oturum, klasor=None):
                       'aciklama': f'TÜİK Coğrafi İstatistik Portalı, {g["gostergeNo"]} (ilçe).'}
                 p.ilce_gosterge(gg, ilce_yil)
             print(f'  {g["gostergeNo"]}: tamam', flush=True)
+        except Ulasilamiyor as e:
+            p.mesaj(str(e), True)
+            break
         except Exception as e:  # noqa: BLE001
             p.mesaj(f'{ad}: {e}', True)
     return p.yaz(klasor) if klasor else p.yaz()

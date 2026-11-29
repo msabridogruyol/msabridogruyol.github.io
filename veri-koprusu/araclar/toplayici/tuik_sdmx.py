@@ -14,7 +14,7 @@ import io
 import re
 from collections import defaultdict
 
-from ortak import Paket, getir, il_plaka, ilce_bul, iller, norm, sayi, turkiye_mi
+from ortak import Paket, Ulasilamiyor, getir, il_plaka, ilce_bul, iller, norm, sayi, turkiye_mi
 
 TABAN = 'https://veriportali.tuik.gov.tr'
 META = {'gozlem', 'gozlem durumu', 'zaman formati', 'ondalik basamak sayisi', 'olcu birimi', 'birim carpani',
@@ -197,11 +197,15 @@ def topla(katalog, oturum, klasor=None):
         url = f'{TABAN}/api/tr/dataflows/{spec["id"].replace("+", "%2B")}/file/csv'
         try:
             r = getir(oturum, url)
-            if r.status_code != 200 or not r.text.startswith(('"', '﻿"')):
-                p.mesaj(f'{spec["id"]}: indirilemedi (HTTP {r.status_code}).', True)
+            metin = r.content.decode('utf-8-sig', errors='replace')
+            if r.status_code != 200 or not metin.lstrip().startswith('"'):
+                p.mesaj(f'{spec["id"]}: indirilemedi (HTTP {r.status_code}, {r.headers.get("content-type", "?")}: {metin[:60]!r}).', True)
                 continue
-            n = isle(p, spec, r.text)
+            n = isle(p, spec, metin)
             print(f'  {spec["id"]}: {n} gösterge', flush=True)
+        except Ulasilamiyor as e:
+            p.mesaj(str(e), True)
+            break
         except Exception as e:  # noqa: BLE001
             p.mesaj(f'{spec["id"]}: {e}', True)
     return p.yaz(klasor) if klasor else p.yaz()
