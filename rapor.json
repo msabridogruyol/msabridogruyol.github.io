@@ -1,0 +1,2252 @@
+{
+ "yillar": {
+  "2025-2026": [
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRENCİ SAYILARI ÖZET TABLOSU",
+    "dosya": "2026_T001.xls",
+    "boyut": 28160
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARI SAYILARI ÖZET TABLOSU",
+    "dosya": "2026_T002.xls",
+    "boyut": 12288
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T005.xls",
+    "boyut": 145920
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T006.xls",
+    "boyut": 39936
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T007.xls",
+    "boyut": 38912
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI",
+    "dosya": "2026_T010.xls",
+    "boyut": 82944
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "TÜRLERİNE GÖRE AKADEMİK BİRİM SAYILARI",
+    "dosya": "2026_T107.xls",
+    "boyut": 10240
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI",
+    "dosya": "2026_T003.xls",
+    "boyut": 218112
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T012.xls",
+    "boyut": 844288
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T017.xls",
+    "boyut": 38912
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T019.xls",
+    "boyut": 34304
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T022.xls",
+    "boyut": 224256
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T024.xls",
+    "boyut": 80896
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T101.xls",
+    "boyut": 324096
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T102.xls",
+    "boyut": 306176
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T103.xls",
+    "boyut": 3334656
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T104.xls",
+    "boyut": 532992
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T105.xls",
+    "boyut": 6870528
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE ÖĞRENCİ SAYILARI",
+    "dosya": "2026_T106.xls",
+    "boyut": 722944
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI",
+    "dosya": "2026_T028.xls",
+    "boyut": 931328
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "LİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI",
+    "dosya": "2026_T030.xls",
+    "boyut": 65024
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖNLİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI",
+    "dosya": "2026_T032.xls",
+    "boyut": 54784
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ENSTİTÜ VE ARAŞTIRMA MERKEZLERİNDE GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI",
+    "dosya": "2026_T034.xls",
+    "boyut": 54784
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI",
+    "dosya": "2026_T035.xls",
+    "boyut": 227840
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ UYRUĞUNA VE AKADEMİK GÖREVLERİNE GÖRE SAYILARI",
+    "dosya": "2026_T201.xls",
+    "boyut": 47616
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "MEZUN SAYILARI ÖZET TABLOSU",
+    "dosya": "2026_M001.xls",
+    "boyut": 27136
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE MEZUN SAYILARI",
+    "dosya": "2026_M003.xls",
+    "boyut": 78848
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI (YÜKSEKÖĞRETİM KURUMLARINA GÖRE)",
+    "dosya": "2026_M005.xls",
+    "boyut": 111616
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YAŞLARA GÖRE MEZUN SAYILARI",
+    "dosya": "2026_M007.xls",
+    "boyut": 39424
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARI VE AKADEMİK BİRİMLERE GÖRE )",
+    "dosya": "2026_M012.xls",
+    "boyut": 580608
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "LİSANS PROGRAMLARINDAN ÖNLİSANS DİPLOMASI ALAN ÖĞRENCİ SAYILARI",
+    "dosya": "2026_M015.xls",
+    "boyut": 141312
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI",
+    "dosya": "2026_M017.xls",
+    "boyut": 33792
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ MEZUN SAYILARI",
+    "dosya": "2026_M019.xls",
+    "boyut": 29696
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ MEZUN SAYILARI",
+    "dosya": "2026_M022.xls",
+    "boyut": 158720
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ MEZUN SAYILARI",
+    "dosya": "2026_M024.xls",
+    "boyut": 68096
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE MEZUN SAYILARI",
+    "dosya": "2026_M102.xls",
+    "boyut": 308736
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE MEZUN SAYILARI",
+    "dosya": "2026_M105.xls",
+    "boyut": 5677056
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE MEZUN SAYILARI",
+    "dosya": "2026_M106.xls",
+    "boyut": 628224
+   }
+  ],
+  "2024-2025": [
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRENCİ SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARI SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "TÜRLERİNE GÖRE AKADEMİK BİRİM SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ULUSLARARASI ÖĞRENCİLERİN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ULUSLARARASI ÖĞRENCİLERİN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE ULUSLARARASI ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "LİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖNLİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ENSTİTÜ VE ARAŞTIRMA MERKEZLERİNDE GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ UYRUĞUNA VE AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "MEZUN SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI (YÜKSEKÖĞRETİM KURUMLARINA GÖRE)"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YAŞLARA GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARI VE AKADEMİK BİRİMLERE GÖRE )"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "LİSANS PROGRAMLARINDAN ÖNLİSANS DİPLOMASI ALAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ULUSLARARASI MEZUNLARIN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ULUSLARARASI MEZUNLARIN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE MEZUN SAYILARI"
+   }
+  ],
+  "2023-2024": [
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRENCİ SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARI SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "TÜRLERİNE GÖRE AKADEMİK BİRİM SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ULUSLARARASI ÖĞRENCİLERİN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ULUSLARARASI ÖĞRENCİLERİN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE ULUSLARARASI ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "LİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖNLİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ENSTİTÜ VE ARAŞTIRMA MERKEZLERİNDE GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ UYRUĞUNA VE AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "MEZUN SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI (YÜKSEKÖĞRETİM KURUMLARINA GÖRE)"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YAŞLARA GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARI VE AKADEMİK BİRİMLERE GÖRE )"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "LİSANS PROGRAMLARINDAN ÖNLİSANS DİPLOMASI ALAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ULUSLARARASI MEZUNLARIN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ULUSLARARASI MEZUNLARIN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE MEZUN SAYILARI"
+   }
+  ],
+  "2022-2023": [
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRENCİ SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARI SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "TÜRLERİNE GÖRE AKADEMİK BİRİM SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YABANCI UYRUKLU ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "LİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖNLİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ENSTİTÜ VE ARAŞTIRMA MERKEZLERİNDE GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ UYRUĞUNA VE AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "MEZUN SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI (YÜKSEKÖĞRETİM KURUMLARINA GÖRE)"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YAŞLARA GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARI VE AKADEMİK BİRİMLERE GÖRE )"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "LİSANS PROGRAMLARINDAN ÖNLİSANS DİPLOMASI ALAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE MEZUN SAYILARI"
+   }
+  ],
+  "2021-2022": [
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRENCİ SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARI SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "TÜRLERİNE GÖRE AKADEMİK BİRİM SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YABANCI UYRUKLU ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "LİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖNLİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ENSTİTÜ VE ARAŞTIRMA MERKEZLERİNDE GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ UYRUĞUNA VE AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "MEZUN SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI (YÜKSEKÖĞRETİM KURUMLARINA GÖRE)"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YAŞLARA GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARI VE AKADEMİK BİRİMLERE GÖRE )"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "LİSANS PROGRAMLARINDAN ÖNLİSANS DİPLOMASI ALAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE MEZUN SAYILARI"
+   }
+  ],
+  "2020-2021": [
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRENCİ SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARI SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "TÜRLERİNE GÖRE AKADEMİK BİRİM SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YABANCI UYRUKLU ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "LİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖNLİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ENSTİTÜ VE ARAŞTIRMA MERKEZLERİNDE GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ UYRUĞUNA VE AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "MEZUN SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI (YÜKSEKÖĞRETİM KURUMLARINA GÖRE)"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YAŞLARA GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARI VE AKADEMİK BİRİMLERE GÖRE )"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "LİSANS PROGRAMLARINDAN ÖNLİSANS DİPLOMASI ALAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE MEZUN SAYILARI"
+   }
+  ],
+  "2019-2020": [
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRENCİ SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARI SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "TÜRLERİNE GÖRE AKADEMİK BİRİM SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YABANCI UYRUKLU ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "LİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖNLİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ENSTİTÜ VE ARAŞTIRMA MERKEZLERİNDE GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ UYRUĞUNA VE AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "MEZUN SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI (YÜKSEKÖĞRETİM KURUMLARINA GÖRE)"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YAŞLARA GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARI VE AKADEMİK BİRİMLERE GÖRE )"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "LİSANS PROGRAMLARINDAN ÖNLİSANS DİPLOMASI ALAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE MEZUN SAYILARI"
+   }
+  ],
+  "2018-2019": [
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRENCİ SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARI SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "TÜRLERİNE GÖRE AKADEMİK BİRİM SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YABANCI UYRUKLU ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "LİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖNLİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ENSTİTÜ VE ARAŞTIRMA MERKEZLERİNDE GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ UYRUĞUNA VE AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "MEZUN SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI (YÜKSEKÖĞRETİM KURUMLARINA GÖRE)"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YAŞLARA GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARI VE AKADEMİK BİRİMLERE GÖRE )"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "LİSANS PROGRAMLARINDAN ÖNLİSANS DİPLOMASI ALAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE MEZUN SAYILARI"
+   }
+  ],
+  "2017-2018": [
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRENCİ SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARI SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "TÜRLERİNE GÖRE AKADEMİK BİRİM SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YABANCI UYRUKLU ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "LİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖNLİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ENSTİTÜ VE ARAŞTIRMA MERKEZLERİNDE GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ UYRUĞUNA VE AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "MEZUN SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI (YÜKSEKÖĞRETİM KURUMLARINA GÖRE)"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YAŞLARA GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI (YÜKSEKÖĞRETİM KURUMLARI VE AKADEMİK BİRİMLERE GÖRE )"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "LİSANS PROGRAMLARINDAN ÖNLİSANS DİPLOMASI ALAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE MEZUN SAYILARI"
+   }
+  ],
+  "2016-2017": [
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRENCİ SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARI SAYILARI ÖZET TABLOSU​"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI​"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI​"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI​​​"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI​​​​​​"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "TÜRLERİNE GÖRE AKADEMİK BİRİM SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI​"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI​"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI​"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​YABANCI UYRUKLU ÖĞRENCİLERİN EĞİTİM BİRİMLERİNE GÖRE SAYILARI​​"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​YABANCI UYRUKLU ÖĞRENCİLERİN UYRUKLARINA GÖRE SAYILARI​​"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​ENSTİTÜLERE GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI​​"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARINA GÖRE YABANCI UYRUKLU YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI​​"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI​​"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ UYRUĞUNA VE AKADEMİK GÖREVLERİNE GÖRE SAYILARI​​"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "LİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI​​"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖNLİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ENSTİTÜ VE ARAŞTIRMA MERKEZLERİNDE GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "MEZUN SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARINA GÖRE )"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YAŞLARA GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARI VE AKADEMİK BİRİMLERE GÖRE )"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "LİSANS PROGRAMLARINDAN ÖNLİSANS DİPLOMASI ALAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE MEZUN SAYILARI"
+   }
+  ],
+  "2015-2016": [
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRENCİ SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARI SAYILARI ÖZET TABLOSU​"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI​​​"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI​​​"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI​​​​​​"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "TÜRLERİNE GÖRE AKADEMİK BİRİM SAYILARI​​​​​​​​"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI​"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​YABANCI UYRUKLU ÖĞRENCİLERİN EĞİTİM BİRİMLERİNE GÖRE SAYILARI​​"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​YABANCI UYRUKLU ÖĞRENCİLERİN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​ENSTİTÜLERE GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "​​​​​​ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI​​​"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE ÖĞRENCİ SAYILARI​​​"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARINA GÖRE YABANCI UYRUKLU YENİ KAYIT OLAN ÖĞRENCİ SAYILARI​"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI​​"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "LİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖNLİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILAR​I"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ENSTİTÜ VE ARAŞTIRMA MERKEZLERİNDE GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ UYRUĞUNA VE AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "MEZUN SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARINA GÖRE )"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YAŞLARA GÖRE MEZUN SAYILARI​​"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARI VE AKADEMİK BİRİMLERE GÖRE )​​"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "LİSANS PROGRAMLARINDAN ÖNLİSANS DİPLOMASI ALAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI​​​"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN EĞİTİM BİRİMLERİNE GÖRE SAYILARI​​​"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN UYRUKLARINA GÖRE SAYILARI​​​​"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ MEZUN SAYILARI​​​​"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE MEZUN SAYILARI​​​​"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE MEZUN SAYILARI​​​"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE MEZUN SAYILARI​​​"
+   }
+  ],
+  "2014-2015": [
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRENCİ SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARI SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "LİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖNLİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ENSTİTÜ VE ARAŞTIRMA MERKEZLERİNDE GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "MEZUN SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARINA GÖRE )"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YAŞLARA GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI ( YÜKSEKÖĞRETİM KURUMLARI VE AKADEMİK BİRİMLERE GÖRE)"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "LİSANS PROGRAMLARINDAN ÖNLİSANS DİPLOMASI ALAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE MEZUN SAYILARI"
+   }
+  ],
+  "2013-2014": [
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRENCİ SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM YILI ÖĞRETİM ELEMANLARI SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "EĞİTİM BİRİMLERİNE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM YILI İLLERE GÖRE ÖĞRENCİ VE ÖĞRETİM ELEMANLARI SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE YENİ KAYIT OLAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "YAŞLARA GÖRE ÖĞRETİM YILI ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖZET TABLOLAR",
+    "ad": "ÖĞRETİM YILI ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "YABANCI UYRUKLU ÖĞRENCİLERİN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRENCİ SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM YILI LİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM YILI ÖNLİSANS EĞİTİMİ VEREN YÜKSEKÖĞRETİM PROGRAMLARINDA GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM YILI ENSTİTÜ VE ARAşTIRMA MERKEZLERİNDE GÖREVLİ ÖĞRETİM ELEMANLARININ EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "ÖĞRETİM ELEMANLARI",
+    "ad": "ÖĞRETİM YILI YABANCI UYRUKLU ÖĞRETİM ELEMANLARININ AKADEMİK GÖREVLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "MEZUN SAYILARI ÖZET TABLOSU"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI (YÜKSEKÖĞRETİM KURUMLARINA GÖRE)"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YAŞLARA GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖNLİSANS VE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI (YÜKSEKÖĞRETİM KURUMLARI VE AKADEMİK BİRİMLERE GÖRE)"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "LİSANS PROGRAMLARINDAN ÖNLİSANS DİPLOMASI ALAN ÖĞRENCİ SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE ÖNLİSANS DÜZEYİNDEKİ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN EĞİTİM BİRİMLERİNE GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "YABANCI UYRUKLU MEZUNLARIN UYRUKLARINA GÖRE SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ENSTİTÜLERE GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "EĞİTİM VE ÖĞRETİM ALANLARI SINIFLAMASINA GÖRE LİSANSÜSTÜ MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE YÜKSEKÖĞRETİM KURUMLARININ BİRİMLERİNE GÖRE MEZUN SAYILARI"
+   },
+   {
+    "sekme": "MEZUN SAYILARI",
+    "ad": "ÖĞRENİM DÜZEYLERİ VE BİRİMLERE GÖRE MEZUN SAYILARI"
+   }
+  ]
+ },
+ "hatalar": [
+  "2013-2014: Locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\".z-tab\").filter(has_text=\"DİĞER YÜKSEKÖĞRETİM KURUMLARI\").first\n    - locator resolved to <li id=\"a9LQ4b\" class=\"z-tab\">…</li>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not visible\n    - retrying click action\n      - waiting 100ms\n    58 × waiting for element to be visible, enabled and stable\n       - element is not visible\n     - retrying click action\n       - waiting 500ms\n"
+ ],
+ "menu_yillari": [
+  "2025-2026",
+  "2024-2025",
+  "2023-2024",
+  "2022-2023",
+  "2021-2022",
+  "2020-2021",
+  "2019-2020",
+  "2018-2019",
+  "2017-2018",
+  "2016-2017",
+  "2015-2016",
+  "2014-2015",
+  "2013-2014"
+ ]
+}
