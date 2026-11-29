@@ -95,7 +95,7 @@
       if (t != null) return { v: t, tur: 'resmi' };
       var st = D.stats(D.values(ds, g.kod, yil));
       if (!st) return null;
-      if (g.toplanabilir && st.n === 81) return { v: st.sum, tur: 'toplam' };
+      if (g.toplanabilir && (st.n === 81 || g.eksik_sifir)) return { v: st.sum, tur: 'toplam' }; // eksik_sifir: verisi olmayan il = üretim yok
       return { v: st.mean, tur: 'ortalama' };
     },
 
@@ -398,7 +398,7 @@
   /* Ayrıntıyı kullanıma hazırlar: ilçe formüllerini hesaplar ("alan" formülde yüzölçümü olarak kullanılabilir) */
   D.prepareDetay = function (ds, src) {
     var det = JSON.parse(JSON.stringify(src || {}));
-    det.ilce = det.ilce || {}; det.koyler = det.koyler || []; det.hatalar = [];
+    det.ilce = det.ilce || {}; det.koyler = det.koyler || []; det.hatalar = []; det.tr = det.tr || {};
     var gs = ds.ilce_gostergeler || [], kodlar = gs.map(function (g) { return g.kod; }).concat(['alan']);
     var ilceler = D.ilceByPlaka[det.plaka] || [];
     var pending = [];
@@ -433,6 +433,35 @@
     ks.sort(function (a, b) { return yon === 'dusuk_iyi' ? vals[a] - vals[b] : vals[b] - vals[a]; });
     var r = {}; ks.forEach(function (k, i) { r[k] = (i > 0 && vals[ks[i - 1]] === vals[k]) ? r[ks[i - 1]] : i + 1; });
     return { r: r, n: ks.length };
+  };
+
+  /* Türkiye geneli ilçe sırası: yayında bütün illerin ilçe verisi bir aradayken hesaplanır ve her ilin
+     ayrıntı satırına yazılır (det[pl].tr = {kod: {y, n, s: {ilceKod: sıra}}}). Yıl: ilçelerin büyük
+     çoğunluğunda verisi olan en yeni yıl. Türetilmiş (formüllü) göstergeler de dahildir. */
+  D.trSira = function (ds, det) {
+    var pls = Object.keys(det || {}), hazir = {};
+    pls.forEach(function (pl) { det[pl].tr = {}; hazir[pl] = D.prepareDetay(ds, det[pl]); });
+    (ds.ilce_gostergeler || []).forEach(function (g) {
+      var say = {};
+      pls.forEach(function (pl) { var m = hazir[pl].ilce[g.kod] || {}; Object.keys(m).forEach(function (y) { say[y] = (say[y] || 0) + Object.keys(m[y] || {}).length; }); });
+      var ys = Object.keys(say); if (!ys.length) return;
+      var mx = Math.max.apply(null, ys.map(function (y) { return say[y]; }));
+      var y = ys.filter(function (x) { return say[x] >= mx * 0.6; }).sort().pop();
+      var tum = {};
+      pls.forEach(function (pl) { var m = (hazir[pl].ilce[g.kod] || {})[y] || {}; Object.keys(m).forEach(function (k) { if (m[k] != null) tum[k] = m[k]; }); });
+      var rk = D.ilceRanks(tum, g.yon); if (rk.n < 20) return;
+      pls.forEach(function (pl) {
+        var m = (hazir[pl].ilce[g.kod] || {})[y]; if (!m) return;
+        var o = {}, var_ = false; Object.keys(m).forEach(function (k) { if (rk.r[k]) { o[k] = rk.r[k]; var_ = true; } });
+        if (var_) det[pl].tr[g.kod] = { y: +y, n: rk.n, s: o };
+      });
+    });
+    return det;
+  };
+  /* Bir ilçenin Türkiye sırası: {r, n, y} ya da null */
+  D.ilceTrSira = function (det, kod, ilceKod) {
+    var t = det && det.tr && det.tr[kod]; if (!t || !t.s[ilceKod]) return null;
+    return { r: t.s[ilceKod], n: t.n, y: t.y };
   };
 
   /* İl düzeyi değer: ilçe toplamı (toplanabilir) ya da ilçe ortalaması */
@@ -656,6 +685,7 @@
     'ekonomi': [['Gelir (GSYH)', /gsyh|hasıla/i], ['Dış ticaret', /ihracat|ithalat/i], ['Şirketler', /şirket|ticari işletme|kooperatif/i], ['Girişimler', /girişim/i], ['Diğer', /./]],
     'konut': [['Satışlar', /satış/i], ['Yapı izinleri', /ruhsat|yapı|bina|daire/i], ['Diğer', /./]],
     'ulasim': [['Taşıtlar', /taşıt|otomobil|araç/i], ['Trafik kazaları', /kaza|ölü|yaralı/i], ['Diğer', /./]],
+    'tarim': [['Hayvancılık', /hayvan|tavu|arıcılık|süt|sığır|koyun|keçi|manda/i], ['Tarım alanı', /alan/i], ['Alet ve makine', /traktör|biçerdöver|makine/i], ['Diğer', /./]],
     'cevre': [['Deprem', /deprem/i], ['Su ve atıksu', /su |suyu|atıksu|kanalizasyon|şebeke/i], ['Atık', /atık/i], ['Diğer', /./]]
   };
   D.altTema = function (temaAd, g) {

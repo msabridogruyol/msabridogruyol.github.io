@@ -618,6 +618,7 @@
     var isler = b.parcalar.map(function (x) { return function () { return yaz([{ id: x.id, data: x.data, updated_at: now }]); }; });
     isler.push(function () { return yaz([{ id: 1, data: b.ana, updated_at: now }]); });
     if (det) {
+      try { VK.trSira(data, det); } catch (e) { console.warn('Türkiye ilçe sırası hesaplanamadı', e); }
       // il ayrıntı satırları: yaklaşık 1 MB'lık gruplar halinde
       var grup = [], boy = 0, gruplar = [grup];
       Object.keys(det).forEach(function (pl) {

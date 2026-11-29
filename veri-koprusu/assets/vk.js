@@ -243,7 +243,6 @@
     $('il-search').addEventListener('change', function () { if (findPlace(this.value)) goIl(); });
 
     // İlçe katmanı
-    $('ilce-chips').onclick = function (e) { var b = e.target.closest('.vk-chip'); if (!b) return; ST.ig = b.dataset.kod; ST.iy = null; drawIlceSection(); };
     $('ilce-year').onchange = function () { ST.iy = +this.value; drawIlceSection(); };
     $('ilce-csv').onclick = downloadIlce;
     $('ilcep-sel').onchange = function () { var x = VK.ilceByKod[+this.value]; setHash('il/' + VK.iller[ST.il].slug + '/' + x.slug); };
@@ -289,9 +288,7 @@
     $('il-cmp').onchange = function () { ST.cmp = this.value; renderIl(); };
 
     // İlişkiler
-    var gopts = ST.temalar.map(function (t) {
-      return '<optgroup label="' + esc(t.ad) + '">' + t.gs.filter(function (g) { return VK.years(ST.ds, g.kod).length; }).map(function (g) { return '<option value="' + g.kod + '">' + esc(g.ad) + '</option>'; }).join('') + '</optgroup>';
-    }).join('');
+    var gopts = gOpts(ST.ds.gostergeler.filter(function (g) { return VK.years(ST.ds, g.kod).length; }));
     $('sx').innerHTML = gopts; $('sy').innerHTML = gopts; $('ss').innerHTML = '<option value="">Yok</option>' + gopts;
     var bolgeler = []; VK.iller.forEach(function (il) { if (bolgeler.indexOf(il.bolge) < 0) bolgeler.push(il.bolge); });
     $('sb').innerHTML = '<option value="">Tüm bölgeler</option>' + bolgeler.sort().map(function (b) { return '<option>' + esc(b) + '</option>'; }).join('');
@@ -866,19 +863,16 @@
     renderIlIlce();
 
     // Tema blokları
-    $('il-themes').innerHTML = ST.temalar.map(function (t) {
-      return '<section class="vk-ilth" style="--c:' + t.renk + '"><div class="vk-ilth__h"><span class="vk-tcard__ico">' + t.ikon + '</span><h2>' + esc(t.ad) + '</h2><a href="#/tema/' + t.slug + '?il=' + il.slug + '" data-track="İl: temayı haritada aç">Haritada gör</a></div><div class="vk-kgrid">' +
-        t.gs.map(function (g) {
-          var ys = VK.years(ST.ds, g.kod); if (!ys.length) return '';
-          var y = ys[ys.length - 1], arr = VK.values(ST.ds, g.kod, y), v = arr ? arr[idx] : null, rk = VK.ranks(arr, g.yon), r = rk.r[idx];
-          var tr = VK.turkiye(ST.ds, g, y), extra;
-          if (g.toplanabilir && tr && tr.v && v != null) extra = 'Türkiye\'nin ' + VK.pctEk(v / tr.v * 100, 2);
-          else if (tr && v != null && tr.v) { var d = (v - tr.v) / Math.abs(tr.v) * 100; extra = 'Türkiye\'ye göre ' + pctf(d); }
-          var tier = !g.yon || g.yon === 'notr' || !r ? '' : r <= rk.n / 3 ? ' t1' : r > rk.n * 2 / 3 ? ' t3' : '';
-          return '<article class="vk-k" data-tema="' + t.slug + '" data-g="' + g.kod + '" data-track="İl kartı: ' + esc(g.ad) + '" tabindex="0"><span class="vk-k__l">' + esc(g.ad) + '</span><span class="vk-k__v">' + VK.fmt(v, g, true) + '<small>' + esc(g.birim || '') + '</small></span>' +
-            '<div class="vk-k__row"><span class="vk-badge' + tier + '">' + (r ? r + '/' + rk.n : '—') + '</span><span>' + esc(extra || y) + '</span></div>' + spark(ilSeries(g, idx).vals, t.renk, 200, 34) + '</article>';
-        }).join('') + '</div></section>';
-    }).join('');
+    $('il-themes').innerHTML = kartBolumleri(ST.ds.gostergeler, function (g, t) {
+      var ys = VK.years(ST.ds, g.kod); if (!ys.length) return '';
+      var y = ys[ys.length - 1], arr = VK.values(ST.ds, g.kod, y), v = arr ? arr[idx] : null, rk = VK.ranks(arr, g.yon), r = rk.r[idx];
+      if (v == null) return '';
+      var tr = VK.turkiye(ST.ds, g, y), extra;
+      if (g.toplanabilir && tr && tr.v && v != null) extra = 'Türkiye\'nin ' + VK.pctEk(v / tr.v * 100, 2);
+      else if (tr && v != null && tr.v) { var d = (v - tr.v) / Math.abs(tr.v) * 100; extra = 'Türkiye\'ye göre ' + pctf(d); }
+      return '<article class="vk-k" data-tema="' + t.slug + '" data-g="' + g.kod + '" data-track="İl kartı: ' + esc(g.ad) + '" tabindex="0"><span class="vk-k__l">' + esc(g.ad) + ' <small>' + y + '</small></span><span class="vk-k__v">' + VK.fmt(v, g, true) + '<small>' + esc(g.birim || '') + '</small></span>' +
+        '<div class="vk-k__sira"><span>Türkiye\'de ' + (r ? siraRozet(r, rk.n, tierOf(g, r, rk.n), rk.n + ' il içinde sıra (' + y + ')') : '—') + '</span>' + (extra ? '<span>' + esc(extra) + '</span>' : '') + '</div>' + spark(ilSeries(g, idx).vals, t.renk, 200, 34) + '</article>';
+    }, 'il', function (t) { return '<a href="#/tema/' + t.slug + '?il=' + il.slug + '" data-track="İl: temayı haritada aç">Haritada gör</a>'; });
     $('il-themes').onclick = function (e) { var k = e.target.closest('.vk-k'); if (k) setHash('tema/' + k.dataset.tema, { g: k.dataset.g, il: il.slug }); };
     $('il-themes').onkeydown = function (e) { if (e.key === 'Enter' && e.target.matches('.vk-k')) e.target.click(); };
   }
@@ -899,6 +893,128 @@
   }
   function ilceAdi(x) { return x.merkez ? VK.byKod[x.plaka].ad + ' Merkez' : x.ad; }
   function ilceGs(det) { return ST.ds.ilce_gostergeler.filter(function (g) { return VK.ilceYears(det, g.kod).length; }); }
+  /* ------------------------------------------------------------------
+     Gösterge hiyerarşisi: Tema → alt tema → gösterge grubu → gösterge
+     Bütün seçicilerde, kart listelerinde ve açılır listelerde aynı düzen kullanılır.
+     ------------------------------------------------------------------ */
+  function hiyerarsi(gs) {
+    var out = [], by = {};
+    gs.forEach(function (g) {
+      var k = g.kategori || 'Genel';
+      if (!by[k]) {
+        var t = ST.temalar.filter(function (x) { return x.ad === k; })[0];
+        by[k] = { ad: k, slug: t ? t.slug : slug(k), renk: katRenk(k), ikon: t ? t.ikon : ICONS.genel, sira: t ? ST.temalar.indexOf(t) : 999, gs: [] };
+        out.push(by[k]);
+      }
+      by[k].gs.push(g);
+    });
+    out.sort(function (a, b) { return a.sira - b.sira; });
+    out.forEach(function (t) {
+      var ab = {}, altlar = [];
+      VK.gGrupla(t.gs).forEach(function (gr) {
+        var a = VK.altTema(t.ad, { ad: gr.tek ? gr.gs[0].g.ad : gr.ad, alttema: gr.gs[0].g.alttema }) || 'Diğer';
+        if (!ab[a]) { ab[a] = { ad: a, gruplar: [], gs: [] }; altlar.push(ab[a]); }
+        ab[a].gruplar.push(gr); gr.gs.forEach(function (x) { ab[a].gs.push(x.g); });
+      });
+      altlar.sort(function (a, b) { return (a.ad === 'Diğer') - (b.ad === 'Diğer'); });
+      t.altlar = altlar;
+    });
+    return out;
+  }
+  function hYer(H, kod) {
+    for (var i = 0; i < H.length; i++) for (var j = 0; j < H[i].altlar.length; j++) {
+      var a = H[i].altlar[j];
+      for (var k = 0; k < a.gruplar.length; k++) for (var m = 0; m < a.gruplar[k].gs.length; m++)
+        if (a.gruplar[k].gs[m].g.kod === kod) return { t: H[i], a: a, gr: a.gruplar[k], x: a.gruplar[k].gs[m] };
+    }
+    return null;
+  }
+  /* Açılır liste seçenekleri: "Tema › Alt tema" başlıklı gruplar */
+  function gOpts(gs) {
+    return hiyerarsi(gs).map(function (t) {
+      return t.altlar.map(function (a) {
+        return '<optgroup label="' + esc(t.ad + (t.altlar.length > 1 ? ' › ' + a.ad : '')) + '">' + a.gs.map(function (g) { return '<option value="' + g.kod + '">' + esc(g.ad) + '</option>'; }).join('') + '</optgroup>';
+      }).join('');
+    }).join('');
+  }
+  var trK = function (x) { return String(x || '').toLocaleLowerCase('tr').replace(/[ıi̇]/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, ''); };
+  /* Hiyerarşik gösterge seçici: tema sekmeleri → alt tema → gösterge (çeşitleri olan gösterge açılır) + arama */
+  function secici(el, gs, kod, onSec, iz) {
+    var H = hiyerarsi(gs), yer = hYer(H, kod) || hYer(H, gs[0].kod), st = el._sec || (el._sec = { hatir: {} });
+    st.H = H; st.onSec = onSec;
+    st.hatir[yer.t.ad] = kod; st.hatir[yer.t.ad + '›' + yer.a.ad] = kod;
+    var ilk = function (gs2) { return gs2[0].kod; };
+    var yol = '<div class="vk-sec__ust"><p class="vk-sec__yol" aria-live="polite"><span>' + esc(yer.t.ad) + '</span>' + (yer.t.altlar.length > 1 ? '<span>' + esc(yer.a.ad) + '</span>' : '') + (yer.gr.tek ? '' : '<span>' + esc(yer.gr.ad) + '</span>') + '<b>' + esc(yer.gr.tek ? yer.x.g.ad : etiketGuzel(yer.x.etiket)) + '</b></p>' +
+      '<label class="vk-sec__ara"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Gösterge ara</span><input type="search" placeholder="Gösterge ara: koyun, traktör, öğrenci…" value="' + esc(st.q || '') + '" data-track="' + esc(iz) + ': ara"></label></div>';
+    var tema = '<div class="vk-ktemalar vk-sec__tema" role="group" aria-label="Tema">' + H.map(function (t) {
+      return '<button type="button" data-t="' + esc(t.ad) + '" aria-pressed="' + (t === yer.t) + '" style="--c:' + t.renk + '" data-track="' + esc(iz) + ' teması: ' + esc(t.ad) + '"><i aria-hidden="true"></i>' + esc(t.ad) + ' <small>' + t.gs.length + '</small></button>';
+    }).join('') + '</div>';
+    var alt = yer.t.altlar.length > 1 ? '<div class="seg vk-seg vk-altema vk-sec__alt" role="group" aria-label="Alt başlık">' + yer.t.altlar.map(function (a) {
+      return '<button type="button" data-a="' + esc(a.ad) + '" aria-pressed="' + (a === yer.a) + '" data-track="' + esc(iz) + ' alt başlık: ' + esc(a.ad) + '">' + esc(a.ad) + ' <small>' + a.gs.length + '</small></button>';
+    }).join('') + '</div>' : '';
+    var chips = '<div class="vk-chips vk-sec__g" role="group" aria-label="Gösterge">' + yer.a.gruplar.map(function (gr, k) {
+      var tek = gr.tek || gr.gs.length < 2;
+      return '<button type="button" class="vk-chip' + (tek ? '' : ' vk-chip--grp') + '" data-gr="' + k + '" aria-pressed="' + (gr === yer.gr) + '"' + (tek ? '' : ' aria-expanded="' + (gr === yer.gr) + '"') + ' data-track="' + esc(iz) + ': ' + esc(tek ? gr.gs[0].g.ad : gr.ad) + '">' +
+        esc(tek ? gr.gs[0].g.ad : gr.ad) + (tek && gr.gs[0].g.turetilmis ? '<i>oran</i>' : '') + (tek ? '' : '<span class="vk-chip__n">' + gr.gs.length + '</span>') + '</button>';
+    }).join('') + '</div>';
+    var cesit = !yer.gr.tek && yer.gr.gs.length > 1 ? '<div class="vk-altchips">' + '<span class="vk-altchips__h">' + esc(yer.gr.ad) + '</span>' + yer.gr.gs.map(function (x) {
+      return '<button type="button" class="vk-chip vk-chip--alt" data-kod="' + x.g.kod + '" aria-pressed="' + (x === yer.x) + '">' + esc(etiketGuzel(x.etiket)) + (x.g.turetilmis ? '<i>oran</i>' : '') + '</button>';
+    }).join('') + '</div>' : '';
+    el.classList.add('vk-sec'); el.style.setProperty('--acc', yer.t.renk);
+    el.innerHTML = yol + '<div class="vk-sec__gez">' + tema + alt + chips + cesit + '</div><div class="vk-sec__sonuc" hidden></div>';
+    var gez = el.querySelector('.vk-sec__gez'), sonuc = el.querySelector('.vk-sec__sonuc'), inp = el.querySelector('input');
+    var ara = function () {
+      var q = trK(inp.value.trim()); st.q = inp.value;
+      if (!q) { sonuc.hidden = true; gez.hidden = false; return; }
+      var bul = [];
+      H.forEach(function (t) { t.altlar.forEach(function (a) { a.gs.forEach(function (g) { if (trK(g.ad + ' ' + a.ad + ' ' + t.ad).indexOf(q) >= 0) bul.push({ g: g, t: t, a: a }); }); }); });
+      gez.hidden = true; sonuc.hidden = false;
+      sonuc.innerHTML = bul.length ? '<p class="vk-meta">' + bul.length + ' gösterge bulundu' + (bul.length > 40 ? ', ilk 40 gösteriliyor' : '') + '</p><div class="vk-chips">' + bul.slice(0, 40).map(function (b) {
+        return '<button type="button" class="vk-chip vk-sec__bul" data-kod="' + b.g.kod + '" style="--acc:' + b.t.renk + '">' + esc(b.g.ad) + '<small>' + esc(b.t.ad + (b.t.altlar.length > 1 ? ' › ' + b.a.ad : '')) + '</small></button>';
+      }).join('') + '</div>' : '<p class="vk-none">Bu listede “' + esc(inp.value) + '” geçen gösterge yok.' + (/İlçe/.test(iz) ? ' Bazı veriler (ör. büyükbaş ve küçükbaş hayvan sayıları) yalnızca il düzeyinde yayımlanır; il göstergelerine sayfanın üstünden bakabilirsiniz.' : ' Daha kısa bir kelime deneyin.') + '</p>';
+    };
+    if (st.q) ara();
+    inp.oninput = ara;
+    inp.onkeydown = function (e) { if (e.key === 'Escape') { inp.value = ''; ara(); } if (e.key === 'Enter') { var b = sonuc.querySelector('[data-kod]'); if (b) b.click(); } };
+    el.onclick = function (e) {
+      var b = e.target.closest('button'); if (!b || b.disabled) return;
+      var Y = hYer(st.H, kod) || yer, yeni = null;
+      if (b.dataset.t != null) { var t = st.H.filter(function (x) { return x.ad === b.dataset.t; })[0]; yeni = st.hatir[t.ad] || ilk(t.gs); }
+      else if (b.dataset.a != null) { var a = Y.t.altlar.filter(function (x) { return x.ad === b.dataset.a; })[0]; yeni = st.hatir[Y.t.ad + '›' + a.ad] || ilk(a.gs); }
+      else if (b.dataset.gr != null) { var gr = Y.a.gruplar[+b.dataset.gr]; yeni = gr.gs.some(function (x) { return x.g.kod === kod; }) ? kod : gr.gs[0].g.kod; }
+      else if (b.dataset.kod) { yeni = b.dataset.kod; if (b.classList.contains('vk-sec__bul')) st.q = ''; }
+      if (yeni && (yeni !== kod || b.classList.contains('vk-sec__bul'))) onSec(yeni);
+    };
+  }
+  /* Kart listesini hiyerarşik bölümlere ayırır: tema başlığı → alt başlık (katlanır) → kartlar.
+     kart(g, t) bir kartın HTML'ini (ya da boş) döndürür; bas(t) tema başlığına ek bağlantı ekler. */
+  function kartBolumleri(gs, kart, on, bas) {
+    var H = hiyerarsi(gs), bolumler = [];
+    H.forEach(function (t) {
+      var ic = t.altlar.map(function (a) {
+        var k = a.gs.map(function (g) { return kart(g, t); }).filter(Boolean);
+        if (!k.length) return '';
+        var grid = '<div class="vk-kgrid">' + k.join('') + '</div>';
+        return t.altlar.length > 1 ? '<details class="vk-ilalt" open><summary><span>' + esc(a.ad) + '</span><small>' + k.length + ' gösterge</small></summary>' + grid + '</details>' : grid;
+      }).filter(Boolean);
+      if (!ic.length) return;
+      bolumler.push({ t: t, html: '<section class="vk-ilth" id="' + on + '-' + t.slug + '" style="--c:' + t.renk + '"><div class="vk-ilth__h"><span class="vk-tcard__ico">' + t.ikon + '</span><h2>' + esc(t.ad) + '</h2>' + (bas ? bas(t) : '') + '</div>' + ic.join('') + '</section>' });
+    });
+    // Tema sekmeleri: "Tümü" ya da tek tema; seçim sayfa yenilenene kadar hatırlanır
+    var sec = TNAV[on] && bolumler.some(function (b) { return b.t.slug === TNAV[on]; }) ? TNAV[on] : '';
+    var nav = bolumler.length > 2 ? '<nav class="vk-tnav" aria-label="Tema seç" data-on="' + on + '"><button type="button" data-tsec="" aria-pressed="' + !sec + '">Tümü</button>' + bolumler.map(function (b) { return '<button type="button" data-tsec="' + b.t.slug + '" aria-pressed="' + (sec === b.t.slug) + '" style="--c:' + b.t.renk + '"><i aria-hidden="true"></i>' + esc(b.t.ad) + '</button>'; }).join('') + '</nav>' : '';
+    return nav + bolumler.map(function (b) { return b.html.replace('<section ', '<section data-tslug="' + b.t.slug + '"' + (sec && sec !== b.t.slug ? ' hidden' : '') + ' '); }).join('');
+  }
+  var TNAV = {};
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.vk-tnav [data-tsec]'); if (!b) return;
+    var nav = b.parentNode, on = nav.dataset.on, v = b.dataset.tsec; TNAV[on] = v;
+    nav.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    nav.parentNode.querySelectorAll('section[data-tslug]').forEach(function (sct) { sct.hidden = !!v && sct.dataset.tslug !== v; });
+  });
+  /* Sıra rozetleri: il içinde ve Türkiye genelinde */
+  function siraRozet(r, n, tier, title) { return '<span class="vk-badge' + (tier || '') + '" title="' + esc(title) + '">' + r + '/' + n + '</span>'; }
+  function tierOf(g, r, n) { return !g.yon || g.yon === 'notr' || !r ? '' : r <= n / 3 ? ' t1' : r > n * 2 / 3 ? ' t3' : ''; }
   function katRenk(kat) { var t = ST.temalar.filter(function (x) { return x.ad === kat; })[0]; if (t) return t.renk; var k = temaKey(kat || ''); var c = k && COLORS.filter(function (x) { return x[0] === k; })[0]; return c ? c[1] : '#7D1D33'; }
   function ilceSvg(geo, cls, extra) {
     return '<svg viewBox="' + geo.viewBox + '" role="img" aria-label="' + esc(geo.il) + ' ilçe haritası">' + (extra || '') +
@@ -1225,7 +1341,7 @@
       g = gs.filter(function (x) { return x.kod === ST.ig; })[0] || gs.filter(function (x) { return x.kod === 'nufus'; })[0] || gs[0]; ST.ig = g.kod;
       ys = VK.ilceYears(det, g.kod); y = ST.iy && ys.indexOf(ST.iy) >= 0 ? ST.iy : ys[ys.length - 1];
       vals = VK.ilceVals(det, g.kod, y) || {}; rk = VK.ilceRanks(vals, g.yon);
-      $('ilce-chips').innerHTML = gs.map(function (x) { return '<button type="button" class="vk-chip" style="--acc:' + katRenk(x.kategori) + '" data-kod="' + x.kod + '" aria-pressed="' + (x === g) + '" data-track="İlçe göstergesi: ' + esc(x.ad) + '">' + esc(x.ad) + (x.turetilmis ? '<i>oran</i>' : '') + '</button>'; }).join('');
+      secici($('ilce-chips'), gs, g.kod, function (k) { ST.ig = k; ST.iy = null; drawIlceSection(); }, 'İlçe göstergesi');
       $('ilce-year').innerHTML = ys.slice().reverse().map(function (v) { return '<option' + (v === y ? ' selected' : '') + '>' + v + '</option>'; }).join('');
     }
     // Harita
@@ -1253,13 +1369,13 @@
 
     // Sıralama: veri yoksa yüzölçümüne göre
     var rows = list.map(function (x) { return { x: x, v: has ? vals[x.kod] : (VK.ilceAlan(det, x.kod) || {}).v }; }).filter(function (r) { return r.v != null; });
-    var gg = has ? g : { ad: 'Yüzölçümü', birim: 'km²', ondalik: 0, yon: 'yuksek_iyi' };
+    var gg = has ? g : { ad: 'Yüzölçümü', birim: 'km²', ondalik: 0, yon: 'yuksek_iyi' }, trs = has && det.tr && det.tr[g.kod];
     rows.sort(function (a, b) { return gg.yon === 'dusuk_iyi' ? a.v - b.v : b.v - a.v; });
     var mx = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.v); })) || 1;
-    $('ilce-rank-card').querySelector('h3').textContent = has ? 'İlçe sıralaması' : 'Yüzölçümüne göre ilçeler';
+    $('ilce-rank-card').querySelector('h3').innerHTML = has ? 'İlçe sıralaması' + (trs && trs.y === +y ? ' <small class="vk-meta">TR: Türkiye\'deki ' + trs.n + ' ilçe içinde sırası</small>' : '') : 'Yüzölçümüne göre ilçeler';
     $('ilce-rank').style.setProperty('--acc', col);
     $('ilce-rank').innerHTML = rows.map(function (r, k) {
-      return '<li data-k="' + r.x.kod + '" data-track="İlçe sıralaması: ' + esc(r.x.ad) + '"><span class="n">' + (has ? rk.r[r.x.kod] : k + 1) + '</span><span class="a">' + esc(r.x.ad) + '</span><span class="v">' + VK.fmt(r.v, gg, true) + '</span><span class="b"><i style="width:' + (Math.abs(r.v) / mx * 100).toFixed(1) + '%"></i></span></li>';
+      return '<li data-k="' + r.x.kod + '" data-track="İlçe sıralaması: ' + esc(r.x.ad) + '"><span class="n">' + (has ? rk.r[r.x.kod] : k + 1) + '</span><span class="a">' + esc(r.x.ad) + (has && trs ? (function (t) { return t && t.y === +y ? ' <small class="vk-trs" title="Türkiye\'deki ' + t.n + ' ilçe içinde sırası">TR ' + t.r + '.</small>' : ''; })(VK.ilceTrSira(det, gg.kod, r.x.kod)) : '') + '</span><span class="v">' + VK.fmt(r.v, gg, true) + '</span><span class="b"><i style="width:' + (Math.abs(r.v) / mx * 100).toFixed(1) + '%"></i></span></li>';
     }).join('');
     $('ilce-rank').onclick = function (e) { var li = e.target.closest('li[data-k]'); if (li) setHash('il/' + il.slug + '/' + VK.ilceByKod[+li.dataset.k].slug); };
     if (!has) return;
@@ -1276,13 +1392,17 @@
     // Mevcut durum tablosu
     var cols2 = [['ad', 'İlçe'], ['alan', 'Yüzölçümü (km²)', 1]];
     if (nk) cols2.push(['koy', 'Köy sayısı', 1]);
-    gs.forEach(function (x) { var yy = VK.ilceYears(det, x.kod); cols2.push([x.kod, esc(x.ad) + ' <small>' + yy[yy.length - 1] + '</small>', 1, x]); });
+    // Tablo yalnızca seçili göstergenin tema/alt başlığındaki göstergeleri gösterir (yüzlerce sütun yerine)
+    var hy = hYer(hiyerarsi(gs), g.kod), tgs = hy ? hy.a.gs : gs;
+    ST.itableBaslik = hy ? hy.t.ad + (hy.t.altlar.length > 1 ? ' › ' + hy.a.ad : '') : '';
+    tgs.forEach(function (x) { var yy = VK.ilceYears(det, x.kod); cols2.push([x.kod, esc(x.ad) + ' <small>' + yy[yy.length - 1] + '</small>', 1, x]); });
     var trow = list.map(function (x) {
       var o = { x: x, ad: ilceAdi(x), alan: (VK.ilceAlan(det, x.kod) || {}).v, koy: det.koyler.filter(function (k) { return k.ilce === x.kod; }).length };
-      gs.forEach(function (gx) { var yy = VK.ilceYears(det, gx.kod); o[gx.kod] = (VK.ilceVals(det, gx.kod, yy[yy.length - 1]) || {})[x.kod]; });
+      tgs.forEach(function (gx) { var yy = VK.ilceYears(det, gx.kod); o[gx.kod] = (VK.ilceVals(det, gx.kod, yy[yy.length - 1]) || {})[x.kod]; });
       return o;
     });
     ST.itable = { cols: cols2, rows: trow };
+    $('ilce-table-meta').textContent = ST.itableBaslik ? ST.itableBaslik + ' göstergeleri. Başka bir başlık için yukarıdan tema seçin.' : '';
     drawIlceTable();
     renderIlceIns($('ins-ilce'), VK.ilceInsights(ST.ds, det, plaka, null).slice(0, 8));
   }
@@ -1358,22 +1478,24 @@
       var ksum = ky ? koyler.reduce(function (a, k) { var v = VK.koyVal(k, 'nufus', ky); return a + (v || 0); }, 0) : null;
       cards.push(durumKart('Köy sayısı', nf(koyler.length, 0), 'köy', ksum != null ? 'Köylerde ' + nf(ksum, 0) + ' kişi (' + ky + ')' + (nSon && ky === nYs[nYs.length - 1] ? ', ilçe nüfusunun ' + VK.pctEk(ksum / nSon * 100, 1) : '') : '', null, '#6b8e23'));
     }
-    gs.forEach(function (g) {
-      var ys = VK.ilceYears(det, g.kod), y = ys[ys.length - 1], m = VK.ilceVals(det, g.kod, y) || {}, v = m[x.kod]; if (v == null) return;
+    var kart = function (g) {
+      var ys = VK.ilceYears(det, g.kod), y = ys[ys.length - 1], m = VK.ilceVals(det, g.kod, y) || {}, v = m[x.kod]; if (v == null) return '';
       var rk = VK.ilceRanks(m, g.yon), r = rk.r[x.kod], m0 = VK.ilceVals(det, g.kod, ys[0]) || {};
       var ch = ys.length > 1 && m0[x.kod] ? (v - m0[x.kod]) / Math.abs(m0[x.kod]) * 100 : null;
       var tone = ch == null || !g.yon || g.yon === 'notr' ? '' : ((g.yon === 'yuksek_iyi') === (ch > 0) ? ' up' : ' down');
-      var tier = !g.yon || g.yon === 'notr' || !r ? '' : r <= rk.n / 3 ? ' t1' : r > rk.n * 2 / 3 ? ' t3' : '';
-      cards.push('<article class="vk-k vk-k--d" data-g="' + g.kod + '" tabindex="0" style="--c:' + katRenk(g.kategori) + '" data-track="İlçe kartı: ' + esc(g.ad) + '"><span class="vk-k__l">' + esc(g.ad) + ' <small>' + y + '</small></span><span class="vk-k__v">' + VK.fmt(v, g, true) + '<small>' + esc(g.birim || '') + '</small></span>' +
-        '<div class="vk-k__row"><span class="vk-badge' + tier + '" title="' + rk.n + ' ilçe içinde sıra">' + r + '/' + rk.n + '</span>' + (ch != null ? '<span class="vk-chg' + tone + '">' + pctf(ch) + ' ' + ys[0] + '\'den beri</span>' : '') + '</div>' +
-        spark(ys.map(function (yy) { return (VK.ilceVals(det, g.kod, yy) || {})[x.kod]; }), katRenk(g.kategori), 200, 34) + '</article>');
-    });
-    $('ilcep-durum').innerHTML = cards.join('');
-    $('durum-sub').textContent = has ? 'Her göstergenin son yılı. Rozet, ilçenin ' + il.ad + ' ilçeleri içindeki sırasıdır; yeşil üst üçte bir, kırmızı alt üçte bir.' : '';
+      var tr = VK.ilceTrSira(det, g.kod, x.kod);
+      return '<article class="vk-k vk-k--d" data-g="' + g.kod + '" tabindex="0" style="--c:' + katRenk(g.kategori) + '" data-track="İlçe kartı: ' + esc(g.ad) + '"><span class="vk-k__l">' + esc(g.ad) + ' <small>' + y + '</small></span><span class="vk-k__v">' + VK.fmt(v, g, true) + '<small>' + esc(g.birim || '') + '</small></span>' +
+        '<div class="vk-k__sira"><span>' + esc(il.ad) + ' içinde ' + siraRozet(r, rk.n, tierOf(g, r, rk.n), il.ad + '\'ın ' + rk.n + ' ilçesi içinde sıra (' + y + ')') + '</span>' +
+        (tr ? '<span>Türkiye\'de ' + siraRozet(tr.r, tr.n, tierOf(g, tr.r, tr.n), 'Türkiye\'deki ' + tr.n + ' ilçe içinde sıra (' + tr.y + ')') + (tr.y !== +y ? ' <small>' + tr.y + '</small>' : '') + '</span>' : '') + '</div>' +
+        (ch != null ? '<div class="vk-k__row"><span class="vk-chg' + tone + '">' + pctf(ch) + ' ' + ys[0] + '\'den beri</span></div>' : '') +
+        spark(ys.map(function (yy) { return (VK.ilceVals(det, g.kod, yy) || {})[x.kod]; }), katRenk(g.kategori), 200, 34) + '</article>';
+    };
+    $('ilcep-durum').innerHTML = (cards.length ? '<div class="vk-kgrid vk-kgrid--durum">' + cards.join('') + '</div>' : '') + (has ? kartBolumleri(gs, kart, 'ilcep') : '');
+    $('durum-sub').textContent = has ? 'Göstergeler tema ve alt başlıklara göre gruplu; her kart son yılı gösterir. Rozetler ilçenin ' + il.ad + ' ilçeleri içindeki ve Türkiye\'deki bütün ilçeler içindeki sırasıdır; yeşil üst üçte bir, kırmızı alt üçte bir. Yönü olmayan göstergelerde (ör. hayvan sayısı) sıra büyükten küçüğe verilir.' : '';
     $('ilcep-durum').onclick = function (e) { var k = e.target.closest('.vk-k[data-g]'); if (k) { ST.ipg = k.dataset.g; $('ilcep-g').value = ST.ipg; drawIlceTrend(); $('ilcep-grid').scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
     $('ilcep-durum').onkeydown = function (e) { if (e.key === 'Enter' && e.target.matches('.vk-k[data-g]')) e.target.click(); };
     if (has) {
-      $('ilcep-g').innerHTML = gs.map(function (g) { return '<option value="' + g.kod + '">' + esc(g.ad) + '</option>'; }).join('');
+      $('ilcep-g').innerHTML = gOpts(gs);
       if (!gs.some(function (g) { return g.kod === ST.ipg; })) ST.ipg = (nkod || gs[0]).kod;
       $('ilcep-g').value = ST.ipg;
       drawIlceTrend();
@@ -1634,7 +1756,7 @@
     var prevG = ST.kg;
     $('k-g').innerHTML = tema ? VK.gGrupla(gs).map(function (gr) {
         return gr.tek ? '<option value="' + gr.gs[0].g.kod + '">' + esc(gr.gs[0].g.ad) + '</option>' : '<optgroup label="' + esc(gr.ad) + '">' + gr.gs.map(function (x) { return '<option value="' + x.g.kod + '">' + esc(x.g.ad) + '</option>'; }).join('') + '</optgroup>';
-      }).join('') : temalar.map(function (t) { return '<optgroup label="' + esc(t.ad) + '">' + t.gs.map(function (g) { return '<option value="' + g.kod + '">' + esc(g.ad) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+      }).join('') : gOpts(gs);
     var g = gs.filter(function (x) { return x.kod === prevG; })[0] || gs.filter(function (x) { return !x.toplanabilir && x.yon && x.yon !== 'notr'; })[0] || gs[0];
     if (g) { ST.kg = g.kod; $('k-g').value = g.kod; drawKLine(g); }
     // Tema karnesi (il)
@@ -1768,7 +1890,7 @@
     var ds = ST.ds, gs = ds.gostergeler.filter(function (g) { return VK.years(ds, g.kod).length >= 2; });
     if (!gs.length) { $('ins-analiz').innerHTML = '<p class="vk-none">Analizler için en az iki yıllık veri gerekir.</p>'; return; }
     if (!ST.agInit) {
-      $('ag').innerHTML = ST.temalar.map(function (t) { var o = t.gs.filter(function (g) { return gs.indexOf(g) >= 0; }); return o.length ? '<optgroup label="' + esc(t.ad) + '">' + o.map(function (g) { return '<option value="' + g.kod + '">' + esc(g.ad) + '</option>'; }).join('') + '</optgroup>' : ''; }).join('');
+      $('ag').innerHTML = gOpts(gs);
       ST.agInit = true;
     }
     var g = ds.byKod[ST.ag] || gs.filter(function (x) { return !x.toplanabilir && x.yon && x.yon !== 'notr'; })[0] || gs[0];

@@ -46,6 +46,10 @@ BIRLESIK = [
 ]
 
 
+# TÜİK CİP toplayıcısının zaten aldığı kodlar: gösterge olarak yinelenmesin (ayrıntı dökümünde kalır)
+CIP_DE_VAR = {'HYV-GK1696800-O32507'}
+
+
 def katalog_yukle():
     yol = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'medas_katalog.json')
     return json.load(open(yol, encoding='utf-8'))
@@ -96,7 +100,7 @@ def topla(katalog, oturum, klasor=None):
         if not kodlar:
             return
         g = {'kod': kod, 'ad': ad, 'kategori': 'Tarım', 'alttema': GRUP_AD[grup], 'birim': birim, 'kaynak': 'TÜİK',
-             'toplanabilir': True, 'ondalik': 0, 'aciklama': f'TÜİK, {ack} Kaynak: Merkezi Dağıtım Sistemi (MEDAS), CİP üzerinden.'}
+             'toplanabilir': True, 'eksik_sifir': True, 'ondalik': 0, 'aciklama': f'TÜİK, {ack} Kaynak: Merkezi Dağıtım Sistemi (MEDAS), CİP üzerinden.'}
         p.kodlar.add(kod)
         # Ürünler her ilde yetişmez: az sayıda il/ilçede üretilen ürünler de alınır.
         en_az = (60, 150) if grup in ('H', 'TR', 'BD', 'AL') else (3, 10)
@@ -104,6 +108,8 @@ def topla(katalog, oturum, klasor=None):
         p.ilce_gosterge(dict(g, kod=kod.replace('trm_', 'trm_ilce_', 1)), topla_yil([ilce[k] for k in kodlar]), en_az=en_az[1])
 
     for x in kat:
+        if x['kod'] in CIP_DE_VAR:
+            continue
         if x['grup'] == 'H':
             gosterge(p.kod(x['ad']), x['ad'], x['birim'], 'H', [x['kod']], 'hayvancılık istatistikleri, yıl sonu.')
         elif x['grup'] == 'AL':
