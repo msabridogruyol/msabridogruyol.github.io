@@ -25,6 +25,8 @@ KAYNAKLAR = {
     'sbb': (['https://www.sbb.gov.tr/kamu-yatirim-programlari/', 'https://www.sbb.gov.tr/'], r'yatırım|il bazında|program'),
     'medas': (['https://biruni.tuik.gov.tr/medas/?locale=tr'], r'.'),
     'afad': (['https://deprem.afad.gov.tr/event-catalog'], r'katalog|catalog|event'),
+    'meb2': (['https://istatistik.meb.gov.tr/OgrenciSayisi/Index', 'https://istatistik.meb.gov.tr/OgrenciSayisi/Arsiv',
+              'https://istatistik.meb.gov.tr/OgretmenSayisi/Index', 'https://istatistik.meb.gov.tr/KurumSayisi/Index'], r'^$'),
 }
 DOSYA = re.compile(r'\.(xlsx?|csv|zip|rar|pdf|ods)(\?|$)', re.I)
 
@@ -33,6 +35,21 @@ def kesfet(sayfa, ad, baslar, desen, sinir=25):
     rx = re.compile(desen, re.I)
     host = urlparse(baslar[0]).netloc
     gorulen, kuyruk, sayfalar, dosyalar = set(), [(u, 0) for u in baslar], [], {}
+    istekler = []
+
+    def yanit(r):
+        try:
+            if r.request.resource_type in ('xhr', 'fetch') or 'json' in (r.headers.get('content-type') or ''):
+                govde = ''
+                try:
+                    govde = r.text()[:1500]
+                except Exception:  # noqa: BLE001
+                    pass
+                istekler.append({'url': r.url, 'yontem': r.request.method, 'veri': (r.request.post_data or '')[:500],
+                                 'durum': r.status, 'tur': r.headers.get('content-type'), 'govde': govde})
+        except Exception:  # noqa: BLE001
+            pass
+    sayfa.on('response', yanit)
     while kuyruk and len(sayfalar) < sinir:
         u, d = kuyruk.pop(0)
         if u in gorulen:
@@ -56,7 +73,14 @@ def kesfet(sayfa, ad, baslar, desen, sinir=25):
                 dosyalar.setdefault(h, {'metin': t, 'sayfa': u})
             elif d < 2 and urlparse(h).netloc.endswith(host.split('.', 1)[-1]) and (rx.search(t) or rx.search(h)):
                 kuyruk.append((urljoin(u, h.split('#')[0]), d + 1))
-    return {'kaynak': ad, 'sayfalar': sayfalar, 'dosyalar': [{'url': k, **v} for k, v in dosyalar.items()]}
+        # sayfadaki seçim kutularını da kaydet (ör. il ve yıl listeleri)
+        try:
+            sayfalar[-1]['secimler'] = sayfa.evaluate('() => [...document.querySelectorAll("select")].map(s => ({id: s.id, name: s.name, n: s.options.length, ilk: [...s.options].slice(0, 6).map(o => [o.value, o.text])}))')
+            sayfalar[-1]['formlar'] = sayfa.evaluate('() => [...document.querySelectorAll("form")].map(f => ({action: f.action, method: f.method}))')
+            sayfalar[-1]['scriptler'] = sayfa.evaluate('() => [...document.querySelectorAll("script")].map(s => s.src || (s.textContent || "").slice(0, 1500)).filter(Boolean)')
+        except Exception:  # noqa: BLE001
+            pass
+    return {'kaynak': ad, 'sayfalar': sayfalar, 'dosyalar': [{'url': k, **v} for k, v in dosyalar.items()], 'istekler': istekler}
 
 
 def main():
