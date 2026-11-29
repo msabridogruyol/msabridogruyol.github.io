@@ -9,7 +9,9 @@ import bddk  # noqa: E402
 import sgk  # noqa: E402
 import tuik_cip  # noqa: E402
 import tuik_sdmx  # noqa: E402
+import afad  # noqa: E402
 import iskur  # noqa: E402
+import meb  # noqa: E402
 import ktb  # noqa: E402
 import tim  # noqa: E402
 import tobb  # noqa: E402
@@ -270,6 +272,16 @@ def test_tobb():
     kontrol('tobb: ikinci blok alınmadı', len(d[1]) == 8, str(d[1]))
 
 
+def test_afad_meb():
+    kontrol('afad: ilçe (il)', afad.yer('Saimbeyli (Adana)') == (1, afad.ilce_bul(1, 'Saimbeyli')) and afad.yer('Saimbeyli (Adana)')[1])
+    kontrol('afad: deniz alınmaz', afad.yer('Akdeniz') == (None, None) and afad.yer('Ege Denizi - [12 km] Gökçeada (Çanakkale)') == (None, None))
+    kontrol('afad: gövde', afad.govde('2020-01-01', '2020-12-31', 4, 0)['EventSearchFilterList'][4] == {'FilterType': 11, 'Value': '4'})
+    h = '<select name="egitim_yili_id"><option value="-1">Seçiniz</option><option value="17">2025-2026</option><option value="16">2024-2025</option></select>'
+    kontrol('meb: yıllar', meb.yillar(h) == {'17': 2025, '16': 2024}, str(meb.yillar(h)))
+    t = '<table><tr><th>İl</th><th>Erkek</th><th>Kadın</th><th>Toplam</th></tr><tr><td>ADANA</td><td>1.000</td><td>900</td><td>1.900</td></tr><tr><td>AFYONKARAHİSAR</td><td>10</td><td>5</td><td>15</td></tr><tr><td>TOPLAM</td><td>1</td><td>1</td><td>2</td></tr></table>'
+    kontrol('meb: tablo toplam sütunu', meb.tablo_oku(t) == {1: 1900, 3: 15}, str(meb.tablo_oku(t)))
+
+
 def test_yok():
     icerik = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_veri', 'yok_t102.xls'), 'rb').read()
     d = yok.il_ilce_oku(icerik)
@@ -304,6 +316,7 @@ if __name__ == '__main__':
     test_iskur()
     test_ktb()
     test_tobb()
+    test_afad_meb()
     test_sgk(sys.argv[1] if len(sys.argv) > 1 else None)
     print(f'{OK} PASS, {len(HATA)} FAIL')
     sys.exit(1 if HATA else 0)

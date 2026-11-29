@@ -2031,15 +2031,15 @@
     { id: 'iskur', ad: 'İŞKUR İstatistik Yıllıkları', kurum: 'Türkiye İş Kurumu', url: 'https://www.iskur.gov.tr/kurumsal/istatistikler/istatistik-yilliklari/', yontem: 'oto', es: /^iskur$/, kapsam: 'İl bazında kayıtlı iş arayan, açık iş, işe yerleştirme, işsizlik ödeneği başvurusu.' },
     { id: 'ktb', ad: 'Kültür ve Turizm Bakanlığı', kurum: 'Yatırım ve İşletmeler Genel Müdürlüğü', url: 'https://yigm.ktb.gov.tr/TR-201120/konaklama-istatistikleri.html', yontem: 'oto', es: /kultur ve turizm/, kapsam: 'Konaklama tesislerine geliş, geceleme, doluluk (il ve ilçe); belgeli tesis ve yatak sayısı (il).' },
     { id: 'tobb', ad: 'TOBB Şirket İstatistikleri', kurum: 'Türkiye Odalar ve Borsalar Birliği', url: 'https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/KurulanKapananSirketistatistikleri.php', yontem: 'oto', es: /^tobb$/, kapsam: 'İl bazında yıllık kurulan, kapanan ve tasfiyeye giren şirket; gerçek kişi ticari işletme ve kooperatif.' },
+    { id: 'meb', ad: 'MEB Milli Eğitim İstatistikleri', kurum: 'Milli Eğitim Bakanlığı', url: 'https://istatistik.meb.gov.tr', yontem: 'oto', es: /^meb$/, kapsam: 'İl bazında okul, derslik, öğrenci ve öğretmen sayıları.' },
+    { id: 'afad', ad: 'AFAD Deprem Kataloğu', kurum: 'Afet ve Acil Durum Yönetimi Başkanlığı', url: 'https://deprem.afad.gov.tr/event-instrumental', yontem: 'oto', es: /^afad$/, kapsam: 'Büyüklüğü 4 ve üzeri depremlerin il ve ilçelere göre yıllık sayısı, yılın en büyük depremi.' },
     { id: 'dunya', ad: 'Dünya Bankası Açık Veri', kurum: 'World Bank', url: 'https://data.worldbank.org', yontem: 'panel', lisans: 'CC BY 4.0', kapsam: 'Türkiye ile diğer ülkelerin karşılaştırması.' },
     { id: 'wiki', ad: 'Wikidata ve Wikipedia', kurum: 'Wikimedia Vakfı', url: 'https://www.wikidata.org', yontem: 'canli', lisans: 'CC0 / CC BY-SA', kapsam: 'İl ve ilçe tanıtım metinleri, kuruluş yılı, fotoğraflar.' },
     { id: 'sinir', ad: 'İdari sınırlar', kurum: 'OCHA HDX (COD-AB), alpers/Turkey-Maps-GeoJSON', url: 'https://data.humdata.org/dataset/cod-ab-tur', yontem: 'sabit', lisans: 'CC BY-IGO / Apache 2.0', kapsam: 'İl ve ilçe harita sınırları, yaklaşık yüzölçümleri.' }
   ];
   var PLAN = [
     ['Mahalle ve köy nüfusu', 'TÜİK MEDAS (ADNKS)', 'Köy ve mahalle düzeyinde nüfus.'],
-    ['Milli Eğitim istatistikleri', 'MEB', 'Okul, öğretmen, derslik; il ve ilçe. Yıllık yayın.'],
     ['Sağlık istatistikleri yıllığı', 'Sağlık Bakanlığı', 'Hastane yatağı, hekim sayısı; il. Yalnızca PDF yayımlanıyor.'],
-    ['Deprem kataloğu', 'AFAD', 'Depremlerin ilçelere göre sayısı ve büyüklüğü.'],
     ['Seçim sonuçları', 'YSK', 'İndirmede doğrulama kodu var; seçim başına elle yüklenir.'],
     ['İl bazında finans serileri', 'TCMB EVDS', 'Kullanıcıya özel API anahtarı gerekir.']
   ];

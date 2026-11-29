@@ -28,7 +28,9 @@ from ortak import BURADA, CIKTI, oturum  # noqa: E402
 import bddk  # noqa: E402
 import sgk  # noqa: E402
 import yok  # noqa: E402
+import afad  # noqa: E402
 import iskur  # noqa: E402
+import meb  # noqa: E402
 import ktb  # noqa: E402
 import tim  # noqa: E402
 import tobb  # noqa: E402
@@ -45,6 +47,8 @@ KAYNAKLAR = {
     'iskur': ('İŞKUR İstatistik Yıllıkları', iskur.topla),
     'ktb': ('Kültür ve Turizm Bakanlığı Konaklama İstatistikleri', ktb.topla),
     'tobb': ('TOBB Kurulan/Kapanan Şirket İstatistikleri', tobb.topla),
+    'meb': ('MEB Milli Eğitim İstatistikleri', meb.topla),
+    'afad': ('AFAD Deprem Kataloğu', afad.topla),
 }
 
 
