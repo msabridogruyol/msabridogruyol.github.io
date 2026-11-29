@@ -249,7 +249,7 @@
     $('ilcep-g').onchange = function () { ST.ipg = this.value; drawIlceTrend(); };
     $('koy-q').addEventListener('input', function () { drawKoyTable(); });
     $('koy-csv').onclick = downloadKoy;
-    $('ag').onchange = function () { ST.ag = this.value; renderAnaliz(); };
+    $('b-grp').onchange = function () { ST.bgrp = this.value; renderAnaliz(); };
     kSetup();
 
     $('menu').onclick = function () { var o = this.getAttribute('aria-expanded') !== 'true'; this.setAttribute('aria-expanded', o); $('nav').classList.toggle('is-open', o); };
@@ -1886,15 +1886,177 @@
   /* ------------------------------------------------------------------
      ANALİZLER
      ------------------------------------------------------------------ */
+  /* ------------------------------------------------------------------
+     BÖLGESEL ANALİZ: gruplara (bölge, büyükşehir, nüfus sınıfı…) göre zaman serisi,
+     Türkiye payı / endeksi, karne, uçurum ve tema karnesi
+     ------------------------------------------------------------------ */
+  function bPal() { return isDark() ? ['#3987e5', '#d95926', '#199e70', '#c98500', '#d55181', '#0ca30c', '#9085e9', '#e66767'] : ['#2a78d6', '#eb6834', '#1baf7a', '#eda100', '#e87ba4', '#008300', '#6250d6', '#e34948']; }
+  /* Bir grubun yıl değeri: toplanabilirse toplam, değilse nüfus ağırlıklı (yoksa basit) il ortalaması.
+     Grubun illerinin en az %80'inde veri yoksa (eksik_sifir göstergeler hariç) değer üretilmez. */
+  function grupDeger(g, ids, y, w) {
+    var arr = VK.values(ST.ds, g.kod, y); if (!arr) return null;
+    var v = [], ww = [];
+    ids.forEach(function (i) { if (arr[i] != null) { v.push(arr[i]); ww.push(w ? w[i] : null); } });
+    if (!v.length || (!g.eksik_sifir && v.length < ids.length * 0.8)) return null;
+    if (g.toplanabilir) return v.reduce(function (a, b) { return a + b; }, 0);
+    if (w && ww.every(function (x) { return x > 0; })) { var sw = ww.reduce(function (a, b) { return a + b; }, 0); return v.reduce(function (a, b, k) { return a + b * ww[k]; }, 0) / sw; }
+    return v.reduce(function (a, b) { return a + b; }, 0) / v.length;
+  }
+  function ilNufusKod() { var g = nufusG(ST.ds.gostergeler.filter(function (x) { return VK.years(ST.ds, x.kod).length; })); return g ? g.kod : null; }
+  function nufusAgirlik(y) {
+    var nk = ilNufusKod(), ys = nk ? VK.years(ST.ds, nk) : []; if (!ys.length) return null;
+    var yy = ys.reduce(function (a, b) { return Math.abs(b - y) < Math.abs(a - y) ? b : a; });
+    return VK.values(ST.ds, nk, yy);
+  }
+  function renderBolge(g) {
+    var ds = ST.ds, kats = VK.kategoriler(ds, 'il'), kat = kats.filter(function (k) { return k.key === ST.bgrp; })[0] || kats[0]; ST.bgrp = kat.key;
+    $('b-grp').innerHTML = kats.map(function (k) { return '<option value="' + k.key + '"' + (k === kat ? ' selected' : '') + '>' + esc(k.ad) + '</option>'; }).join('');
+    var bolgeMi = kat.key === 'bolge', GR = bolgeMi ? 'bölge' : 'grup', GRn = bolgeMi ? 'bölgenin' : 'grubun', GRlar = bolgeMi ? 'bölgeler' : 'gruplar', GRlarin = bolgeMi ? 'bölgelerin' : 'grupların', GRun = bolgeMi ? 'bölgenin' : 'grubun';
+    var gruplar = VK.kategoriGruplari(kat, VK.iller.map(function (_, i) { return i; }));
+    var fazla = gruplar.length > 8; if (fazla) gruplar = gruplar.slice().sort(function (a, b) { return b.ids.length - a.ids.length; }).slice(0, 8);
+    var pal = bPal(), ys = VK.years(ds, g.kod), agirlikli = !g.toplanabilir && g.kod !== ilNufusKod() && !!ilNufusKod();
+    var seri = gruplar.map(function (gr, k) {
+      return { ad: String(gr.deger).replace(/ Bölgesi$/, ''), tam: gr.deger, ids: gr.ids, renk: pal[k], vals: ys.map(function (y) { return grupDeger(g, gr.ids, y, agirlikli ? nufusAgirlik(y) : null); }) };
+    });
+    var tr = ys.map(function (y) { var t = VK.turkiye(ds, g, y); return t ? t.v : null; });
+    var nasil = g.toplanabilir ? GR + ' toplamı' : (agirlikli ? 'nüfus ağırlıklı il ortalaması' : 'il ortalaması');
+    $('b-sub').textContent = g.ad + (g.birim ? ' (' + g.birim + ')' : '') + ', ' + kat.ad.toLocaleLowerCase('tr') + ' gruplamasıyla. Her ' + GR + ' için değer ' + nasil + ' olarak hesaplanır; illerin en az %80\'inde verisi olmayan yıllar boş bırakılır.' + (fazla ? ' En kalabalık 8 grup gösteriliyor.' : '');
+    $('b-line-title').textContent = (bolgeMi ? 'Bölgeler' : 'Gruplar') + ' zaman içinde';
+    $('b-line-meta').textContent = 'Değerler ' + nasil + '.' + (g.toplanabilir ? '' : ' Kesikli çizgi Türkiye.');
+    lineChart($('b-line'), $('b-line-keys'), ys, seri.concat(g.toplanabilir ? [] : [{ ad: 'Türkiye', renk: cssv('--ink'), dash: true, vals: tr }]), g);
+
+    // Pay (toplanabilir) ya da Türkiye = 100 endeksi
+    var payG, paySeri;
+    if (g.toplanabilir) {
+      paySeri = seri.map(function (s) { return { ad: s.ad, renk: s.renk, vals: s.vals.map(function (v, i) { var t = seri.reduce(function (a, x) { return x.vals[i] == null ? a : a + x.vals[i]; }, 0); return v == null || !t ? null : v / t * 100; }) }; });
+      payG = { ad: 'Pay', birim: '%', ondalik: 1 };
+      $('b-pay-title').textContent = 'Türkiye içindeki pay';
+      $('b-pay-meta').textContent = 'Her ' + GRn + ' Türkiye toplamındaki payı (%).';
+    } else {
+      paySeri = seri.map(function (s) { return { ad: s.ad, renk: s.renk, vals: s.vals.map(function (v, i) { return v == null || !tr[i] ? null : v / tr[i] * 100; }) }; });
+      paySeri.push({ ad: 'Türkiye = 100', renk: cssv('--ink'), dash: true, vals: ys.map(function () { return 100; }) });
+      payG = { ad: 'Endeks', birim: '', ondalik: 0 };
+      $('b-pay-title').textContent = 'Türkiye ortalamasına göre (Türkiye = 100)';
+      $('b-pay-meta').textContent = '100\'ün üstü Türkiye değerinin üzerinde demektir. Farkın zamanla açılıp kapandığını gösterir.';
+    }
+    lineChart($('b-pay'), $('b-pay-keys'), ys, paySeri, payG);
+
+    // Karşılaştırma yılları: bütün grupların değeri olan ilk ve son yıl
+    var tam = ys.map(function (y, i) { return seri.every(function (s) { return s.vals[i] != null; }) ? i : -1; }).filter(function (i) { return i >= 0; });
+    var ins = [];
+    if (!tam.length) {
+      $('b-karne').innerHTML = ''; $('b-karne-meta').textContent = 'Bu göstergede bütün ' + GRlarin + ' değeri olan bir yıl yok.';
+      $('b-fark').innerHTML = ''; $('b-fark-keys').innerHTML = ''; $('b-fark-meta').textContent = '';
+    } else {
+      var i0 = tam[0], i1 = tam[tam.length - 1], y0 = ys[i0], y1 = ys[i1], yil = y1 - y0;
+      var iyiYuksek = g.yon !== 'dusuk_iyi';
+      var sira = function (i) { var o = seri.slice().sort(function (a, b) { return iyiYuksek ? b.vals[i] - a.vals[i] : a.vals[i] - b.vals[i]; }); var r = {}; o.forEach(function (s, k) { r[s.ad] = k + 1; }); return r; };
+      var r0 = sira(i0), r1 = sira(i1), payI = function (s, i) { return paySeri[seri.indexOf(s)].vals[i]; };
+      var satir = seri.slice().sort(function (a, b) { return r1[a.ad] - r1[b.ad]; }).map(function (s) {
+        var v0 = s.vals[i0], v1 = s.vals[i1], ch = v0 ? (v1 - v0) / Math.abs(v0) * 100 : null, cagr = yil > 0 && v0 > 0 && v1 > 0 ? (Math.pow(v1 / v0, 1 / yil) - 1) * 100 : null;
+        var arr = VK.values(ds, g.kod, y1) || [], ic = s.ids.filter(function (i) { return arr[i] != null; }).sort(function (a, b) { return iyiYuksek ? arr[b] - arr[a] : arr[a] - arr[b]; });
+        return { s: s, v0: v0, v1: v1, ch: ch, cagr: cagr, pay0: payI(s, i0), pay1: payI(s, i1), d: r0[s.ad] - r1[s.ad], ust: ic[0], alt: ic[ic.length - 1], arr: arr };
+      });
+      var ilLink = function (i, arr) { return i == null ? '—' : '<a href="#/il/' + VK.iller[i].slug + '">' + esc(VK.iller[i].ad) + '</a> <small>' + VK.fmt(arr[i], g, true) + '</small>'; };
+      var hdrPay = g.toplanabilir ? 'Pay ' + y1 : 'Türkiye = 100';
+      $('b-karne').innerHTML = '<thead><tr><th>Sıra</th><th>' + (bolgeMi ? 'Bölge' : 'Grup') + '</th><th class="num">İl</th><th class="num">' + y0 + '</th><th class="num">' + y1 + '</th><th class="num">Değişim</th>' + (yil > 1 ? '<th class="num">Yıllık ort.</th>' : '') + '<th class="num">' + hdrPay + '</th><th>' + (g.yon === 'notr' || !g.yon ? 'En yüksek il' : 'En iyi il') + '</th><th>' + (g.yon === 'notr' || !g.yon ? 'En düşük il' : 'En zayıf il') + '</th></tr></thead><tbody>' +
+        satir.map(function (r) {
+          var tone = r.ch == null || !g.yon || g.yon === 'notr' ? '' : ((g.yon === 'yuksek_iyi') === (r.ch > 0) ? ' vk-pos' : ' vk-neg');
+          return '<tr><td>' + r1[r.s.ad] + (r.d ? ' <small class="' + (r.d > 0 ? 'vk-pos' : 'vk-neg') + '">' + (r.d > 0 ? '▲' : '▼') + Math.abs(r.d) + '</small>' : '') + '</td><td><span class="vk-kname"><i style="background:' + r.s.renk + '"></i>' + esc(r.s.tam) + '</span></td><td class="num">' + r.s.ids.length + '</td>' +
+            '<td class="num">' + VK.fmt(r.v0, g, true) + '</td><td class="num"><b>' + VK.fmt(r.v1, g, true) + '</b></td><td class="num' + tone + '">' + (r.ch == null ? '—' : pctf(r.ch)) + '</td>' + (yil > 1 ? '<td class="num">' + (r.cagr == null ? '—' : pctf(r.cagr)) + '</td>' : '') +
+            '<td class="num">' + (r.pay1 == null ? '—' : g.toplanabilir ? '%' + nf(r.pay1, 1) : nf(r.pay1, 0)) + '</td><td>' + ilLink(r.ust, r.arr) + '</td><td>' + ilLink(r.alt, r.arr) + '</td></tr>';
+        }).join('') + '</tbody>';
+      $('b-karne-meta').textContent = y0 + ' ile ' + y1 + ' karşılaştırması (bütün ' + GRlarin + ' verisi olan ilk ve son yıl). ' + (g.yon === 'dusuk_iyi' ? 'Düşük değer 1. sırada.' : g.yon === 'yuksek_iyi' ? 'Yüksek değer 1. sırada.' : 'Büyükten küçüğe sıralı.') + ' Oklar ' + y0 + '\'e göre sıra değişimini gösterir.';
+
+      // Uçurum: en yüksek / en düşük grup oranı
+      var pozitif = seri.every(function (s) { return tam.every(function (i) { return s.vals[i] > 0; }); });
+      var fark = ys.map(function (y, i) {
+        if (tam.indexOf(i) < 0) return null;
+        var v = seri.map(function (s) { return s.vals[i]; }), mx = Math.max.apply(null, v), mn = Math.min.apply(null, v);
+        return pozitif ? mx / mn : mx - mn;
+      });
+      lineChart($('b-fark'), $('b-fark-keys'), ys, [{ ad: pozitif ? 'En yüksek / en düşük ' + GR : 'En yüksek − en düşük ' + GR, renk: (ST.temaOf[g.kod] || {}).renk || '#2a78d6', vals: fark }], pozitif ? { ad: 'Kat', birim: 'kat', ondalik: 2 } : g);
+      $('b-fark-meta').textContent = pozitif ? 'En yüksek değerli ' + GR + ', en düşük değerli ' + GRun + ' kaç katı? Çizginin düşmesi farkın kapandığını gösterir.' : 'En yüksek ve en düşük ' + GR + ' arasındaki fark.';
+
+      // Sonuçlar
+      var bas = satir[0], son = satir[satir.length - 1], iyiAd = g.yon === 'notr' || !g.yon;
+      ins.push({ tag: 'Durum', baslik: bas.s.tam + (iyiAd ? ' en yüksek' : ' önde'), metin: y1 + ' yılında ' + D(g.ad) + ' bakımından ' + bas.s.tam + ' ' + VK.fmt(bas.v1, g) + unit(g) + ' ile ' + (iyiAd ? 'en yüksek' : 'en iyi') + ' ' + GR + '; ' + son.s.tam + ' ' + VK.fmt(son.v1, g) + unit(g) + ' ile ' + (iyiAd ? 'en düşük' : 'en geride') + '.' + (g.toplanabilir && bas.pay1 != null ? ' ' + bas.s.ad + ' tek başına toplamın %' + nf(bas.pay1, 1) + '\'ini oluşturuyor.' : '') });
+      if (yil > 0) {
+        var art = satir.filter(function (r) { return r.ch != null; }).sort(function (a, b) { return b.ch - a.ch; });
+        if (art.length > 1) ins.push({ tag: 'Değişim', baslik: 'En hızlı değişen: ' + art[0].s.tam, metin: y0 + '–' + y1 + ' arasında ' + art[0].s.tam + ' ' + pctf(art[0].ch) + (art[0].cagr != null && yil > 1 ? ' (yılda ortalama ' + pctf(art[0].cagr) + ')' : '') + ', ' + art[art.length - 1].s.tam + ' ' + pctf(art[art.length - 1].ch) + ' değişti.' });
+        var f0 = fark[i0], f1 = fark[i1];
+        if (f0 && f1) { var rel = (f1 - f0) / Math.abs(f0) * 100; ins.push({ tag: 'Bölgesel fark', baslik: (bolgeMi ? 'Bölgeler' : 'Gruplar') + ' arası fark ' + (Math.abs(rel) < 3 ? 'yerinde sayıyor' : rel < 0 ? 'kapanıyor' : 'açılıyor'), metin: pozitif ? 'En yüksek ' + GR + ', en düşük ' + GRun + ' ' + y0 + ' yılında ' + nf(f0, 2) + ' katıydı; ' + y1 + ' yılında ' + nf(f1, 2) + ' katı.' : 'En yüksek ile en düşük ' + GR + ' arasındaki fark ' + y0 + ' yılında ' + VK.fmt(f0, g) + unit(g) + ', ' + y1 + ' yılında ' + VK.fmt(f1, g) + unit(g) + '.' }); }
+        var hareket = satir.filter(function (r) { return r.d; }).sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); })[0];
+        if (hareket) ins.push({ tag: 'Sıralama', baslik: hareket.s.tam + ' ' + Math.abs(hareket.d) + ' basamak ' + (hareket.d > 0 ? 'yükseldi' : 'geriledi'), metin: y0 + ' yılında ' + (r0[hareket.s.ad]) + '. sıradaydı, ' + y1 + ' yılında ' + r1[hareket.s.ad] + '. sırada.' });
+      }
+      // Grup içi en büyük açıklık
+      var ici = satir.filter(function (r) { return r.ust != null && r.alt != null && r.arr[r.alt] > 0; }).map(function (r) { return { r: r, k: r.arr[r.ust] / r.arr[r.alt] }; }).sort(function (a, b) { return b.k - a.k; })[0];
+      if (!g.toplanabilir && ici && ici.k > 1.2 && seri.length > 2) ins.push({ tag: 'Grup içi', baslik: ici.r.s.tam + ' kendi içinde en dağınık ' + GR, metin: y1 + ' yılında ' + ici.r.s.tam + ' içinde ' + VK.iller[ici.r.ust].ad + ' (' + VK.fmt(ici.r.arr[ici.r.ust], g) + unit(g) + ') ile ' + VK.iller[ici.r.alt].ad + ' (' + VK.fmt(ici.r.arr[ici.r.alt], g) + unit(g) + ') arasında ' + nf(ici.k, 1) + ' kat fark var.' });
+    }
+    $('ins-bolge').innerHTML = ins.map(function (x) { return '<article class="vk-ins" style="--c:' + ((ST.temaOf[g.kod] || {}).renk || '#2a78d6') + '"><span class="vk-ins__tag">' + esc(x.tag) + '</span><h3>' + esc(x.baslik) + '</h3><p>' + esc(x.metin) + '</p></article>'; }).join('');
+    bolgeTemaKarnesi(kat, gruplar);
+  }
+  /* Bölgelerin uzmanlaştığı alanlar: konum katsayısı = grubun gösterge payı / grubun nüfus payı.
+     1'in üstü, grubun o alanda nüfusuna göre daha fazla pay aldığını gösterir. */
+  function bolgeTemaKarnesi(kat, gruplar) {
+    var anahtar = kat.key + '|' + gruplar.length + '|' + isDark(); if (ST.bheat === anahtar) return; ST.bheat = anahtar;
+    var ds = ST.ds, el = $('b-heat'), son = $('b-heat-sonuc');
+    var nk = ilNufusKod(), nys = nk ? VK.years(ds, nk) : [];
+    if (!nys.length || gruplar.length < 2) { el.innerHTML = '<p class="vk-none">Uzmanlaşma hesabı için il nüfusu verisi gerekir.</p>'; son.innerHTML = ''; return; }
+    var tumIds = VK.iller.map(function (_, i) { return i; });
+    // Satırlar: her alt başlıktan bir toplanabilir gösterge (çeşitli olanlarda "Toplam" çeşidi)
+    var aday = ds.gostergeler.filter(function (g) {
+      if (!g.toplanabilir || g.kategori === 'Nüfus' || g.kod === nk || /^afad/.test(g.kod)) return false;
+      var ys = VK.years(ds, g.kod); if (!ys.length) return false;
+      var a = VK.values(ds, g.kod, ys[ys.length - 1]) || [];
+      return g.eksik_sifir || a.filter(function (v) { return v != null; }).length >= 75;
+    });
+    var satir = [];
+    hiyerarsi(aday).forEach(function (t) {
+      t.altlar.forEach(function (a) {
+        var gr = a.gruplar[0], x = gr.gs.filter(function (z) { return /toplam/i.test(z.etiket); })[0] || gr.gs[0];
+        satir.push({ t: t, a: a, g: x.g });
+        // kalabalık alt başlıklarda (ör. ürünler) ilk üç gösterge
+        if (a.gruplar.length >= 6) a.gruplar.slice(1, 3).forEach(function (gg) { satir.push({ t: t, a: a, g: gg.gs[0].g }); });
+      });
+    });
+    satir = satir.slice(0, 48);
+    satir.forEach(function (r) {
+      var ys = VK.years(ds, r.g.kod), y = ys[ys.length - 1], arr = VK.values(ds, r.g.kod, y) || [];
+      var ny = nys.reduce(function (p, q) { return Math.abs(q - y) < Math.abs(p - y) ? q : p; }), nArr = VK.values(ds, nk, ny) || [];
+      var top = tumIds.reduce(function (s, i) { return s + (arr[i] || 0); }, 0), ntop = tumIds.reduce(function (s, i) { return s + (nArr[i] || 0); }, 0);
+      r.y = y;
+      r.lq = gruplar.map(function (gr) {
+        var v = gr.ids.reduce(function (s, i) { return s + (arr[i] || 0); }, 0), n = gr.ids.reduce(function (s, i) { return s + (nArr[i] || 0); }, 0);
+        return top > 0 && ntop > 0 && n > 0 ? (v / top) / (n / ntop) : null;
+      });
+    });
+    satir = satir.filter(function (r) { return r.lq.some(function (v) { return v != null; }); });
+    if (!satir.length) { el.innerHTML = '<p class="vk-none">Uzmanlaşma için toplanabilir gösterge yok.</p>'; son.innerHTML = ''; return; }
+    var dk = isDark(), R = dk ? ['#7a3418', '#4a2a1e', 'transparent', '#1c3a5e', '#1c5cab'] : ['#f4b393', '#fbdcc9', 'transparent', '#cde2fb', '#86b6ef'];
+    var renk = function (v) { return v == null ? 'transparent' : R[v < 0.5 ? 0 : v < 0.8 ? 1 : v <= 1.25 ? 2 : v <= 2 ? 3 : 4]; };
+    var kisa = function (x) { return String(x).replace(/ Bölgesi$/, ''); };
+    var onceki = '';
+    el.innerHTML = '<div class="vk-heatkey"><span><i style="background:' + R[0] + '"></i>0,5 altı</span><span><i style="background:' + R[1] + '"></i>0,5–0,8</span><span><i class="bos"></i>0,8–1,25 (nüfusuyla orantılı)</span><span><i style="background:' + R[3] + '"></i>1,25–2</span><span><i style="background:' + R[4] + '"></i>2 kat ve üstü</span></div>' +
+      '<div class="vk-tablewrap vk-tablewrap--tall"><table class="vk-table vk-heattab"><thead><tr><th>Gösterge</th>' + gruplar.map(function (gr) { return '<th class="num">' + esc(kisa(gr.deger)) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      satir.map(function (r) {
+        var bas = r.t.ad + ' › ' + r.a.ad, h = bas !== onceki ? '<tr class="vk-heatgrp"><th colspan="' + (gruplar.length + 1) + '">' + esc(r.t.ad) + (r.t.altlar.length > 1 ? ' › ' + esc(r.a.ad) : '') + '</th></tr>' : ''; onceki = bas;
+        return h + '<tr><th scope="row">' + esc(r.g.ad) + ' <small>' + r.y + '</small></th>' + r.lq.map(function (v, k) { return '<td class="num" style="background:' + renk(v) + '" data-tip="' + esc('<b>' + gruplar[k].deger + '</b><span>' + r.g.ad + ', ' + r.y + '</span><br><span>Nüfus payına göre ' + (v == null ? '—' : nf(v, 2) + ' kat') + '</span>') + '">' + (v == null ? '—' : nf(v, 2)) + '</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></div>';
+    // Sonuç: her grubun en belirgin üç uzmanlığı
+    son.innerHTML = '<h4>Her ' + (kat.key === 'bolge' ? 'bölgenin' : 'grubun') + ' öne çıktığı alanlar</h4><ul>' + gruplar.map(function (gr, k) {
+      var o = satir.filter(function (r) { return r.lq[k] != null; }).sort(function (a, b) { return b.lq[k] - a.lq[k]; }).slice(0, 3).filter(function (r) { return r.lq[k] > 1.25; });
+      return '<li><b>' + esc(kisa(gr.deger)) + ':</b> ' + (o.length ? o.map(function (r) { return esc(VK.lc ? r.g.ad : r.g.ad) + ' (' + nf(r.lq[k], 1) + ' kat)'; }).join(', ') : 'nüfusuna göre belirgin biçimde öne çıktığı alan yok') + '</li>';
+    }).join('') + '</ul>';
+  }
   function renderAnaliz() {
     var ds = ST.ds, gs = ds.gostergeler.filter(function (g) { return VK.years(ds, g.kod).length >= 2; });
     if (!gs.length) { $('ins-analiz').innerHTML = '<p class="vk-none">Analizler için en az iki yıllık veri gerekir.</p>'; return; }
-    if (!ST.agInit) {
-      $('ag').innerHTML = gOpts(gs);
-      ST.agInit = true;
-    }
     var g = ds.byKod[ST.ag] || gs.filter(function (x) { return !x.toplanabilir && x.yon && x.yon !== 'notr'; })[0] || gs[0];
-    ST.ag = g.kod; $('ag').value = g.kod;
+    if (gs.indexOf(g) < 0) g = gs[0];
+    ST.ag = g.kod;
+    secici($('ag-sec'), gs, g.kod, function (k) { ST.ag = k; renderAnaliz(); }, 'Analiz göstergesi');
+    renderBolge(g);
     var col = (ST.temaOf[g.kod] || {}).renk || '#2a78d6'; setAccent(col);
     var ins = [];
 

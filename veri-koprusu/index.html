@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="assets/vk.css?v=202611292130">
+<link rel="stylesheet" href="assets/vk.css?v=202611292230">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -438,10 +438,45 @@
   <section class="vk-view" id="vk-analiz" data-view="analiz" aria-labelledby="h-analiz" hidden>
     <div class="wrap">
       <h1 class="vk-h1 vk-h1--sm" id="h-analiz">Analizler</h1>
-      <p class="vk-sub">Bir gösterge seçin: iller arasındaki farkın zamanla nasıl değiştiği, geride kalan illerin yetişip yetişmediği, farkın bölgelerden mi bölge içinden mi geldiği ve sıralamadaki hareketler hesaplanır.</p>
-      <div class="vk-controls panel vk-controls--grid">
-        <label class="fld-inline"><span>Gösterge</span><select id="ag" data-track="Analiz: Gösterge"></select></label>
+      <p class="vk-sub">Bir gösterge seçin. Önce bölgelerin (ya da seçtiğiniz başka bir gruplamanın) zaman içindeki seyri, Türkiye içindeki payı ve aralarındaki fark; ardından iller arası farkın değişimi, yetişme eğilimi ve sıralama hareketleri hesaplanır.</p>
+      <div class="vk-controls panel"><div id="ag-sec"></div></div>
+
+      <h2 class="vk-h2" id="h-bolge">Bölgesel görünüm</h2>
+      <div class="vk-bolge-ust">
+        <p class="vk-sub" id="b-sub"></p>
+        <label class="fld-inline"><span>Gruplama</span><select id="b-grp" data-track="Analiz: Bölge gruplaması"></select></label>
       </div>
+      <div class="vk-insights" id="ins-bolge"></div>
+      <div class="vk-grid2">
+        <article class="panel vk-card">
+          <h3 class="vk-h3" id="b-line-title">Bölgeler zaman içinde</h3>
+          <p class="vk-meta" id="b-line-meta"></p>
+          <div class="vk-line" id="b-line"></div><div class="vk-keys" id="b-line-keys"></div>
+        </article>
+        <article class="panel vk-card">
+          <h3 class="vk-h3" id="b-pay-title">Türkiye içindeki pay</h3>
+          <p class="vk-meta" id="b-pay-meta"></p>
+          <div class="vk-line" id="b-pay"></div><div class="vk-keys" id="b-pay-keys"></div>
+        </article>
+        <article class="panel vk-card vk-card--wide">
+          <h3 class="vk-h3">Bölge karnesi</h3>
+          <p class="vk-meta" id="b-karne-meta"></p>
+          <div class="vk-tablewrap"><table class="vk-table" id="b-karne"></table></div>
+        </article>
+        <article class="panel vk-card">
+          <h3 class="vk-h3">En yüksek ve en düşük bölge arasındaki fark</h3>
+          <p class="vk-meta" id="b-fark-meta"></p>
+          <div class="vk-line" id="b-fark"></div><div class="vk-keys" id="b-fark-keys"></div>
+        </article>
+        <article class="panel vk-card vk-card--wide">
+          <h3 class="vk-h3">Bölgeler hangi alanlarda öne çıkıyor?</h3>
+          <p class="vk-meta">Konum katsayısı: bölgenin göstergedeki Türkiye payı, nüfus payına bölünür. 1 nüfusuyla orantılı demektir; 2, nüfusunun iki katı pay alması. Her alt başlıktan öne çıkan göstergelerin son yılı kullanılır; gösterge seçiminden bağımsızdır.</p>
+          <div id="b-heat"></div>
+          <div class="vk-sonuc" id="b-heat-sonuc"></div>
+        </article>
+      </div>
+
+      <h2 class="vk-h2">İller arası analizler</h2>
       <div class="vk-insights" id="ins-analiz"></div>
       <div class="vk-grid2">
         <article class="panel vk-card">
@@ -577,9 +612,9 @@
 <noscript><p class="noscript">Veri Köprüsü'nün interaktif grafikleri için JavaScript gereklidir.</p></noscript>
 
 <script src="../assets/config.js"></script>
-<script src="assets/vk-data.js?v=202611292130"></script>
-<script src="assets/vk-wiki.js?v=202611292130"></script>
-<script src="assets/vk.js?v=202611292130"></script>
+<script src="assets/vk-data.js?v=202611292230"></script>
+<script src="assets/vk-wiki.js?v=202611292230"></script>
+<script src="assets/vk.js?v=202611292230"></script>
 <script src="../assets/tracker.js"></script>
 </body>
 </html>
