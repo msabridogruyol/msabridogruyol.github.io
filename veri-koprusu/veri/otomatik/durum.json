@@ -207,7 +207,27 @@
    "boyut": 78661,
    "ekler": [],
    "sure_sn": 72
+  },
+  "afad": {
+   "kaynak_id": "afad",
+   "kaynak": "AFAD Deprem Kataloğu",
+   "url": "https://deprem.afad.gov.tr/event-instrumental",
+   "alindi": "2026-11-29T11:20:14Z",
+   "durum": "tamam",
+   "il_gosterge": 2,
+   "ilce_gosterge": 1,
+   "yillar": [
+    "2000",
+    "2025"
+   ],
+   "mesajlar": [
+    "Deniz, yurt dışı ya da adı eşleşmeyen yerler (alınmadı): 594 farklı yer."
+   ],
+   "dosya": "afad.json",
+   "boyut": 27156,
+   "ekler": [],
+   "sure_sn": 1629
   }
  },
- "guncelleme": "2026-11-29T10:52:06Z"
+ "guncelleme": "2026-11-29T11:20:14Z"
 }
