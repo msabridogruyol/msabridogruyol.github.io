@@ -1,0 +1,217 @@
+"""Toplayıcı birim testleri (ağ gerektirmez; sahte yanıtlarla).  python3 test_toplayici.py [sgk_ham.json]"""
+import json
+import os
+import sys
+import tempfile
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import bddk  # noqa: E402
+import sgk  # noqa: E402
+import tuik_cip  # noqa: E402
+import tuik_sdmx  # noqa: E402
+from ortak import Paket, iller, ilceler  # noqa: E402
+
+OK = 0
+HATA = []
+
+
+def kontrol(ad, kosul, detay=''):
+    global OK
+    if kosul:
+        OK += 1
+    else:
+        HATA.append(f'{ad} {detay}')
+        print('FAIL', ad, detay)
+
+
+class Yanit:
+    def __init__(self, metin, durum=200):
+        self.text, self.status_code = metin, durum
+
+    def json(self):
+        return json.loads(self.text)
+
+
+class Oturum:
+    def __init__(self, yol):
+        self.yol, self.cagri = yol, []
+
+    def request(self, method, url, **kw):
+        self.cagri.append((method, url, kw))
+        for k, f in self.yol.items():
+            if k in url:
+                return f(method, url, kw)
+        return Yanit('Sayfa bulunamadı', 404)
+
+
+IL = iller()[0]
+q = lambda *xs: ';'.join('"' + str(x) + '"' for x in xs)  # noqa: E731
+
+
+def csv_il(gosterge='Nüfus yoğunluğu', yillar=(2023, 2024), carpan=1.0):
+    h = q('Coğrafi Kapsam', 'Gözlem Sıklığı', 'İstatistiksel Gösterge', 'İkamet edilen yer', 'ADNKS Gösterge', 'Zaman', 'Gözlem', 'Gözlem Durumu', 'Zaman Formatı', 'Ondalık Basamak Sayısı', 'Ölçü Birimi', 'Birim Çarpanı')
+    rows = [h]
+    for y in yillar:
+        rows.append(q('Türkiye', 'Yıllık', 'ADNKS', 'Türkiye', gosterge, y, '111,5', '', '', '', 'kişi/km²', ''))
+        for pl, il in IL.items():
+            rows.append(q('Türkiye', 'Yıllık', 'ADNKS', il['ad'], gosterge, y, str(pl * carpan + y - 2000).replace('.', ','), '', '', '', 'kişi/km²', ''))
+    return '\r\n'.join(rows)
+
+
+def test_sdmx():
+    p = Paket('tuik_sdmx', 'TÜİK', 'u', 'tuik_')
+    n = tuik_sdmx.isle(p, {'id': 'DF_ADNKS_T20+V1.1', 'ad': 'Nüfus yoğunluğu', 'kat': 'Nüfus ve Demografi', 'kod': 'nufus_t20'}, csv_il())
+    kontrol('sdmx il: 1 gösterge', n == 1, n)
+    g = p.d['gostergeler'][0]
+    kontrol('sdmx kod', g['kod'] == 'tuik_nufus_t20', g['kod'])
+    kontrol('sdmx birim', g['birim'] == 'kişi/km²', g['birim'])
+    kontrol('sdmx Afyon 2024', p.d['degerler'][g['kod']]['2024'][2] == 3 + 24, p.d['degerler'][g['kod']]['2024'][2])
+    kontrol('sdmx Türkiye', p.d['turkiye'][g['kod']]['2023'] == 111.5)
+    kontrol('sdmx tema', g['kategori'] == 'Nüfus')
+
+    # karışık il + ilçe listesi, Yerleşim yeri türüne göre bölünmüş (T22 biçimi)
+    h = q('Coğrafi Kapsam', 'Gözlem Sıklığı', 'İstatistiksel Gösterge', 'Yerleşim Yeri türü', 'İkamet edilen yer (_T)', 'Zaman (2024)', 'Gözlem', 'Gözlem Durumu', 'Zaman Formatı', 'Ondalık Basamak Sayısı', 'Ölçü Birimi', 'Birim Çarpanı')
+    rows = [h]
+    _, by_il = ilceler()
+    for tur in ('Toplam', 'İl ve ilçe merkezleri', 'Belde ve köyler'):
+        rows.append(q('Türkiye', 'Yıllık', 'ADNKS', tur, 'Toplam', 2025, 1000, '', '', '', '', ''))
+        for pl, il in IL.items():
+            rows.append(q('Türkiye', 'Yıllık', 'ADNKS', tur, il['ad'], 2025, pl * 100, '', '', '', '', ''))
+            for x in by_il.get(pl, []):
+                ad = (il['ad'] + ' Merkez') if x.get('merkez') and pl not in (34, 6, 35) else x['ad']
+                rows.append(q('Türkiye', 'Yıllık', 'ADNKS', tur, ad, 2025, x['kod'], '', '', '', '', ''))
+    p2 = Paket('tuik_sdmx', 'TÜİK', 'u', 'tuik_')
+    n = tuik_sdmx.isle(p2, {'id': 'DF_ADNKS_T22+V1.1', 'ad': 'Nüfus', 'kat': 'Nüfus ve Demografi', 'kod': 'nufus_t22', 'ayir': 'Yerleşim Yeri türü'}, '\r\n'.join(rows))
+    kontrol('sdmx t22: 3 il + 3 ilçe göstergesi', n == 6, n)
+    kontrol('sdmx t22 ilçe göstergesi', len(p2.d['ilce_gostergeler']) == 3)
+    ik = p2.d['ilce_gostergeler'][0]['kod']
+    v = p2.d['ilce'][ik]['2025']
+    kontrol('sdmx t22 Bolvadin', v.get('3004') == 3004, v.get('3004'))
+    kontrol('sdmx t22 Afyon Merkez', v.get('3001') == 3001, v.get('3001'))
+    kontrol('sdmx t22 973 ilçenin çoğu', len(v) > 900, len(v))
+    kontrol('sdmx t22 il değeri', p2.d['degerler'][p2.d['gostergeler'][0]['kod']]['2025'][2] == 300)
+
+    # aylık veri + Ay boyutu (Toplam yok) → yıl sonu
+    h = q('Coğrafi Kapsam', 'İstatistiksel Gösterge', 'Ay', 'Araç Türü', 'Zaman', 'Gözlem', 'Gizlilik Durumu')
+    rows = [h]
+    for ay in range(1, 13):
+        for tur, k in (('Toplam', 1), ('Otomobil', 0.5)):
+            for pl, il in IL.items():
+                rows.append(q(il['ad'], 'Taşıt', f'M{ay:02d}', tur, 2024, pl * 10 + ay * k, ''))
+    for ay in range(1, 11):
+        for pl, il in IL.items():
+            rows.append(q(il['ad'], 'Taşıt', f'M{ay:02d}', 'Toplam', 2025, pl * 10 + ay, ''))
+    p3 = Paket('tuik_sdmx', 'TÜİK', 'u', 'tuik_')
+    n = tuik_sdmx.isle(p3, {'id': 'DF_MOTORLU_KARA_TASIT_ILLER_V3+V1.0', 'ad': 'Taşıt', 'kat': 'Ulaştırma ve Haberleşme'}, '\r\n'.join(rows))
+    g = p3.d['gostergeler'][0]
+    d = p3.d['degerler'][g['kod']]
+    kontrol('sdmx aylık: Aralık değeri', d['2024'][5] == 60 + 12, d['2024'][5])
+    kontrol('sdmx aylık: eksik yıl alınmaz', '2025' not in d, list(d))
+
+    # toplamı olmayan çok değerli boyut → atlanır, mesaj yazılır
+    h = q('Coğrafi Kapsam', 'Uyruk Ülke', 'Zaman', 'Gözlem')
+    rows = [h] + [q(il['ad'], f'Ülke {u}', 2024, 1) for pl, il in IL.items() for u in range(30)]
+    p4 = Paket('tuik_sdmx', 'TÜİK', 'u', 'tuik_')
+    n = tuik_sdmx.isle(p4, {'id': 'DF_X+V1.0', 'ad': 'X'}, '\r\n'.join(rows))
+    kontrol('sdmx çok değerli boyut atlanır', n == 0 and p4.d['durum'] == 'kismi', p4.d['mesajlar'])
+
+    # topla(): indirme ve hata yolu
+    def yanit(m, url, kw):
+        return Yanit(csv_il()) if 'T20' in url else Yanit('Sayfa bulunamadı', 404)
+    s = Oturum({'/file/csv': yanit})
+    with tempfile.TemporaryDirectory() as t:
+        out = tuik_sdmx.topla({'tuik_sdmx': [{'id': 'DF_ADNKS_T20+V1.1', 'ad': 'Yoğunluk'}, {'id': 'DF_YOK+V1.0', 'ad': 'Yok'}, {'id': 'DF_K+V1', 'kapali': True}]}, s, t)
+        d = json.load(open(out, encoding='utf-8'))
+    kontrol('sdmx topla: kısmi', d['durum'] == 'kismi' and len(d['gostergeler']) == 1, d['durum'])
+    kontrol('sdmx topla: + kodlanır', any('%2B' in c[1] for c in s.cagri))
+    kontrol('sdmx topla: kapalı atlanır', not any('DF_K' in c[1] for c in s.cagri))
+
+
+def test_cip():
+    _, by_il = ilceler()
+    menu = [{'altMenu': [{'gostergeNo': 'ADNKS-1', 'gostergeAdi': 'Toplam Nüfus', 'duzeyler': [2, 3, 4], 'kaynak': 'medas', 'period': 'yillik'},
+                         {'gostergeNo': 'BTUR-2', 'gostergeAdi': 'Tarım Alanı (dekar)', 'duzeyler': [3], 'kaynak': 'medas', 'period': 'yillik'},
+                         {'gostergeNo': 'AY-1', 'gostergeAdi': 'Aylık', 'duzeyler': [3], 'kaynak': 'medas', 'period': 'aylik'}]}]
+    bolge = {3: 'TR33', 43: 'TR33', 45: 'TR33', 64: 'TR33', 6: 'TR51'}
+    nuts3 = {'features': [{'properties': {'duzeyKodu': str(pl), 'bolgeKodu': bolge.get(pl, 'TRX' + str(pl))}} for pl in IL]}
+    merk = {x['kod']: x['nokta'] for x in ilceler()[0]}
+    feats = []
+    tk = 5000
+    tkod = {}
+    for pl in IL:  # TR33'te Afyon, Kütahya, Uşak'ın hepsinde MERKEZ var
+        for x in by_il[pl]:
+            tk += 1
+            tkod[tk] = x['kod']
+            ad = 'MERKEZ' if x.get('merkez') and pl not in (6, 34, 35) else x['ad'].upper().replace('i', 'İ')
+            c = merk[x['kod']]
+            feats.append({'properties': {'duzeyKodu': tk, 'ad': ad, 'name': ad, 'bolgeKodu': bolge.get(pl, 'TRX' + str(pl))},
+                          'geometry': {'type': 'Polygon', 'coordinates': [[[c[0] - .01, c[1] - .01], [c[0] + .01, c[1] - .01], [c[0] + .01, c[1] + .01], [c[0] - .01, c[1] + .01]]]}})
+    nuts4 = {'features': feats}
+    es, sorun = tuik_cip.ilce_eslemesi(nuts3, nuts4)
+    dogru = sum(1 for k, v in es.items() if tkod[k] == v)
+    kontrol('cip ilçe eşleme (MERKEZ dahil)', dogru == len(tkod), f'{dogru}/{len(tkod)} {sorun}')
+
+    def harita(m, url, kw):
+        pr = kw.get('params', {})
+        tar = ['2025', '2024']
+        if pr.get('duzey') == 3:
+            return Yanit(json.dumps({'tarihler': tar, 'veriler': [{'duzeyKodu': str(pl), 'veri': [str(pl * 2), str(pl)]} for pl in IL]}))
+        return Yanit(json.dumps({'tarihler': tar, 'veriler': [{'duzeyKodu': str(k), 'veri': ['7', '6']} for k in tkod]}))
+    s = Oturum({'sideMenu.json': lambda *a: Yanit(json.dumps(menu)), 'nuts3.json': lambda *a: Yanit(json.dumps(nuts3)),
+                'nuts4.json': lambda *a: Yanit(json.dumps(nuts4)), 'GetMapData': harita})
+    with tempfile.TemporaryDirectory() as t:
+        d = json.load(open(tuik_cip.topla({'tuik_cip': {'tema': {'ADNKS-1': 'Nüfus'}}}, s, t), encoding='utf-8'))
+    kontrol('cip il göstergeleri (aylık hariç)', len(d['gostergeler']) == 2, [g['kod'] for g in d['gostergeler']])
+    g = [x for x in d['gostergeler'] if x['ad'] == 'Tarım Alanı'][0]
+    kontrol('cip birim ayrıştırma', g['birim'] == 'dekar')
+    kontrol('cip il değeri', d['degerler'][g['kod']]['2025'][2] == 6)
+    kontrol('cip ilçe göstergesi', len(d['ilce_gostergeler']) == 1, d['mesajlar'])
+
+
+def test_bddk():
+    html = ('<select id="ddlDonem"><option value="2025-9">2025-9</option><option value="2024-12">2024-12</option><option value="2025-12">2025-12</option></select>'
+            '<select id="ddlTablo"><option value="1">Krediler (Bin TL)</option><option value="5">Oranlar (%)</option></select>'
+            '<input name="__RequestVerificationToken" type="hidden" value="tok123">')
+    def veri(m, url, kw):
+        d = kw['data']
+        y = int(d['donem'][:4])
+        cols = ['Eftodu', 'Yıl', 'Ay', 'Şehir', 'Grup', 'Toplam Nakdi Krediler', 'Takipteki Alacaklar']
+        rows = [{'cell': [10001, y, 12, il['ad'].upper().replace('i', 'İ'), 'SEKTÖR', pl * 1000 + y, pl]} for pl, il in IL.items()]
+        rows.append({'cell': [10001, y, 12, 'TOPLAM', 'SEKTÖR', 999, 9]})
+        return Yanit(json.dumps({'Json': {'colNames': cols, 'colModels': [], 'data': {'page': '1', 'rows': rows}, 'uyari': None}}))
+    s = Oturum({'VeriGetir': veri, 'BultenFinturk': lambda *a: Yanit(html)})
+    with tempfile.TemporaryDirectory() as t:
+        d = json.load(open(bddk.topla({'bddk': {}}, s, t), encoding='utf-8'))
+    kontrol('bddk 2 tablo × 2 sütun', len(d['gostergeler']) == 4, [g['kod'] for g in d['gostergeler']])
+    g = d['gostergeler'][0]
+    kontrol('bddk yalnız Aralık', sorted(d['degerler'][g['kod']]) == ['2024', '2025'])
+    kontrol('bddk Afyon', d['degerler'][g['kod']]['2025'][2] == 3000 + 2025)
+    kontrol('bddk Türkiye', d['turkiye'][g['kod']]['2025'] == 999)
+    kontrol('bddk token gönderildi', any(c[2].get('data', {}).get('__RequestVerificationToken') == 'tok123' for c in s.cagri))
+    kontrol('bddk birim', g['birim'] == 'Bin TL' and d['gostergeler'][2]['birim'] == '%')
+
+
+def test_sgk(yol):
+    if not yol or not os.path.exists(yol):
+        print('(sgk ham dosyası verilmedi; atlandı)')
+        return
+    ham = json.load(open(yol, encoding='utf-8'))
+    p = Paket('sgk', 'SGK', 'u', 'sgk_')
+    sgk.ham_paket(ham, p)
+    d = p.d
+    kontrol('sgk gösterge sayısı', len(d['gostergeler']) >= 70, len(d['gostergeler']))
+    k = 'sgk_aktif_4a'
+    kontrol('sgk aktif 4a var', k in d['degerler'])
+    kontrol('sgk Afyon 2020', d['degerler'][k]['2020'][2] == 117667, d['degerler'][k]['2020'][2])
+    kontrol('sgk Türkiye', bool(d['turkiye'].get(k)))
+    kontrol('sgk dilimler', sgk.dilimler([str(y) for y in range(2009, 2027)])[-1] == ['2024', '2025', '2026'])
+    kontrol('sgk dilim tek yıl', sgk.dilimler([str(y) for y in range(2009, 2025)])[-1] == ['2023', '2024'])
+
+
+if __name__ == '__main__':
+    test_sdmx()
+    test_cip()
+    test_bddk()
+    test_sgk(sys.argv[1] if len(sys.argv) > 1 else None)
+    print(f'{OK} PASS, {len(HATA)} FAIL')
+    sys.exit(1 if HATA else 0)

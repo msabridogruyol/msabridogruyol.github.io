@@ -12,6 +12,8 @@
   var C = window.SUPABASE || {};
   if (!C.url || !C.key || navigator.webdriver && !/[?&]track=1/.test(location.search)) return;
   var API = C.url.replace(/\/+$/, '') + '/rest/v1/';
+  // Site kökü (alt klasördeki sayfalarda da gizlilik linki doğru çalışsın)
+  var ROOT = (function () { var s = document.currentScript && document.currentScript.src; try { return s ? new URL('../', s).href : '/'; } catch (e) { return '/'; } })();
 
   var T = {
     tr: {
@@ -230,7 +232,7 @@
     el.className = 'consent';
     el.setAttribute('role', 'dialog');
     el.setAttribute('aria-label', t.aria);
-    el.innerHTML = '<p>' + t.text + ' <a href="gizlilik.html">' + t.more + '</a></p>' +
+    el.innerHTML = '<p>' + t.text + ' <a href="' + ROOT + 'gizlilik.html">' + t.more + '</a></p>' +
       '<div class="consent__acts"><button type="button" class="consent__no">' + t.no + '</button><button type="button" class="consent__yes">' + t.yes + '</button></div>';
     document.body.appendChild(el);
     el.querySelector('.consent__yes').addEventListener('click', function () { ls('consent', 'yes'); el.remove(); upgrade(); });

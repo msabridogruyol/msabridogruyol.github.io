@@ -1,0 +1,533 @@
+{
+ "_aciklama": "Toplayıcının kaynak listesi. \"kapali\": true olan satır çekilmez. tuik_sdmx: filtre {boyut: değer}, ayir: boyut adı (değerleri ayrı göstergeye böler), toplam: aylık veriyi yıl toplamına çevirir, toplanabilir: il değerleri toplanınca Türkiye eder.",
+ "tuik_sdmx": [
+  {
+   "id": "DF_ATIK_BELEDIYE_HIZMET_V1+V1.0",
+   "ad": "Belediye atık hizmeti",
+   "kat": "Çevre",
+   "kod": "atik_belediye_hizmet"
+  },
+  {
+   "id": "DF_ATIK_BELEDIYE_ATIKYONETIMI_V1+V1.0",
+   "ad": "Belediye atık yönetimi",
+   "kat": "Çevre",
+   "kod": "atik_belediye_atikyo"
+  },
+  {
+   "id": "DF_SU_ATIKSU_BELEDIYE_ARITMA_TESIS_V1+V1.0",
+   "ad": "Belediye atıksu arıtma tesisleri",
+   "kat": "Çevre",
+   "kod": "su_atiksu_belediye_a"
+  },
+  {
+   "id": "DF_SU_ATIKSU_BELEDIYE_ICME_KULLANMA_TESIS_V1+V1.0",
+   "ad": "Belediye içme ve kullanma suyu arıtma tesisleri",
+   "kat": "Çevre",
+   "kod": "su_atiksu_belediye_i"
+  },
+  {
+   "id": "DF_SU_ATIKSU_BELEDIYE_CEKILEN_DAGITILAN_V1+V1.0",
+   "ad": "Belediyelerce çekilen, dağıtılan su ve deşarj edilen atıksu",
+   "kat": "Çevre",
+   "kod": "su_atiksu_belediye_c"
+  },
+  {
+   "id": "DF_ULUSAL_EGITIM_ISTATISTIK_BED_NUFUS+V1.0",
+   "ad": "Bitirilen eğitim düzeyine göre nüfus",
+   "kat": "Eğitim",
+   "kod": "ulusal_egitim_istati",
+   "ayir": "Eğitim Seviyesi",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_BD_DOGUM_OLUM+V1.1",
+   "ad": "Girişim doğum ve ölüm göstergeleri",
+   "kat": "Yapısal Ekonomik Göstergeler ve İş Demografisi",
+   "kod": "bd_dogum_olum",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_ADNKS_T35+V1.1",
+   "ad": "Geniş yaş gruplarına göre nüfus",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t35",
+   "ayir": "Yaş Grubu",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_ADNKS_T4+V1.2",
+   "ad": "Doğum yeri durumuna göre nüfus",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t4",
+   "ayir": "Doğum Yeri Durum",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_ADNKS_T14+V1.1",
+   "ad": "İl/ilçe merkezi ve belde/köy nüfusu",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t14",
+   "ayir": "Yerleşim Yeri türü",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_ADNKS_T22+V1.1",
+   "ad": "İl/ilçe merkezi ve belde/köy nüfusu",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t22",
+   "ayir": "Yerleşim Yeri türü",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_ADNKS_T38+V1.1",
+   "ad": "Yıllık nüfus artış hızı (ilçe)",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t38"
+  },
+  {
+   "id": "DF_MUHTEMEL_EGITIM_SURE_CINSIYET_ESITSIZLIK_ENDEKS+V1.0",
+   "ad": "Muhtemel eğitim süresi cinsiyet eşitliği endeksi",
+   "kat": "Eğitim",
+   "kod": "muhtemel_egitim_sure"
+  },
+  {
+   "id": "DF_ADNKS_T10+V1.1",
+   "ad": "Medeni duruma göre nüfus",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t10",
+   "ayir": "Medeni Durum",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_ADNKS_T20+V1.1",
+   "ad": "Nüfus yoğunluğu",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t20"
+  },
+  {
+   "id": "DF_MOTORLU_KARA_TASIT_DEVRI_YAPILAN_IL_V3+V1.0",
+   "ad": "Devri yapılan motorlu kara taşıtı",
+   "kat": "Ulaştırma ve Haberleşme",
+   "kod": "motorlu_kara_tasit_d",
+   "toplam": true,
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_MOTORLU_KARA_TASIT_ILLER_V3+V1.0",
+   "ad": "Motorlu kara taşıtı sayısı",
+   "kat": "Ulaştırma ve Haberleşme",
+   "kod": "motorlu_kara_tasit_i",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_ADNKS_T25+V1.1",
+   "ad": "Ortalama hanehalkı büyüklüğü",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t25"
+  },
+  {
+   "id": "DF_TRAFIK_KAZA_OLU_YARALI_V2+V1.0",
+   "ad": "Trafik kazaları",
+   "kat": "Ulaştırma ve Haberleşme",
+   "kod": "trafik_kaza_olu_yara"
+  },
+  {
+   "id": "DF_ADNKS_T24+V1.1",
+   "ad": "Yaş bağımlılık oranı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t24"
+  },
+  {
+   "id": "DF_MUHTEMEL_EGITIM_SURE_ISCED_0+V1.0",
+   "ad": "Muhtemel eğitim süresi, okul öncesi",
+   "kat": "Eğitim",
+   "kod": "muhtemel_egitim_sure"
+  },
+  {
+   "id": "DF_MUHTEMEL_EGITIM_SURE_ISCED1_3+V1.0",
+   "ad": "Muhtemel eğitim süresi, ilkokul–ortaöğretim",
+   "kat": "Eğitim",
+   "kod": "muhtemel_egitim_sure"
+  },
+  {
+   "id": "DF_MUHTEMEL_EGITIM_SURE_ISCED_1_8+V1.0",
+   "ad": "Muhtemel eğitim süresi, ilkokul–yükseköğretim",
+   "kat": "Eğitim",
+   "kod": "muhtemel_egitim_sure"
+  },
+  {
+   "id": "DF_ADNKS_T23+V1.1",
+   "ad": "Ortanca yaş",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t23"
+  },
+  {
+   "id": "DF_ADNKS_T12+V1.1",
+   "ad": "Yabancı nüfus",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t12",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_YO_MEZUN_BEYIN_GOCU_ORAN+V1.0",
+   "ad": "Yükseköğretim mezunlarının beyin göçü oranı",
+   "kat": "Eğitim",
+   "kod": "yo_mezun_beyin_gocu_"
+  },
+  {
+   "id": "DF_ADNKS_T06+V1.1",
+   "ad": "Hanehalkı tipine göre hanehalkı sayısı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t06",
+   "ayir": "Hanehalkı tipi",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_ADNKS_T37+V1.1",
+   "ad": "Kent-kır sınıflamasına göre nüfus",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t37"
+  },
+  {
+   "id": "DF_ORTALAMA_EGITIM_SURE+V1.0",
+   "ad": "Ortalama eğitim süresi (25+ yaş)",
+   "kat": "Eğitim",
+   "kod": "ortalama_egitim_sure"
+  },
+  {
+   "id": "DF_RESMI_ILAN_KONTENJAN+V1.0",
+   "ad": "Resmî ilan yayımlayan süreli yayınlar",
+   "kat": "Kültür ve Spor",
+   "kod": "resmi_ilan_kontenjan"
+  },
+  {
+   "id": "DF_SATIS_SEKLI_DURUMU_ILILCE_V3+V1.0",
+   "ad": "Konut satışları",
+   "kat": "Kısa Dönemli Ekonomik Göstergeler",
+   "kod": "satis_sekli_durumu_i",
+   "toplam": true,
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_SU_ATIKSU_SEBEKE_TESIS_BELEDIYE_NITELIK_V1+V1.0",
+   "ad": "Şebeke ve arıtma tesisiyle hizmet verilen belediye nüfusu",
+   "kat": "Çevre",
+   "kod": "su_atiksu_sebeke_tes"
+  },
+  {
+   "id": "DF_ADNKS_T08+V1.1",
+   "ad": "Tek çekirdek aileli hanehalkı sayısı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t08",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_MOTORLU_KARA_TASIT_KAYDI_YAPILAN_IL_V2+V1.0",
+   "ad": "Trafiğe kaydı yapılan taşıt",
+   "kat": "Ulaştırma ve Haberleşme",
+   "kod": "motorlu_kara_tasit_k",
+   "toplam": true,
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_UYRUKLARA_GORE_ILILCE_V3+V1.0",
+   "ad": "Yabancılara konut satışı (uyruğa göre)",
+   "kat": "Kısa Dönemli Ekonomik Göstergeler",
+   "kod": "uyruklara_gore_ililc",
+   "toplam": true
+  },
+  {
+   "id": "DF_YABANCILARA_SATILAR_ILILCE_V3+V1.0",
+   "ad": "Yabancılara konut satışı",
+   "kat": "Kısa Dönemli Ekonomik Göstergeler",
+   "kod": "yabancilara_satilar_",
+   "toplam": true
+  },
+  {
+   "id": "DF_ADNKS_T30+V1.1",
+   "ad": "İl nüfusu",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t30",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_ADNKS_T29+V1.1",
+   "ad": "Yıllık nüfus artış hızı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "nufus_t29"
+  },
+  {
+   "id": "DF_CINSIYETE_GORE_SATISLAR_V3+V1.0",
+   "ad": "Konut satışlarının cinsiyete göre payı",
+   "kat": "Kısa Dönemli Ekonomik Göstergeler",
+   "kod": "cinsiyete_gore_satis",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_BR_BUYUKLUK_GIRISIM_V1+V1.0",
+   "ad": "Büyüklük grubuna göre girişim sayısı",
+   "kat": "Yapısal Ekonomik Göstergeler ve İş Demografisi",
+   "kod": "br_buyukluk_girisim_",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_BR_FAALIYET_GIRISIM_ONCE_V1+V1.0",
+   "ad": "Girişim sayısı (2020 öncesi)",
+   "kat": "Yapısal Ekonomik Göstergeler ve İş Demografisi",
+   "kod": "br_faaliyet_girisim_",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_BR_FAALIYET_GIRISIM_V1+V1.0",
+   "ad": "Girişim sayısı (2020 ve sonrası)",
+   "kat": "Yapısal Ekonomik Göstergeler ve İş Demografisi",
+   "kod": "br_faaliyet_girisim_",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_EVLENME_KARSILIKLI_YASGR_IL+V1.0",
+   "ad": "Evlenen çift sayısı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "evlenme_karsilikli_y",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_DOGUM_ANNEEGT_TDH_C+V1.0",
+   "ad": "Annenin eğitim durumuna göre toplam doğurganlık hızı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "dogum_anneegt_tdh_c"
+  },
+  {
+   "id": "DF_DOGUM_IL_AY_C+V1.0",
+   "ad": "Doğum sayısı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "dogum_il_ay_c",
+   "toplam": true,
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_BOSANMA_IL_ILCE+V1.0",
+   "ad": "Boşanma sayısı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "bosanma_il_ilce",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_EVLENME_IL_ILCE+V1.0",
+   "ad": "Evlenme sayısı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "evlenme_il_ilce",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_DOGUM_IL_ILCE_C+V1.0",
+   "ad": "Doğum sayısı (il-ilçe)",
+   "kat": "Nüfus ve Demografi",
+   "kod": "dogum_il_ilce_c",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_DOGUM_KENTKIR_TDH_C+V1.0",
+   "ad": "Kent-kır sınıfına göre toplam doğurganlık hızı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "dogum_kentkir_tdh_c"
+  },
+  {
+   "id": "DF_EVLENME_ILK_YASGR+V1.0",
+   "ad": "İlk evlilik sayısı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "evlenme_ilk_yasgr",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_EVLENME_1617_ORAN+V1.0",
+   "ad": "16-17 yaş evlilik oranı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "evlenme_1617_oran"
+  },
+  {
+   "id": "DF_DOGUM_ANNE_ORTYAS_C+V1.0",
+   "ad": "Annenin ortalama yaşı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "dogum_anne_ortyas_c"
+  },
+  {
+   "id": "DF_DOGUM_DOGARA_ORTSURE_C+V1.0",
+   "ad": "Son iki doğum arası ortalama süre",
+   "kat": "Nüfus ve Demografi",
+   "kod": "dogum_dogara_ortsure"
+  },
+  {
+   "id": "DF_BESERI_KALKINMA_ENDEKS+V1.0",
+   "ad": "Beşeri kalkınma endeksi",
+   "kat": "Çok Boyutlu İstatistikler",
+   "kod": "beseri_kalkinma_ende"
+  },
+  {
+   "id": "DF_EVLENME_AKRABA_EVLILIK+V1.0",
+   "ad": "Akraba evliliği",
+   "kat": "Nüfus ve Demografi",
+   "kod": "evlenme_akraba_evlil",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_DOGUM_GDH_C+V1.0",
+   "ad": "Genel doğurganlık hızı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "dogum_gdh_c"
+  },
+  {
+   "id": "DF_DOGUM_ORTYAS_ILKDOG_C+V1.0",
+   "ad": "İlk doğumda ortalama anne yaşı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "dogum_ortyas_ilkdog_"
+  },
+  {
+   "id": "DF_EVLENME_ORT_EVL_YAS+V1.0",
+   "ad": "Ortalama evlenme yaşı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "evlenme_ort_evl_yas"
+  },
+  {
+   "id": "DF_EVLENME_ORT_ILK_EVL_YAS+V1.0",
+   "ad": "Ortalama ilk evlenme yaşı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "evlenme_ort_ilk_evl_"
+  },
+  {
+   "id": "DF_DOGUM_IL_TDH_C+V1.0",
+   "ad": "Toplam doğurganlık hızı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "dogum_il_tdh_c"
+  },
+  {
+   "id": "DF_DOGUM_IL_YASA_OZEL_DOGHIZ_C+V1.0",
+   "ad": "Yaşa özel doğurganlık hızı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "dogum_il_yasa_ozel_d"
+  },
+  {
+   "id": "DF_DOGUM_ANNEYASGR_IL_C+V1.0",
+   "ad": "Annenin yaş grubuna göre doğumlar",
+   "kat": "Nüfus ve Demografi",
+   "kod": "dogum_anneyasgr_il_c",
+   "toplanabilir": true
+  },
+  {
+   "id": "DF_ADNKS_T03+V1.1",
+   "kapali": true,
+   "not": "Doğum yeri (il) çapraz tablosu; il sütunu doğum yeri"
+  },
+  {
+   "id": "DF_ADNKS_T05+V1.1",
+   "kapali": true,
+   "not": "Doğum yeri × ikamet çapraz tablosu"
+  },
+  {
+   "id": "DF_ADNKS_T09+V1.1",
+   "kapali": true,
+   "not": "Kütüğe kayıtlı il × ikamet çapraz tablosu"
+  },
+  {
+   "id": "DF_ADNKS_T16+V1.0",
+   "kapali": true,
+   "not": "T35 ve T30 ile aynı bilgi, ayrıntılı yaş grubu"
+  },
+  {
+   "id": "DF_BOLGESEL_SGP_TUKETIM_ANA_GRUPLAR_V1+V1.0",
+   "kapali": true,
+   "not": "Bölge (İBBS-2) düzeyinde"
+  },
+  {
+   "id": "DF_BR_FAALIYET_BUYUKLUK_GIRISIM_IBBS3_24_28+V1.0",
+   "kapali": true,
+   "not": "Yalnızca 35 coğrafi birim"
+  },
+  {
+   "id": "DF_DOGUM_EVLSURE_C+V1.0",
+   "kapali": true,
+   "not": "Toplam doğum sayısının tekrarı"
+  },
+  {
+   "id": "DF_DOGUM_ANNEMEDENI_C+V1.0",
+   "kapali": true,
+   "not": "Toplam doğum sayısının tekrarı"
+  },
+  {
+   "id": "DF_DOGUM_BABAYASGR_C+V1.0",
+   "kapali": true,
+   "not": "Toplam doğum sayısının tekrarı"
+  },
+  {
+   "id": "DF_EVLENME_IL_AY+V1.0",
+   "kapali": true,
+   "not": "Evlenme sayısının tekrarı"
+  },
+  {
+   "id": "DF_EVLENME_ERKKAD_YASFARK+V1.0",
+   "kapali": true,
+   "not": "Evlenme sayısının tekrarı"
+  },
+  {
+   "id": "DF_BOSANMA_DAVA_SURE+V1.0",
+   "kapali": true,
+   "not": "Boşanma sayısının tekrarı"
+  },
+  {
+   "id": "DF_BOSANMA_KARSILIKLI_YASGR+V1.0",
+   "kapali": true,
+   "not": "Boşanma sayısının tekrarı"
+  },
+  {
+   "id": "DF_BOSANMA_ES_YASFARK+V1.0",
+   "kapali": true,
+   "not": "Boşanma sayısının tekrarı"
+  },
+  {
+   "id": "DF_BOSANMA_EVLSURE+V1.0",
+   "kapali": true,
+   "not": "Boşanma sayısının tekrarı"
+  },
+  {
+   "id": "DF_BOSANMA_CINS_YASGR+V1.0",
+   "kapali": true,
+   "not": "Boşanma sayısının tekrarı"
+  },
+  {
+   "id": "DF_BOSANMA_EVLSURE_YASGR_IL+V1.0",
+   "kapali": true,
+   "not": "28 coğrafi birim"
+  }
+ ],
+ "tuik_cip": {
+  "haric": [],
+  "tema": {
+   "ADNKS-GK137473-O29001": "Nüfus",
+   "ADNKS-GK1003-O29001": "Nüfus",
+   "ADNKS-GK1004-O29001": "Nüfus",
+   "ULE-GK160887-O29502": "Eğitim",
+   "BTUR-GK4056122-O32001": "Tarım",
+   "BTUR-GK4056122-O32009": "Tarım",
+   "HYV-GK1696800-O32507": "Tarım",
+   "ses123": "Sosyal"
+  }
+ },
+ "bddk": {
+  "tablolar": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "sgk": {
+  "haric_kategoriler": [
+   "Sağlık",
+   "SGK Mali Bünye"
+  ],
+  "ilk_yil": 2009
+ }
+}

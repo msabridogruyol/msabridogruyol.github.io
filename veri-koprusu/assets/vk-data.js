@@ -1,0 +1,646 @@
+/* Veri Köprüsü — ortak veri yardımcıları (site ve yönetim paneli birlikte kullanır)
+
+   Veri seti biçimi:
+   {
+     guncelleme: "2026-11-28",
+     gostergeler: [{ kod, ad, birim, kategori, kaynak, aciklama, yon: "yuksek_iyi"|"dusuk_iyi"|"notr", ondalik, toplanabilir }],
+     degerler: { <kod>: { <yıl>: [81 değer, plaka sırasıyla; boş = null] } },
+     turkiye:  { <kod>: { <yıl>: değer } }          // isteğe bağlı; yoksa hesaplanır
+   }
+*/
+(function (root) {
+  'use strict';
+
+  var TRMAP = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'i̇': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' };
+  function norm(s) {
+    return String(s == null ? '' : s)
+      .replace(/İ/g, 'i').replace(/I/g, 'ı').toLowerCase()
+      .replace(/[çğıöşüâîû]/g, function (c) { return TRMAP[c] || c; })
+      .replace(/̇/g, '')
+      .replace(/[^a-z0-9]+/g, ' ').trim();
+  }
+
+  // Sık karşılaşılan yazım farkları → plaka kodu
+  var ALIAS = {
+    'afyon': 3, 'k maras': 46, 'kmaras': 46, 'maras': 46, 'icel': 33, 'urfa': 63, 's urfa': 63, 'antep': 27,
+    'hakkari': 30, 'igdir': 76, 'istanbul': 34, 'izmir': 35, 'adapazari': 54, 'izmit': 41, 'sanli urfa': 63,
+    'kirikkale': 71, 'kirsehir': 40, 'kirklareli': 39, 'canakkale': 17, 'cankiri': 18, 'corum': 19
+  };
+
+  var D = {
+    iller: [], byKod: {}, bySlug: {}, byNorm: {},
+
+    init: function (map) {
+      D.map = map; D.iller = map.iller;
+      map.iller.forEach(function (il) { D.byKod[il.kod] = il; D.bySlug[il.slug] = il; D.byNorm[norm(il.ad)] = il; });
+      return D;
+    },
+
+    norm: norm,
+
+    /* İl eşleştirme: plaka, resmi ad ya da bilinen varyant. Bulunamazsa en yakın 3 öneri. */
+    matchIl: function (plaka, ad) {
+      var p = parseInt(plaka, 10);
+      if (p >= 1 && p <= 81) return { il: D.byKod[p] };
+      var n = norm(ad);
+      if (!n) return { il: null };
+      if (D.byNorm[n]) return { il: D.byNorm[n] };
+      if (ALIAS[n]) return { il: D.byKod[ALIAS[n]] };
+      var compact = n.replace(/ /g, '');
+      for (var k in D.byNorm) if (k.replace(/ /g, '') === compact) return { il: D.byNorm[k] };
+      if (/^(turkiye|tr|toplam|turkiye toplam|genel toplam)$/.test(n)) return { turkiye: true };
+      var sug = D.iller.map(function (il) { return [lev(n, norm(il.ad)), il.ad]; })
+        .sort(function (a, b) { return a[0] - b[0]; }).slice(0, 3).map(function (x) { return x[1]; });
+      return { il: null, oneriler: sug };
+    },
+
+    /* "1.234,5", "1,234.5", "%12,3", "12 345", "-", ".." → sayı ya da null */
+    parseNum: function (v) {
+      if (v == null) return { v: null };
+      if (typeof v === 'number') return isFinite(v) ? { v: v } : { v: null, err: true };
+      var s = String(v).trim().replace(/[% \s]/g, '');
+      if (s === '' || /^[-–—.]+$|^(yok|na|n\/a|bilinmiyor)$/i.test(s)) return { v: null };
+      var neg = /^\(.*\)$/.test(s); s = s.replace(/[()]/g, '');
+      var hasDot = s.indexOf('.') >= 0, hasCom = s.indexOf(',') >= 0;
+      if (hasDot && hasCom) s = s.lastIndexOf(',') > s.lastIndexOf('.') ? s.replace(/\./g, '').replace(',', '.') : s.replace(/,/g, '');
+      else if (hasCom) s = /,\d{3}(,\d{3})*$/.test(s) && !/^0,/.test(s) ? s.replace(/,/g, '') : s.replace(',', '.');
+      else if (hasDot && /^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, '');
+      var n = Number(s);
+      if (!isFinite(n)) return { v: null, err: true };
+      return { v: neg ? -n : n };
+    },
+
+    years: function (ds, kod) {
+      var y = Object.keys((ds.degerler || {})[kod] || {}).map(Number).filter(function (x) { return x > 0; });
+      return y.sort(function (a, b) { return a - b; });
+    },
+
+    values: function (ds, kod, yil) {
+      var a = ((ds.degerler || {})[kod] || {})[yil];
+      return a && a.length === 81 ? a : null;
+    },
+
+    stats: function (arr) {
+      var v = (arr || []).filter(function (x) { return x != null && isFinite(x); }).slice().sort(function (a, b) { return a - b; });
+      if (!v.length) return null;
+      var n = v.length, sum = v.reduce(function (a, b) { return a + b; }, 0), mean = sum / n;
+      var q = function (p) { var i = (n - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return v[lo] + (v[hi] - v[lo]) * (i - lo); };
+      var sd = Math.sqrt(v.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / (n > 1 ? n - 1 : 1));
+      return { n: n, sum: sum, mean: mean, median: q(0.5), q1: q(0.25), q3: q(0.75), min: v[0], max: v[n - 1], sd: sd };
+    },
+
+    /* Türkiye değeri: veri setinde verilmişse o; toplanabilir göstergede il toplamı; değilse il ortalaması */
+    turkiye: function (ds, g, yil) {
+      var t = ((ds.turkiye || {})[g.kod] || {})[yil];
+      if (t != null) return { v: t, tur: 'resmi' };
+      var st = D.stats(D.values(ds, g.kod, yil));
+      if (!st) return null;
+      if (g.toplanabilir && st.n === 81) return { v: st.sum, tur: 'toplam' };
+      return { v: st.mean, tur: 'ortalama' };
+    },
+
+    /* Sıralama: yön "dusuk_iyi" ise küçük değer 1. sıra; diğerlerinde büyük değer 1. sıra */
+    ranks: function (arr, yon) {
+      var idx = [];
+      (arr || []).forEach(function (v, i) { if (v != null) idx.push(i); });
+      idx.sort(function (a, b) { return yon === 'dusuk_iyi' ? arr[a] - arr[b] : arr[b] - arr[a]; });
+      var r = new Array(81).fill(null);
+      idx.forEach(function (i, k) { r[i] = (k > 0 && arr[idx[k - 1]] === arr[i]) ? r[idx[k - 1]] : k + 1; });
+      return { r: r, n: idx.length };
+    },
+
+    pearson: function (x, y) {
+      var px = [], py = [];
+      for (var i = 0; i < 81; i++) if (x[i] != null && y[i] != null) { px.push(x[i]); py.push(y[i]); }
+      var n = px.length; if (n < 3) return null;
+      var mx = px.reduce(function (a, b) { return a + b; }) / n, my = py.reduce(function (a, b) { return a + b; }) / n;
+      var sxy = 0, sxx = 0, syy = 0;
+      for (i = 0; i < n; i++) { sxy += (px[i] - mx) * (py[i] - my); sxx += (px[i] - mx) * (px[i] - mx); syy += (py[i] - my) * (py[i] - my); }
+      if (!sxx || !syy) return null;
+      return { r: sxy / Math.sqrt(sxx * syy), n: n, b: sxy / sxx, a: my - (sxy / sxx) * mx };
+    },
+
+    fmt: function (v, g, compact) {
+      if (v == null || !isFinite(v)) return '—';
+      var d = g && g.ondalik != null ? +g.ondalik : (Math.abs(v) < 10 ? 2 : Math.abs(v) < 1000 ? 1 : 0);
+      if (compact && Math.abs(v) >= 1e6) return new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(v / 1e6) + ' mn';
+      if (compact && Math.abs(v) >= 1e4) return new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(v / 1e3) + ' bin';
+      return new Intl.NumberFormat('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+    }
+  };
+
+  /* ------------------------------------------------------------------
+     Türetilmiş göstergeler: "kutuphane / ogrenci * 1000" gibi formüller
+     Yalnızca gösterge kodları, sayılar, + - * / ve parantez kabul edilir.
+     ------------------------------------------------------------------ */
+  D.compile = function (formul, kodlar) {
+    var src = String(formul || ''), toks = [], m, re = /\s*([A-Za-z_][A-Za-z0-9_]*|\d+(?:[.,]\d+)?|[-+*\/()])/gy, pos = 0;
+    re.lastIndex = 0;
+    while (pos < src.length) {
+      re.lastIndex = pos; m = re.exec(src);
+      if (!m) { if (/^\s*$/.test(src.slice(pos))) break; throw new Error('Formülde tanınmayan karakter: "' + src.slice(pos).trim().slice(0, 10) + '"'); }
+      toks.push(m[1]); pos = re.lastIndex;
+    }
+    var refs = [], i = 0;
+    function peek() { return toks[i]; }
+    function expr() { var n = term(); while (peek() === '+' || peek() === '-') { var op = toks[i++], r = term(); n = { op: op, a: n, b: r }; } return n; }
+    function term() { var n = unary(); while (peek() === '*' || peek() === '/') { var op = toks[i++], r = unary(); n = { op: op, a: n, b: r }; } return n; }
+    function unary() { if (peek() === '-') { i++; return { op: 'neg', a: unary() }; } return atom(); }
+    function atom() {
+      var t = toks[i++];
+      if (t === '(') { var n = expr(); if (toks[i++] !== ')') throw new Error('Formülde kapanmayan parantez'); return n; }
+      if (t == null) throw new Error('Formül eksik bitiyor');
+      if (/^\d/.test(t)) return { num: Number(t.replace(',', '.')) };
+      if (/^[A-Za-z_]/.test(t)) {
+        if (kodlar && kodlar.indexOf(t) < 0) throw new Error('Formülde bilinmeyen gösterge kodu: ' + t);
+        if (refs.indexOf(t) < 0) refs.push(t); return { ref: t };
+      }
+      throw new Error('Formülde beklenmeyen ifade: ' + t);
+    }
+    var tree = expr();
+    if (i < toks.length) throw new Error('Formülde fazla ifade: ' + toks.slice(i).join(' '));
+    function ev(n, get) {
+      if ('num' in n) return n.num;
+      if (n.ref) return get(n.ref);
+      var a = ev(n.a, get); if (a == null) return null;
+      if (n.op === 'neg') return -a;
+      var b = ev(n.b, get); if (b == null) return null;
+      if (n.op === '+') return a + b; if (n.op === '-') return a - b; if (n.op === '*') return a * b;
+      return b === 0 ? null : a / b;
+    }
+    return { refs: refs, eval: function (get) { var v = ev(tree, get); return v == null || !isFinite(v) ? null : v; } };
+  };
+
+  /* Veri setini kullanıma hazırlar: türetilmiş göstergeleri hesaplar. Orijinal nesneyi değiştirmez. */
+  D.prepare = function (src) {
+    var ds = JSON.parse(JSON.stringify(src || {}));
+    ds.gostergeler = ds.gostergeler || []; ds.degerler = ds.degerler || {}; ds.turkiye = ds.turkiye || {}; ds.iliskiler = ds.iliskiler || [];
+    var kodlar = ds.gostergeler.map(function (g) { return g.kod; });
+    ds.byKod = {}; ds.gostergeler.forEach(function (g) { ds.byKod[g.kod] = g; });
+    ds.hatalar = [];
+    // Formüller başka türetilmiş göstergelere bağlı olabilir: bağımlılık sırasıyla hesapla
+    var pending = ds.gostergeler.filter(function (g) { return g.formul; }), guard = 0;
+    pending.forEach(function (g) { try { g._c = D.compile(g.formul, kodlar); g.turetilmis = true; g.toplanabilir = false; } catch (e) { ds.hatalar.push(g.kod + ': ' + e.message); g._bad = true; } });
+    pending = pending.filter(function (g) { return !g._bad; });
+    while (pending.length && guard++ < 20) {
+      pending = pending.filter(function (g) {
+        if (g._c.refs.some(function (r) { return ds.byKod[r].formul && !ds.degerler[r]; })) return true;
+        var yrs = null;
+        g._c.refs.forEach(function (r) { var y = D.years(ds, r); yrs = yrs ? yrs.filter(function (x) { return y.indexOf(x) >= 0; }) : y; });
+        var out = {}, tout = {};
+        (yrs || []).forEach(function (y) {
+          var arr = [];
+          for (var i = 0; i < 81; i++) arr.push(g._c.eval(function (r) { var a = D.values(ds, r, y); return a ? a[i] : null; }));
+          out[y] = arr;
+          var tv = g._c.eval(function (r) { var t = D.turkiye(ds, ds.byKod[r], y); return t ? t.v : null; });
+          if (tv != null) tout[y] = tv;
+        });
+        ds.degerler[g.kod] = out; ds.turkiye[g.kod] = tout;
+        return false;
+      });
+    }
+    pending.forEach(function (g) { ds.hatalar.push(g.kod + ': döngüsel formül'); });
+    return ds;
+  };
+
+  /* ------------------------------------------------------------------
+     Otomatik yorumlar
+     ------------------------------------------------------------------ */
+  // Cümle içi küçük harf: yalnızca ilk harf; kısaltmalar (GSYH, TÜFE) korunur
+  function lc(s) {
+    s = String(s || ''); var w = s.split(' ')[0];
+    if (w.length > 1 && w === w.toLocaleUpperCase('tr-TR')) return s;
+    return s.charAt(0).toLocaleLowerCase('tr-TR') + s.slice(1);
+  }
+  // Sayıdan sonra bulunma eki: 2024'te, 2020'de, 2019'da
+  function de(n) {
+    n = Math.abs(Math.round(n));
+    var ek = { 1: 'de', 2: 'de', 3: 'te', 4: 'te', 5: 'te', 6: 'da', 7: 'de', 8: 'de', 9: 'da' }, onl = { 1: 'da', 2: 'de', 3: 'da', 4: 'ta', 5: 'de', 6: 'ta', 7: 'te', 8: 'de', 9: 'da' };
+    var e = n % 10 ? ek[n % 10] : (n % 100 ? onl[(n % 100) / 10] : 'de');
+    return n + "'" + e;
+  }
+  D.lc = lc; D.de = de;
+  function pct(a, b) { return a ? (b - a) / Math.abs(a) * 100 : null; }
+  function yonKelime(p) { return p > 0 ? 'arttı' : p < 0 ? 'azaldı' : 'değişmedi'; }
+  function pf(p) { return '%' + new Intl.NumberFormat('tr-TR', { maximumFractionDigits: Math.abs(p) < 10 ? 1 : 0 }).format(Math.abs(p)); }
+  function valAt(ds, kod, y, idx) {
+    if (idx == null) { var t = D.turkiye(ds, ds.byKod[kod], y); return t ? t.v : null; }
+    var a = D.values(ds, kod, y); return a ? a[idx] : null;
+  }
+  function span(ds, kodlar, idx) {
+    var ys = null;
+    kodlar.forEach(function (k) {
+      var y = D.years(ds, k).filter(function (x) { return valAt(ds, k, x, idx) != null; });
+      ys = ys ? ys.filter(function (x) { return y.indexOf(x) >= 0; }) : y;
+    });
+    return ys && ys.length >= 2 ? [ys[0], ys[ys.length - 1]] : null;
+  }
+  function iyiKotu(g, p) {
+    if (!g.yon || g.yon === 'notr' || !p) return '';
+    var iyi = (g.yon === 'yuksek_iyi') === (p > 0);
+    return iyi ? 'olumlu' : 'olumsuz';
+  }
+
+  /* idx: il sırası (0-80) ya da Türkiye için null */
+  D.insights = function (ds, idx) {
+    var out = [], yer = idx == null ? 'Türkiye genelinde' : D.iller[idx].ad + ' ilinde';
+
+    // 1) Tanımlı ilişkiler
+    (ds.iliskiler || []).forEach(function (rel) {
+      var A = ds.byKod[rel.a], B = ds.byKod[rel.b]; if (!A || !B) return;
+      var sp = span(ds, [A.kod, B.kod], idx); if (!sp) return;
+      var a0 = valAt(ds, A.kod, sp[0], idx), a1 = valAt(ds, A.kod, sp[1], idx), b0 = valAt(ds, B.kod, sp[0], idx), b1 = valAt(ds, B.kod, sp[1], idx);
+      var pa = pct(a0, a1), pb = pct(b0, b1); if (pa == null || pb == null) return;
+      var ters = (pa > 1 && pb < -1) || (pa < -1 && pb > 1);
+      var oran = (b1 / a1) / (b0 / a0) * 100 - 100;
+      var metin = sp[0] + '–' + sp[1] + ' döneminde ' + yer + ' ' + lc(A.ad) + ' ' + pf(pa) + ' ' + yonKelime(pa) + ', ' +
+        lc(B.ad) + ' ' + pf(pb) + ' ' + yonKelime(pb) + '.';
+      if (isFinite(oran) && Math.abs(oran) >= 1) metin += ' ' + B.ad + ' / ' + lc(A.ad) + ' oranı ' + pf(oran) + ' ' + (oran > 0 ? 'yükseldi' : 'geriledi') + '.';
+      if (rel.not) metin += ' ' + rel.not;
+      out.push({ tur: ters ? 'ayrisma' : 'iliski', baslik: ters ? A.ad + ' ile ' + B.ad + ' ters yönde' : A.ad + ' ve ' + B.ad, metin: metin, onem: (ters ? 100 : 40) + Math.min(50, Math.abs(oran || 0)), kodlar: [A.kod, B.kod] });
+    });
+
+    // 2) En çok değişen göstergeler
+    var moves = [];
+    ds.gostergeler.forEach(function (g) {
+      var sp = span(ds, [g.kod], idx); if (!sp) return;
+      var p = pct(valAt(ds, g.kod, sp[0], idx), valAt(ds, g.kod, sp[1], idx)); if (p == null || !isFinite(p)) return;
+      moves.push({ g: g, p: p, sp: sp });
+    });
+    moves.sort(function (a, b) { return Math.abs(b.p) - Math.abs(a.p); });
+    moves.slice(0, 3).forEach(function (m) {
+      if (Math.abs(m.p) < 5) return;
+      var ik = iyiKotu(m.g, m.p);
+      out.push({ tur: 'degisim', baslik: m.g.ad + ' ' + pf(m.p) + ' ' + yonKelime(m.p), metin: yer + ' ' + lc(m.g.ad) + ' ' + m.sp[0] + '–' + m.sp[1] + ' arasında ' + pf(m.p) + ' ' + yonKelime(m.p) + (ik ? ' (' + ik + ' yönde)' : '') + '.', onem: 30 + Math.min(40, Math.abs(m.p) / 2), kodlar: [m.g.kod], iyi: ik });
+    });
+
+    // 3) İl için: sıralama ve Türkiye'den sapma
+    if (idx != null) {
+      ds.gostergeler.forEach(function (g) {
+        var ys = D.years(ds, g.kod); if (!ys.length) return;
+        var y1 = ys[ys.length - 1], arr = D.values(ds, g.kod, y1); if (!arr || arr[idx] == null) return;
+        var rk = D.ranks(arr, g.yon), r1 = rk.r[idx];
+        if (ys.length >= 2) {
+          var y0 = ys[0], r0 = D.ranks(D.values(ds, g.kod, y0), g.yon).r[idx];
+          if (r0 != null && Math.abs(r0 - r1) >= 10) {
+            out.push({ tur: 'sira', baslik: g.ad + ' sıralamasında ' + Math.abs(r0 - r1) + ' basamak ' + (r1 < r0 ? 'yükseliş' : 'düşüş'), metin: D.iller[idx].ad + ', ' + lc(g.ad) + ' bakımından ' + de(y0) + ' ' + r0 + '. sıradayken ' + de(y1) + ' ' + r1 + '. sıraya ' + (r1 < r0 ? 'yükseldi' : 'geriledi') + '.', onem: 35 + Math.abs(r0 - r1) / 2, kodlar: [g.kod] });
+          }
+        }
+        if (!g.toplanabilir && (r1 <= 5 || r1 > rk.n - 5)) {
+          var t = D.turkiye(ds, g, y1), dif = t ? pct(t.v, arr[idx]) : null;
+          out.push({ tur: 'uc', baslik: g.ad + ': ' + rk.n + ' il içinde ' + r1 + '.', metin: y1 + ' verisine göre ' + D.iller[idx].ad + ', ' + lc(g.ad) + ' bakımından ' + (r1 <= 5 ? 'en üst' : 'en alt') + ' beş il arasında' + (dif != null && isFinite(dif) ? '; değer Türkiye ' + (t.tur === 'ortalama' ? 'il ortalamasının' : 'değerinin') + ' ' + pf(dif) + ' ' + (dif > 0 ? 'üzerinde' : 'altında') : '') + '.', onem: 45, kodlar: [g.kod] });
+        }
+      });
+    } else {
+      // Türkiye: iller arası uçurum
+      ds.gostergeler.forEach(function (g) {
+        if (g.toplanabilir) return;
+        var ys = D.years(ds, g.kod); if (!ys.length) return;
+        var y = ys[ys.length - 1], arr = D.values(ds, g.kod, y), st = D.stats(arr); if (!st || st.min <= 0) return;
+        var kat = st.max / st.min; if (kat < 3) return;
+        var iMax = arr.indexOf(st.max), iMin = arr.indexOf(st.min);
+        out.push({ tur: 'fark', baslik: g.ad + ': iller arasında ' + new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(kat) + ' kat fark', metin: y + ' yılında en yüksek değer ' + D.iller[iMax].ad + ' (' + D.fmt(st.max, g) + '), en düşük değer ' + D.iller[iMin].ad + ' (' + D.fmt(st.min, g) + ').', onem: 30 + Math.min(30, kat), kodlar: [g.kod] });
+      });
+    }
+    return out.sort(function (a, b) { return b.onem - a.onem; });
+  };
+
+  /* ------------------------------------------------------------------
+     İLÇE VE KÖY KATMANI
+     Ana veri setinde yalnızca tanımlar durur:
+       ilce_gostergeler: [gösterge tanımları, il göstergeleriyle aynı alanlar]
+       koy_alanlar:      [{ kod, ad, birim, ondalik, gizle }]
+       detay:            { <plaka>: { ilce: n, koy: n, yillar: [ilk, son] } }
+     İl başına ayrıntı (ayrı satırda saklanır, sayfada gerektiğinde yüklenir):
+       { plaka, ilce: { <kod>: { <yıl>: { <ilçe kodu>: değer } } },
+         koyler: [{ ilce: <ilçe kodu>, ad, tur: "Köy"|"Mahalle"|"Belde", d: { <alan>: { <yıl | 0>: değer } } }] }
+     ------------------------------------------------------------------ */
+  D.initIlce = function (idx) {
+    D.ilceler = (idx && idx.ilceler) || []; D.ilceByKod = {}; D.ilceByPlaka = {};
+    D.ilceler.forEach(function (x) {
+      x.n = norm(x.ad); D.ilceByKod[x.kod] = x;
+      (D.ilceByPlaka[x.plaka] = D.ilceByPlaka[x.plaka] || []).push(x);
+    });
+    return D;
+  };
+
+  /* İlçe eşleştirme (il içinde). "Merkez", il adı ya da "<il> merkez" merkez ilçeye gider. */
+  D.matchIlce = function (plaka, ad) {
+    var list = D.ilceByPlaka[plaka] || [], il = D.byKod[plaka], n = norm(ad);
+    if (!n) return { ilce: null };
+    var kod = parseInt(ad, 10);
+    if (String(ad).trim() === String(kod) && D.ilceByKod[kod] && D.ilceByKod[kod].plaka === plaka) return { ilce: D.ilceByKod[kod] };
+    var ilN = il ? norm(il.ad) : '', alias = ilN === 'afyonkarahisar' ? 'afyon' : null;
+    if (n === 'merkez' || n === ilN || n === ilN + ' merkez' || (alias && (n === alias || n === alias + ' merkez'))) {
+      var m = list.filter(function (x) { return x.merkez; })[0];
+      if (m) return { ilce: m };
+    }
+    for (var i = 0; i < list.length; i++) if (list[i].n === n) return { ilce: list[i] };
+    var c = n.replace(/ /g, '');
+    for (i = 0; i < list.length; i++) if (list[i].n.replace(/ /g, '') === c) return { ilce: list[i] };
+    if (/^(toplam|il toplami|genel toplam|il geneli)$/.test(n)) return { toplam: true };
+    return { ilce: null, oneriler: list.map(function (x) { return [lev(n, x.n), x.ad]; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 3).map(function (x) { return x[1]; }) };
+  };
+
+  D.ilceYears = function (det, kod) {
+    return Object.keys(((det || {}).ilce || {})[kod] || {}).map(Number).filter(function (x) { return x > 0; }).sort(function (a, b) { return a - b; });
+  };
+  D.ilceVals = function (det, kod, yil) { return (((det || {}).ilce || {})[kod] || {})[yil] || null; };
+
+  /* Yüzölçümü: yüklenen "yuzolcumu" göstergesinin son değeri; yoksa haritadan hesaplanan yaklaşık değer */
+  D.ilceAlan = function (det, ik) {
+    var ys = D.ilceYears(det, 'yuzolcumu');
+    for (var i = ys.length - 1; i >= 0; i--) { var v = (D.ilceVals(det, 'yuzolcumu', ys[i]) || {})[ik]; if (v != null) return { v: v, resmi: true }; }
+    var x = D.ilceByKod[ik]; return x && x.alan ? { v: x.alan, resmi: false } : null;
+  };
+
+  /* Ayrıntıyı kullanıma hazırlar: ilçe formüllerini hesaplar ("alan" formülde yüzölçümü olarak kullanılabilir) */
+  D.prepareDetay = function (ds, src) {
+    var det = JSON.parse(JSON.stringify(src || {}));
+    det.ilce = det.ilce || {}; det.koyler = det.koyler || []; det.hatalar = [];
+    var gs = ds.ilce_gostergeler || [], kodlar = gs.map(function (g) { return g.kod; }).concat(['alan']);
+    var ilceler = D.ilceByPlaka[det.plaka] || [];
+    var pending = [];
+    gs.forEach(function (g) { if (!g.formul) return; try { g._c = D.compile(g.formul, kodlar); pending.push(g); } catch (e) { det.hatalar.push(g.kod + ': ' + e.message); } });
+    var guard = 0;
+    while (pending.length && guard++ < 20) {
+      pending = pending.filter(function (g) {
+        if (g._c.refs.some(function (r) { return r !== 'alan' && gs.some(function (x) { return x.kod === r && x.formul; }) && !det.ilce[r]; })) return true;
+        var yrs = null;
+        g._c.refs.forEach(function (r) { if (r === 'alan') return; var y = D.ilceYears(det, r); yrs = yrs ? yrs.filter(function (x) { return y.indexOf(x) >= 0; }) : y; });
+        var out = {};
+        (yrs || []).forEach(function (y) {
+          var o = {}, any = false;
+          ilceler.forEach(function (il) {
+            var v = g._c.eval(function (r) { if (r === 'alan') { var a = D.ilceAlan(det, il.kod); return a ? a.v : null; } var m = D.ilceVals(det, r, y); return m && m[il.kod] != null ? m[il.kod] : null; });
+            if (v != null) { o[il.kod] = v; any = true; }
+          });
+          if (any) out[y] = o;
+        });
+        det.ilce[g.kod] = out;
+        return false;
+      });
+    }
+    pending.forEach(function (g) { det.hatalar.push(g.kod + ': döngüsel formül'); });
+    gs.forEach(function (g) { if (g.formul) { g.turetilmis = true; g.toplanabilir = false; } delete g._c; });
+    return det;
+  };
+
+  /* İl içinde sıra (yöne göre) */
+  D.ilceRanks = function (vals, yon) {
+    var ks = Object.keys(vals || {}).filter(function (k) { return vals[k] != null; });
+    ks.sort(function (a, b) { return yon === 'dusuk_iyi' ? vals[a] - vals[b] : vals[b] - vals[a]; });
+    var r = {}; ks.forEach(function (k, i) { r[k] = (i > 0 && vals[ks[i - 1]] === vals[k]) ? r[ks[i - 1]] : i + 1; });
+    return { r: r, n: ks.length };
+  };
+
+  /* İl düzeyi değer: ilçe toplamı (toplanabilir) ya da ilçe ortalaması */
+  D.ilceIlDegeri = function (det, g, yil) {
+    var m = D.ilceVals(det, g.kod, yil); if (!m) return null;
+    var v = Object.keys(m).map(function (k) { return m[k]; }).filter(function (x) { return x != null; });
+    if (!v.length) return null;
+    var s = v.reduce(function (a, b) { return a + b; }, 0);
+    return g.toplanabilir ? { v: s, tur: 'toplam', n: v.length } : { v: s / v.length, tur: 'ortalama', n: v.length };
+  };
+
+  /* Köy alanının yılları ve değeri ("0" = yılsız, tek değer) */
+  D.koyYears = function (det, alan) {
+    var s = {};
+    (det.koyler || []).forEach(function (k) { Object.keys((k.d || {})[alan] || {}).forEach(function (y) { s[y] = 1; }); });
+    return Object.keys(s).map(Number).sort(function (a, b) { return a - b; });
+  };
+  D.koyVal = function (k, alan, yil) {
+    var o = (k.d || {})[alan]; if (!o) return null;
+    if (yil != null) return o[yil] != null ? o[yil] : null;
+    var ys = Object.keys(o).map(Number).sort(function (a, b) { return a - b; });
+    return ys.length ? o[ys[ys.length - 1]] : null;
+  };
+
+  function nfmt(v, d) { return new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d == null ? 0 : d }).format(v); }
+  // Sayıya iyelik eki: 3'ü, 40'ı, 72'si, %58'i
+  function ek3(n) {
+    n = Math.abs(Math.round(n));
+    var bir = { 0: 'ı', 1: 'i', 2: 'si', 3: 'ü', 4: 'ü', 5: 'i', 6: 'sı', 7: 'si', 8: 'i', 9: 'u' };
+    var on = { 1: 'u', 2: 'si', 3: 'u', 4: 'ı', 5: 'si', 6: 'ı', 7: 'i', 8: 'i', 9: 'ı' };
+    var e = n === 0 ? 'ı' : n % 10 ? bir[n % 10] : n % 100 ? on[(n % 100) / 10] : n % 1000 ? 'ü' : 'i';
+    return nfmt(n) + "'" + e;
+  }
+  D.ek3 = ek3;
+  /* Yüzde ve iyelik eki: pctEk(6.73, 1) → "%6,7'si" */
+  D.pctEk = function (v, d) {
+    var t = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d == null ? 1 : d }).format(Math.abs(v));
+    var bir = { 0: 'ı', 1: 'i', 2: 'si', 3: 'ü', 4: 'ü', 5: 'i', 6: 'sı', 7: 'si', 8: 'i', 9: 'u' };
+    var m = /,(\d+)$/.exec(t), e;
+    if (m) { var last = m[1].replace(/0+$/, ''); e = last ? bir[last.slice(-1)] : bir[0]; if (m[1].length === 2 && m[1][1] === '0') e = { 1: 'u', 2: 'si', 3: 'u', 4: 'ı', 5: 'si', 6: 'ı', 7: 'i', 8: 'i', 9: 'ı' }[m[1][0]]; }
+    else e = ek3(Math.round(Math.abs(v))).split("'")[1];
+    return '%' + t + "'" + e;
+  };
+
+  /* İlçe katmanı yorumları. ik = null → il içindeki ilçelerin genel tablosu; ik = ilçe kodu → o ilçe */
+  D.ilceInsights = function (ds, det, plaka, ik) {
+    var out = [], gs = ds.ilce_gostergeler || [], il = D.byKod[plaka], ilceler = D.ilceByPlaka[plaka] || [];
+    var adOf = function (k) { var x = D.ilceByKod[k]; return x ? (x.merkez ? 'Merkez ilçe' : x.ad) : k; };
+    var ilcede = function (k) { var x = D.ilceByKod[k]; return x ? (x.merkez ? 'Merkez ilçede' : x.ad + ' ilçesinde') : k; };
+    var ilcesi = function (k) { var x = D.ilceByKod[k]; return x ? (x.merkez ? 'Merkez ilçe' : x.ad + ' ilçesi') : k; };
+    var ilcenin = function (k) { var x = D.ilceByKod[k]; return x ? (x.merkez ? 'Merkez ilçenin' : x.ad + ' ilçesinin') : k; };
+    gs.forEach(function (g) {
+      var ys = D.ilceYears(det, g.kod); if (!ys.length) return;
+      var y1 = ys[ys.length - 1], y0 = ys[0], m1 = D.ilceVals(det, g.kod, y1), m0 = D.ilceVals(det, g.kod, y0);
+      if (ik == null) {
+        // En hızlı artan / azalan ilçe
+        var olcek = g.formul && /\balan\b/.test(g.formul);
+        if (ys.length >= 2 && !olcek) {
+          var ch = [];
+          Object.keys(m1).forEach(function (k) { if (m0[k] && m1[k] != null) ch.push([k, (m1[k] - m0[k]) / Math.abs(m0[k]) * 100]); });
+          if (ch.length >= 3) {
+            ch.sort(function (a, b) { return b[1] - a[1]; });
+            var up = ch[0], dn = ch[ch.length - 1], dusen = ch.filter(function (x) { return x[1] < -0.5; }).length;
+            var sp = function (v) { return Math.abs(v) < 0.05 ? '%0' : (v > 0 ? '+' : '−') + '%' + nfmt(Math.abs(v), 1); };
+            var nn = ch.length, artan = ch.filter(function (x) { return x[1] > 0.5; }).length;
+            var bas = dusen === 0 ? g.ad + ': hiçbir ilçede düşüş yok' : dusen === nn ? g.ad + ': tüm ilçelerde düşüş' : g.ad + ': ' + dusen + ' ilçede düşüş, ' + artan + ' ilçede artış';
+            out.push({ tur: 'degisim', baslik: bas, metin: y0 + '–' + y1 + ' döneminde ' + lc(g.ad) + ' en çok ' + ilcede(up[0]) + ' (' + sp(up[1]) + '), en az ' + ilcede(dn[0]) + ' (' + sp(dn[1]) + ') değişti.' + (dusen && dusen < nn ? ' ' + nn + ' ilçenin ' + ek3(dusen) + ' geriledi.' : ''), onem: 40 + Math.min(40, Math.abs(up[1] - dn[1])), kodlar: [g.kod] });
+          }
+        }
+        var ks = Object.keys(m1).filter(function (k) { return m1[k] != null; });
+        if (g.toplanabilir && ks.length >= 3) {
+          var top = ks.sort(function (a, b) { return m1[b] - m1[a]; })[0], sum = ks.reduce(function (a, k) { return a + m1[k]; }, 0);
+          var pay = m1[top] / sum * 100;
+          if (pay >= 30) out.push({ tur: 'yogunluk', baslik: adOf(top) + ': il genelindeki ' + lc(g.ad) + ' toplamının %' + ek3(pay), metin: y1 + ' yılında ' + il.ad + ' genelindeki ' + lc(g.ad) + ' ' + ks.length + ' ilçeye dağılıyor; en büyük pay ' + ilcenin(top) + '. Diğer ilçelerin ortalama payı %' + nfmt((100 - pay) / (ks.length - 1), 1) + '.', onem: 30 + pay / 3, kodlar: [g.kod] });
+        } else if (!g.toplanabilir && ks.length >= 3) {
+          var vs = ks.map(function (k) { return m1[k]; }), mx = Math.max.apply(null, vs), mn = Math.min.apply(null, vs);
+          if (mn > 0 && mx / mn >= 2) {
+            var kmx = ks.filter(function (k) { return m1[k] === mx; })[0], kmn = ks.filter(function (k) { return m1[k] === mn; })[0];
+            out.push({ tur: 'fark', baslik: g.ad + ': ilçeler arasında ' + nfmt(mx / mn, 1) + ' kat fark', metin: y1 + ' yılında en yüksek değer ' + adOf(kmx) + ' (' + D.fmt(mx, g) + '), en düşük değer ' + adOf(kmn) + ' (' + D.fmt(mn, g) + ').', onem: 30 + Math.min(30, mx / mn * 3), kodlar: [g.kod] });
+          }
+        }
+      } else {
+        if (m1[ik] == null) return;
+        var rk = D.ilceRanks(m1, g.yon), r = rk.r[ik];
+        if (ys.length >= 2 && m0[ik] && !(g.formul && /\balan\b/.test(g.formul))) {
+          var p = (m1[ik] - m0[ik]) / Math.abs(m0[ik]) * 100, ilv0 = D.ilceIlDegeri(det, g, y0), ilv1 = D.ilceIlDegeri(det, g, y1);
+          var pil = ilv0 && ilv1 && ilv0.v ? (ilv1.v - ilv0.v) / Math.abs(ilv0.v) * 100 : null;
+          if (Math.abs(p) >= 1 || (pil != null && Math.abs(p - pil) >= 2)) {
+            var ters = pil != null && ((p > 0.5 && pil < -0.5) || (p < -0.5 && pil > 0.5));
+            var ik2 = !g.yon || g.yon === 'notr' ? '' : ((g.yon === 'yuksek_iyi') === (p > 0) ? 'olumlu' : 'olumsuz');
+            out.push({ tur: ters ? 'ayrisma' : 'degisim', baslik: g.ad + ' ' + (p > 0 ? '+' : '−') + '%' + nfmt(Math.abs(p), 1), metin: y0 + '–' + y1 + ' döneminde ' + ilcede(ik) + ' ' + lc(g.ad) + ' ' + '%' + nfmt(Math.abs(p), 1) + ' ' + (p > 0 ? 'arttı' : 'azaldı') + (pil != null ? '; il genelinde ' + (ilv1.tur === 'ortalama' ? 'ilçe ortalaması ' : '') + '%' + nfmt(Math.abs(pil), 1) + ' ' + (pil > 0 ? 'arttı' : pil < 0 ? 'azaldı' : 'değişmedi') : '') + '.', onem: (ters ? 80 : 35) + Math.min(40, Math.abs(p)), kodlar: [g.kod], iyi: ik2 });
+          }
+        }
+        if (rk.n >= 4 && r && (r === 1 || r === rk.n)) {
+          out.push({ tur: 'uc', baslik: g.ad + ': ' + rk.n + ' ilçe içinde ' + r + '.', metin: y1 + ' verisine göre ' + ilcesi(ik) + ', ' + il.ad + ' ilçeleri arasında ' + lc(g.ad) + ' bakımından ' + (r === 1 ? (g.yon === 'dusuk_iyi' ? 'en düşük (en iyi)' : 'en yüksek') : (g.yon === 'dusuk_iyi' ? 'en yüksek' : 'en düşük')) + ' değere sahip.', onem: 45, kodlar: [g.kod] });
+        }
+      }
+    });
+    // Köy nüfusu
+    var nk = (ds.koy_alanlar || []).filter(function (a) { return a.kod === 'nufus'; })[0];
+    if (nk) {
+      var koyler = (det.koyler || []).filter(function (k) { return ik == null || k.ilce === +ik; });
+      var kys = D.koyYears(det, 'nufus').filter(function (y) { return y > 0; });
+      if (koyler.length >= 3 && kys.length >= 2) {
+        var a0 = kys[0], a1 = kys[kys.length - 1], s0 = 0, s1 = 0, kayip = 0, n = 0;
+        koyler.forEach(function (k) { var v0 = D.koyVal(k, 'nufus', a0), v1 = D.koyVal(k, 'nufus', a1); if (v0 == null || v1 == null) return; n++; s0 += v0; s1 += v1; if (v1 < v0) kayip++; });
+        if (n >= 3 && s0) {
+          var pk = (s1 - s0) / s0 * 100, yer = ik == null ? il.ad + ' genelinde' : ilcede(ik);
+          out.push({ tur: 'koy', baslik: 'Köy ve mahallelerin %' + ek3(kayip / n * 100) + ' nüfus kaybetti', metin: a0 + '–' + a1 + ' döneminde ' + yer + ' verisi olan ' + n + ' köy ve mahallenin ' + ek3(kayip) + ' nüfus kaybetti; bu yerleşimlerin toplam nüfusu %' + nfmt(Math.abs(pk), 1) + ' ' + (pk > 0 ? 'arttı' : 'azaldı') + '.', onem: 55 + Math.min(30, kayip / n * 30), kodlar: [] });
+        }
+      }
+    }
+    return out.sort(function (a, b) { return b.onem - a.onem; });
+  };
+
+  /* ------------------------------------------------------------------
+     ANALİZ ÖLÇÜLERİ (Analizler sayfası)
+     ------------------------------------------------------------------ */
+  function clean(arr) { return (arr || []).filter(function (x) { return x != null && isFinite(x); }); }
+  D.cv = function (arr) { var st = D.stats(arr); return st && st.mean ? st.sd / Math.abs(st.mean) * 100 : null; };
+  D.gini = function (arr) {
+    var v = clean(arr).filter(function (x) { return x >= 0; }).sort(function (a, b) { return a - b; }), n = v.length;
+    if (n < 2) return null; var s = 0, t = 0;
+    v.forEach(function (x, i) { s += (2 * (i + 1) - n - 1) * x; t += x; });
+    return t ? s / (n * t) : null;
+  };
+  /* Theil T ve bölgeler arası / bölge içi ayrışma. gruplar: her elemanın grubu (bölge adı) */
+  D.theil = function (arr, gruplar) {
+    var idx = []; (arr || []).forEach(function (v, i) { if (v != null && v > 0) idx.push(i); });
+    var n = idx.length; if (n < 5) return null;
+    var mu = idx.reduce(function (a, i) { return a + arr[i]; }, 0) / n;
+    var T = idx.reduce(function (a, i) { var r = arr[i] / mu; return a + r * Math.log(r); }, 0) / n;
+    var G = {}; idx.forEach(function (i) { (G[gruplar[i]] = G[gruplar[i]] || []).push(arr[i]); });
+    var between = 0, gs = [];
+    Object.keys(G).forEach(function (k) {
+      var v = G[k], m = v.reduce(function (a, b) { return a + b; }, 0) / v.length;
+      between += v.length / n * (m / mu) * Math.log(m / mu);
+      gs.push({ ad: k, n: v.length, ort: m });
+    });
+    return { T: T, arasi: between, ici: T - between, pay: T > 0 ? between / T * 100 : null, gruplar: gs };
+  };
+  /* σ-yakınsama: her yıl iller arası değişim katsayısı */
+  D.sigma = function (ds, kod) {
+    return D.years(ds, kod).map(function (y) { var a = D.values(ds, kod, y); return { y: y, cv: D.cv(a), gini: D.gini(a), n: clean(a).length }; }).filter(function (x) { return x.cv != null; });
+  };
+  /* β-yakınsama: başlangıç düzeyi (log) ile yıllık ortalama büyüme arasındaki eğim */
+  D.beta = function (ds, kod) {
+    var ys = D.years(ds, kod); if (ys.length < 2) return null;
+    var y0 = ys[0], y1 = ys[ys.length - 1], a0 = D.values(ds, kod, y0), a1 = D.values(ds, kod, y1), T = y1 - y0;
+    var X = new Array(81).fill(null), Y = new Array(81).fill(null), pts = [];
+    for (var i = 0; i < 81; i++) if (a0[i] > 0 && a1[i] > 0) { X[i] = Math.log(a0[i]); Y[i] = (Math.pow(a1[i] / a0[i], 1 / T) - 1) * 100; pts.push({ i: i, x: a0[i], y: Y[i] }); }
+    var pr = D.pearson(X, Y); if (!pr) return null;
+    return { y0: y0, y1: y1, b: pr.b, a: pr.a, r: pr.r, n: pr.n, pts: pts };
+  };
+  /* En büyük k ilin toplamdaki payı */
+  D.topShare = function (arr, k) {
+    var v = clean(arr).filter(function (x) { return x >= 0; }).sort(function (a, b) { return b - a; });
+    var t = v.reduce(function (a, b) { return a + b; }, 0); if (!t || v.length < k) return null;
+    return v.slice(0, k).reduce(function (a, b) { return a + b; }, 0) / t * 100;
+  };
+  /* Sıralama değişimi: ilk ve son yıl */
+  D.rankMoves = function (ds, g) {
+    var ys = D.years(ds, g.kod); if (ys.length < 2) return null;
+    var r0 = D.ranks(D.values(ds, g.kod, ys[0]), g.yon).r, r1 = D.ranks(D.values(ds, g.kod, ys[ys.length - 1]), g.yon).r, out = [];
+    for (var i = 0; i < 81; i++) if (r0[i] != null && r1[i] != null) out.push({ i: i, r0: r0[i], r1: r1[i], d: r0[i] - r1[i] });
+    return { y0: ys[0], y1: ys[ys.length - 1], list: out };
+  };
+  /* Korelasyon matrisi: her çift için ortak son yıl */
+  D.corrMatrix = function (ds, kodlar) {
+    var M = {};
+    kodlar.forEach(function (a) {
+      M[a] = {};
+      kodlar.forEach(function (b) {
+        if (a === b) { M[a][b] = { r: 1 }; return; }
+        if (M[b] && M[b][a]) { M[a][b] = M[b][a]; return; }
+        var yb = D.years(ds, b), ys = D.years(ds, a).filter(function (y) { return yb.indexOf(y) >= 0; });
+        if (!ys.length) { M[a][b] = null; return; }
+        var y = ys[ys.length - 1], pr = D.pearson(D.values(ds, a, y), D.values(ds, b, y));
+        M[a][b] = pr ? { r: pr.r, n: pr.n, y: y } : null;
+      });
+    });
+    return M;
+  };
+
+  /* Benzerlik: rows = [{ id, v: [sayılar | null] }], boyutlar standartlaştırılıp Öklid uzaklığı alınır.
+     En az 3 ortak boyut gerekir. Dönen: [{ id, d, n, skor (0–100) }] yakından uzağa */
+  D.benzerlik = function (rows, id) {
+    var dim = rows.length ? rows[0].v.length : 0, mu = [], sd = [];
+    for (var j = 0; j < dim; j++) {
+      var col = rows.map(function (r) { return r.v[j]; }).filter(function (x) { return x != null && isFinite(x); });
+      var st = D.stats(col); mu[j] = st ? st.mean : 0; sd[j] = st && st.sd ? st.sd : 0;
+    }
+    var t = rows.filter(function (r) { return r.id === id; })[0]; if (!t) return [];
+    return rows.filter(function (r) { return r.id !== id; }).map(function (r) {
+      var s = 0, n = 0;
+      for (var j = 0; j < dim; j++) { var a = t.v[j], b = r.v[j]; if (a == null || b == null || !sd[j]) continue; var z = (a - b) / sd[j]; s += z * z; n++; }
+      if (n < 3) return null;
+      var d = Math.sqrt(s / n);
+      return { id: r.id, d: d, n: n, skor: Math.max(0, Math.round(100 * Math.exp(-d * d / 2))) };
+    }).filter(Boolean).sort(function (a, b) { return a.d - b.d; });
+  };
+
+  /* ------------------------------------------------------------------
+     KATEGORİLER (gruplar)
+     il: bölge, büyükşehir, nüfus sınıfı + Excel'den tanımlananlar (ds.kategoriler.il)
+     ilçe: il merkezi, büyükşehir ilçesi, nüfus sınıfı, il + Excel'den (ds.kategoriler.ilce)
+     ------------------------------------------------------------------ */
+  var BUYUKSEHIR = [1, 6, 7, 9, 10, 16, 20, 21, 25, 26, 27, 31, 33, 34, 35, 38, 41, 42, 44, 45, 46, 47, 48, 52, 54, 55, 59, 61, 63, 65];
+  D.BUYUKSEHIR = BUYUKSEHIR;
+  function sinif(v, sin) { if (v == null) return null; for (var i = 0; i < sin.length; i++) if (v >= sin[i][0]) return sin[i][1]; return sin[sin.length - 1][1]; }
+  var IL_NS = [[2e6, '2 milyon ve üzeri'], [1e6, '1–2 milyon'], [5e5, '500 bin–1 milyon'], [25e4, '250–500 bin'], [-Infinity, '250 binden az']];
+  var ILCE_NS = [[1e5, '100 bin ve üzeri'], [5e4, '50–100 bin'], [2e4, '20–50 bin'], [1e4, '10–20 bin'], [-Infinity, '10 binden az']];
+  /* Dönen: [{ key, ad, deger: function(id) → etiket | null, sira: [etiketler] }]
+     il düzeyinde id = il sırası (0–80); ilçe düzeyinde id = ilçe kodu, dets = { plaka: ayrıntı } */
+  D.kategoriler = function (ds, lvl, dets) {
+    var out = [], ozel = ((ds.kategoriler || {})[lvl]) || {};
+    if (lvl === 'il') {
+      out.push({ key: 'bolge', ad: 'Bölge', deger: function (i) { return D.iller[i].bolge + ' Bölgesi'; } });
+      out.push({ key: 'bs', ad: 'Büyükşehir', sira: ['Büyükşehir', 'Büyükşehir olmayan'], deger: function (i) { return BUYUKSEHIR.indexOf(i + 1) >= 0 ? 'Büyükşehir' : 'Büyükşehir olmayan'; } });
+      var ys = D.years(ds, 'nufus');
+      if (ys.length) { var a = D.values(ds, 'nufus', ys[ys.length - 1]); out.push({ key: 'ns', ad: 'Nüfus büyüklüğü (' + ys[ys.length - 1] + ')', sira: IL_NS.map(function (x) { return x[1]; }), deger: function (i) { return sinif(a[i], IL_NS); } }); }
+      Object.keys(ozel).forEach(function (ad, k) { out.push({ key: 'o' + k, ad: ad, deger: function (i) { var v = ozel[ad][i + 1]; return v == null || v === '' ? null : String(v); } }); });
+    } else {
+      out.push({ key: 'il', ad: 'İl', deger: function (k) { var x = D.ilceByKod[k]; return x ? D.byKod[x.plaka].ad : null; } });
+      out.push({ key: 'mz', ad: 'İlçe türü', sira: ['İl merkezi', 'Diğer ilçeler'], deger: function (k) { var x = D.ilceByKod[k]; return x ? (x.merkez ? 'İl merkezi' : 'Diğer ilçeler') : null; } });
+      out.push({ key: 'bs', ad: 'Büyükşehir', sira: ['Büyükşehir ilçesi', 'Büyükşehir olmayan ilin ilçesi'], deger: function (k) { var x = D.ilceByKod[k]; return x ? (BUYUKSEHIR.indexOf(x.plaka) >= 0 ? 'Büyükşehir ilçesi' : 'Büyükşehir olmayan ilin ilçesi') : null; } });
+      var nv = function (k) { var x = D.ilceByKod[k], d = x && dets && dets[x.plaka]; if (!d) return null; var y = D.ilceYears(d, 'nufus'); return y.length ? (D.ilceVals(d, 'nufus', y[y.length - 1]) || {})[k] : null; };
+      if ((ds.ilce_gostergeler || []).some(function (g) { return g.kod === 'nufus'; })) out.push({ key: 'ns', ad: 'Nüfus büyüklüğü', sira: ILCE_NS.map(function (x) { return x[1]; }), deger: function (k) { return sinif(nv(k), ILCE_NS); } });
+      Object.keys(ozel).forEach(function (ad, j) { out.push({ key: 'o' + j, ad: ad, deger: function (k) { var v = ozel[ad][k]; return v == null || v === '' ? null : String(v); } }); });
+    }
+    return out;
+  };
+  /* Bir kategorinin değerleri ve üyeleri: [{ deger, ids }] */
+  D.kategoriGruplari = function (kat, ids) {
+    var m = {}, ord = [];
+    ids.forEach(function (id) { var v = kat.deger(id); if (v == null) return; if (!m[v]) { m[v] = []; ord.push(v); } m[v].push(id); });
+    if (kat.sira) ord.sort(function (a, b) { return kat.sira.indexOf(a) - kat.sira.indexOf(b); });
+    else ord.sort(function (a, b) { return String(a).localeCompare(String(b), 'tr', { numeric: true }); });
+    return ord.map(function (v) { return { deger: v, ids: m[v] }; });
+  };
+
+  function lev(a, b) {
+    var m = a.length, n = b.length, d = [], i, j;
+    for (i = 0; i <= m; i++) d[i] = [i];
+    for (j = 0; j <= n; j++) d[0][j] = j;
+    for (i = 1; i <= m; i++) for (j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[m][n];
+  }
+
+  root.VK = D;
+  if (typeof module !== 'undefined') module.exports = D;
+})(typeof window !== 'undefined' ? window : globalThis);

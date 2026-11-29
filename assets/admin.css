@@ -159,3 +159,28 @@
 .facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.6rem 1.2rem;margin:1rem 0 0;padding-top:.9rem;border-top:1px solid var(--rule)}
 .facts dt{font:600 .75rem/1.2 var(--sans);color:var(--ink-2)}
 .facts dd{margin:.15rem 0 0;font-size:.88rem;font-weight:600}
+
+/* ===== Veri Köprüsü yönetimi ===== */
+.vkadm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap}
+.vkadm-h{font-size:1.8rem;letter-spacing:-.04em}
+.vkadm-acts,.vkadm-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.vkadm-row{margin-top:1rem}
+.vkadm-step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:1rem;align-items:start}
+.vkadm-num{width:44px;height:44px;border-radius:14px;background:var(--navy);color:var(--on-navy);display:grid;place-items:center;font:800 1.1rem/1 var(--sans)}
+.vkadm-body{min-width:0}
+.drop{display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center;border:2px dashed var(--rule);border-radius:18px;padding:2rem 1rem;cursor:pointer;color:var(--ink-2);transition:border-color .15s,background .15s}
+.drop:hover,.drop.is-over{border-color:var(--navy);background:var(--soft);color:var(--ink)}
+.drop strong{color:var(--ink)}
+.vkrep-sum{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.vkrep-sum span{font:700 .82rem/1 var(--sans);padding:.5rem .75rem;border-radius:999px;background:var(--soft)}
+.vkrep-sum .ok{background:#e2f5ed;color:#13795b}.vkrep-sum .err{background:#fbe7e6;color:#b3261e}.vkrep-sum .warn{background:#fff4d6;color:#7a5800}
+:root[data-theme="dark"] .vkrep-sum .ok{background:#0f3527;color:#7fe0b5}:root[data-theme="dark"] .vkrep-sum .err{background:#3d1513;color:#ff9e98}:root[data-theme="dark"] .vkrep-sum .warn{background:#3a2e0d;color:#f3dc9a}
+.vkrep-list{display:flex;flex-direction:column;gap:.35rem;margin:.5rem 0 1rem;font-size:.88rem}
+.vkrep-list li{padding:.55rem .75rem;border-radius:10px;background:var(--bg);border-left:4px solid var(--rule)}
+.vkrep-list li.err{border-left-color:#d94848}.vkrep-list li.warn{border-left-color:#e0a100}
+.vkrep-list code{font:600 .8rem/1 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);padding:.15rem .35rem;border-radius:5px}
+.vkrep details{margin-bottom:1rem}
+.vkrep summary{cursor:pointer;font-weight:700;margin-bottom:.4rem}
+.cov{display:inline-block;width:70px;height:6px;border-radius:4px;background:var(--soft);vertical-align:middle;margin-right:.4rem;overflow:hidden}
+.cov i{display:block;height:100%;background:var(--navy)}
+.wb-on{width:18px;height:18px;accent-color:var(--navy)}

@@ -1,0 +1,5 @@
+İlçe sınırları: OCHA / Humanitarian Data Exchange (HDX), "Türkiye - Subnational Administrative Boundaries" (COD-AB, ADM2).
+https://data.humdata.org/dataset/cod-ab-tur
+Sınırlar sadeleştirilmiş ve SVG yollarına dönüştürülmüştür (araclar/ilce_harita_uret.py). Yüzölçümü değerleri bu sınırlardan
+eşit alanlı projeksiyonla hesaplanmış yaklaşık değerlerdir; resmî yüzölçümü yüklenirse sayfada resmî değer kullanılır.
+Sınırlar yalnızca görselleştirme amaçlıdır; resmî sınır niteliği taşımaz.

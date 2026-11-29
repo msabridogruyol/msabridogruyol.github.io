@@ -193,9 +193,9 @@ window.SITE = {
     },
     {
       title: { tr: "Veri Köprüsü", en: "Veri Köprüsü (Data Bridge)" },
-      desc: { tr: "Türkiye geneli ve il bazlı açık kamu verilerini tek panelde birleştiren interaktif gösterge paneli. Afyonkarahisar paneli Bol-Dav ile birlikte hazırlandı.", en: "An interactive dashboard joining national and provincial open public data in one place. The Afyonkarahisar panel was built with the Bol-Dav foundation." },
-      tags: ["Power BI"],
-      href: "veri-koprusu.html",
+      desc: { tr: "81 il için açık kamu verilerini temalara ayrılmış haritalar, il profilleri, göstergeler arası ilişkiler ve dünya karşılaştırmasıyla sunan veri paneli.", en: "An open-data panel for Turkey's 81 provinces: themed maps, province profiles, indicator relationships and world comparisons." },
+      tags: ["JavaScript", "Supabase", "3B harita"],
+      href: "veri-koprusu/",
       cta: { tr: "Paneli aç", en: "Open the dashboard" }
     }
   ],

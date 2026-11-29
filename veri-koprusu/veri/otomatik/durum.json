@@ -1,0 +1,24 @@
+{
+ "kaynaklar": {
+  "sgk": {
+   "kaynak_id": "sgk",
+   "kaynak": "SGK Veri Uygulaması",
+   "url": "https://veri.sgk.gov.tr",
+   "alindi": "2026-11-28T16:20:00Z",
+   "durum": "tamam",
+   "il_gosterge": 75,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2009",
+    "2025"
+   ],
+   "mesajlar": [
+    "İlk çekim yönetici tarafından tarayıcıda yapıldı (2026-11-28). Sonraki çekimler otomatik."
+   ],
+   "dosya": "sgk.json",
+   "boyut": 524806,
+   "sure_sn": null
+  }
+ },
+ "guncelleme": "2026-11-28T16:20:00Z"
+}

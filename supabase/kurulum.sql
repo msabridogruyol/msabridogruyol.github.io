@@ -207,6 +207,33 @@ create policy "content_admin_insert" on public.site_content for insert to authen
 drop policy if exists "content_admin_update" on public.site_content;
 create policy "content_admin_update" on public.site_content for update to authenticated using (public.is_admin()) with check (public.is_admin());
 
+-- ---------------------------------------------------------------------
+-- Veri Köprüsü veri seti
+--   id = 1          : ana veri (temalar, il göstergeleri, ilçe/köy tanımları, dünya)
+--   id = 100 + plaka: o ilin ilçe ve köy ayrıntısı (sayfada gerektiğinde yüklenir)
+-- ---------------------------------------------------------------------
+create table if not exists public.vk_dataset (
+  id         smallint primary key default 1,
+  data       jsonb not null,
+  updated_at timestamptz not null default now(),
+  updated_by uuid default auth.uid()
+);
+alter table public.vk_dataset enable row level security;
+revoke all on public.vk_dataset from anon, authenticated;
+grant select on public.vk_dataset to anon, authenticated;
+grant insert, update, delete on public.vk_dataset to authenticated;
+alter table public.vk_dataset drop constraint if exists vk_dataset_id_check;
+alter table public.vk_dataset add constraint vk_dataset_id_check check (id = 1 or id between 101 and 181);
+
+drop policy if exists "vk_public_read" on public.vk_dataset;
+create policy "vk_public_read" on public.vk_dataset for select to anon, authenticated using (true);
+drop policy if exists "vk_admin_insert" on public.vk_dataset;
+create policy "vk_admin_insert" on public.vk_dataset for insert to authenticated with check (public.is_admin());
+drop policy if exists "vk_admin_update" on public.vk_dataset;
+create policy "vk_admin_update" on public.vk_dataset for update to authenticated using (public.is_admin()) with check (public.is_admin());
+drop policy if exists "vk_admin_delete" on public.vk_dataset;
+create policy "vk_admin_delete" on public.vk_dataset for delete to authenticated using (public.is_admin());
+
 -- =====================================================================
 -- SON ADIM (kullanıcıyı oluşturduktan sonra):
 -- Authentication > Users > Add user ile e-posta ve şifrenizi ekleyin,

@@ -95,15 +95,17 @@
 
   /* Sekmeler */
   function selectTab(which) {
-    ['analytics', 'content'].forEach(function (k) {
+    ['analytics', 'content', 'vk'].forEach(function (k) {
       $('tab-' + k).setAttribute('aria-selected', String(k === which));
       $('view-' + k).hidden = k !== which;
     });
     try { sessionStorage.setItem('adm_tab', which); } catch (e) {}
     if (which === 'content' && !CT.loaded) loadContent();
+    if (which === 'vk' && window.VKADM) window.VKADM.open();
   }
   $('tab-analytics').addEventListener('click', function () { selectTab('analytics'); });
   $('tab-content').addEventListener('click', function () { selectTab('content'); });
+  $('tab-vk').addEventListener('click', function () { selectTab('vk'); });
 
   function startApp() {
     $('login').hidden = true; $('app').hidden = false;
@@ -117,8 +119,10 @@
      ANALİZ
      ===================================================================== */
   var A = { days: 7, visits: [], events: [], byVisit: {}, visitor: null, q: '', limit: 50 };
-  var SECTION_NAMES = { top: 'Açılış', hakkimda: 'Hakkımda', deneyim: 'Deneyim', girisimler: 'Arkhedemia & Arkhebook', yayinlar: 'Yayınlar', projeler: 'Projeler', iletisim: 'İletişim' };
-  var PAGE_NAMES = { '/': 'Ana sayfa', '/index.html': 'Ana sayfa', '/veri-koprusu.html': 'Veri Köprüsü', '/gizlilik.html': 'Gizlilik' };
+  var SECTION_NAMES = { top: 'Açılış', hakkimda: 'Hakkımda', deneyim: 'Deneyim', girisimler: 'Arkhedemia & Arkhebook', yayinlar: 'Yayınlar', projeler: 'Projeler', iletisim: 'İletişim',
+    'vk-genel': 'VK: Genel bakış', 'vk-tema': 'VK: Tema', 'vk-il': 'VK: İl profili', 'il-ilce': 'VK: İl sayfası, ilçeler', 'vk-ilce': 'VK: İlçe profili', 'koy-wrap': 'VK: Köyler', 'vk-analiz': 'VK: Analizler', 'vk-iliski': 'VK: İlişkiler', 'vk-dunya': 'VK: Dünya', 'vk-kaynak': 'VK: Veri ve kaynaklar' };
+  var PAGE_NAMES = { '/': 'Ana sayfa', '/index.html': 'Ana sayfa', '/veri-koprusu/': 'Veri Köprüsü', '/veri-koprusu/index.html': 'Veri Köprüsü', '/veri-koprusu.html': 'Veri Köprüsü (eski)', '/gizlilik.html': 'Gizlilik' };
+  function pageGroup(p) { p = p || ''; if (p === '/' || p === '/index.html') return 'ana'; if (p.indexOf('/veri-koprusu') === 0) return 'vk'; return 'diger'; }
   function secName(s) { return SECTION_NAMES[s] || s || '—'; }
   // Rızasız ziyaretlerde konum yok; saat diliminden yaklaşık ülke
   var TZ_COUNTRY = { 'Europe/Istanbul': 'Türkiye', 'Asia/Istanbul': 'Türkiye', 'Europe/Berlin': 'Almanya', 'Europe/London': 'Birleşik Krallık', 'Europe/Amsterdam': 'Hollanda', 'Europe/Paris': 'Fransa', 'Europe/Vienna': 'Avusturya', 'Europe/Zurich': 'İsviçre', 'Europe/Brussels': 'Belçika', 'Europe/Stockholm': 'İsveç', 'Europe/Rome': 'İtalya', 'Europe/Madrid': 'İspanya', 'Europe/Athens': 'Yunanistan', 'Europe/Sofia': 'Bulgaristan', 'Europe/Moscow': 'Rusya', 'Europe/Kiev': 'Ukrayna', 'Europe/Kyiv': 'Ukrayna', 'Asia/Baku': 'Azerbaycan', 'Asia/Tashkent': 'Özbekistan', 'Asia/Almaty': 'Kazakistan', 'Asia/Dubai': 'BAE', 'Asia/Riyadh': 'Suudi Arabistan', 'Asia/Qatar': 'Katar', 'Asia/Tokyo': 'Japonya', 'Asia/Seoul': 'Güney Kore', 'Asia/Shanghai': 'Çin', 'America/New_York': 'ABD', 'America/Chicago': 'ABD', 'America/Denver': 'ABD', 'America/Los_Angeles': 'ABD', 'America/Toronto': 'Kanada', 'Australia/Sydney': 'Avustralya', 'Europe/Nicosia': 'Kıbrıs', 'Asia/Nicosia': 'Kıbrıs', 'Asia/Famagusta': 'Kıbrıs' };
@@ -144,6 +148,12 @@
     loadAnalytics();
   });
   $('refresh').addEventListener('click', loadAnalytics);
+  $('pagef').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    A.page = b.dataset.page; A.limit = 50;
+    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+    renderAnalytics();
+  });
   $('q').addEventListener('input', function () { A.q = this.value.toLowerCase(); A.limit = 50; renderSessions(); });
 
   function since() {
@@ -169,7 +179,9 @@
     });
   }
 
-  function scoped() { return A.visitor ? A.visits.filter(function (v) { return v.visitor_id === A.visitor; }) : A.visits; }
+  function scoped() {
+    return A.visits.filter(function (v) { return (!A.visitor || v.visitor_id === A.visitor) && (!A.page || pageGroup(v.page) === A.page); });
+  }
 
   function renderAnalytics() {
     var vs = scoped(), full = vs.filter(function (v) { return v.consent; });
@@ -664,6 +676,15 @@
     var head = '/* ==========================================================================\n   SİTE İÇERİĞİ — yönetim panelinden ' + fmtDate(new Date()) + ' tarihinde dışa aktarıldı.\n   Supabase\'e ulaşılamadığında site bu içerikle açılır.\n   ========================================================================== */\n\n';
     download('data.js', head + 'window.SITE = ' + JSON.stringify(CT.draft, null, 2) + ';\n', 'text/javascript');
   });
+
+  // Veri Köprüsü modülü için ortak araçlar
+  window.ADM = {
+    api: api, toast: toast, download: download, fmtDate: fmtDate, esc: esc,
+    showVkStats: function () {
+      selectTab('analytics');
+      var b = document.querySelector('#pagef button[data-page="vk"]'); if (b) b.click();
+    }
+  };
 
   /* =====================================================================
      Başlangıç

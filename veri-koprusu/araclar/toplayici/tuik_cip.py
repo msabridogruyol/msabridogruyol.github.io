@@ -1,0 +1,147 @@
+"""TÜİK Coğrafi İstatistik Portalı (CİP) — il ve ilçe düzeyinde göstergeler.
+
+Uç noktalar:
+  /assets/sideMenu.json                       gösterge listesi (gostergeNo, gostergeAdi, duzeyler, kaynak, period)
+  /Home/GetMapData?kaynak=..&duzey=3|4&gostergeNo=..&kayitSayisi=30&period=yillik
+        → {tarihler: ["2025", ...], veriler: [{duzeyKodu, veri: [...]}]}   (duzey 3: duzeyKodu = plaka)
+  /assets/geometri/nuts3.json, nuts4.json     il ve ilçe kodları (nuts4: TÜİK ilçe kodu, ad, İBBS-2 bölgesi)
+
+TÜİK ilçe kodu site ilçe koduna şöyle eşlenir: ilçenin İBBS-2 bölgesindeki illerde aynı adlı ilçe aranır;
+"MERKEZ" ya da birden çok aday varsa ilçe sınırının merkez noktasına en yakın aday seçilir.
+"""
+import math
+
+from ortak import Paket, getir, ilce_bul, ilceler, norm, sayi
+
+TABAN = 'https://cip.tuik.gov.tr'
+
+
+def gostergeler(menu):
+    out = []
+
+    def gez(x):
+        if isinstance(x, list):
+            for y in x:
+                gez(y)
+        elif isinstance(x, dict):
+            if x.get('gostergeNo'):
+                out.append(x)
+            for v in x.values():
+                if isinstance(v, (list, dict)):
+                    gez(v)
+    gez(menu)
+    tek = {}
+    for g in out:
+        tek.setdefault(g['gostergeNo'], g)
+    return list(tek.values())
+
+
+def merkez(geom):
+    xs = ys = n = 0
+    polys = [geom['coordinates']] if geom['type'] == 'Polygon' else geom['coordinates']
+    for pl in polys:
+        for x, y in pl[0]:
+            xs += x
+            ys += y
+            n += 1
+    return (xs / n, ys / n) if n else None
+
+
+def ilce_eslemesi(nuts3, nuts4):
+    """TÜİK ilçe kodu → site ilçe kodu"""
+    bolge_il = {}
+    for f in nuts3['features']:
+        p = f['properties']
+        bolge_il.setdefault(p['bolgeKodu'], []).append(int(p['duzeyKodu']))
+    hepsi, by_il = ilceler()
+    es, sorun = {}, []
+    for f in nuts4['features']:
+        p = f['properties']
+        illr = bolge_il.get(p['bolgeKodu'], [])
+        c = merkez(f['geometry'])
+        adaylar = []
+        for pl in illr:
+            k = ilce_bul(pl, p.get('ad') or p.get('name'))
+            if k:
+                adaylar.append(k)
+        if not adaylar:  # ad tutmadıysa bölgedeki en yakın ilçe
+            adaylar = [x['kod'] for pl in illr for x in by_il.get(pl, [])]
+            sorun.append(p.get('ad'))
+        if len(adaylar) > 1 and c:
+            nk = {x['kod']: x['nokta'] for x in hepsi}
+            adaylar.sort(key=lambda k: math.dist(c, nk[k]) if nk.get(k) else 1e9)
+        if adaylar:
+            es[int(p['duzeyKodu'])] = adaylar[0]
+    return es, sorun
+
+
+def veri(oturum, g, duzey):
+    url = f'{TABAN}/Home/GetMapData'
+    r = getir(oturum, url, params={'kaynak': g.get('kaynak', 'medas'), 'duzey': duzey, 'gostergeNo': g['gostergeNo'],
+                                   'kayitSayisi': 30, 'period': g.get('period', 'yillik')})
+    if r.status_code != 200:
+        raise Exception(f'HTTP {r.status_code}')
+    return r.json()
+
+
+def coz(j):
+    """{yil: {duzeyKodu: değer}}"""
+    tar = j.get('tarihler') or []
+    out = {}
+    for rec in j.get('veriler') or []:
+        for t, v in zip(tar, rec.get('veri') or []):
+            if not str(t)[:4].isdigit() or len(str(t)) != 4:
+                continue
+            x = sayi(v)
+            if x is not None:
+                out.setdefault(int(t), {})[int(rec['duzeyKodu'])] = x
+    return out
+
+
+def birim_ad(ad):
+    import re
+    m = re.search(r'\(([^)]+)\)\s*$', ad)
+    return (ad[:m.start()].strip(), m.group(1)) if m else (ad, '')
+
+
+def topla(katalog, oturum, klasor=None):
+    p = Paket('tuik_cip', 'TÜİK Coğrafi İstatistik Portalı', TABAN, 'cip_')
+    ayar = katalog.get('tuik_cip', {})
+    try:
+        menu = getir(oturum, TABAN + '/assets/sideMenu.json').json()
+    except Exception as e:  # noqa: BLE001
+        p.mesaj(f'Gösterge listesi alınamadı: {e}', True)
+        return p.yaz(klasor) if klasor else p.yaz()
+    gl = [g for g in gostergeler(menu) if g.get('period', 'yillik') == 'yillik' and g['gostergeNo'] not in set(ayar.get('haric', []))]
+    es = None
+    if any(4 in (g.get('duzeyler') or []) for g in gl):
+        try:
+            n3 = getir(oturum, TABAN + '/assets/geometri/nuts3.json').json()
+            n4 = getir(oturum, TABAN + '/assets/geometri/nuts4.json').json()
+            es, sorun = ilce_eslemesi(n3, n4)
+            if sorun:
+                p.mesaj(f'{len(sorun)} ilçe adı eşleşmedi, konuma göre eşlendi: {", ".join(sorted(set(sorun))[:12])}')
+        except Exception as e:  # noqa: BLE001
+            p.mesaj(f'İlçe kodları alınamadı, ilçe düzeyi atlandı: {e}', True)
+    tema = ayar.get('tema', {})
+    for g in gl:
+        ad, birim = birim_ad(g.get('gostergeAdi', g['gostergeNo']))
+        kat = tema.get(g['gostergeNo'], 'Genel')
+        dz = g.get('duzeyler') or []
+        try:
+            if 3 in dz:
+                d = coz(veri(oturum, g, 3))
+                il_yil = {y: {k: v for k, v in kv.items() if 1 <= k <= 81} for y, kv in d.items()}
+                gg = {'kod': p.kod(g['gostergeNo']), 'ad': ad, 'kategori': kat, 'birim': birim, 'kaynak': 'TÜİK CİP',
+                      'aciklama': f'TÜİK Coğrafi İstatistik Portalı, {g["gostergeNo"]}.'}
+                p.il_gosterge(gg, il_yil)
+            if 4 in dz and es:
+                d = coz(veri(oturum, g, 4))
+                ilce_yil = {y: {es[k]: v for k, v in kv.items() if k in es} for y, kv in d.items()}
+                gg = {'kod': p.kod('ilce', g['gostergeNo']), 'ad': ad, 'kategori': kat, 'birim': birim, 'kaynak': 'TÜİK CİP',
+                      'aciklama': f'TÜİK Coğrafi İstatistik Portalı, {g["gostergeNo"]} (ilçe).'}
+                p.ilce_gosterge(gg, ilce_yil)
+            print(f'  {g["gostergeNo"]}: tamam', flush=True)
+        except Exception as e:  # noqa: BLE001
+            p.mesaj(f'{ad}: {e}', True)
+    return p.yaz(klasor) if klasor else p.yaz()

@@ -1,0 +1,207 @@
+"""TÜİK Veri Portalı — il ve ilçe düzeyli SDMX veri setleri (CSV).
+
+Uç nokta: GET https://veriportali.tuik.gov.tr/api/tr/dataflows/{kimlik}/file/csv
+CSV: ';' ayraçlı, tırnaklı, ondalık virgül. Sütunlar: boyutlar + "Zaman" + "Gözlem" + meta sütunlar.
+
+Seçim kuralı (katalog.json'da veri seti başına değiştirilebilir):
+  - Coğrafya sütunu: değerlerinin çoğu il adı olan sütun (il ve ilçe karışık listelerde il → ilçe sırası izlenir).
+  - Diğer boyutlar: "Toplam" değeri varsa ona süzülür; yoksa "ayir" ile ayrı göstergelere bölünür (en çok 15).
+  - "Revizyon Dönemi": en son dönem alınır.  "Ay" boyutu: Toplam yoksa yılın son ayı alınır.
+  - Aylık zaman ("2025-10"): stok göstergelerde yılın son ayı, "toplam": true ise 12 ayın toplamı.
+"""
+import csv
+import io
+import re
+from collections import defaultdict
+
+from ortak import Paket, getir, il_plaka, ilce_bul, iller, norm, sayi, turkiye_mi
+
+TABAN = 'https://veriportali.tuik.gov.tr'
+META = {'gozlem', 'gozlem durumu', 'zaman formati', 'ondalik basamak sayisi', 'olcu birimi', 'birim carpani',
+        'gizlilik durumu', 'olcu birimi', 'duzeltme', 'gozlem sikligi'}
+TEMA = {'Nüfus ve Demografi': 'Nüfus', 'Eğitim': 'Eğitim', 'Çevre': 'Çevre', 'Ulaştırma ve Haberleşme': 'Ulaşım',
+        'Kısa Dönemli Ekonomik Göstergeler': 'Konut', 'Yapısal Ekonomik Göstergeler ve İş Demografisi': 'Ekonomi',
+        'Çok Boyutlu İstatistikler': 'Sosyal', 'Kültür ve Spor': 'Kültür', 'Fiyat İstatistikleri': 'Ekonomi'}
+
+
+def baslik(h):
+    """'Coğrafi Kapsam (TR)' → 'coğrafi kapsam' (normlu, parantezsiz)"""
+    return norm(re.sub(r'\s*\([^)]*\)\s*$', '', h))
+
+
+def csv_oku(metin):
+    r = csv.reader(io.StringIO(metin.lstrip('﻿')), delimiter=';', quotechar='"')
+    rows = [x for x in r if x]
+    return rows[0], rows[1:]
+
+
+def cografya_sutunu(h, rows):
+    by, m = iller()
+    en, en_s = None, 0
+    for i, ad in enumerate(h):
+        if baslik(ad) in META or baslik(ad).startswith('zaman'):
+            continue
+        degerler = {r[i] for r in rows if i < len(r)}
+        s = sum(1 for v in degerler if norm(v) in m)
+        # ikamet / coğrafi kapsam başlıkları eşitlikte önceliklidir
+        s2 = s + (0.5 if ('ikamet' in norm(ad) or 'cografi' in norm(ad)) else 0)
+        if s >= 40 and s2 > en_s:
+            en, en_s = i, s2
+    return en
+
+
+def ilce_karisik(degerler):
+    """Değerlerin ~400'den fazlası il adı değilse liste il+ilçe karışıktır."""
+    _, m = iller()
+    return sum(1 for v in degerler if norm(v) not in m and not turkiye_mi(v)) > 300
+
+
+def toplam_mi(v):
+    n = norm(v)
+    return n in ('toplam', 'genel toplam', 't', 'total') or n.startswith('toplam ') or n == '_t'
+
+
+def isle(paket, spec, metin):
+    h, rows = csv_oku(metin)
+    hn = [baslik(x) for x in h]
+    try:
+        ti, gi = hn.index(next(x for x in hn if x.startswith('zaman') and 'format' not in x)), hn.index('gozlem')
+    except (StopIteration, ValueError):
+        paket.mesaj(f'{spec["id"]}: Zaman/Gözlem sütunu bulunamadı.', True)
+        return 0
+    ci = cografya_sutunu(h, rows)
+    if ci is None:
+        paket.mesaj(f'{spec["id"]}: il sütunu bulunamadı.', True)
+        return 0
+    birim_i = hn.index('olcu birimi') if 'olcu birimi' in hn else None
+    karisik = ilce_karisik({r[ci] for r in rows})
+
+    # boyutlar
+    boyut = [i for i, x in enumerate(hn) if i not in (ti, gi, ci) and x not in META and not x.startswith('cografi kapsam')]
+    if 'cografi kapsam' in hn and hn.index('cografi kapsam') != ci:
+        boyut = [i for i in boyut if hn[i] != 'cografi kapsam']
+    filtre = {norm(k): v for k, v in (spec.get('filtre') or {}).items()}
+    ayir = None
+    secim = {}
+    for i in boyut:
+        vals = sorted({r[i] for r in rows if i < len(r)})
+        if len(vals) <= 1:
+            continue
+        ad = hn[i]
+        if spec.get('ayir') and ad == baslik(spec['ayir']):
+            ayir = i
+        elif ad in filtre:
+            secim[i] = {filtre[ad]} if isinstance(filtre[ad], str) else set(filtre[ad])
+        elif ad.startswith('revizyon'):
+            secim[i] = {vals[-1]}
+        elif any(toplam_mi(v) for v in vals):
+            secim[i] = {v for v in vals if toplam_mi(v)}
+            if len(secim[i]) > 1:
+                secim[i] = {sorted(secim[i], key=len)[0]}
+        elif ad == 'ay' or ad.startswith('ay '):
+            secim[i] = 'son_ay'
+        elif ayir is None and len(vals) <= int(spec.get('en_cok_ayir', 15)):
+            ayir = i
+        else:
+            paket.mesaj(f'{spec["id"]}: "{h[i]}" boyutunda {len(vals)} değer var, toplam yok; veri seti atlandı (katalogda filtre tanımlayın).', True)
+            return 0
+
+    # (ayir değeri) -> düzey -> yıl -> yer -> [(ay, değer)]
+    seri = defaultdict(lambda: {'il': defaultdict(lambda: defaultdict(list)), 'tr': defaultdict(list), 'ilce': defaultdict(lambda: defaultdict(list))})
+    birim = {}
+    son_ay = defaultdict(str)
+    cur_il = None
+    for r in rows:
+        if len(r) <= max(ti, gi, ci):
+            continue
+        ok = True
+        for i, s in secim.items():
+            if s == 'son_ay':
+                continue
+            if r[i] not in s:
+                ok = False
+                break
+        if not ok:
+            continue
+        z = r[ti].strip()
+        m = re.match(r'^(\d{4})(?:[-/ ]?(?:M|Q)?(\d{1,2}))?$', z)
+        if not m:
+            continue
+        yil, ay = int(m.group(1)), int(m.group(2) or 0)
+        ay_boyut = next((r[i] for i, s in secim.items() if s == 'son_ay'), None)
+        if ay_boyut is not None:
+            mm = re.search(r'(\d{1,2})\s*$', ay_boyut)
+            ay = int(mm.group(1)) if mm else ay
+        v = sayi(r[gi])
+        if v is None:
+            continue
+        k = r[ayir] if ayir is not None else ''
+        if birim_i is not None and r[birim_i]:
+            birim[k] = r[birim_i]
+        yer = r[ci]
+        hedef = seri[k]
+        if turkiye_mi(yer):
+            hedef['tr'][yil].append((ay, v))
+            continue
+        pl = il_plaka(yer)
+        if pl and (not karisik or norm(yer) == norm(iller()[0][pl]['ad'])):
+            cur_il = pl
+            hedef['il'][yil][pl].append((ay, v))
+        elif karisik and cur_il:
+            ik = ilce_bul(cur_il, yer)
+            if ik:
+                hedef['ilce'][yil][ik].append((ay, v))
+
+    def yillik(lst, top):
+        if not lst:
+            return None
+        aylar = [a for a, _ in lst]
+        if max(aylar) == 0:
+            return lst[-1][1]
+        if top:
+            return sum(v for a, v in lst if a) if len({a for a, _ in lst if a}) >= 12 else None
+        return max(lst)[1] if max(aylar) == 12 else None  # eksik yıl alınmaz
+
+    top = bool(spec.get('toplam'))
+    n = 0
+    tema = spec.get('tema') or TEMA.get(spec.get('kat', ''), 'Genel')
+    for k, d in sorted(seri.items()):
+        ad = spec.get('ad') or spec['id']
+        if k:
+            ad = f'{ad} – {k}'
+        aciklama = 'TÜİK Veri Portalı, ' + spec['id'].split('+')[0] + ('. Aylık veriden yıllık: ' + ('12 ay toplamı' if top else 'yıl sonu') if secim and any(s == 'son_ay' for s in secim.values()) else '') + '.'
+        il_yil = {y: {pl: yillik(l, top) for pl, l in pv.items()} for y, pv in d['il'].items()}
+        tr_yil = {y: yillik(l, top) for y, l in d['tr'].items()}
+        if il_yil:
+            g = {'kod': paket.kod(spec.get('kod') or spec['id'].split('+')[0].replace('DF_', ''), k), 'ad': ad, 'kategori': tema,
+                 'birim': spec.get('birim') or birim.get(k, ''), 'kaynak': 'TÜİK', 'aciklama': aciklama,
+                 'toplanabilir': bool(spec.get('toplanabilir', False))}
+            if 'ondalik' in spec:
+                g['ondalik'] = spec['ondalik']
+            if paket.il_gosterge(g, il_yil, tr_yil):
+                n += 1
+        if d['ilce']:
+            ilce_yil = {y: {ik: yillik(l, top) for ik, l in kv.items()} for y, kv in d['ilce'].items()}
+            g = {'kod': paket.kod('ilce', spec.get('kod') or spec['id'].split('+')[0].replace('DF_', ''), k), 'ad': ad, 'kategori': tema,
+                 'birim': spec.get('birim') or birim.get(k, ''), 'kaynak': 'TÜİK', 'aciklama': aciklama}
+            if paket.ilce_gosterge(g, ilce_yil):
+                n += 1
+    return n
+
+
+def topla(katalog, oturum, klasor=None):
+    p = Paket('tuik_sdmx', 'TÜİK Veri Portalı', TABAN + '/tr/bulk-download', 'tuik_')
+    for spec in katalog.get('tuik_sdmx', []):
+        if spec.get('kapali'):
+            continue
+        url = f'{TABAN}/api/tr/dataflows/{spec["id"].replace("+", "%2B")}/file/csv'
+        try:
+            r = getir(oturum, url)
+            if r.status_code != 200 or not r.text.startswith(('"', '﻿"')):
+                p.mesaj(f'{spec["id"]}: indirilemedi (HTTP {r.status_code}).', True)
+                continue
+            n = isle(p, spec, r.text)
+            print(f'  {spec["id"]}: {n} gösterge', flush=True)
+        except Exception as e:  # noqa: BLE001
+            p.mesaj(f'{spec["id"]}: {e}', True)
+    return p.yaz(klasor) if klasor else p.yaz()

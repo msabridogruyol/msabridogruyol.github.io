@@ -44,6 +44,7 @@
     <nav class="tabs" role="tablist" aria-label="Panel">
       <button role="tab" type="button" id="tab-analytics" aria-selected="true" aria-controls="view-analytics">Analiz</button>
       <button role="tab" type="button" id="tab-content" aria-selected="false" aria-controls="view-content">İçerik</button>
+      <button role="tab" type="button" id="tab-vk" aria-selected="false" aria-controls="view-vk">Veri Köprüsü</button>
     </nav>
     <div class="app__user">
       <span class="muted" id="who"></span>
@@ -61,6 +62,12 @@
         <button type="button" data-days="30">30 gün</button>
         <button type="button" data-days="90">90 gün</button>
         <button type="button" data-days="365">12 ay</button>
+      </div>
+      <div class="seg" role="group" aria-label="Sayfa" id="pagef">
+        <button type="button" data-page="" aria-pressed="true">Tüm site</button>
+        <button type="button" data-page="ana">Ana sayfa</button>
+        <button type="button" data-page="vk">Veri Köprüsü</button>
+        <button type="button" data-page="diger">Diğer</button>
       </div>
       <div class="toolbar__right">
         <span class="chip" id="visitor-filter" hidden></span>
@@ -134,11 +141,105 @@
   </section>
 </div>
 
+  <!-- VERİ KÖPRÜSÜ -->
+  <section class="view" id="view-vk" role="tabpanel" aria-labelledby="tab-vk" hidden>
+    <div class="vkadm-head">
+      <div>
+        <h2 class="vkadm-h">Veri Köprüsü</h2>
+        <p class="muted" id="vk-status">Yükleniyor…</p>
+      </div>
+      <div class="vkadm-acts">
+        <a class="btn btn--sm" href="veri-koprusu/" target="_blank" rel="noopener">Sayfayı aç</a>
+        <a class="btn btn--sm" href="veri-koprusu/?ornek=1" target="_blank" rel="noopener">Örnek veriyle önizle</a>
+        <button class="btn btn--sm" type="button" id="vk-stats">Ziyaretçi istatistikleri</button>
+      </div>
+    </div>
+    <div class="kpis" id="vk-kpis"></div>
+
+    <article class="panel card vkadm-step">
+      <div class="vkadm-num">1</div>
+      <div class="vkadm-body">
+        <h3 class="card__h">Excel dosyasını hazırlayın</h3>
+        <p class="muted small">Her gösterge Excel'de ayrı bir sayfadır: satırlarda iller, sütunlarda yıllar. Yayındaki veriyi indirip düzenleyerek başlamak en kolayı.</p>
+        <div class="vkadm-row">
+          <button class="btn btn--sm btn--solid" type="button" id="vk-export">Yayındaki veriyi Excel olarak indir</button>
+          <button class="btn btn--sm" type="button" id="vk-template">Boş şablonu indir</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel card vkadm-step">
+      <div class="vkadm-num">2</div>
+      <div class="vkadm-body">
+        <h3 class="card__h">Dosyayı yükleyin</h3>
+        <label class="drop" id="vk-drop">
+          <input type="file" id="vk-file" accept=".xlsx,.xls,.ods" hidden>
+          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg>
+          <span><strong>Excel dosyasını buraya sürükleyin</strong> ya da seçmek için tıklayın</span>
+          <span class="muted small" id="vk-file-name">.xlsx, .xls</span>
+        </label>
+      </div>
+    </article>
+
+    <article class="panel card vkadm-step" id="vk-report-card" hidden>
+      <div class="vkadm-num">3</div>
+      <div class="vkadm-body">
+        <h3 class="card__h">Kontrol ve yayın</h3>
+        <div id="vk-report"></div>
+        <div class="vkadm-row">
+          <button class="btn btn--sm" type="button" id="vk-preview">Sitede önizle</button>
+          <button class="btn btn--sm" type="button" id="vk-cancel">Vazgeç</button>
+          <button class="btn btn--sm btn--wine" type="button" id="vk-publish" disabled>Yayınla</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel card" id="auto-card">
+      <div class="card__row">
+        <div>
+          <h3 class="card__h">Otomatik veri kaynakları</h3>
+          <p class="muted small" id="auto-status">TÜİK, BDDK ve SGK verileri her ay otomatik çekilir. Burada kontrol edip yayına eklersiniz.</p>
+        </div>
+        <div class="vkadm-row" style="margin:0">
+          <a class="btn btn--sm" id="auto-run" href="https://github.com/msabridogruyol/msabridogruyol.github.io/actions/workflows/veri-topla.yml" target="_blank" rel="noopener">Şimdi çek</a>
+          <button class="btn btn--sm" type="button" id="auto-preview" disabled>Sitede önizle</button>
+          <button class="btn btn--sm btn--wine" type="button" id="auto-publish" disabled>Seçilenleri yayına ekle</button>
+        </div>
+      </div>
+      <div class="tablewrap"><table class="sessions" id="auto-table"></table></div>
+      <div id="auto-detail"></div>
+      <p class="muted small" id="auto-progress"></p>
+    </article>
+
+    <article class="panel card">
+      <div class="card__row">
+        <div>
+          <h3 class="card__h">Dünya Bankası verisi</h3>
+          <p class="muted small" id="wb-status">Türkiye'yi OECD, AB, G20, komşular ve Türk devletleriyle karşılaştırmak için Dünya Bankası açık verisi.</p>
+        </div>
+        <div class="vkadm-row" style="margin:0">
+          <button class="btn btn--sm btn--solid" type="button" id="wb-fetch">Seçilenleri çek</button>
+          <button class="btn btn--sm btn--wine" type="button" id="wb-publish" disabled>Yayınla</button>
+        </div>
+      </div>
+      <div class="tablewrap"><table class="sessions" id="wb-table"></table></div>
+      <div class="vkadm-row">
+        <label class="fld" style="flex:1 1 180px"><span>Dünya Bankası gösterge kodu</span><input type="text" id="wb-code" placeholder="ör. EN.ATM.PM25.MC.M3"></label>
+        <label class="fld" style="flex:2 1 220px"><span>Türkçe adı</span><input type="text" id="wb-name" placeholder="ör. PM2.5 hava kirliliği"></label>
+        <label class="fld" style="flex:1 1 100px"><span>Birim</span><input type="text" id="wb-unit" placeholder="µg/m³"></label>
+        <button class="btn btn--sm" type="button" id="wb-add" style="align-self:flex-end">Ekle</button>
+      </div>
+      <p class="muted small" id="wb-progress"></p>
+    </article>
+  </section>
+
 <div class="tip" id="tip" role="tooltip" hidden></div>
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <script src="assets/config.js"></script>
 <script src="data.js"></script>
+<script src="veri-koprusu/assets/vk-data.js"></script>
 <script src="assets/admin.js"></script>
+<script src="assets/admin-vk.js"></script>
 </body>
 </html>

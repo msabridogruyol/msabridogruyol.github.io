@@ -1,0 +1,241 @@
+"""Toplayıcı modüllerinin ortak yardımcıları.
+
+Paket biçimi (veri/otomatik/<kaynak>.json) Veri Köprüsü veri setiyle aynı alan adlarını kullanır;
+yönetici panelindeki "Otomatik veri kaynakları" kartı bu paketleri yayındaki veriye ekler.
+
+  {
+    "kaynak_id": "sgk", "kaynak": "SGK Veri Uygulaması", "url": "...",
+    "alindi": "2026-11-28T16:30:00Z", "durum": "tamam" | "kismi" | "hata", "mesajlar": [...],
+    "gostergeler": [{kod, ad, kategori, birim, kaynak, aciklama, ondalik, toplanabilir, yon}],
+    "degerler": {kod: {yil: [81 değer, plaka sırasıyla, yoksa null]}},
+    "turkiye":  {kod: {yil: değer}},
+    "ilce_gostergeler": [{kod, ad, kategori, birim, kaynak, aciklama, ondalik, toplanabilir, yon}],
+    "ilce": {kod: {yil: {ilceKod: değer}}}
+  }
+"""
+import datetime as _dt
+import json
+import os
+import re
+import time
+import unicodedata
+
+BURADA = os.path.dirname(os.path.abspath(__file__))
+VK = os.path.normpath(os.path.join(BURADA, '..', '..'))
+ASSETS = os.path.join(VK, 'assets')
+CIKTI = os.path.join(VK, 'veri', 'otomatik')
+
+TR_LOWER = str.maketrans({'I': 'ı', 'İ': 'i'})
+UA = 'Mozilla/5.0 (VeriKoprusu veri toplayici; +https://msabridogruyol.com/veri-koprusu/)'
+
+
+def norm(s):
+    """Karşılaştırma için: küçük harf, Türkçe karakterler sadeleşmiş, yalnızca a-z0-9 ve boşluk."""
+    s = str(s or '').strip().translate(TR_LOWER).lower().replace('ı', 'i')
+    s = ''.join(c for c in unicodedata.normalize('NFD', s) if unicodedata.category(c) != 'Mn')
+    return re.sub(r'[^a-z0-9]+', ' ', s).strip()
+
+
+def kod_yap(*parcalar, kullanilan=None, onek=''):
+    k = onek + '_'.join(norm(p).replace(' ', '_') for p in parcalar if p)
+    k = re.sub(r'_+', '_', k).strip('_')
+    if not re.match(r'^[a-z_]', k):
+        k = 'g_' + k
+    k = k[:31].rstrip('_')
+    if kullanilan is None:
+        return k
+    base, n = k, 2
+    while k in kullanilan:
+        suf = '_' + str(n)
+        k = base[:31 - len(suf)].rstrip('_') + suf
+        n += 1
+    kullanilan.add(k)
+    return k
+
+
+def sayi(x):
+    """'1.234,56' / '1234.5' / '160.605' / 1234 → float; boş ya da okunamayan → None."""
+    if x is None:
+        return None
+    if isinstance(x, (int, float)):
+        return float(x)
+    s = str(x).strip().replace('\xa0', '').replace(' ', '')
+    if s in ('', '-', '—', '..', ':', 'x', 'X'):
+        return None
+    if ',' in s and '.' in s:
+        s = s.replace('.', '').replace(',', '.')
+    elif ',' in s:
+        s = s.replace(',', '.')
+    elif re.fullmatch(r'-?\d{1,3}(\.\d{3})+', s):
+        s = s.replace('.', '')
+    try:
+        return float(s)
+    except ValueError:
+        return None
+
+
+def yuvarla(v, ondalik=4):
+    if v is None:
+        return None
+    r = round(v, ondalik)
+    return int(r) if float(r).is_integer() else r
+
+
+# ---------------------------------------------------------------- iller ve ilçeler
+_IL = None
+_ILCE = None
+
+
+def iller():
+    """{'plaka': {kod, ad, bolge}}, {norm(ad): plaka}"""
+    global _IL
+    if _IL is None:
+        d = json.load(open(os.path.join(ASSETS, 'tr-iller.json'), encoding='utf-8'))
+        by = {i['kod']: {'kod': i['kod'], 'ad': i['ad']} for i in d['iller']}
+        ad = {norm(i['ad']): i['kod'] for i in d['iller']}
+        for eski, yeni in (('afyon', 'afyonkarahisar'), ('k maras', 'kahramanmaras'), ('icel', 'mersin'),
+                           ('kahramanmaras', 'kahramanmaras'), ('sanliurfa', 'sanliurfa'), ('urfa', 'sanliurfa')):
+            if yeni in ad:
+                ad[eski] = ad[yeni]
+        _IL = (by, ad)
+    return _IL
+
+
+def il_plaka(ad):
+    by, m = iller()
+    n = norm(ad)
+    if n in m:
+        return m[n]
+    if n.isdigit() and 1 <= int(n) <= 81:
+        return int(n)
+    return None
+
+
+def turkiye_mi(ad):
+    return norm(ad) in ('turkiye', 'turkey', 'tr', 'toplam turkiye', 'genel toplam')
+
+
+def ilceler():
+    """[{kod, plaka, ad, merkez}] ve il başına liste"""
+    global _ILCE
+    if _ILCE is None:
+        d = json.load(open(os.path.join(ASSETS, 'ilceler.json'), encoding='utf-8'))['ilceler']
+        merk = {}
+        p = os.path.join(BURADA, '..', 'ilce_merkezleri.json')
+        if os.path.exists(p):
+            merk = {int(k): v for k, v in json.load(open(p, encoding='utf-8')).items()}
+        for x in d:
+            x['nokta'] = merk.get(x['kod'])
+        by_il = {}
+        for x in d:
+            by_il.setdefault(x['plaka'], []).append(x)
+        _ILCE = (d, by_il)
+    return _ILCE
+
+
+def ilce_bul(plaka, ad):
+    """İl içinde ilçe adını site ilçe koduna çevirir. 'Merkez', '<İl> Merkez', '<İl> <İlçe>' biçimlerini tanır."""
+    _, by_il = ilceler()
+    adaylar = by_il.get(plaka, [])
+    by, _m = iller()
+    il_ad = norm(by[plaka]['ad']) if plaka in by else ''
+    n = norm(ad)
+    if il_ad and n.startswith(il_ad + ' '):
+        n = n[len(il_ad) + 1:]
+    if n in ('merkez', il_ad):
+        m = [x for x in adaylar if x.get('merkez')]
+        if len(m) == 1:
+            return m[0]['kod']
+        m = [x for x in adaylar if norm(x['ad']) in ('merkez', il_ad + ' merkez')]
+        return m[0]['kod'] if m else None
+    m = [x for x in adaylar if norm(x['ad']) == n]
+    if m:
+        return m[0]['kod']
+    # küçük yazım farkları (ör. "Kahramankazan" / "Kazan")
+    m = [x for x in adaylar if n and (norm(x['ad']).replace(' ', '') == n.replace(' ', ''))]
+    return m[0]['kod'] if m else None
+
+
+# ---------------------------------------------------------------- paket
+class Paket:
+    def __init__(self, kaynak_id, kaynak, url, onek):
+        self.d = {'kaynak_id': kaynak_id, 'kaynak': kaynak, 'url': url, 'alindi': None, 'durum': 'tamam',
+                  'mesajlar': [], 'gostergeler': [], 'degerler': {}, 'turkiye': {}, 'ilce_gostergeler': [], 'ilce': {}}
+        self.onek = onek
+        self.kodlar = set()
+
+    def mesaj(self, m, hata=False):
+        self.d['mesajlar'].append(m)
+        if hata and self.d['durum'] == 'tamam':
+            self.d['durum'] = 'kismi'
+        print(('  ! ' if hata else '  · ') + m, flush=True)
+
+    def kod(self, *parcalar):
+        return kod_yap(*parcalar, kullanilan=self.kodlar, onek=self.onek)
+
+    def il_gosterge(self, g, il_yil, tr_yil=None, en_az_il=60):
+        """g: gösterge tanımı (kod dahil). il_yil: {yil: {plaka: değer}}. Yetersiz kapsamlı göstergeyi almaz."""
+        out = {}
+        for y, pv in il_yil.items():
+            arr = [None] * 81
+            for pl, v in pv.items():
+                if 1 <= pl <= 81 and v is not None:
+                    arr[pl - 1] = yuvarla(v)
+            if sum(1 for v in arr if v is not None) >= en_az_il:
+                out[str(y)] = arr
+        if not out:
+            self.mesaj(f'{g["ad"]}: il düzeyinde yeterli veri yok, alınmadı.')
+            self.kodlar.discard(g['kod'])
+            return False
+        g.setdefault('yon', 'notr')
+        g.setdefault('toplanabilir', False)
+        self.d['gostergeler'].append(g)
+        self.d['degerler'][g['kod']] = dict(sorted(out.items()))
+        if tr_yil:
+            self.d['turkiye'][g['kod']] = {str(y): yuvarla(v) for y, v in sorted(tr_yil.items()) if v is not None}
+        return True
+
+    def ilce_gosterge(self, g, ilce_yil, en_az=100):
+        """ilce_yil: {yil: {ilceKod: değer}}"""
+        out = {str(y): {str(k): yuvarla(v) for k, v in sorted(kv.items()) if v is not None} for y, kv in ilce_yil.items()}
+        out = {y: v for y, v in out.items() if len(v) >= en_az}
+        if not out:
+            self.mesaj(f'{g["ad"]}: ilçe düzeyinde yeterli veri yok, alınmadı.')
+            return False
+        g.setdefault('yon', 'notr')
+        g.setdefault('toplanabilir', False)
+        self.d['ilce_gostergeler'].append(g)
+        self.d['ilce'][g['kod']] = dict(sorted(out.items()))
+        return True
+
+    def yaz(self, klasor=CIKTI):
+        os.makedirs(klasor, exist_ok=True)
+        self.d['alindi'] = _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+        if not self.d['gostergeler'] and not self.d['ilce_gostergeler']:
+            self.d['durum'] = 'hata'
+        p = os.path.join(klasor, self.d['kaynak_id'] + '.json')
+        with open(p, 'w', encoding='utf-8') as f:
+            json.dump(self.d, f, ensure_ascii=False, separators=(',', ':'))
+        return p
+
+
+def oturum():
+    import requests
+    s = requests.Session()
+    s.headers.update({'User-Agent': UA, 'Accept-Language': 'tr-TR,tr;q=0.9'})
+    return s
+
+
+def getir(s, url, method='GET', deneme=3, timeout=60, **kw):
+    """Basit yeniden deneme (5xx, bağlantı hatası, zaman aşımı)."""
+    son = None
+    for i in range(deneme):
+        try:
+            r = s.request(method, url, timeout=timeout, **kw)
+            if r.status_code < 500:
+                return r
+            son = Exception(f'HTTP {r.status_code}: {url}')
+        except Exception as e:  # noqa: BLE001
+            son = e
+        time.sleep(2 * (i + 1))
+    raise son
