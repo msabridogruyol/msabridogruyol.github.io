@@ -17,7 +17,8 @@
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#F2F3F7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C1128" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="../favicon.ico">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -58,7 +59,7 @@
 
 <header class="bar">
   <div class="bar__in">
-    <a class="mark" href="#/" data-track="Logo"><span class="mark__dot vk-dot" aria-hidden="true">VK</span><span class="mark__name">Veri Köprüsü</span></a>
+    <a class="mark" href="#/" data-track="Logo"><span class="vk-isaret" aria-hidden="true"></span><span class="mark__name">Veri Köprüsü</span></a>
     <nav class="nav" id="nav" aria-label="Veri Köprüsü bölümleri">
       <a href="#/" data-route="genel">Genel bakış</a>
       <a href="#/il" data-route="il">İl ve ilçeler</a>
@@ -89,8 +90,14 @@
     <div class="wrap">
       <div class="vk-hero">
         <div class="vk-hero__txt">
-          <p class="status">81 il, tek panel</p>
-          <h1 id="h-genel" class="vk-h1">Veri Köprüsü</h1>
+          <div class="vk-brand">
+            <img class="vk-brand__img vk-brand__img--acik" src="assets/img/amblem.png" alt="" width="480" height="478">
+            <img class="vk-brand__img vk-brand__img--koyu" src="assets/img/amblem-beyaz.png" alt="" width="480" height="478">
+            <div>
+              <p class="status">81 il, tek panel</p>
+              <h1 id="h-genel" class="vk-h1">Veri Köprüsü</h1>
+            </div>
+          </div>
           <p class="vk-lead">Türkiye'nin 81 ili için açık kamu verilerini temalara ayrılmış haritalar, il ve ilçe profilleri, köy bilgileri, analizler ve dünya karşılaştırmasıyla bir arada sunar.</p>
           <div class="vk-search">
             <label for="il-search" class="sr">İl ya da ilçe ara</label>
@@ -132,7 +139,9 @@
       </div>
 
       <div class="vk-controls panel">
-        <div class="vk-chips" id="ind-chips" role="group" aria-label="Gösterge"></div>
+        <div class="seg vk-seg vk-altema" id="ind-sub" role="group" aria-label="Alt tema" hidden></div>
+        <div class="vk-chips" id="ind-chips" role="group" aria-label="Gösterge başlıkları"></div>
+        <div class="vk-altchips" id="ind-alt" role="group" aria-label="Alt göstergeler" hidden></div>
         <label class="fld-inline vk-grpsel"><span>Grup</span><select id="tema-grp" data-track="Tema: Grup"></select></label>
         <div class="vk-year">
           <button class="tool vk-play" id="play" type="button" aria-label="Yılları oynat" data-track="Yılları oynat"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
@@ -477,6 +486,11 @@
     <div class="wrap vk-prose">
       <h1 class="vk-h1 vk-h1--sm" id="h-kaynak">Veri ve kaynaklar</h1>
       <p>Veri Köprüsü, Türkiye'nin 81 ili için kamuya açık istatistikleri tek bir yerde toplar. Göstergeler temalara ayrılır; her gösterge için birim, kaynak ve varsa hesaplama formülü aşağıdaki tabloda yer alır.</p>
+      <h2 class="vk-h2" id="kaynaklar">Veri kaynakları</h2>
+      <p>Otomatik kaynaklar her ayın 3'ünde sistem tarafından toplanır, yönetici kontrolünden sonra yayına alınır. Kartlardaki sayılar yayındaki veriye göredir.</p>
+      <div class="vk-kz" id="kz-ozet"></div>
+      <div class="vk-kgrid" id="kz-kartlar"></div>
+      <details class="vk-kplan" id="kz-plan"><summary>Eklenmesi planlanan kaynaklar</summary><ul id="kz-plan-list"></ul></details>
       <h2 class="vk-h2">Yöntem</h2>
       <ul>
         <li><strong>Türkiye değeri:</strong> Kaynakta Türkiye toplamı verilmişse o kullanılır. Verilmemişse toplanabilir göstergelerde (nüfus, öğrenci sayısı gibi) 81 ilin toplamı, oran göstergelerinde il ortalaması gösterilir ve bu durum belirtilir.</li>
@@ -487,7 +501,8 @@
         <li><strong>Analizler:</strong> İller arası fark değişim katsayısıyla (standart sapma / ortalama), yetişme eğilimi başlangıç düzeyi ile yıllık büyüme arasındaki eğimle, bölgesel ayrışma Theil endeksiyle ölçülür.</li>
         <li><strong>Otomatik yorumlar:</strong> Göstergelerin ilk ve son yıl arasındaki değişiminden, tanımlı gösterge çiftlerinin birlikte hareketinden ve sıralama değişimlerinden üretilir. Yorumlar nedensellik iddiası taşımaz.</li>
       </ul>
-      <h2 class="vk-h2">Göstergeler</h2>
+      <h2 class="vk-h2" id="gostergeler">Göstergeler</h2>
+      <div class="vk-metabar"><label class="fld-inline"><span>Kaynak</span><select id="meta-kaynak" data-track="Kaynak filtresi"><option value="">Tüm kaynaklar</option></select></label><span class="vk-meta" id="meta-say"></span></div>
       <div class="vk-tablewrap"><table class="vk-table" id="meta-table"></table></div>
       <p><button class="btn btn--sm" type="button" id="csv-all" data-track="Tüm veriyi indir">Tüm veriyi CSV olarak indir</button></p>
       <h2 class="vk-h2">İller</h2>

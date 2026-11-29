@@ -601,6 +601,62 @@
      ------------------------------------------------------------------ */
   var BUYUKSEHIR = [1, 6, 7, 9, 10, 16, 20, 21, 25, 26, 27, 31, 33, 34, 35, 38, 41, 42, 44, 45, 46, 47, 48, 52, 54, 55, 59, 61, 63, 65];
   D.BUYUKSEHIR = BUYUKSEHIR;
+
+  /* Tema içindeki göstergeleri alt başlıklara ayırır (Tema → Alt başlık → Gösterge).
+     Öncelik: göstergenin "grup" alanı; sonra adındaki ayraç ("A – B", "A -> B");
+     sonra ortak gövde ("Zorunlu Sigortalı (4a)", "(4b)"…); sonra ortak parantez ("… (Krediler)").
+     Tek göstergeli başlıklar doğrudan gösterge olarak kalır. */
+  /* Kalabalık temalarda bir üst kademe: alt tema (göstergenin "alttema" alanı ya da adına göre) */
+  var ALT = {
+    'nufus': [['Nüfus yapısı', /doğum yeri/i], ['Doğum ve doğurganlık', /doğ(um|urgan)|anne|bebek/i], ['Evlenme ve boşanma', /evlen|evlil|boşan/i], ['Hanehalkı ve aile', /hanehalk|aile/i],
+      ['Göç', /göç/i], ['Ölüm ve yaşam süresi', /ölüm|yaşam süre/i], ['Nüfus yapısı', /./]],
+    'istihdam': [['İşgücü', /işgücü|istihdam oranı|işsiz/i], ['İşyerleri', /iş ?yeri|işyer/i], ['Sigortalılar', /./]],
+    'ekonomi': [['Gelir (GSYH)', /gsyh|hasıla/i], ['Girişimler', /girişim/i], ['Diğer', /./]],
+    'konut': [['Satışlar', /satış/i], ['Yapı izinleri', /ruhsat|yapı|bina|daire/i], ['Diğer', /./]],
+    'ulasim': [['Taşıtlar', /taşıt|otomobil|araç/i], ['Trafik kazaları', /kaza|ölü|yaralı/i], ['Diğer', /./]],
+    'cevre': [['Su ve atıksu', /su |suyu|atıksu|kanalizasyon|şebeke/i], ['Atık', /atık/i], ['Diğer', /./]]
+  };
+  D.altTema = function (temaAd, g) {
+    if (g.alttema) return g.alttema;
+    var k = ALT[norm(temaAd).replace(/\s+/g, '_')]; if (!k) return null;
+    for (var i = 0; i < k.length; i++) if (k[i][1].test(g.ad)) return k[i][0];
+    return null;
+  };
+
+  D.gGrupla = function (gs) {
+    var temiz = function (x) { return String(x || '').replace(/\u00a0/g, ' ').replace(/^\d+\.\s*/, '').replace(/\s+/g, ' ').trim(); };
+    var buyuk = function (x) { return x ? x.charAt(0).toLocaleUpperCase('tr') + x.slice(1) : x; };
+    var c = gs.map(function (g) {
+      var ad = temiz(g.ad), o = { g: g, ad: ad };
+      if (g.grup) { o.grup = temiz(g.grup); o.etiket = ad.indexOf(o.grup) === 0 && ad.length > o.grup.length ? ad.slice(o.grup.length).replace(/^[\s–\-:>(]+|\)$/g, '') : ad; return o; }
+      var m = /^(.+?)\s+(?:–|—|->|-\s)\s*(.+)$/.exec(ad) || /^(.+?)->\s*(.+)$/.exec(ad);
+      if (m) { o.ayr = m[1].trim(); o.ayrE = m[2].trim(); }
+      var p = /^(.+?)\s*\((.+)\)\s*$/.exec(ad);
+      if (p) { o.govde = p[1].trim(); o.par = p[2].split(/\)\s*\(/).join(', ').trim(); }
+      return o;
+    });
+    var say = function (k) { var n = {}; c.forEach(function (o) { if (o[k]) n[o[k]] = (n[o[k]] || 0) + 1; }); return n; };
+    var nA = say('ayr'), nG = say('govde');
+    c.forEach(function (o) {
+      if (o.grup) return;
+      if (o.ayr && nA[o.ayr] >= 2) { o.grup = o.ayr; o.etiket = o.ayrE; }
+      else if (o.govde && nG[o.govde] >= 2) { o.grup = o.govde; o.etiket = o.par; }
+    });
+    // ortak parantez (tablo adı gibi): yalnızca henüz gruplanmamış ve parantezi kod gibi kısa olmayanlar
+    var nP = {}; c.forEach(function (o) { if (!o.grup && o.par && o.par.length > 4) nP[o.par] = (nP[o.par] || 0) + 1; });
+    c.forEach(function (o) {
+      if (o.grup) return;
+      if (o.par && nP[o.par] >= 3) { o.grup = o.par; o.etiket = o.govde; }
+      else { o.grup = null; o.etiket = o.ad; }
+    });
+    var out = [], by = {};
+    c.forEach(function (o) {
+      var k = o.grup || ('\u0000' + o.g.kod);
+      if (!by[k]) { by[k] = { ad: o.grup || o.ad, gs: [], tek: !o.grup }; out.push(by[k]); }
+      by[k].gs.push({ g: o.g, etiket: buyuk(o.etiket) });
+    });
+    return out;
+  };
   function sinif(v, sin) { if (v == null) return null; for (var i = 0; i < sin.length; i++) if (v >= sin[i][0]) return sin[i][1]; return sin[sin.length - 1][1]; }
   var IL_NS = [[2e6, '2 milyon ve üzeri'], [1e6, '1–2 milyon'], [5e5, '500 bin–1 milyon'], [25e4, '250–500 bin'], [-Infinity, '250 binden az']];
   var ILCE_NS = [[1e5, '100 bin ve üzeri'], [5e4, '50–100 bin'], [2e4, '20–50 bin'], [1e4, '10–20 bin'], [-Infinity, '10 binden az']];
