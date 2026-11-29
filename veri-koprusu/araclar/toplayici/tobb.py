@@ -17,7 +17,8 @@ from ortak import Paket, excel_sayfalar, hucre_metin, il_plaka, norm, sayi
 
 SAYFA = 'https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/KurulanKapananSirketistatistikleri.php'
 DOSYA = re.compile(r'href="([^"]*ResmiDosya/(\d{4})/\d{4}-(\d{2})\.xlsx?)"', re.I)
-OKU = """async (u) => { const r = await fetch(u, {credentials: 'same-origin'}); if (!r.ok) return null;
+OKU = """async (u) => { const x = new URL(u); const r = await fetch(x.pathname + x.search, {credentials: 'same-origin'});
+  if (!r.ok) return 'HTTP ' + r.status;
   const b = new Uint8Array(await r.arrayBuffer()); let s = '';
   for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
   return btoa(s); }"""
@@ -96,18 +97,21 @@ def topla(katalog, oturum=None, klasor=None):
             if y < int(ayar.get('en_eski_yil', 2010)) or 12 not in linkler[y]:
                 continue
             u = linkler[y][12]
-            icerik = None
+            icerik, hata = None, ''
             for i in range(3):
                 try:
                     v = s.evaluate(OKU, u)
-                    icerik = base64.b64decode(v) if v else None
+                    if v and v.startswith('HTTP '):
+                        hata = v
+                    else:
+                        icerik = base64.b64decode(v) if v else None
                     if icerik:
                         break
-                except Exception:  # noqa: BLE001
-                    pass
+                except Exception as e:  # noqa: BLE001
+                    hata = str(e)[:150]
                 time.sleep(5 * (i + 1))
             if not icerik:
-                p.mesaj(f'{y}: Aralık dosyası indirilemedi.', hata=True)
+                p.mesaj(f'{y}: Aralık dosyası indirilemedi ({hata}; sayfa: {s.url}).', hata=True)
                 continue
             try:
                 yil, d = iller_oku(icerik, u)

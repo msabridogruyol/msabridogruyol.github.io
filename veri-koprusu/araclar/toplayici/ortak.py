@@ -321,7 +321,7 @@ def tarayici_indir(urller, baslangic=None, bekle=2.0):
     import base64
     from urllib.parse import urlparse
     from playwright.sync_api import sync_playwright
-    oku = """async (u) => { const r = await fetch(u, {credentials: 'same-origin'}); if (!r.ok) return null;
+    oku = """async (u) => { const x = new URL(u); const r = await fetch(x.pathname + x.search, {credentials: 'same-origin'}); if (!r.ok) return null;
       const b = new Uint8Array(await r.arrayBuffer()); let s = '';
       for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
       return btoa(s); }"""
