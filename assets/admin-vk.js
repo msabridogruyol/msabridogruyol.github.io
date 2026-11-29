@@ -622,7 +622,7 @@
       var grup = [], boy = 0, gruplar = [grup];
       Object.keys(det).forEach(function (pl) {
         var n = JSON.stringify(det[pl]).length;
-        if (boy + n > 1000000 && grup.length) { grup = []; gruplar.push(grup); boy = 0; }
+        if (boy + n > 500000 && grup.length) { grup = []; gruplar.push(grup); boy = 0; }
         grup.push({ id: 100 + +pl, data: det[pl], updated_at: now }); boy += n;
       });
       gruplar.forEach(function (g) { if (g.length) isler.push(function () { return yaz(g); }); });

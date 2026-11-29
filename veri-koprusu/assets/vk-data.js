@@ -175,7 +175,7 @@
   /* Büyük veri setini Supabase'e parça parça yazmak için böler.
      Ana satır (id 1) gösterge tanımlarını ve diğer alanları taşır; değerler ve Türkiye değerleri
      gösterge gösterge parça satırlarına (id 2–49 ya da 50–97, sırayla) dağıtılır. */
-  D.PARCA_SINIR = 600000;
+  D.PARCA_SINIR = 400000;
   D.parcala = function (data, eskiler) {
     var eski = (eskiler || []).length && eskiler[0] < 50, bas = eski ? 50 : 2;
     var ana = {}, k;
