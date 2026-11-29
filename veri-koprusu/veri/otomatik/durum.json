@@ -116,31 +116,21 @@
    "kaynak_id": "iskur",
    "kaynak": "İŞKUR İstatistik Yıllıkları",
    "url": "https://www.iskur.gov.tr/kurumsal/istatistikler/istatistik-yilliklari/",
-   "alindi": "2026-11-29T10:13:39Z",
-   "durum": "kismi",
-   "il_gosterge": 5,
+   "alindi": "2026-11-29T10:25:05Z",
+   "durum": "tamam",
+   "il_gosterge": 7,
    "ilce_gosterge": 0,
    "yillar": [
-    "2021",
-    "2024"
+    "2009",
+    "2025"
    ],
    "mesajlar": [
-    "2008: okunamadı (File is not a zip file)",
-    "2009: okunamadı (File is not a zip file)",
-    "2010: okunamadı (File is not a zip file)",
-    "2011: okunamadı (File is not a zip file)",
-    "2012: okunamadı (File is not a zip file)",
-    "2013: okunamadı (File is not a zip file)",
-    "2014: okunamadı (File is not a zip file)",
-    "2015: okunamadı (File is not a zip file)",
-    "2016: okunamadı (File is not a zip file)",
-    "2017: okunamadı (File is not a zip file)",
-    "2025: okunamadı (File is not a zip file)"
+    "2008: il tablosu bulunamadı ya da eksik (0 il)."
    ],
    "dosya": "iskur.json",
-   "boyut": 11554,
+   "boyut": 38151,
    "ekler": [],
-   "sure_sn": 43
+   "sure_sn": 138
   },
   "ktb": {
    "kaynak_id": "ktb",
@@ -163,10 +153,30 @@
   "tim": {
    "kaynak_id": "tim",
    "kaynak": "TİM İhracat Rakamları",
+   "url": "https://tim.org.tr/tr/ihracat-rakamlari",
+   "alindi": "2026-11-29T10:23:08Z",
+   "durum": "tamam",
+   "il_gosterge": 1,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2019",
+    "2025"
+   ],
+   "mesajlar": [
+    "2026 yılı henüz tamamlanmadı (son dosya: 10. ay); yalnızca tam yıllar alındı."
+   ],
+   "dosya": "tim.json",
+   "boyut": 7581,
+   "ekler": [],
+   "sure_sn": 3
+  },
+  "tobb": {
+   "kaynak_id": "tobb",
+   "kaynak": "TOBB Kurulan/Kapanan Şirket İstatistikleri",
    "durum": "hata",
-   "son_deneme": "2026-11-29T10:13:18Z",
-   "son_hata": "TİM sayfasında \"İller Bazında Rakamlar\" dosyası bulunamadı (sayfa yapısı değişmiş olabilir)."
+   "son_deneme": "2026-11-29T10:29:53Z",
+   "son_hata": "Kurulan gerçek kişi ticari işletme: il düzeyinde yeterli veri yok, alınmadı.; Kapanan gerçek kişi ticari işletme: il düzeyinde yeterli veri yok, alınmadı.; Kurulan kooperatif: il düzeyinde yeterli veri yok, alınmadı."
   }
  },
- "guncelleme": "2026-11-29T10:16:42Z"
+ "guncelleme": "2026-11-29T10:29:53Z"
 }
