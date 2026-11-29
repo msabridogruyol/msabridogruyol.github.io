@@ -119,6 +119,37 @@ def meb_etkilesim(sayfa, hedef):
     print('meb3', len(kayit), 'istek', flush=True)
 
 
+def medas_etkilesim(sayfa, hedef, konu='Hayvancılık İstatistikleri'):
+    """MEDAS'ta konuyu seçer, sekmeleri gezer; her adımda ekran metnini, seçimleri ve istekleri kaydeder."""
+    istekler = []
+    sayfa.on('request', lambda r: istekler.append({'url': r.url, 'yontem': r.method, 'veri': (r.post_data or '')[:2000]}) if r.resource_type in ('xhr', 'fetch') else None)
+    adimlar = []
+
+    def kaydet(ad):
+        time.sleep(4)
+        adimlar.append({'adim': ad, 'metin': sayfa.evaluate('() => document.body.innerText.slice(0, 6000)'),
+                        'secimler': sayfa.evaluate('() => [...document.querySelectorAll("select")].map(s => ({id: s.id, n: s.options.length, secili: s.value, ilk: [...s.options].slice(0, 40).map(o => o.text)}))'),
+                        'kutular': sayfa.evaluate('() => [...document.querySelectorAll("input[type=checkbox]")].slice(0, 80).map(c => (c.parentElement ? c.parentElement.innerText : "").trim().slice(0, 80) + (c.checked ? " [x]" : ""))'),
+                        'dugmeler': sayfa.evaluate('() => [...document.querySelectorAll("button, .gwt-Button, [role=tab], .gwt-TabBarItem")].map(b => b.innerText.trim()).filter(Boolean).slice(0, 60)')})
+        sayfa.screenshot(path=os.path.join(hedef, f'medas_{len(adimlar)}.png'), full_page=True)
+    sayfa.goto('https://biruni.tuik.gov.tr/medas/?locale=tr', wait_until='networkidle', timeout=90000)
+    kaydet('acilis')
+    sel = sayfa.evaluate('() => { const s = [...document.querySelectorAll("select")].find(s => [...s.options].some(o => o.text.includes("Hayvancılık"))); return s ? s.id : null; }')
+    if sel:
+        sayfa.select_option('#' + sel, label=konu)
+        sayfa.evaluate('(id) => document.getElementById(id).dispatchEvent(new Event("change", {bubbles: true}))', sel)
+    kaydet('konu')
+    for sekme in ('Göstergeler', 'Zaman', 'Düzey', 'Rapor'):
+        try:
+            sayfa.get_by_text(sekme, exact=True).first.click(timeout=8000)
+        except Exception as e:  # noqa: BLE001
+            adimlar.append({'adim': sekme, 'hata': str(e)[:200]})
+            continue
+        kaydet(sekme)
+    json.dump({'adimlar': adimlar, 'istekler': istekler[:200]}, open(os.path.join(hedef, 'medas2.json'), 'w'), ensure_ascii=False, indent=1)
+    print('medas2', len(adimlar), 'adım', len(istekler), 'istek', flush=True)
+
+
 def main():
     hedef = sys.argv[1]
     secili = sys.argv[2:] or list(KAYNAKLAR)
@@ -126,6 +157,13 @@ def main():
     with sync_playwright() as pw:
         b = pw.chromium.launch()
         for ad in secili:
+            if ad == 'medas2':
+                s = b.new_page(locale='tr-TR', viewport={'width': 1400, 'height': 1000})
+                try:
+                    medas_etkilesim(s, hedef)
+                except Exception as e:  # noqa: BLE001
+                    print('medas2 hata', e)
+                continue
             if ad == 'meb3':
                 s = b.new_page(locale='tr-TR')
                 try:
