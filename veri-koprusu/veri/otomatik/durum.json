@@ -232,10 +232,10 @@
    "kaynak_id": "tuik_medas",
    "kaynak": "TÜİK Tarım İstatistikleri (MEDAS)",
    "url": "https://biruni.tuik.gov.tr/medas/",
-   "alindi": "2026-11-29T17:47:45Z",
+   "alindi": "2026-11-29T17:57:16Z",
    "durum": "tamam",
-   "il_gosterge": 49,
-   "ilce_gosterge": 51,
+   "il_gosterge": 66,
+   "ilce_gosterge": 60,
    "yillar": [
     "2010",
     "2026"
@@ -249,21 +249,10 @@
     "Keçi sayısı: ilçe düzeyinde yeterli veri yok, alınmadı.",
     "Çiğ süt üretimi: il düzeyinde yeterli veri yok, alınmadı.",
     "Çiğ süt üretimi: ilçe düzeyinde yeterli veri yok, alınmadı.",
-    "Çeltik üretimi: il düzeyinde yeterli veri yok, alınmadı.",
-    "Çeltik üretimi: ilçe düzeyinde yeterli veri yok, alınmadı.",
-    "Mercimek üretimi: il düzeyinde yeterli veri yok, alınmadı.",
-    "Pamuk (kütlü) üretimi: il düzeyinde yeterli veri yok, alınmadı.",
-    "Tütün üretimi: il düzeyinde yeterli veri yok, alınmadı.",
-    "Tütün üretimi: ilçe düzeyinde yeterli veri yok, alınmadı.",
-    "Haşhaş tohumu üretimi: il düzeyinde yeterli veri yok, alınmadı.",
-    "Haşhaş tohumu üretimi: ilçe düzeyinde yeterli veri yok, alınmadı.",
-    "Kanola üretimi: il düzeyinde yeterli veri yok, alınmadı.",
-    "Kanola üretimi: ilçe düzeyinde yeterli veri yok, alınmadı.",
-    "Portakal üretimi: il düzeyinde yeterli veri yok, alınmadı.",
-    "Portakal üretimi: ilçe düzeyinde yeterli veri yok, alınmadı."
+    "358 MEDAS kodu alındı; son yıl 2025. Ayrıntı dökümü il başına ek dosyalarda."
    ],
    "dosya": "tuik_medas.json",
-   "boyut": 6335228,
+   "boyut": 6662972,
    "ekler": [
     "tuik_medas_katalog.json",
     "tuik_medas_tarim_01.json",
@@ -348,8 +337,8 @@
     "tuik_medas_tarim_80.json",
     "tuik_medas_tarim_81.json"
    ],
-   "sure_sn": 1333
+   "sure_sn": 243
   }
  },
- "guncelleme": "2026-11-29T17:47:46Z"
+ "guncelleme": "2026-11-29T17:57:16Z"
 }
