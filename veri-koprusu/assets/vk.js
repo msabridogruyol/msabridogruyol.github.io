@@ -825,7 +825,7 @@
     $('il-sel').value = idx; $('il-cmp').value = ST.cmp;
     $('h-il').textContent = il.ad;
     $('il-meta').textContent = il.bolge + ' Bölgesi, plaka ' + il.kod;
-    tanitIl(idx);
+    tanitIl(idx); uniIl(idx);
     $('locator').innerHTML = '<svg viewBox="' + ST.map.viewBox + '">' + ST.map.iller.map(function (x, i) { return '<path d="' + x.d + '"' + (i === idx ? ' class="on"' : '') + '/>'; }).join('') + '</svg>';
 
     // Radar
@@ -1065,6 +1065,55 @@
     ciz(null);
     wiki.then(ciz, function () { /* yalnızca sitenin verisi kalır */ });
   }
+  /* ---------- Yükseköğretim (YÖK): ilçe başına üniversite birimleri ---------- */
+  var uniP = null;
+  function loadUni() { if (!uniP) uniP = fileJson('veri/otomatik/yok_ilce_universiteler.json'); return uniP; }
+  function uniSatir(u) {
+    var p = [];
+    if (u.onlisans) p.push(nf(u.onlisans, 0) + ' önlisans');
+    if (u.lisans) p.push(nf(u.lisans, 0) + ' lisans');
+    if (u.lisansustu) p.push(nf(u.lisansustu, 0) + ' lisansüstü');
+    return p.join(', ');
+  }
+  function uniIl(idx) {
+    var el = $('il-uni'); if (!el) return;
+    var plaka = VK.iller[idx].kod, tok = el._tok = {};
+    el.hidden = true;
+    loadUni().then(function (d) {
+      if (el._tok !== tok || !d || !d.ilce) return;
+      var rows = [];
+      Object.keys(d.ilce).forEach(function (k) { if (Math.floor(+k / 1000) !== plaka) return; d.ilce[k].forEach(function (u) { rows.push({ k: +k, u: u }); }); });
+      if (!rows.length) return;
+      rows.sort(function (a, b) { return b.u.ogrenci - a.u.ogrenci; });
+      var unis = {}, ilc = {}, top = 0; rows.forEach(function (r) { unis[r.u.universite] = 1; ilc[r.k] = 1; top += r.u.ogrenci - (r.u.acik || 0); });
+      $('il-uni-sub').textContent = Object.keys(unis).length + ' üniversitenin ' + Object.keys(ilc).length + ' ilçedeki birimlerinde ' + nf(top, 0) + ' öğrenci (açık öğretim hariç), ' + d.ogretim_yili + ' öğretim yılı. Kaynak: YÖK.';
+      $('il-uni-table').innerHTML = '<thead><tr><th>İlçe</th><th>Üniversite</th><th>Tür</th><th class="num">Öğrenci</th><th class="num">Önlisans</th><th class="num">Lisans</th><th class="num">Lisansüstü</th></tr></thead><tbody>' +
+        rows.map(function (r) { var x = VK.ilceByKod[r.k]; return '<tr><td>' + (x ? '<a href="#/il/' + VK.iller[idx].slug + '/' + x.slug + '">' + esc(x.ad) + '</a>' : '—') + '</td><td>' + esc(r.u.universite) + '</td><td>' + esc(r.u.tur) + '</td><td class="num">' + nf(r.u.ogrenci - (r.u.acik || 0), 0) + '</td><td class="num">' + (r.u.onlisans ? nf(r.u.onlisans, 0) : '—') + '</td><td class="num">' + (r.u.lisans ? nf(r.u.lisans, 0) : '—') + '</td><td class="num">' + (r.u.lisansustu ? nf(r.u.lisansustu, 0) : '—') + '</td></tr>'; }).join('') + '</tbody>';
+      el.hidden = false;
+    });
+  }
+  function uniIlce(x) {
+    var el = $('ilce-uni'); if (!el) return;
+    var tok = el._tok = {};
+    el.hidden = true;
+    loadUni().then(function (d) {
+      if (el._tok !== tok || !d || !d.ilce) return;
+      var list = d.ilce[String(x.kod)] || [];
+      el.hidden = false;
+      if (!list.length) {
+        $('ilce-uni-sub').textContent = ilceAdi(x) + ' ilçesinde ' + d.ogretim_yili + ' öğretim yılında üniversite birimi (fakülte, yüksekokul ya da meslek yüksekokulu) bulunmuyor. Kaynak: YÖK.';
+        $('ilce-uni-list').innerHTML = ''; return;
+      }
+      var top = list.reduce(function (s, u) { return s + u.ogrenci - (u.acik || 0); }, 0);
+      $('ilce-uni-sub').textContent = ilceAdi(x) + ' ilçesinde ' + list.length + ' üniversitenin birimi var; toplam ' + nf(top, 0) + ' öğrenci okuyor (' + d.ogretim_yili + ' öğretim yılı, açık öğretim hariç). Önlisans öğrencileri meslek yüksekokullarındadır. Kaynak: YÖK.';
+      $('ilce-uni-list').innerHTML = list.map(function (u) {
+        var n = u.ogrenci - (u.acik || 0);
+        var tip = u.onlisans && !u.lisans && !u.lisansustu ? 'Meslek yüksekokulu' : u.onlisans ? 'Meslek yüksekokulu ve fakülte' : 'Fakülte / yüksekokul';
+        return '<article class="panel vk-unikart"><h3>' + esc(u.universite) + '</h3><p class="vk-meta">' + esc(u.tur) + ' · ' + tip + '</p><b>' + nf(n, 0) + '<small> öğrenci</small></b><p>' + esc(uniSatir(u)) + '</p></article>';
+      }).join('');
+    });
+  }
+
   function tanitIl(idx) {
     var el = $('il-tanit'); if (!el) return;
     var il = VK.iller[idx], o = ilSayilar(idx), tok = el._tok = {};
@@ -1218,7 +1267,7 @@
     $('ilce-crumb').innerHTML = '<a href="#/">Türkiye</a><span aria-hidden="true">/</span><a href="#/il/' + il.slug + '?ilce=1">' + esc(il.ad) + '</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(x.ad) + '</span>';
     $('h-ilcep').textContent = ilceAdi(x);
     $('ilcep-meta').textContent = il.ad + ' ili, ' + il.bolge + ' Bölgesi';
-    tanitIlce(x);
+    tanitIlce(x); uniIlce(x);
     $('ilcep-sel').innerHTML = (VK.ilceByPlaka[plaka] || []).map(function (z) { return '<option value="' + z.kod + '"' + (z === x ? ' selected' : '') + '>' + esc(z.ad) + '</option>'; }).join('');
     $('ilce-locator').innerHTML = ''; $('ilcep-durum').innerHTML = '';
     $('ilce-kars').hidden = !ST.ds.detay[plaka];
@@ -1976,6 +2025,7 @@
     { id: 'tuik_cip', ad: 'TÜİK Coğrafi İstatistik Portalı', kurum: 'Türkiye İstatistik Kurumu', url: 'https://cip.tuik.gov.tr', yontem: 'oto', es: /\bcip\b|cografi/, kapsam: 'Tematik il ve ilçe göstergeleri: tarım, enerji, çevre, sağlık, kültür.' },
     { id: 'sgk', ad: 'SGK Veri Uygulaması', kurum: 'Sosyal Güvenlik Kurumu', url: 'https://veri.sgk.gov.tr', yontem: 'oto', es: /^sgk/, kapsam: 'Sigortalılar (4a, 4b, 4c), işyerleri, aylık ve gelir alanlar. İl düzeyi.' },
     { id: 'bddk', ad: 'BDDK FinTürk', kurum: 'Bankacılık Düzenleme ve Denetleme Kurumu', url: 'https://www.bddk.org.tr/BultenFinturk', yontem: 'oto', es: /bddk|finturk/, kapsam: 'Krediler, mevduat, şube ve personel sayıları. İl düzeyi.' },
+    { id: 'yok', ad: 'YÖK Yükseköğretim İstatistikleri', kurum: 'Yükseköğretim Kurulu', url: 'https://istatistik.yok.gov.tr', yontem: 'oto', es: /^yok$/, kapsam: 'Öğrenci, yeni kayıt, mezun (il ve ilçe), öğretim elemanı (il); ilçelerdeki üniversite birimleri ve meslek yüksekokulları.' },
     { id: 'dunya', ad: 'Dünya Bankası Açık Veri', kurum: 'World Bank', url: 'https://data.worldbank.org', yontem: 'panel', lisans: 'CC BY 4.0', kapsam: 'Türkiye ile diğer ülkelerin karşılaştırması.' },
     { id: 'wiki', ad: 'Wikidata ve Wikipedia', kurum: 'Wikimedia Vakfı', url: 'https://www.wikidata.org', yontem: 'canli', lisans: 'CC0 / CC BY-SA', kapsam: 'İl ve ilçe tanıtım metinleri, kuruluş yılı, fotoğraflar.' },
     { id: 'sinir', ad: 'İdari sınırlar', kurum: 'OCHA HDX (COD-AB), alpers/Turkey-Maps-GeoJSON', url: 'https://data.humdata.org/dataset/cod-ab-tur', yontem: 'sabit', lisans: 'CC BY-IGO / Apache 2.0', kapsam: 'İl ve ilçe harita sınırları, yaklaşık yüzölçümleri.' }

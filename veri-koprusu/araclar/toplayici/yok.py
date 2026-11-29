@@ -21,6 +21,9 @@ from ortak import Paket, ilce_bul, il_plaka, ilceler, iller, norm
 
 URL = 'https://istatistik.yok.gov.tr/'
 KKTC = {'lefkosa', 'gazimagusa', 'girne', 'guzelyurt', 'iskele', 'lefke', 'kktc'}
+YURTDISI = {'mogadisu', 'baku', 'bakü', 'bishkek', 'biskek', 'tiflis', 'saraybosna', 'uskup', 'tiran'}
+# Eski ya da yerleşke adlarıyla yazılmış ilçeler
+ESKI_AD = {(34, 'eyup'): 'eyupsultan', (6, 'kazan'): 'kahramankazan', (1, 'balcali'): 'saricam'}
 
 TABLOLAR = {
     'ogrenci': ('ÖĞRENCİ SAYILARI', 'ÖĞRENİM GÖRDÜĞÜ İL VE İLÇELERE GÖRE ÖĞRENCİ SAYILARI'),
@@ -114,6 +117,12 @@ def il_ilce_oku(icerik):
     by_il_ad = {norm(v['ad']) for v in iller()[0].values()}
     out = {'tr': None, 'il': {}, 'ilce': {}, 'uni': {}, 'uni_ilce': {}, 'eslesmeyen': [], 'ozet_il': []}
     uni, plaka, uni_il, uni_ilce = None, None, {}, {}
+    bekleyen = []  # [plaka, il satırı ölçüsü, ilçe satırı geldi mi]: eski tablolarda ilçe kırılımı yok
+
+    def bekleyen_bitir():
+        if bekleyen and not bekleyen[2] and bekleyen[1]:
+            _topla(out['il'].setdefault(bekleyen[0], {}), bekleyen[1])
+        bekleyen[:] = []
     for r in range(4, sh.nrows):
         c0 = str(sh.cell_value(r, 0)).strip()
         c1 = str(sh.cell_value(r, 1)).strip()
@@ -125,19 +134,22 @@ def il_ilce_oku(icerik):
             continue
         o = _olcu(sh, r, cols)
         if c0:  # üniversite satırı: ad, tür, il (il toplamı ilçe satırlarından hesaplanır)
+            bekleyen_bitir()
             uni = re.sub(r'\s+', ' ', c0.split('\n')[0]).strip()
             plaka = il_plaka(c2)
             out['uni'].setdefault(uni, {'tur': c1, 'yer': [], 'il': plaka})
             if plaka:
                 out['il'].setdefault(plaka, {})
                 uni_il.setdefault(plaka, set()).add(uni)
+                bekleyen[:] = [plaka, o, False]
             else:
                 out['eslesmeyen'].append(f'il: {c2}')
             continue
         if not o or not uni:
             continue
-        if norm(c2) in KKTC:
+        if norm(c2) in KKTC or norm(c2) in YURTDISI:
             continue
+        c2 = c2 if not plaka or (plaka, norm(c2)) not in ESKI_AD else ESKI_AD[(plaka, norm(c2))]
         pl, k = plaka, (ilce_bul(plaka, c2) if plaka else None)
         if k is None and norm(c2) in by_il_ad:  # aynı üniversitenin başka ildeki satırı
             pl = il_plaka(c2)
@@ -151,14 +163,17 @@ def il_ilce_oku(icerik):
         if pl:
             _topla(out['il'].setdefault(pl, {}), o)
             uni_il.setdefault(pl, set()).add(uni)
+            if bekleyen:
+                bekleyen[2] = True
         if k is None:
-            if norm(c2) != 'merkez':
+            if norm(c2) not in ('merkez', 'bos', ''):
                 out['eslesmeyen'].append(f'ilçe: {c2} ({plaka})')
             continue
         _topla(out['ilce'].setdefault(k, {}), o)
         _topla(out['uni_ilce'].setdefault((uni, k), {}), o)
         uni_ilce.setdefault(k, set()).add(uni)
         out['uni'][uni]['yer'].append((pl, k))
+    bekleyen_bitir()
     for pl, o in out.pop('ozet_il'):
         if pl and not any(kk // 1000 == pl for kk in out['ilce']):
             _topla(out['il'].setdefault(pl, {}), o)
