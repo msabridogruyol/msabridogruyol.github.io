@@ -49,6 +49,7 @@ jobs:
       - if: ${{ github.event.inputs.indir != '' && strategy.job-index == 0 }}
         run: |
           pip install requests
+          mkdir -p /tmp/kesif/ornek
           python veri-koprusu/araclar/toplayici/ornek.py /tmp/kesif/ornek ${{ github.event.inputs.indir }} | tee /tmp/kesif/ornek/liste.txt
       - uses: actions/upload-artifact@v4
         with:
