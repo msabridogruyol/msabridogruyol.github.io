@@ -30,6 +30,7 @@
     istihdam: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>',
     sosyal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21l-8-8a4.2 4.2 0 0 1 6-6l2 2 2-2a4.2 4.2 0 0 1 6 6z"/></svg>',
     ulasim: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>',
+    turizm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>',
     genel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
   };
   function temaKey(ad) {
@@ -2026,15 +2027,21 @@
     { id: 'sgk', ad: 'SGK Veri Uygulaması', kurum: 'Sosyal Güvenlik Kurumu', url: 'https://veri.sgk.gov.tr', yontem: 'oto', es: /^sgk/, kapsam: 'Sigortalılar (4a, 4b, 4c), işyerleri, aylık ve gelir alanlar. İl düzeyi.' },
     { id: 'bddk', ad: 'BDDK FinTürk', kurum: 'Bankacılık Düzenleme ve Denetleme Kurumu', url: 'https://www.bddk.org.tr/BultenFinturk', yontem: 'oto', es: /bddk|finturk/, kapsam: 'Krediler, mevduat, şube ve personel sayıları. İl düzeyi.' },
     { id: 'yok', ad: 'YÖK Yükseköğretim İstatistikleri', kurum: 'Yükseköğretim Kurulu', url: 'https://istatistik.yok.gov.tr', yontem: 'oto', es: /^yok$/, kapsam: 'Öğrenci, yeni kayıt, mezun (il ve ilçe), öğretim elemanı (il); ilçelerdeki üniversite birimleri ve meslek yüksekokulları.' },
+    { id: 'tim', ad: 'TİM İhracat Rakamları', kurum: 'Türkiye İhracatçılar Meclisi', url: 'https://tim.org.tr/tr/ihracat-rakamlari', yontem: 'oto', es: /^tim$/, kapsam: 'İl bazında yıllık ihracat (bin $). İhracatçının kayıtlı olduğu ile yazılır.' },
+    { id: 'iskur', ad: 'İŞKUR İstatistik Yıllıkları', kurum: 'Türkiye İş Kurumu', url: 'https://www.iskur.gov.tr/kurumsal/istatistikler/istatistik-yilliklari/', yontem: 'oto', es: /^iskur$/, kapsam: 'İl bazında kayıtlı iş arayan, açık iş, işe yerleştirme, işsizlik ödeneği başvurusu.' },
+    { id: 'ktb', ad: 'Kültür ve Turizm Bakanlığı', kurum: 'Yatırım ve İşletmeler Genel Müdürlüğü', url: 'https://yigm.ktb.gov.tr/TR-201120/konaklama-istatistikleri.html', yontem: 'oto', es: /kultur ve turizm/, kapsam: 'Konaklama tesislerine geliş, geceleme, doluluk (il ve ilçe); belgeli tesis ve yatak sayısı (il).' },
     { id: 'dunya', ad: 'Dünya Bankası Açık Veri', kurum: 'World Bank', url: 'https://data.worldbank.org', yontem: 'panel', lisans: 'CC BY 4.0', kapsam: 'Türkiye ile diğer ülkelerin karşılaştırması.' },
     { id: 'wiki', ad: 'Wikidata ve Wikipedia', kurum: 'Wikimedia Vakfı', url: 'https://www.wikidata.org', yontem: 'canli', lisans: 'CC0 / CC BY-SA', kapsam: 'İl ve ilçe tanıtım metinleri, kuruluş yılı, fotoğraflar.' },
     { id: 'sinir', ad: 'İdari sınırlar', kurum: 'OCHA HDX (COD-AB), alpers/Turkey-Maps-GeoJSON', url: 'https://data.humdata.org/dataset/cod-ab-tur', yontem: 'sabit', lisans: 'CC BY-IGO / Apache 2.0', kapsam: 'İl ve ilçe harita sınırları, yaklaşık yüzölçümleri.' }
   ];
   var PLAN = [
     ['Mahalle ve köy nüfusu', 'TÜİK MEDAS (ADNKS)', 'Köy ve mahalle düzeyinde nüfus.'],
-    ['Milli Eğitim istatistikleri', 'MEB', 'Okul, öğretmen, derslik; il ve ilçe. Yıllık yayın, yarı otomatik.'],
-    ['Sağlık istatistikleri yıllığı', 'Sağlık Bakanlığı', 'Hastane yatağı, hekim sayısı; il. Yıllık yayın, yarı otomatik.'],
-    ['Şirket kuruluş ve kapanışları', 'TOBB', 'Aylık kurulan ve kapanan şirketler; il.']
+    ['Milli Eğitim istatistikleri', 'MEB', 'Okul, öğretmen, derslik; il ve ilçe. Yıllık yayın.'],
+    ['Sağlık istatistikleri yıllığı', 'Sağlık Bakanlığı', 'Hastane yatağı, hekim sayısı; il. Yalnızca PDF yayımlanıyor.'],
+    ['Şirket kuruluş ve kapanışları', 'TOBB', 'Aylık kurulan ve kapanan şirketler; il.'],
+    ['Deprem kataloğu', 'AFAD', 'Depremlerin ilçelere göre sayısı ve büyüklüğü.'],
+    ['Seçim sonuçları', 'YSK', 'İndirmede doğrulama kodu var; seçim başına elle yüklenir.'],
+    ['İl bazında finans serileri', 'TCMB EVDS', 'Kullanıcıya özel API anahtarı gerekir.']
   ];
   var YONTEM = { oto: ['Otomatik', 'Her ay sistem toplar'], panel: ['Yönetim paneli', 'Panelden çekilip yayınlanır'], canli: ['Canlı', 'Sayfa açılırken okunur'], sabit: ['Sabit dosya', 'Sitede saklanır'] };
   function kNorm(x) { return String(x || '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').trim(); }
