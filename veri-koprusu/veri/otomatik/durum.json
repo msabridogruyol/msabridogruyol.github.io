@@ -173,10 +173,41 @@
   "tobb": {
    "kaynak_id": "tobb",
    "kaynak": "TOBB Kurulan/Kapanan Şirket İstatistikleri",
-   "durum": "hata",
-   "son_deneme": "2026-11-29T10:38:24Z",
-   "son_hata": "Kurulan gerçek kişi ticari işletme: il düzeyinde yeterli veri yok, alınmadı.; Kapanan gerçek kişi ticari işletme: il düzeyinde yeterli veri yok, alınmadı.; Kurulan kooperatif: il düzeyinde yeterli veri yok, alınmadı."
+   "url": "https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/KurulanKapananSirketistatistikleri.php",
+   "alindi": "2026-11-29T10:51:42Z",
+   "durum": "tamam",
+   "il_gosterge": 6,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2013",
+    "2025"
+   ],
+   "mesajlar": [
+    "2026 yılı henüz tamamlanmadı (son dosya: 10. ay); yalnızca tam yıllar alındı."
+   ],
+   "dosya": "tobb.json",
+   "boyut": 23828,
+   "ekler": [],
+   "sure_sn": 30
+  },
+  "meb": {
+   "kaynak_id": "meb",
+   "kaynak": "MEB Milli Eğitim İstatistikleri",
+   "url": "https://istatistik.meb.gov.tr",
+   "alindi": "2026-11-29T10:52:06Z",
+   "durum": "tamam",
+   "il_gosterge": 12,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2012",
+    "2025"
+   ],
+   "mesajlar": [],
+   "dosya": "meb.json",
+   "boyut": 78661,
+   "ekler": [],
+   "sure_sn": 72
   }
  },
- "guncelleme": "2026-11-29T10:38:24Z"
+ "guncelleme": "2026-11-29T10:52:06Z"
 }
