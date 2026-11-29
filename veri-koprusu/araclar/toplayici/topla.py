@@ -31,6 +31,7 @@ import yok  # noqa: E402
 import iskur  # noqa: E402
 import ktb  # noqa: E402
 import tim  # noqa: E402
+import tobb  # noqa: E402
 import tuik_cip  # noqa: E402
 import tuik_sdmx  # noqa: E402
 
@@ -43,6 +44,7 @@ KAYNAKLAR = {
     'tim': ('TİM İhracat Rakamları', tim.topla),
     'iskur': ('İŞKUR İstatistik Yıllıkları', iskur.topla),
     'ktb': ('Kültür ve Turizm Bakanlığı Konaklama İstatistikleri', ktb.topla),
+    'tobb': ('TOBB Kurulan/Kapanan Şirket İstatistikleri', tobb.topla),
 }
 
 

@@ -12,6 +12,7 @@ import tuik_sdmx  # noqa: E402
 import iskur  # noqa: E402
 import ktb  # noqa: E402
 import tim  # noqa: E402
+import tobb  # noqa: E402
 import yok  # noqa: E402
 from ortak import Paket, iller, ilceler  # noqa: E402
 
@@ -260,6 +261,14 @@ def test_ktb():
     kontrol('ktb: yıllık bülten bağlantısı, aylık değil', list(ln['konaklama']) == [2025], str(ln))
 
 
+def test_tobb():
+    y, d = tobb.iller_oku(_tv('tobb_2026_10.xlsx'), 'x.xlsx')
+    kontrol('tobb: yıl ve 81 il', y == 2026 and len(d) == 81, f'{y} {len(d)}')
+    kontrol('tobb: Adana kurulan şirket', d[1][('kurulan', 'sirket')] == 2774, str(d.get(1)))
+    kontrol('tobb: Afyon (kısa ad) kapanan', d[3][('kapanan', 'sirket')] == 65)
+    kontrol('tobb: ikinci blok alınmadı', len(d[1]) == 8, str(d[1]))
+
+
 def test_yok():
     icerik = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_veri', 'yok_t102.xls'), 'rb').read()
     d = yok.il_ilce_oku(icerik)
@@ -293,6 +302,7 @@ if __name__ == '__main__':
     test_tim()
     test_iskur()
     test_ktb()
+    test_tobb()
     test_sgk(sys.argv[1] if len(sys.argv) > 1 else None)
     print(f'{OK} PASS, {len(HATA)} FAIL')
     sys.exit(1 if HATA else 0)

@@ -94,7 +94,8 @@ def iller():
         by = {i['kod']: {'kod': i['kod'], 'ad': i['ad']} for i in d['iller']}
         ad = {norm(i['ad']): i['kod'] for i in d['iller']}
         for eski, yeni in (('afyon', 'afyonkarahisar'), ('k maras', 'kahramanmaras'), ('icel', 'mersin'),
-                           ('kahramanmaras', 'kahramanmaras'), ('sanliurfa', 'sanliurfa'), ('urfa', 'sanliurfa')):
+                           ('kahramanmaras', 'kahramanmaras'), ('sanliurfa', 'sanliurfa'), ('urfa', 'sanliurfa'),
+                           ('s urfa', 'sanliurfa'), ('s.urfa', 'sanliurfa'), ('k.maras', 'kahramanmaras'), ('maras', 'kahramanmaras')):
             if yeni in ad:
                 ad[eski] = ad[yeni]
         _IL = (by, ad)
