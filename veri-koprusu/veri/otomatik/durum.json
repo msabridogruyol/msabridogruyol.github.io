@@ -89,7 +89,43 @@
    "dosya": "bddk.json",
    "boyut": 755697,
    "sure_sn": 133
+  },
+  "yok": {
+   "kaynak_id": "yok",
+   "kaynak": "YÖK Yükseköğretim İstatistikleri",
+   "url": "https://istatistik.yok.gov.tr/",
+   "alindi": "2026-11-29T09:58:35Z",
+   "durum": "tamam",
+   "il_gosterge": 10,
+   "ilce_gosterge": 8,
+   "yillar": [
+    "2014",
+    "2025"
+   ],
+   "mesajlar": [
+    "2023-2024 ogrenci: eşleşmeyen yer adları: ilçe: (boş) (34), ilçe: (boş) (6)",
+    "2023-2024 yeni: eşleşmeyen yer adları: ilçe: (boş) (34), ilçe: (boş) (6)",
+    "2023-2024 mezun: eşleşmeyen yer adları: ilçe: (boş) (34), ilçe: (boş) (6)",
+    "2022-2023 ogrenci: eşleşmeyen yer adları: ilçe: (boş) (34), ilçe: (boş) (6)",
+    "2022-2023 yeni: eşleşmeyen yer adları: ilçe: (boş) (34), ilçe: (boş) (6)",
+    "2022-2023 mezun: eşleşmeyen yer adları: ilçe: (boş) (34), ilçe: (boş) (6), ilçe: MOGADİŞU (34)",
+    "2019-2020 ogrenci: eşleşmeyen yer adları: ilçe: EYÜP (34), ilçe: KAZAN (6)",
+    "2019-2020 yeni: eşleşmeyen yer adları: ilçe: EYÜP (34), ilçe: KAZAN (6)",
+    "2019-2020 mezun: eşleşmeyen yer adları: ilçe: EYÜP (34), ilçe: KAZAN (6)",
+    "2018-2019 ogrenci: eşleşmeyen yer adları: ilçe: BALCALI (1), ilçe: MOGADİŞU (34)",
+    "2018-2019 yeni: eşleşmeyen yer adları: ilçe: BALCALI (1), ilçe: MOGADİŞU (34)",
+    "2017-2018 ogrenci: eşleşmeyen yer adları: ilçe: (boş) (1), ilçe: (boş) (20), ilçe: (boş) (25), ilçe: (boş) (26), ilçe: (boş) (27), ilçe: (boş) (34), ilçe: (boş) (38), ilçe: (boş) (45)",
+    "2017-2018 yeni: eşleşmeyen yer adları: ilçe: (boş) (1), ilçe: (boş) (20), ilçe: (boş) (25), ilçe: (boş) (26), ilçe: (boş) (27), ilçe: (boş) (34), ilçe: (boş) (45), ilçe: (boş) (6)",
+    "2017-2018 mezun: eşleşmeyen yer adları: ilçe: EYÜP (34), ilçe: KAZAN (6)",
+    "645 ilçede 832 üniversite birimi (2025-2026)."
+   ],
+   "dosya": "yok.json",
+   "boyut": 597574,
+   "ekler": [
+    "yok_ilce_universiteler.json"
+   ],
+   "sure_sn": 192
   }
  },
- "guncelleme": "2026-11-29T09:00:04Z"
+ "guncelleme": "2026-11-29T09:58:35Z"
 }
