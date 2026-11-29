@@ -26,10 +26,9 @@ OKU = """async (u) => { const x = new URL(u); const r = await fetch(x.pathname +
 
 def baglantilar(html):
     out = {}
+    from urllib.parse import urljoin
     for u, y, a in DOSYA.findall(_h.unescape(html)):
-        if not u.startswith('http'):
-            u = 'https://www.tobb.org.tr' + (u if u.startswith('/') else '/' + u)
-        out.setdefault(int(y), {})[int(a)] = u
+        out.setdefault(int(y), {})[int(a)] = urljoin(SAYFA, u)
     return out
 
 

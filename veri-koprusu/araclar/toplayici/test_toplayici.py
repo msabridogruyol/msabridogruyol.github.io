@@ -270,6 +270,8 @@ def test_tobb():
     kontrol('tobb: Adana kurulan şirket', d[1][('kurulan', 'sirket')] == 2774, str(d.get(1)))
     kontrol('tobb: Afyon (kısa ad) kapanan', d[3][('kapanan', 'sirket')] == 65)
     kontrol('tobb: ikinci blok alınmadı', len(d[1]) == 8, str(d[1]))
+    ln = tobb.baglantilar('<a href="../Documents/ResmiDosya/2025/2025-12.xls">x</a>')
+    kontrol('tobb: göreli bağlantı', ln[2025][12] == 'https://www.tobb.org.tr/BilgiErisimMudurlugu/Documents/ResmiDosya/2025/2025-12.xls', str(ln))
 
 
 def test_afad_meb():
@@ -279,6 +281,7 @@ def test_afad_meb():
     h = '<select name="egitim_yili_id"><option value="-1">Seçiniz</option><option value="17">2025-2026</option><option value="16">2024-2025</option></select>'
     kontrol('meb: yıllar', meb.yillar(h) == {'17': 2025, '16': 2024}, str(meb.yillar(h)))
     t = '<table><tr><th>İl</th><th>Erkek</th><th>Kadın</th><th>Toplam</th></tr><tr><td>ADANA</td><td>1.000</td><td>900</td><td>1.900</td></tr><tr><td>AFYONKARAHİSAR</td><td>10</td><td>5</td><td>15</td></tr><tr><td>TOPLAM</td><td>1</td><td>1</td><td>2</td></tr></table>'
+    kontrol('meb: toplam türü', meb.toplam_turu(meb.secenekler('<option value="-1">Seçiniz</option><option value="218">Anaokulu</option><option value="220">Okul &#214;ncesi Toplam</option>')) == '220')
     kontrol('meb: tablo toplam sütunu', meb.tablo_oku(t) == {1: 1900, 3: 15}, str(meb.tablo_oku(t)))
 
 

@@ -55,6 +55,21 @@ def tablo_oku(html):
     return out
 
 
+def secenekler(html):
+    """<select> yanıtından [(değer, metin)] (Seçiniz hariç)."""
+    out = []
+    for v, t in re.findall(r'<option[^>]*value="(-?\d+)"[^>]*>(.*?)</option>', _h.unescape(html), re.S | re.I):
+        if v != '-1':
+            out.append((v, re.sub(r'\s+', ' ', t).strip()))
+    return out
+
+
+def toplam_turu(turler):
+    """Okul türü listesinden kademenin toplamını veren seçenek (ör. 'Okul Öncesi Toplam'); yoksa '-1'."""
+    t = [v for v, ad in turler if 'toplam' in norm(ad)]
+    return t[0] if t else '-1'
+
+
 def topla(katalog, oturum, klasor=None):
     p = Paket('meb', 'MEB Milli Eğitim İstatistikleri', TABAN, 'meb_')
     ayar = katalog.get('meb', {})
@@ -65,28 +80,49 @@ def topla(katalog, oturum, klasor=None):
             p.mesaj(f'{ad}: sayfa açılamadı ({str(e)[:100]})', hata=True)
             continue
         yl = yillar(sayfa)
-        il_yil, ilk = {}, True
+        il_yil, kademe_yil, ilk = {}, {}, True
         for yid, y in sorted(yl.items(), key=lambda t: t[1]):
             if y < int(ayar.get('en_eski_yil', 2012)):
                 continue
-            veri = [('egitim_yili_id', yid), ('egitim_kademesi_id', '-1'), ('okul_turu_id', '-1')] + [('sehir_id[]', str(i)) for i in range(1, 82)]
             try:
-                r = getir(oturum, f'{TABAN}/{konu}/SorguSonucu', method='POST', data=veri,
-                          headers={'X-Requested-With': 'XMLHttpRequest', 'Referer': f'{TABAN}/{konu}/Index'}, timeout=90)
+                kademeler = secenekler(getir(oturum, f'{TABAN}/{konu}/EgitimKademesi', params={'egitim_yili_id': yid}).text)
             except Exception as e:  # noqa: BLE001
-                p.mesaj(f'{ad} {y}: alınamadı ({str(e)[:100]})', hata=True)
+                p.mesaj(f'{ad} {y}: kademe listesi alınamadı ({str(e)[:80]})', hata=True)
                 continue
-            d = tablo_oku(r.text)
-            if ilk:
-                print(f'  [{konu} örnek yanıt, {len(r.text)} karakter]\n' + re.sub(r'\s+', ' ', r.text)[:2500], flush=True)
-                ilk = False
-            if len(d) < 75:
-                p.mesaj(f'{ad} {y}: tabloda {len(d)} il bulundu; alınmadı.')
-                continue
-            il_yil[y] = d
-            print(f'  {konu} {y}: {len(d)} il', flush=True)
+            toplam, eksik = {}, []
+            for kid, kad in kademeler:
+                try:
+                    tur = toplam_turu(secenekler(getir(oturum, f'{TABAN}/{konu}/OkulTuru', params={'egitim_kademesi_id': kid}).text))
+                    veri = [('egitim_yili_id', yid), ('egitim_kademesi_id', kid), ('okul_turu_id', tur)] + [('sehir_id[]', str(i)) for i in range(1, 82)]
+                    r = getir(oturum, f'{TABAN}/{konu}/SorguSonucu', method='POST', data=veri,
+                              headers={'X-Requested-With': 'XMLHttpRequest', 'Referer': f'{TABAN}/{konu}/Index'}, timeout=90)
+                except Exception as e:  # noqa: BLE001
+                    eksik.append(f'{kad} ({str(e)[:60]})')
+                    continue
+                if ilk:
+                    print(f'  [{konu} {y} {kad} örnek yanıt, {len(r.text)} karakter]\n' + re.sub(r'\s+', ' ', r.text)[:2500], flush=True)
+                    ilk = False
+                d = tablo_oku(r.text)
+                if len(d) < 75:
+                    eksik.append(f'{kad} ({len(d)} il)')
+                    continue
+                kademe_yil.setdefault(kad, {})[y] = d
+                for pl, v in d.items():
+                    toplam[pl] = toplam.get(pl, 0) + v
+            if eksik:
+                p.mesaj(f'{ad} {y}: eksik kademeler: ' + ', '.join(eksik), hata=bool(toplam))
+            if len(toplam) >= 75 and not eksik:
+                il_yil[y] = toplam
+                print(f'  {konu} {y}: {len(toplam)} il, {len(kademeler)} kademe', flush=True)
         p.kodlar.add(kod)
         p.il_gosterge({'kod': kod, 'ad': ad, 'kategori': 'Eğitim', 'birim': birim, 'kaynak': 'MEB', 'toplanabilir': True, 'ondalik': 0,
-                       'aciklama': f'MEB Milli Eğitim İstatistikleri. {ack} Yıl, eğitim-öğretim yılının başladığı yıldır (2025 = 2025-2026).'},
+                       'aciklama': f'MEB Milli Eğitim İstatistikleri. {ack} Kademelerin toplamı. Yıl, eğitim-öğretim yılının başladığı yıldır (2025 = 2025-2026).'},
                       il_yil, None, en_az_il=75)
+        if konu in ('OgrenciSayisi', 'OgretmenSayisi'):
+            for kad, ky in kademe_yil.items():
+                kk = p.kod(kod, kad)
+                p.il_gosterge({'kod': kk, 'ad': f'{ad.replace(" (MEB)", "")} – {kad}', 'kategori': 'Eğitim', 'birim': birim, 'kaynak': 'MEB',
+                               'toplanabilir': True, 'ondalik': 0,
+                               'aciklama': f'MEB Milli Eğitim İstatistikleri, {kad}. Yıl, eğitim-öğretim yılının başladığı yıldır.'},
+                              ky, None, en_az_il=75)
     return p.yaz(klasor) if klasor else p.yaz()
