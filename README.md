@@ -8,7 +8,7 @@ Sitenin en altındaki **Yönetici** bağlantısından giriş yapın.
 
 - **Analiz:** Ziyaretlerin tarihi ve saati, şehri, cihazı, geldiği kaynak, tıklamalar ve bölümlerde geçirilen süre. Bir satıra tıklayınca o ziyaretin dakika dakika akışı açılır.
 - **İçerik:** Yayın ekleme, düzenleme, sıralama ve silme; deneyim, projeler, bağlantılar ve diğer bölümler. **Yayınla** dediğiniz anda sitede görünür.
-- **Veri Köprüsü:** Excel ile il verisi yükleme (kontrol raporu, önizleme, yayın), otomatik çekilen TÜİK/BDDK/SGK verisini yayına ekleme, Dünya Bankası'ndan ülke verisi çekme ve Veri Köprüsü ziyaret istatistikleri.
+- **Veri Köprüsü:** Excel ile il verisi yükleme (kontrol raporu, önizleme, yayın), otomatik çekilen kurum verilerini (TÜİK, BDDK, SGK, YÖK, MEB, İŞKUR, TİM, TOBB, Kültür ve Turizm, AFAD) yayına ekleme, Dünya Bankası'ndan ülke verisi çekme ve Veri Köprüsü ziyaret istatistikleri.
 
 ## Veri Köprüsü
 
@@ -36,6 +36,17 @@ Sitenin en altındaki **Yönetici** bağlantısından giriş yapın.
 | TÜİK CİP | 80 gösterge; nüfus, okuma yazma, tarım alanı, SES skoru vb. ilçe düzeyinde de | İl ve ilçe | JSON |
 | BDDK FinTürk | Kredi, mevduat, bireysel bankacılık, şube, oranlar | İl | Sayfanın kendi veri isteği |
 | SGK | Aktif sigortalı, işyeri, aylık ve gelir alanlar (75 gösterge, 2009–) | İl | Tarayıcı ile, kullanıcı gibi (Playwright) |
+| YÖK | Öğrenci (önlisans, lisans, lisansüstü), yeni kayıt, mezun, birimi olan üniversite (2014–); öğretim elemanı; ilçe başına üniversite birimleri (`yok_ilce_universiteler.json`) | İl ve ilçe | Tarayıcı ile Excel tabloları |
+| MEB | Okul, derslik, öğrenci, öğretmen (kademelere göre, 2012–) | İl | Sayfanın kendi sorgu isteği |
+| İŞKUR | Kayıtlı iş arayan / işsiz, açık iş, işe yerleştirme, işsizlik ödeneği başvurusu (2009–) | İl | İstatistik yıllığı Excel tabloları |
+| TİM | İhracat, yıl toplamı (bin $, 2019–) | İl | Aylık "İller bazında rakamlar" Excel'i |
+| TOBB | Kurulan, kapanan, tasfiyeye giren şirket; gerçek kişi ticari işletme; kooperatif (2013–) | İl | Aralık bülteni, tarayıcı ile (sertifika zinciri eksik) |
+| Kültür ve Turizm | Konaklama tesislerine geliş, geceleme, doluluk; belgeli tesis ve yatak | İl ve ilçe | Yıllık bülten Excel'i |
+| AFAD | M≥4 deprem sayısı, yılın en büyük depremi (2000–) | İl ve ilçe | Deprem kataloğunun veri isteği |
+
+Elle kalan kaynaklar: YSK (indirmede doğrulama kodu), TCMB EVDS (kişisel API anahtarı gerekir), Sağlık Bakanlığı yıllığı (yalnızca PDF), Sanayi Bakanlığı teşvik (il ayrıntısı yayımlanmıyor), köy envanteri (resmî yazıyla istenir).
+
+`kesif.yml` (Actions > "Kaynak keşfi"): yeni bir kaynak eklemeden önce sitenin sayfalarını, dosya bağlantılarını ve veri isteklerini çıkarıp `kesif` dalına yazar; veri işlemez.
 
 Kaynak listesi ve seçim kuralları: `veri-koprusu/araclar/toplayici/katalog.json`. Bir kaynak hata verirse önceki verisi korunur, panelde "Son deneme başarısız" görünür.
 
