@@ -64,11 +64,13 @@ def toplam_mi(v):
 def isle(paket, spec, metin):
     h, rows = csv_oku(metin)
     hn = [baslik(x) for x in h]
-    try:
-        ti, gi = hn.index(next(x for x in hn if x.startswith('zaman') and 'format' not in x)), hn.index('gozlem')
-    except (StopIteration, ValueError):
-        paket.mesaj(f'{spec["id"]}: Zaman/Gözlem sütunu bulunamadı.', True)
+    zaman = [i for i, x in enumerate(hn) if (x.startswith('zaman') and 'format' not in x) or x in ('time period', 'time', 'yil', 'donem', 'tarih', 'referans donemi')]
+    gozlem = [i for i, x in enumerate(hn) if x in ('gozlem', 'gozlem degeri', 'obs value', 'deger', 'value')] or \
+        [i for i, x in enumerate(hn) if x.startswith('gozlem') and not x.startswith(('gozlem durumu', 'gozlem sikligi'))]
+    if not zaman or not gozlem:
+        paket.mesaj(f'{spec["id"]}: Zaman/Gözlem sütunu bulunamadı (sütunlar: {" | ".join(h)[:300]}).', True)
         return 0
+    ti, gi = zaman[0], gozlem[0]
     ci = cografya_sutunu(h, rows)
     if ci is None:
         paket.mesaj(f'{spec["id"]}: il sütunu bulunamadı.', True)
@@ -81,7 +83,9 @@ def isle(paket, spec, metin):
     if 'cografi kapsam' in hn and hn.index('cografi kapsam') != ci:
         boyut = [i for i in boyut if hn[i] != 'cografi kapsam']
     filtre = {norm(k): v for k, v in (spec.get('filtre') or {}).items()}
-    ayir = None
+    ayirlar = []  # değerleri ayrı göstergelere bölünen boyutlar (çarpımları en çok en_cok_ayir)
+    sinir = int(spec.get('en_cok_ayir', 15))
+    carpim = lambda ek=1: ek * __import__('math').prod(len({r[j] for r in rows if j < len(r)}) for j in ayirlar)  # noqa: E731
     secim = {}
     for i in boyut:
         vals = sorted({r[i] for r in rows if i < len(r)})
@@ -89,7 +93,7 @@ def isle(paket, spec, metin):
             continue
         ad = hn[i]
         if spec.get('ayir') and ad == baslik(spec['ayir']):
-            ayir = i
+            ayirlar.append(i)
         elif ad in filtre:
             secim[i] = {filtre[ad]} if isinstance(filtre[ad], str) else set(filtre[ad])
         elif ad.startswith('revizyon'):
@@ -100,10 +104,10 @@ def isle(paket, spec, metin):
                 secim[i] = {sorted(secim[i], key=len)[0]}
         elif ad == 'ay' or ad.startswith('ay '):
             secim[i] = 'son_ay'
-        elif ayir is None and len(vals) <= int(spec.get('en_cok_ayir', 15)):
-            ayir = i
+        elif carpim(len(vals)) <= sinir:
+            ayirlar.append(i)
         else:
-            paket.mesaj(f'{spec["id"]}: "{h[i]}" boyutunda {len(vals)} değer var, toplam yok; veri seti atlandı (katalogda filtre tanımlayın).', True)
+            paket.mesaj(f'{spec["id"]}: "{h[i]}" boyutunda {len(vals)} değer var ({", ".join(vals[:5])}…), toplam yok; veri seti atlandı (katalogda filtre tanımlayın).', True)
             return 0
 
     # (ayir değeri) -> düzey -> yıl -> yer -> [(ay, değer)]
@@ -135,7 +139,7 @@ def isle(paket, spec, metin):
         v = sayi(r[gi])
         if v is None:
             continue
-        k = r[ayir] if ayir is not None else ''
+        k = ' – '.join(r[j] for j in ayirlar) if ayirlar else ''
         if birim_i is not None and r[birim_i]:
             birim[k] = r[birim_i]
         yer = r[ci]
