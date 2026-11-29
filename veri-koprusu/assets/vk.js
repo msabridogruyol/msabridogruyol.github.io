@@ -832,7 +832,7 @@
     $('il-sel').value = idx; $('il-cmp').value = ST.cmp;
     $('h-il').textContent = il.ad;
     $('il-meta').textContent = il.bolge + ' Bölgesi, plaka ' + il.kod;
-    tanitIl(idx); uniIl(idx);
+    tanitIl(idx); uniIl(idx); tarimIl(idx);
     $('locator').innerHTML = '<svg viewBox="' + ST.map.viewBox + '">' + ST.map.iller.map(function (x, i) { return '<path d="' + x.d + '"' + (i === idx ? ' class="on"' : '') + '/>'; }).join('') + '</svg>';
 
     // Radar
@@ -1072,6 +1072,59 @@
     ciz(null);
     wiki.then(ciz, function () { /* yalnızca sitenin verisi kalır */ });
   }
+  /* ---------- Tarım ve hayvancılık (TÜİK MEDAS ayrıntı dökümü) ---------- */
+  var tarimKatP = null, tarimP = {};
+  function loadTarimKat() { if (!tarimKatP) tarimKatP = fileJson('veri/otomatik/tuik_medas_katalog.json'); return tarimKatP; }
+  function loadTarim(pl) { var k = ('0' + pl).slice(-2); if (!tarimP[k]) tarimP[k] = fileJson('veri/otomatik/tuik_medas_tarim_' + k + '.json'); return tarimP[k]; }
+  function tarimCiz(pre, ad, deg, kat, yil) {
+    var kod = kat.kodlar, satir = [];
+    Object.keys(deg || {}).forEach(function (i) { var x = kod[+i]; if (x && deg[i] > 0) satir.push({ x: x, v: deg[i] }); });
+    var el = $(pre + '-tarim');
+    if (!satir.length) { el.hidden = true; return; }
+    var g = function (gr) { return satir.filter(function (r) { return r.x.g === gr; }); };
+    var top = function (gr) { return g(gr).reduce(function (s, r) { return s + r.v; }, 0); };
+    var kart = function (baslik, deger, birim) { return '<div class="vk-tkart"><span>' + esc(baslik) + '</span><b>' + nf(deger, 0) + '</b><small>' + esc(birim) + '</small></div>'; };
+    var h = '';
+    var hay = g('H');
+    if (hay.length) h += '<h3 class="vk-h3">Hayvancılık</h3><div class="vk-tkartlar">' + hay.map(function (r) { return kart(r.x.a.replace(/ sayısı$/, ''), r.v, r.x.b); }).join('') + '</div>';
+    var tr = top('TR'), bd = top('BD'), alet = g('A').sort(function (a, b) { return b.v - a.v; });
+    if (tr || bd || alet.length) {
+      h += '<h3 class="vk-h3">Alet ve makine</h3><div class="vk-tkartlar">' + (tr ? kart('Traktör', tr, 'adet') : '') + (bd ? kart('Biçerdöver', bd, 'adet') : '') +
+        alet.slice(0, 6).map(function (r) { return kart(r.x.a, r.v, 'adet'); }).join('') + '</div>';
+    }
+    var urun = satir.filter(function (r) { return /^[TMS]$/.test(r.x.g); }).sort(function (a, b) { return b.v - a.v; });
+    if (urun.length) {
+      var mx = urun[0].v;
+      h += '<h3 class="vk-h3">Bitkisel üretim <small>(en çok üretilen ' + Math.min(15, urun.length) + ' ürün, ton)</small></h3><div class="vk-tbar">' +
+        urun.slice(0, 15).map(function (r) { return '<div class="vk-tbar__r"><span>' + esc(r.x.a) + ' <em>' + esc(kat.gruplar[r.x.g]) + '</em></span><i style="width:' + Math.max(1.5, r.v / mx * 100).toFixed(1) + '%"></i><b>' + nf(r.v, 0) + '</b></div>'; }).join('') + '</div>';
+    }
+    var alan = g('AL').sort(function (a, b) { return b.v - a.v; });
+    var tum = urun.concat(alet);
+    if (tum.length > 15 || alan.length) {
+      h += '<details class="vk-tdetay"><summary>Bütün ürünler, tarım alanları ve alet-makine dökümü (' + (urun.length + alet.length + alan.length) + ' kalem)</summary><div class="vk-tablewrap"><table class="vk-table"><thead><tr><th>Grup</th><th>Kalem</th><th class="num">Değer</th><th>Birim</th></tr></thead><tbody>' +
+        alan.concat(urun, alet).map(function (r) { return '<tr><td>' + esc(kat.gruplar[r.x.g]) + '</td><td>' + esc(r.x.a) + '</td><td class="num">' + nf(r.v, 0) + '</td><td>' + esc(r.x.b) + '</td></tr>'; }).join('') + '</tbody></table></div></details>';
+    }
+    $(pre + '-tarim-sub').textContent = ad + ', ' + yil + ' yılı. Kaynak: TÜİK hayvancılık, bitkisel üretim ve tarımsal alet-makine istatistikleri (MEDAS).';
+    $(pre + '-tarim-icerik').innerHTML = h;
+    el.hidden = false;
+  }
+  function tarimIl(idx) {
+    var el = $('il-tarim'); if (!el) return;
+    var il = VK.iller[idx], tok = el._tok = {}; el.hidden = true;
+    Promise.all([loadTarimKat(), loadTarim(il.kod)]).then(function (r) {
+      if (el._tok !== tok || !r[0] || !r[1]) return;
+      tarimCiz('il', il.ad, r[1].il, r[0], r[1].yil);
+    });
+  }
+  function tarimIlce(x) {
+    var el = $('ilce-tarim'); if (!el) return;
+    var tok = el._tok = {}; el.hidden = true;
+    Promise.all([loadTarimKat(), loadTarim(Math.floor(x.kod / 1000))]).then(function (r) {
+      if (el._tok !== tok || !r[0] || !r[1]) return;
+      tarimCiz('ilce', ilceAdi(x), (r[1].ilce || {})[String(x.kod)], r[0], r[1].yil);
+    });
+  }
+
   /* ---------- Yükseköğretim (YÖK): ilçe başına üniversite birimleri ---------- */
   var uniP = null;
   function loadUni() { if (!uniP) uniP = fileJson('veri/otomatik/yok_ilce_universiteler.json'); return uniP; }
@@ -1274,7 +1327,7 @@
     $('ilce-crumb').innerHTML = '<a href="#/">Türkiye</a><span aria-hidden="true">/</span><a href="#/il/' + il.slug + '?ilce=1">' + esc(il.ad) + '</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(x.ad) + '</span>';
     $('h-ilcep').textContent = ilceAdi(x);
     $('ilcep-meta').textContent = il.ad + ' ili, ' + il.bolge + ' Bölgesi';
-    tanitIlce(x); uniIlce(x);
+    tanitIlce(x); uniIlce(x); tarimIlce(x);
     $('ilcep-sel').innerHTML = (VK.ilceByPlaka[plaka] || []).map(function (z) { return '<option value="' + z.kod + '"' + (z === x ? ' selected' : '') + '>' + esc(z.ad) + '</option>'; }).join('');
     $('ilce-locator').innerHTML = ''; $('ilcep-durum').innerHTML = '';
     $('ilce-kars').hidden = !ST.ds.detay[plaka];

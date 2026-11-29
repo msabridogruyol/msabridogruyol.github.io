@@ -539,3 +539,22 @@
 .vk-unikart b{font:800 1.5rem/1.1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums;margin-top:.3rem}
 .vk-unikart b small{font:600 .8rem var(--sans);color:var(--ink-2)}
 .vk-unikart p{margin:0;font-size:.86rem;color:var(--ink-2)}
+
+/* Tarım ve hayvancılık */
+.vk-tarim{margin-top:var(--gap)}
+.vk-tarim .vk-h3{margin:1.1rem 0 .6rem}
+.vk-tarim .vk-h3 small{font-weight:500;color:var(--ink-2);font-size:.8rem}
+.vk-tkartlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.6rem}
+.vk-tkart{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.1rem}
+.vk-tkart span{font-size:.78rem;color:var(--ink-2);line-height:1.25}
+.vk-tkart b{font:800 1.2rem/1.2 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.vk-tkart small{font-size:.72rem;color:var(--ink-2)}
+.vk-tbar{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:.8rem 1rem;display:grid;gap:.35rem}
+.vk-tbar__r{display:grid;grid-template-columns:minmax(140px,240px) 1fr 90px;align-items:center;gap:.7rem;font-size:.85rem}
+.vk-tbar__r span{color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vk-tbar__r em{font-style:normal;color:var(--ink-2);font-size:.72rem}
+.vk-tbar__r i{display:block;height:10px;border-radius:0 5px 5px 0;background:var(--c-tarim,#6a9a3a)}
+.vk-tbar__r b{text-align:right;font-variant-numeric:tabular-nums}
+.vk-tdetay{margin-top:.8rem}
+.vk-tdetay summary{cursor:pointer;font-weight:700;color:var(--acc-ink);padding:.4rem 0}
+@media (max-width:640px){.vk-tbar__r{grid-template-columns:110px 1fr 70px}}
