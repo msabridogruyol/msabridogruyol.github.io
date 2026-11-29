@@ -33,6 +33,7 @@ import iskur  # noqa: E402
 import meb  # noqa: E402
 import ktb  # noqa: E402
 import tim  # noqa: E402
+import tuik_medas  # noqa: E402
 import tobb  # noqa: E402
 import tuik_cip  # noqa: E402
 import tuik_sdmx  # noqa: E402
@@ -49,6 +50,7 @@ KAYNAKLAR = {
     'tobb': ('TOBB Kurulan/Kapanan Şirket İstatistikleri', tobb.topla),
     'meb': ('MEB Milli Eğitim İstatistikleri', meb.topla),
     'afad': ('AFAD Deprem Kataloğu', afad.topla),
+    'tuik_medas': ('TÜİK Tarım İstatistikleri (MEDAS)', tuik_medas.topla),
 }
 
 

@@ -1,0 +1,2150 @@
+[
+{
+"grup": "H",
+"kod": "HYV-GK378410475-O32511",
+"ad": "Büyükbaş hayvan sayısı",
+"birim": "Baş"
+},
+{
+"grup": "H",
+"kod": "HYV-GK378410477-O32512",
+"ad": "Küçükbaş hayvan sayısı",
+"birim": "Baş"
+},
+{
+"grup": "H",
+"kod": "HYV-GK378605484-O32514",
+"ad": "Sığır sayısı",
+"birim": "Baş"
+},
+{
+"grup": "H",
+"kod": "HYV-GK378605486-O32515",
+"ad": "Manda sayısı",
+"birim": "Baş"
+},
+{
+"grup": "H",
+"kod": "HYV-GK378605488-O32516",
+"ad": "Koyun sayısı",
+"birim": "Baş"
+},
+{
+"grup": "H",
+"kod": "HYV-GK378605490-O32517",
+"ad": "Keçi sayısı",
+"birim": "Baş"
+},
+{
+"grup": "H",
+"kod": "HYV-GK378524475-O32513",
+"ad": "Çiğ süt üretimi",
+"birim": "Ton"
+},
+{
+"grup": "H",
+"kod": "HYV-GK1696792-O32503",
+"ad": "Arıcılık yapan işletme sayısı",
+"birim": "Adet"
+},
+{
+"grup": "H",
+"kod": "HYV-GK1696798-O32506",
+"ad": "Et tavuğu sayısı",
+"birim": "Adet"
+},
+{
+"grup": "H",
+"kod": "HYV-GK1696800-O32507",
+"ad": "Yumurta tavuğu sayısı",
+"birim": "Adet"
+},
+{
+"grup": "BD",
+"kod": "TAM-GK1697459-O53501",
+"ad": "Biçerdöver (0-5 yaş)",
+"birim": "Adet"
+},
+{
+"grup": "BD",
+"kod": "TAM-GK1697460-O53501",
+"ad": "Biçerdöver (6-10 yaş)",
+"birim": "Adet"
+},
+{
+"grup": "BD",
+"kod": "TAM-GK1697461-O53501",
+"ad": "Biçerdöver (11-20 yaş)",
+"birim": "Adet"
+},
+{
+"grup": "BD",
+"kod": "TAM-GK1697462-O53501",
+"ad": "Biçerdöver (21 yaş ve üzeri)",
+"birim": "Adet"
+},
+{
+"grup": "TR",
+"kod": "TAM-GK1697450-O53502",
+"ad": "Traktör – Paletli (tırtıllı)",
+"birim": "Adet"
+},
+{
+"grup": "TR",
+"kod": "TAM-GK1697451-O53502",
+"ad": "Traktör – Tek akslı (1-5 BG)",
+"birim": "Adet"
+},
+{
+"grup": "TR",
+"kod": "TAM-GK1697452-O53502",
+"ad": "Traktör – Tek akslı (5 BG'den fazla)",
+"birim": "Adet"
+},
+{
+"grup": "TR",
+"kod": "TAM-GK1697453-O53502",
+"ad": "Traktör – İki akslı (1-10 BG)",
+"birim": "Adet"
+},
+{
+"grup": "TR",
+"kod": "TAM-GK1697454-O53502",
+"ad": "Traktör – İki akslı (11-24 BG)",
+"birim": "Adet"
+},
+{
+"grup": "TR",
+"kod": "TAM-GK1697455-O53502",
+"ad": "Traktör – İki akslı (25-34 BG)",
+"birim": "Adet"
+},
+{
+"grup": "TR",
+"kod": "TAM-GK1697456-O53502",
+"ad": "Traktör – İki akslı (35-50 BG)",
+"birim": "Adet"
+},
+{
+"grup": "TR",
+"kod": "TAM-GK1697457-O53502",
+"ad": "Traktör – İki akslı (51-70 BG)",
+"birim": "Adet"
+},
+{
+"grup": "TR",
+"kod": "TAM-GK1697458-O53502",
+"ad": "Traktör – İki akslı (70 BG'den fazla)",
+"birim": "Adet"
+},
+{
+"grup": "AL",
+"kod": "BTUR-GK4056112-O32001",
+"ad": "Tahıllar ve diğer bitkisel ürünlerin alanı",
+"birim": "Dekar"
+},
+{
+"grup": "AL",
+"kod": "BTUR-GK4056113-O32001",
+"ad": "Nadas alanı",
+"birim": "Dekar"
+},
+{
+"grup": "AL",
+"kod": "BTUR-GK4056114-O32001",
+"ad": "Sebze alanı",
+"birim": "Dekar"
+},
+{
+"grup": "AL",
+"kod": "BTUR-GK4056115-O32001",
+"ad": "Süs bitkileri alanı",
+"birim": "Dekar"
+},
+{
+"grup": "AL",
+"kod": "BTUR-GK4056116-O32001",
+"ad": "Meyve, içecek ve baharat bitkileri alanı",
+"birim": "Dekar"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697367-O53503",
+"ad": "Karasaban",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697368-O53503",
+"ad": "Hayvan pulluğu",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697369-O53503",
+"ad": "Kulaklı traktör pulluğu",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697370-O53503",
+"ad": "Ark açma pulluğu",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697371-O53503",
+"ad": "Diskli traktör pulluğu",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697372-O53503",
+"ad": "Diskli anız pulluğu (vanvey)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697373-O53503",
+"ad": "Kulaklı anız pulluğu",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697374-O53503",
+"ad": "Toprak frezesi (rotovatör)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697375-O53503",
+"ad": "Kültivatör",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697376-O53503",
+"ad": "Merdane",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697377-O53503",
+"ad": "Diskli tırmık (diskaro)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697378-O53503",
+"ad": "Dişli tırmık",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697379-O53503",
+"ad": "Kombikürüm (karma tırmık)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697380-O53503",
+"ad": "Ot tırmığı",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697381-O53503",
+"ad": "Hayvanla çekilen hububat ekim makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697382-O53503",
+"ad": "Traktörle çekilen hububat ekim makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697383-O53503",
+"ad": "Kombine hububat ekim makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697384-O53503",
+"ad": "Patates dikim makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697385-O53503",
+"ad": "Çiftlik gübresi dağıtma makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697386-O53503",
+"ad": "Kimyevi gübre dağıtma makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697387-O53503",
+"ad": "Orak makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697388-O53503",
+"ad": "Biçer bağlar makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697389-O53503",
+"ad": "Balya makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697390-O53503",
+"ad": "Tınaz makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697391-O53503",
+"ad": "Döven",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697392-O53503",
+"ad": "Patates sökme makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697393-O53503",
+"ad": "Kombine patates hasat makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697394-O53503",
+"ad": "Pancar sökme makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697395-O53503",
+"ad": "Kombine pancar hasat makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697396-O53503",
+"ad": "Hayvanla çekilen çayır biçme makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697397-O53503",
+"ad": "Traktörle çekilen çayır biçme makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697398-O53503",
+"ad": "Ot silaj makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697399-O53503",
+"ad": "Mısır silaj makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697400-O53503",
+"ad": "Yerfıstığı hasat makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697401-O53503",
+"ad": "Pamuk toplama makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697402-O53503",
+"ad": "Yerfıstığı harman makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697403-O53503",
+"ad": "Fındık harman makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697404-O53503",
+"ad": "Mısır daneleme makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697405-O53503",
+"ad": "Mısır hasat makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697406-O53503",
+"ad": "Selektör",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697407-O53503",
+"ad": "Yem hazırlama makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697408-O53503",
+"ad": "Sap parçalama makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697409-O53503",
+"ad": "Tarımsal mücadele uçağı",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697410-O53503",
+"ad": "Sırt pülverizatörü",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697411-O53503",
+"ad": "Motorlu pülverizatör-tozlayıcı-atomizör (sedyeli)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697412-O53503",
+"ad": "Kuyruk milinden hareketli pülverizatör",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697413-O53503",
+"ad": "Motorlu pülverizatör",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697414-O53503",
+"ad": "Tozlayıcı",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697415-O53503",
+"ad": "Atomizör",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697416-O53503",
+"ad": "Santrifüj pompa",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697417-O53503",
+"ad": "Elektropomp",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697418-O53503",
+"ad": "Motopomp (termik)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697419-O53503",
+"ad": "Derin kuyu pompası",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697420-O53503",
+"ad": "Yağmurlama tesisi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697421-O53503",
+"ad": "Krema makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697422-O53503",
+"ad": "Kuluçka makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697423-O53503",
+"ad": "Civciv ana makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697424-O53503",
+"ad": "Süt sağım tesisi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697425-O53503",
+"ad": "Süt sağım makinesi (seyyar)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697426-O53503",
+"ad": "Römork (tarım arabası)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697427-O53503",
+"ad": "Su tankeri",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697428-O53503",
+"ad": "Dip kazan (subsoiler)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697429-O53503",
+"ad": "Rototiller",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697430-O53503",
+"ad": "Taş toplama makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697431-O53503",
+"ad": "Toprak tesviye makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697432-O53503",
+"ad": "Set yapma makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697433-O53503",
+"ad": "Toprak burgusu",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697434-O53503",
+"ad": "Ara çapa makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697435-O53503",
+"ad": "Pnömatik ekim makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697436-O53503",
+"ad": "Üniversal ekim makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697437-O53503",
+"ad": "Anıza ekim makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697438-O53503",
+"ad": "Fide dikim makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697439-O53503",
+"ad": "Sap döver ve harman makinesi (batöz)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697440-O53503",
+"ad": "Sap toplamalı saman yapma makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697441-O53503",
+"ad": "Saman aktarma-boşaltma makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697442-O53503",
+"ad": "Motorlu tırpan",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697443-O53503",
+"ad": "Ürün kurutma makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697444-O53503",
+"ad": "Meyve hasat makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697445-O53503",
+"ad": "Ürün sınıflandırma makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697446-O53503",
+"ad": "Yem dağıtıcı römork",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697447-O53503",
+"ad": "Damla sulama tesisi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697448-O53503",
+"ad": "Yayık",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK1697449-O53503",
+"ad": "Kepçe (tarımda)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644483-O53503",
+"ad": "Üzüm savurma makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644485-O53503",
+"ad": "Motorlu testere",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644486-O53503",
+"ad": "Üzüm sergi toplama makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644487-O53503",
+"ad": "Kabak çekirdeği hasat makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644488-O53503",
+"ad": "Motorlu çayır biçme makinesi (elle sürülen)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644490-O53503",
+"ad": "Ceviz kırma makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644491-O53503",
+"ad": "Süt soğutma makinesi (seyyar)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644492-O53503",
+"ad": "Silaj makinesi (paketleme)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644493-O53503",
+"ad": "Silaj römorku (çift dingilli)",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644494-O53503",
+"ad": "Tandem dingilli silaj römorku",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644495-O53503",
+"ad": "Lazer tesviye aracı",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644496-O53503",
+"ad": "Koyun kırkma makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644497-O53503",
+"ad": "Taş kırma makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378644498-O53503",
+"ad": "Üzüm sıkma makinesi",
+"birim": "Adet"
+},
+{
+"grup": "A",
+"kod": "TAM-GK378722523-O53503",
+"ad": "Bal süzme makinesi",
+"birim": "Adet"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063466-O32002",
+"ad": "Fasulye, kuru",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063506-O32002",
+"ad": "Fiğ (yeşil ot)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063538-O32002",
+"ad": "Fiğ tohumu",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063578-O32002",
+"ad": "Durum buğdayı",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063586-O32002",
+"ad": "Buğday (durum hariç)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063594-O32002",
+"ad": "Mısır (dane)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063602-O32002",
+"ad": "Arpa (biralık)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063610-O32002",
+"ad": "Arpa (diğer)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063618-O32002",
+"ad": "Çavdar",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063626-O32002",
+"ad": "Yulaf",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063634-O32002",
+"ad": "Sorgum",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063642-O32002",
+"ad": "Darı",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063650-O32002",
+"ad": "Kaplıca",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063658-O32002",
+"ad": "Kuş yemi",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063666-O32002",
+"ad": "Mahlut",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063674-O32002",
+"ad": "Tritikale",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063722-O32002",
+"ad": "Bakla, kuru",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063730-O32002",
+"ad": "Nohut",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063738-O32002",
+"ad": "Mercimek (kırmızı)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063746-O32002",
+"ad": "Mercimek (yeşil)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063754-O32002",
+"ad": "Börülce, kuru",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063762-O32002",
+"ad": "Burçak (dane)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063770-O32002",
+"ad": "Buy (çemen otu)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063778-O32002",
+"ad": "Mürdümük",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063786-O32002",
+"ad": "Acı bakla",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063794-O32002",
+"ad": "Soya fasulyesi",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063802-O32002",
+"ad": "Yerfıstığı",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063810-O32002",
+"ad": "Pamuk çekirdeği (çiğit)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063818-O32002",
+"ad": "Keten tohumu",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063826-O32002",
+"ad": "Kanola (kolza)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063834-O32002",
+"ad": "Susam",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063842-O32002",
+"ad": "Ayçiçeği (yağlık)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063850-O32002",
+"ad": "Ayçiçeği (çerezlik)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063858-O32002",
+"ad": "Kenevir tohumu",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063866-O32002",
+"ad": "Haşhaş tohumu",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063874-O32002",
+"ad": "Aspir",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4063882-O32002",
+"ad": "Çeltik",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064266-O32002",
+"ad": "Patates",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064274-O32002",
+"ad": "Tatlı patates",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064282-O32002",
+"ad": "Yer elması",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064290-O32002",
+"ad": "Şeker pancarı",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064298-O32002",
+"ad": "Şeker pancarı tohumu",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064314-O32002",
+"ad": "Şeker kamışı",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064322-O32002",
+"ad": "Tütün",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064330-O32002",
+"ad": "Pamuk (kütlü)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064338-O32002",
+"ad": "Pamuk (lif)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064346-O32002",
+"ad": "Keten (lif)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064354-O32002",
+"ad": "Kenevir (lif)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064394-O32002",
+"ad": "Burçak (yeşil ot)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064402-O32002",
+"ad": "Yonca (yeşil ot)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064410-O32002",
+"ad": "Korunga (yeşil ot)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064418-O32002",
+"ad": "Üçgül (yeşil ot)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064426-O32002",
+"ad": "Yulaf (yeşil ot)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064434-O32002",
+"ad": "Sorgum (yeşil ot)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064442-O32002",
+"ad": "Tritikale (yeşil ot)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064450-O32002",
+"ad": "Mürdümük (yeşil ot)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064458-O32002",
+"ad": "Mısır (hasıl)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064466-O32002",
+"ad": "Mısır (silaj)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064474-O32002",
+"ad": "Hayvan pancarı",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064482-O32002",
+"ad": "Yem şalgamı",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064490-O32002",
+"ad": "Buğday (hasıl)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064498-O32002",
+"ad": "Bakla (yemlik)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064506-O32002",
+"ad": "Arpa (yeşil ot)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064514-O32002",
+"ad": "Çavdar (yeşil ot)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064522-O32002",
+"ad": "Bezelye (yemlik)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064530-O32002",
+"ad": "İtalyan çimi",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064690-O32002",
+"ad": "Üçgül tohumu",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064698-O32002",
+"ad": "Korunga tohumu",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4064706-O32002",
+"ad": "Yonca tohumu",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4065218-O32002",
+"ad": "Şerbetçiotu",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4065226-O32002",
+"ad": "Haşhaş kapsülü",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4065234-O32002",
+"ad": "Adaçayı",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4065242-O32002",
+"ad": "Isırgan otu",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4065250-O32002",
+"ad": "Lavanta",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4065258-O32002",
+"ad": "Oğul otu (melisa)",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK4065266-O32002",
+"ad": "Yağlık gül",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378113453-O32002",
+"ad": "Bezelye, kuru",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378404488-O32002",
+"ad": "Çayır otu",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378512499-O32002",
+"ad": "Sudan otu",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378512508-O32002",
+"ad": "Karabuğday",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378512514-O32002",
+"ad": "Çim tohumu",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378512526-O32002",
+"ad": "Salep",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378512542-O32002",
+"ad": "Diğer yem bitkileri",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378724566-O32002",
+"ad": "Diğer yağlı tohumlar",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378724570-O32002",
+"ad": "Ihlamur",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378724574-O32002",
+"ad": "Kantaron",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378724578-O32002",
+"ad": "Papatya",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378724582-O32002",
+"ad": "Civanperçemi",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378724586-O32002",
+"ad": "Çarkıfelek",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378724590-O32002",
+"ad": "Ekinezya",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378724594-O32002",
+"ad": "Mersin",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378724598-O32002",
+"ad": "Stevia",
+"birim": "Ton"
+},
+{
+"grup": "T",
+"kod": "BTUR-GK378724602-O32002",
+"ad": "Diğer aromatik ve tıbbi bitkiler",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064714-O32004",
+"ad": "Sofralık üzüm (çekirdekli)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064722-O32004",
+"ad": "Sofralık üzüm (çekirdeksiz)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064730-O32004",
+"ad": "Şaraplık üzüm",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064738-O32004",
+"ad": "Kurutmalık üzüm (çekirdekli)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064746-O32004",
+"ad": "Kurutmalık üzüm (çekirdeksiz)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064754-O32004",
+"ad": "Avokado",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064762-O32004",
+"ad": "Muz",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064770-O32004",
+"ad": "İncir",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064778-O32004",
+"ad": "Greyfurt",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064786-O32004",
+"ad": "Limon",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064794-O32004",
+"ad": "Portakal (Washington)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064802-O32004",
+"ad": "Portakal (Yafa)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064810-O32004",
+"ad": "Portakal (diğer)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064818-O32004",
+"ad": "Mandalina (Satsuma)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064826-O32004",
+"ad": "Mandalina (Klemantin)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064834-O32004",
+"ad": "Mandalina (King)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064842-O32004",
+"ad": "Mandalina (diğer)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064850-O32004",
+"ad": "Turunç",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064858-O32004",
+"ad": "Elma (Golden)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064866-O32004",
+"ad": "Elma (Starking)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064874-O32004",
+"ad": "Elma (Amasya)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064882-O32004",
+"ad": "Elma (Granny Smith)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064890-O32004",
+"ad": "Elma (diğer)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064898-O32004",
+"ad": "Armut",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064906-O32004",
+"ad": "Ayva",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064914-O32004",
+"ad": "Kayısı",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064922-O32004",
+"ad": "Zerdali",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064930-O32004",
+"ad": "Kiraz",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064938-O32004",
+"ad": "Vişne",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064946-O32004",
+"ad": "Şeftali",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064954-O32004",
+"ad": "Nektarin",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064962-O32004",
+"ad": "Erik",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064970-O32004",
+"ad": "Yenidünya",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064978-O32004",
+"ad": "Kızılcık",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064986-O32004",
+"ad": "İğde",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4064994-O32004",
+"ad": "Hünnap",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065002-O32004",
+"ad": "Kivi",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065010-O32004",
+"ad": "Ahududu",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065018-O32004",
+"ad": "Çilek",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065026-O32004",
+"ad": "Maviyemiş",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065034-O32004",
+"ad": "Böğürtlen",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065042-O32004",
+"ad": "Dut",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065050-O32004",
+"ad": "Badem",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065058-O32004",
+"ad": "Kestane",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065066-O32004",
+"ad": "Fındık",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065074-O32004",
+"ad": "Antep fıstığı",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065082-O32004",
+"ad": "Ceviz",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065090-O32004",
+"ad": "Keçiboynuzu",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065098-O32004",
+"ad": "Muşmula",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065106-O32004",
+"ad": "Nar",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065114-O32004",
+"ad": "Trabzon hurması",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065122-O32004",
+"ad": "Zeytin (sofralık)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065130-O32004",
+"ad": "Zeytin (yağlık)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065138-O32004",
+"ad": "Çay (yaş yaprak)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065146-O32004",
+"ad": "Kırmızı biber (kuru)",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065154-O32004",
+"ad": "Anason",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065162-O32004",
+"ad": "Kimyon",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065170-O32004",
+"ad": "Rezene",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065178-O32004",
+"ad": "Kişniş",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065186-O32004",
+"ad": "Kekik",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065194-O32004",
+"ad": "Süpürge otu",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065202-O32004",
+"ad": "Kapari",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK4065210-O32004",
+"ad": "Çörek otu",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725058-O32004",
+"ad": "Frenk inciri",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725063-O32004",
+"ad": "Diğer tropikal meyveler",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725068-O32004",
+"ad": "Pomelo",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725073-O32004",
+"ad": "Bergamot",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725078-O32004",
+"ad": "Kamkat",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725088-O32004",
+"ad": "Üvez",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725093-O32004",
+"ad": "Diğer çekirdekli meyveler",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725098-O32004",
+"ad": "Frenk üzümü",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725103-O32004",
+"ad": "Diğer üzümsü meyveler",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725108-O32004",
+"ad": "Diğer sert kabuklu meyveler",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725113-O32004",
+"ad": "Kuşburnu",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725122-O32004",
+"ad": "Zencefil",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725127-O32004",
+"ad": "Safran",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725132-O32004",
+"ad": "Defne yaprağı",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725137-O32004",
+"ad": "Sumak",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725142-O32004",
+"ad": "Biberiye",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725147-O32004",
+"ad": "Fesleğen",
+"birim": "Ton"
+},
+{
+"grup": "M",
+"kod": "BTUR-GK378725152-O32004",
+"ad": "Tarhun",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063482-O32003",
+"ad": "Domates (sofralık)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063490-O32003",
+"ad": "Domates (salçalık)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063682-O32003",
+"ad": "Fasulye, taze",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063690-O32003",
+"ad": "Barbunya, taze",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063698-O32003",
+"ad": "Bezelye, taze",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063706-O32003",
+"ad": "Börülce, taze",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063714-O32003",
+"ad": "Bakla, taze",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063890-O32003",
+"ad": "Kuşkonmaz",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063898-O32003",
+"ad": "Lahana (beyaz)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063906-O32003",
+"ad": "Lahana (kırmızı)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063914-O32003",
+"ad": "Lahana (kara)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063922-O32003",
+"ad": "Brüksel lahanası",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063930-O32003",
+"ad": "Karnabahar",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063938-O32003",
+"ad": "Brokoli",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063946-O32003",
+"ad": "Marul (kıvırcık)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063954-O32003",
+"ad": "Marul (göbekli)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063962-O32003",
+"ad": "Marul (iceberg)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063970-O32003",
+"ad": "Ispanak",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063978-O32003",
+"ad": "Enginar",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063986-O32003",
+"ad": "Kereviz (sap)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4063994-O32003",
+"ad": "Pazı",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064002-O32003",
+"ad": "Semizotu",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064010-O32003",
+"ad": "Maydanoz",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064018-O32003",
+"ad": "Roka",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064026-O32003",
+"ad": "Tere",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064034-O32003",
+"ad": "Nane",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064042-O32003",
+"ad": "Dereotu",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064050-O32003",
+"ad": "Karpuz",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064058-O32003",
+"ad": "Kavun",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064066-O32003",
+"ad": "Biber (salçalık, kapya)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064074-O32003",
+"ad": "Biber (dolmalık)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064082-O32003",
+"ad": "Biber (sivri)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064090-O32003",
+"ad": "Biber (çarliston)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064098-O32003",
+"ad": "Hıyar (sofralık)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064106-O32003",
+"ad": "Hıyar (turşuluk)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064114-O32003",
+"ad": "Acur",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064122-O32003",
+"ad": "Patlıcan",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064130-O32003",
+"ad": "Bamya",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064138-O32003",
+"ad": "Kabak (sakız)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064146-O32003",
+"ad": "Bal kabağı",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064154-O32003",
+"ad": "Kabak (çerezlik)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064162-O32003",
+"ad": "Pepino",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064170-O32003",
+"ad": "Havuç",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064178-O32003",
+"ad": "Şalgam",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064186-O32003",
+"ad": "Sarımsak (taze)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064194-O32003",
+"ad": "Sarımsak (kuru)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064202-O32003",
+"ad": "Soğan (taze)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064210-O32003",
+"ad": "Soğan (kuru)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064218-O32003",
+"ad": "Pırasa",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064226-O32003",
+"ad": "Kırmızı pancar",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064234-O32003",
+"ad": "Kereviz (kök)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064242-O32003",
+"ad": "Turp (bayır)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064250-O32003",
+"ad": "Turp (kırmızı)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064258-O32003",
+"ad": "Turp (beyaz)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK4064306-O32003",
+"ad": "Mantar (kültür)",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK378512476-O32003",
+"ad": "Kudret narı",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK378724644-O32003",
+"ad": "Kuzukulağı",
+"birim": "Ton"
+},
+{
+"grup": "S",
+"kod": "BTUR-GK378724646-O32003",
+"ad": "Altın çilek",
+"birim": "Ton"
+}
+]

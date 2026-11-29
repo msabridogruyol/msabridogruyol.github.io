@@ -14,6 +14,7 @@ import iskur  # noqa: E402
 import meb  # noqa: E402
 import ktb  # noqa: E402
 import tim  # noqa: E402
+import tuik_medas  # noqa: E402
 import tobb  # noqa: E402
 import yok  # noqa: E402
 from ortak import Paket, iller, ilceler  # noqa: E402
@@ -286,6 +287,16 @@ def test_afad_meb():
     kontrol('meb: tablo toplam sütunu', meb.tablo_oku(t) == {1: 1900, 3: 15}, str(meb.tablo_oku(t)))
 
 
+def test_medas():
+    kat = tuik_medas.katalog_yukle()
+    adlar = {(x['grup'], x['ad']) for x in kat}
+    eksik = [a for ad, g, l in tuik_medas.BIRLESIK for a in l if (g, a) not in adlar]
+    kontrol('medas: birleşik ürün adları katalogda', not eksik, str(eksik))
+    kontrol('medas: kodlar tekil', len({x['kod'] for x in kat}) == len(kat))
+    t = tuik_medas.topla_yil([{2024: {1: 10, 3: 5}}, {2024: {1: 2}, 2023: {1: 1}}])
+    kontrol('medas: çeşit toplamı', t == {2024: {1: 12, 3: 5}, 2023: {1: 1}}, str(t))
+
+
 def test_yok():
     icerik = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_veri', 'yok_t102.xls'), 'rb').read()
     d = yok.il_ilce_oku(icerik)
@@ -321,6 +332,7 @@ if __name__ == '__main__':
     test_ktb()
     test_tobb()
     test_afad_meb()
+    test_medas()
     test_sgk(sys.argv[1] if len(sys.argv) > 1 else None)
     print(f'{OK} PASS, {len(HATA)} FAIL')
     sys.exit(1 if HATA else 0)
