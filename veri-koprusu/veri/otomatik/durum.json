@@ -24,9 +24,32 @@
   "tuik_sdmx": {
    "kaynak_id": "tuik_sdmx",
    "kaynak": "TÜİK Veri Portalı",
-   "son_deneme": "2026-11-29T07:29:55Z",
-   "son_hata": "DF_ADNKS_T25+V1.1: indirilemedi (HTTP 200).; DF_TRAFIK_KAZA_OLU_YARALI_V2+V1.0: indirilemedi (HTTP 200).; DF_ADNKS_T24+V1.1: indirilemedi (HTTP 200).",
-   "durum": "hata"
+   "url": "https://veriportali.tuik.gov.tr/tr/bulk-download",
+   "alindi": "2026-11-29T08:51:52Z",
+   "durum": "kismi",
+   "il_gosterge": 112,
+   "ilce_gosterge": 4,
+   "yillar": [
+    "2000",
+    "2025"
+   ],
+   "mesajlar": [
+    "DF_ULUSAL_EGITIM_ISTATISTIK_BED_NUFUS+V1.0: \"Düzey Seviye\" boyutunda 2 değer var (IBBS-3 (İller), TR…), toplam yok; veri seti atlandı (katalogda filtre tanımlayın).",
+    "DF_ADNKS_T4+V1.2: \"ADNKS Gösterge\" boyutunda 2 değer var (Nüfus, Nüfus oranı (%)…), toplam yok; veri seti atlandı (katalogda filtre tanımlayın).",
+    "İl/ilçe merkezi ve belde/köy nüfusu – Belde ve köyler: il düzeyinde yeterli veri yok, alınmadı.",
+    "Medeni duruma göre nüfus – Bilinmeyen: il düzeyinde yeterli veri yok, alınmadı.",
+    "DF_UYRUKLARA_GORE_ILILCE_V3+V1.0: \"Uyruk Ülke\" boyutunda 175 değer var (Afganistan, Almanya, Amerika Birleşik Devletleri, Andorra, Angola…), toplam yok; veri seti atlandı (katalogda filtre tanımlayın).",
+    "Yabancılara konut satışı – Konut Satış Sayıları: il düzeyinde yeterli veri yok, alınmadı.",
+    "Yabancılara konut satışı – İş Yeri Satış Sayıları: il düzeyinde yeterli veri yok, alınmadı.",
+    "Büyüklük grubuna göre girişim sayısı – İBBS-1 (12 Bölge): il düzeyinde yeterli veri yok, alınmadı.",
+    "Büyüklük grubuna göre girişim sayısı – İBBS-2 (26 Bölge): il düzeyinde yeterli veri yok, alınmadı.",
+    "DF_BR_FAALIYET_GIRISIM_ONCE_V1+V1.0: \"İktisadi Faaliyet (Nace Rev2) (A)\" boyutunda 599 değer var (Ahşap kaplama paneli ve ağaç esaslı panel imalatı, Ahşap konteyner imalatı, Akümülatör ve pil imalatı, Akışkan gücü ile çalışan ekipmanların imalatı, Akışkanlar için hizmet projelerinin inşaatı…), toplam yok; veri seti atlandı (katalogda filtre tanımlayın).",
+    "DF_BR_FAALIYET_GIRISIM_V1+V1.0: \"İktisadi Faaliyet (Nace Rev2) (A)\" boyutunda 600 değer var (Ahşap kaplama paneli ve ağaç esaslı panel imalatı, Ahşap konteyner imalatı, Akümülatör ve pil imalatı, Akışkan gücü ile çalışan ekipmanların imalatı, Akışkanlar için hizmet projelerinin inşaatı…), toplam yok; veri seti atlandı (katalogda filtre tanımlayın).",
+    "DF_BESERI_KALKINMA_ENDEKS+V1.0: \"Endeks-Değişim (1)\" boyutunda 2 değer var (Endeks, Yıllık değişim (%)…), toplam yok; veri seti atlandı (katalogda filtre tanımlayın)."
+   ],
+   "dosya": "tuik_sdmx.json",
+   "boyut": 896162,
+   "sure_sn": 1086
   },
   "tuik_cip": {
    "kaynak_id": "tuik_cip",
@@ -75,5 +98,5 @@
    "sure_sn": 133
   }
  },
- "guncelleme": "2026-11-29T08:06:17Z"
+ "guncelleme": "2026-11-29T08:51:52Z"
 }
