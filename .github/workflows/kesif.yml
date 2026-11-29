@@ -50,7 +50,9 @@ jobs:
         run: |
           pip install requests
           mkdir -p /tmp/kesif/ornek
-          python veri-koprusu/araclar/toplayici/ornek.py /tmp/kesif/ornek ${{ github.event.inputs.indir }} | tee /tmp/kesif/ornek/liste.txt
+          python veri-koprusu/araclar/toplayici/ornek.py /tmp/kesif/ornek $INDIR | tee /tmp/kesif/ornek/liste.txt
+        env:
+          INDIR: ${{ github.event.inputs.indir }}
       - uses: actions/upload-artifact@v4
         with:
           name: kesif-${{ matrix.kaynak }}
