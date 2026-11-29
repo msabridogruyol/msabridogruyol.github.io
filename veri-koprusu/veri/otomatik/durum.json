@@ -232,10 +232,10 @@
    "kaynak_id": "tuik_medas",
    "kaynak": "TÜİK Tarım İstatistikleri (MEDAS)",
    "url": "https://biruni.tuik.gov.tr/medas/",
-   "alindi": "2026-11-29T17:57:16Z",
+   "alindi": "2026-11-29T18:25:54Z",
    "durum": "tamam",
-   "il_gosterge": 66,
-   "ilce_gosterge": 60,
+   "il_gosterge": 65,
+   "ilce_gosterge": 59,
    "yillar": [
     "2010",
     "2026"
@@ -252,7 +252,7 @@
     "358 MEDAS kodu alındı; son yıl 2025. Ayrıntı dökümü il başına ek dosyalarda."
    ],
    "dosya": "tuik_medas.json",
-   "boyut": 6662972,
+   "boyut": 6449600,
    "ekler": [
     "tuik_medas_katalog.json",
     "tuik_medas_tarim_01.json",
@@ -337,8 +337,8 @@
     "tuik_medas_tarim_80.json",
     "tuik_medas_tarim_81.json"
    ],
-   "sure_sn": 243
+   "sure_sn": 210
   }
  },
- "guncelleme": "2026-11-29T17:57:16Z"
+ "guncelleme": "2026-11-29T18:25:55Z"
 }
