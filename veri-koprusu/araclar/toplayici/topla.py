@@ -10,7 +10,7 @@ Kullanım:
   python3 topla.py tuik_sdmx bddk   # yalnızca seçilenler
   python3 topla.py --cikti /tmp/x   # başka klasöre yaz (deneme)
 
-Kaynaklar: tuik_sdmx (TÜİK Veri Portalı), tuik_cip (TÜİK CİP), bddk (BDDK FinTürk), sgk (SGK, tarayıcıyla)
+Kaynaklar: tuik_sdmx (TÜİK Veri Portalı), tuik_cip (TÜİK CİP), bddk (BDDK FinTürk), sgk (SGK, tarayıcıyla), yok (YÖK, tarayıcıyla)
 Bir kaynak hata verirse önceki paketi korunur; durum.json'da hata olarak görünür.
 """
 import argparse
@@ -27,6 +27,7 @@ from ortak import BURADA, CIKTI, oturum  # noqa: E402
 
 import bddk  # noqa: E402
 import sgk  # noqa: E402
+import yok  # noqa: E402
 import tuik_cip  # noqa: E402
 import tuik_sdmx  # noqa: E402
 
@@ -35,6 +36,7 @@ KAYNAKLAR = {
     'tuik_cip': ('TÜİK Coğrafi İstatistik Portalı', tuik_cip.topla),
     'bddk': ('BDDK FinTürk', bddk.topla),
     'sgk': ('SGK Veri Uygulaması', sgk.topla),
+    'yok': ('YÖK Yükseköğretim İstatistikleri', yok.topla),
 }
 
 
@@ -44,7 +46,7 @@ def ozet(p):
     return {'kaynak_id': d['kaynak_id'], 'kaynak': d['kaynak'], 'url': d['url'], 'alindi': d['alindi'], 'durum': d['durum'],
             'il_gosterge': len(d['gostergeler']), 'ilce_gosterge': len(d['ilce_gostergeler']),
             'yillar': [yillar[0], yillar[-1]] if yillar else None, 'mesajlar': d['mesajlar'][:20],
-            'dosya': os.path.basename(p), 'boyut': os.path.getsize(p)}
+            'dosya': os.path.basename(p), 'boyut': os.path.getsize(p), 'ekler': d.get('ekler', [])}
 
 
 def main():
@@ -74,6 +76,8 @@ def main():
             if o['durum'] == 'hata':
                 raise RuntimeError('; '.join(o['mesajlar'][-3:]) or 'veri alınamadı')
             shutil.move(p, os.path.join(a.cikti, os.path.basename(p)))
+            for e in o['ekler']:
+                shutil.move(os.path.join(gecici, e), os.path.join(a.cikti, e))
             o['sure_sn'] = round(time.time() - t0)
             durum['kaynaklar'][k] = o
             print(f'   {o["il_gosterge"]} il, {o["ilce_gosterge"]} ilçe göstergesi ({o["durum"]})', flush=True)

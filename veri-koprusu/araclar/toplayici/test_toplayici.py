@@ -9,6 +9,7 @@ import bddk  # noqa: E402
 import sgk  # noqa: E402
 import tuik_cip  # noqa: E402
 import tuik_sdmx  # noqa: E402
+import yok  # noqa: E402
 from ortak import Paket, iller, ilceler  # noqa: E402
 
 OK = 0
@@ -223,10 +224,36 @@ def test_sgk(yol):
     kontrol('sgk dilim tek yıl', sgk.dilimler([str(y) for y in range(2009, 2025)])[-1] == ['2023', '2024'])
 
 
+def test_yok():
+    icerik = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_veri', 'yok_t102.xls'), 'rb').read()
+    d = yok.il_ilce_oku(icerik)
+    kontrol('yok: Afyon il toplamı ilçelerin toplamı', abs(d['il'][3]['toplam'] - sum(v['toplam'] for k, v in d['ilce'].items() if k // 1000 == 3)) < 1)
+    kontrol('yok: Afyon iki üniversite', d['il'][3]['_uni'] == 2, str(d['il'][3].get('_uni')))
+    kontrol('yok: Bolvadin iki üniversite', d['ilce'].get(3004, {}).get('_uni') == 2)
+    kontrol('yok: açık öğretim hariç', all(v['toplam'] >= v['onlisans'] for v in d['ilce'].values()))
+    kontrol('yok: eşleşmeyen yer adı yok', not d['eslesmeyen'], str(d['eslesmeyen']))
+    kontrol('yok: KKTC alınmadı', not any(k // 1000 > 81 for k in d['ilce']))
+    iu = yok.ilce_universiteleri(d)
+    kontrol('yok: ilçe üniversite listesi', iu['3004'][0]['universite'] == 'Afyon Kocatepe Üniversitesi' and iu['3004'][0]['onlisans'] > 0, str(iu.get('3004'))[:200])
+    kontrol('yok: Türkçe başlık', yok.tr_baslik('IĞDIR ÜNİVERSİTESİ') == 'Iğdır Üniversitesi')
+    p = Paket('yok', 'YÖK', 'u', 'yok_')
+    yok.paketle(p, {'2025': {'ogrenci': d}})
+    kontrol('yok: il düzeyi az ilde yayınlanmaz', not p.d['gostergeler'])
+    p = Paket('yok', 'YÖK', 'u', 'yok_')
+    tam = {'tr': d['tr'], 'il': {pl: dict(d['il'][3]) for pl in range(1, 82)}, 'ilce': {k: v for k, v in d['ilce'].items()} | {k: d['ilce'][3004] for k in range(1001, 1160)}, 'uni': {}, 'uni_ilce': {}}
+    yok.paketle(p, {'2025': {'ogrenci': tam}})
+    kodlar = [g['kod'] for g in p.d['gostergeler']]
+    kontrol('yok: il göstergeleri', 'yok_ogrenci' in kodlar and 'yok_ogrenci_kadin' in kodlar, str(kodlar))
+    kontrol('yok: ilçe kodları ayrı', all(g['kod'].startswith('yok_ilce_') for g in p.d['ilce_gostergeler']) and p.d['ilce_gostergeler'])
+    kadin = p.d['degerler']['yok_ogrenci_kadin']['2025'][0]
+    kontrol('yok: kadın oranı yüzde', 0 < kadin < 100, str(kadin))
+
+
 if __name__ == '__main__':
     test_sdmx()
     test_cip()
     test_bddk()
+    test_yok()
     test_sgk(sys.argv[1] if len(sys.argv) > 1 else None)
     print(f'{OK} PASS, {len(HATA)} FAIL')
     sys.exit(1 if HATA else 0)

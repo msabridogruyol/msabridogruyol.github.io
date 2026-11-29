@@ -163,6 +163,11 @@ class Paket:
                   'mesajlar': [], 'gostergeler': [], 'degerler': {}, 'turkiye': {}, 'ilce_gostergeler': [], 'ilce': {}}
         self.onek = onek
         self.kodlar = set()
+        self.ekler = {}
+
+    def ek(self, ad, veri):
+        """Pakete eşlik eden ek dosya (ör. birim listesi). <kaynak>_<ad>.json olarak yazılır; site doğrudan okur."""
+        self.ekler[ad] = veri
 
     def mesaj(self, m, hata=False):
         self.d['mesajlar'].append(m)
@@ -213,6 +218,12 @@ class Paket:
         self.d['alindi'] = _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         if not self.d['gostergeler'] and not self.d['ilce_gostergeler']:
             self.d['durum'] = 'hata'
+        self.d['ekler'] = []
+        for ad, veri in self.ekler.items():
+            dosya = f"{self.d['kaynak_id']}_{ad}.json"
+            with open(os.path.join(klasor, dosya), 'w', encoding='utf-8') as f:
+                json.dump(veri, f, ensure_ascii=False, separators=(',', ':'))
+            self.d['ekler'].append(dosya)
         p = os.path.join(klasor, self.d['kaynak_id'] + '.json')
         with open(p, 'w', encoding='utf-8') as f:
             json.dump(self.d, f, ensure_ascii=False, separators=(',', ':'))

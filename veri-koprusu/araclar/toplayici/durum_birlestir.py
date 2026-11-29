@@ -31,6 +31,9 @@ def main():
             paket = os.path.join(d, v.get('dosya') or '')
             if v.get('dosya') and os.path.exists(paket) and not v.get('son_hata'):
                 shutil.copy(paket, os.path.join(hedef, v['dosya']))
+                for e in v.get('ekler') or []:
+                    if os.path.exists(os.path.join(d, e)):
+                        shutil.copy(os.path.join(d, e), os.path.join(hedef, e))
                 durum['kaynaklar'][k] = v
                 print(f'{k}: güncellendi ({v.get("il_gosterge")} il, {v.get("ilce_gosterge")} ilçe göstergesi)')
             else:
