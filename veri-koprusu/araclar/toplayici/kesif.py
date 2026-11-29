@@ -11,7 +11,7 @@ from urllib.parse import urljoin, urlparse
 from playwright.sync_api import sync_playwright
 
 KAYNAKLAR = {
-    'meb': (['https://sgb.meb.gov.tr/www/resmi-istatistikler/kategori/64'], r'istatisti|örgün|orgun|yaygın'),
+    'meb': (['https://sgb.meb.gov.tr/', 'https://www.meb.gov.tr/istatistikler'], r'istatisti|örgün|orgun|yaygın'),
     'tobb': (['https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/KurulanKapananSirketistatistikleri.php',
               'https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/Istatistikler.php'], r'kurulan|kapanan|istatisti'),
     'iskur': (['https://www.iskur.gov.tr/kurumsal-bilgi/istatistikler/', 'https://www.iskur.gov.tr/'], r'istatisti|bülten|bulten|aylık'),
@@ -21,7 +21,7 @@ KAYNAKLAR = {
     'gib': (['https://www.gib.gov.tr/yardim-ve-kaynaklar/istatistikler', 'https://www.gib.gov.tr/'], r'istatisti|il bazında|tahsilat'),
     'tbb': (['https://www.tbb.org.tr/tr/bankacilik/banka-ve-sektor-bilgileri/istatistiki-raporlar/59', 'https://www.tbb.org.tr/'], r'il |iller|istatisti|şube'),
     'epdk': (['https://www.epdk.gov.tr/Detay/Icerik/3-0-24/elektrikaylik-sektor-raporlar', 'https://www.epdk.gov.tr/'], r'rapor|sektör|istatisti|il bazında'),
-    'saglik': (['https://www.saglik.gov.tr/TR-11588/istatistik-yilliklari.html', 'https://sgb.saglik.gov.tr/'], r'yıllı|istatisti'),
+    'saglik': (['https://sbsgm.saglik.gov.tr/', 'https://dosyamerkez.saglik.gov.tr/'], r'yıllı|istatisti'),
     'sbb': (['https://www.sbb.gov.tr/kamu-yatirim-programlari/', 'https://www.sbb.gov.tr/'], r'yatırım|il bazında|program'),
     'medas': (['https://biruni.tuik.gov.tr/medas/?locale=tr'], r'.'),
     'afad': (['https://deprem.afad.gov.tr/event-catalog'], r'katalog|catalog|event'),
