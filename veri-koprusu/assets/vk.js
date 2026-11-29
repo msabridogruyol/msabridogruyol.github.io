@@ -70,9 +70,15 @@
   function fromSupabase(id) {
     if (!C.url || !C.key) return Promise.reject();
     var h = { apikey: C.key }; if (/^eyJ/.test(C.key)) h.Authorization = 'Bearer ' + C.key;
-    return fetch(C.url.replace(/\/+$/, '') + '/rest/v1/vk_dataset?select=data,updated_at&id=eq.' + (id || 1), { headers: h })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(function (rows) { return rows[0] && rows[0].data; });
+    var base = C.url.replace(/\/+$/, '') + '/rest/v1/vk_dataset?select=';
+    var get = function (q) { return fetch(base + q, { headers: h }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    return get('data,updated_at&id=eq.' + (id || 1)).then(function (rows) {
+      var d = rows[0] && rows[0].data;
+      if (!d || !d.parcalar || !d.parcalar.length) return d;
+      // Büyük veri birkaç satıra bölünerek saklanır: parçaları paralel oku ve birleştir
+      return Promise.all(d.parcalar.map(function (pid) { return get('id,data&id=eq.' + pid); }))
+        .then(function (rs) { return VK.birlestir(d, [].concat.apply([], rs)); });
+    });
   }
   function fileJson(p) { return fetch(p).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   function loadData() {

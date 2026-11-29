@@ -46,7 +46,14 @@
   }
   function loadLive() {
     return A().api('vk_dataset?select=data,updated_at&id=eq.1').then(function (r) { return r.json(); }).then(function (rows) {
-      S.live = rows[0] ? rows[0].data : null; S.liveAt = rows[0] ? rows[0].updated_at : null;
+      var d = rows[0] ? rows[0].data : null;
+      S.liveAt = rows[0] ? rows[0].updated_at : null;
+      S.liveParca = d && d.parcalar ? d.parcalar.slice() : [];
+      if (!d || !S.liveParca.length) return d;
+      return A().api('vk_dataset?select=id,data&id=in.(' + S.liveParca.join(',') + ')').then(function (r) { return r.json(); })
+        .then(function (ps) { return VK.birlestir(d, ps); });
+    }).then(function (d) {
+      S.live = d;
       renderStatus();
     }).catch(function (e) {
       if (e.message === '401') return;
@@ -596,16 +603,43 @@
       .finally(function () { btn.textContent = 'Yayınla'; btn.disabled = !S.parsed; });
   };
   /* det verilirse il ayrıntı satırları da yazılır; artık olmayan illerin satırları silinir */
+  /* Yayınlama: büyük veri tek istekte yazılınca veritabanı süre sınırına takılıyordu (statement timeout).
+     Değerler parça satırlarına bölünür ve her satır ayrı, küçük bir istekle yazılır. Önce yeni parçalar,
+     sonra ana satır (yeni parçaları gösterir), en son eski parçalar silinir; yarıda kalırsa yayındaki veri bozulmaz. */
+  function yaz(rows) {
+    return A().api('vk_dataset?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=minimal' }, body: rows });
+  }
+  function sirayla(isler) {
+    return isler.reduce(function (p, f) { return p.then(f); }, Promise.resolve());
+  }
   function publish(data, det) {
-    var now = new Date().toISOString(), body = [{ id: 1, data: data, updated_at: now }];
-    if (det) Object.keys(det).forEach(function (pl) { body.push({ id: 100 + +pl, data: det[pl], updated_at: now }); });
-    return A().api('vk_dataset?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=representation' }, body: body })
-      .then(function (r) { return r.json(); }).then(function (rows) {
-        S.live = data; S.liveAt = (rows.filter(function (x) { return x.id === 1; })[0] || rows[0] || {}).updated_at || now; renderStatus();
-        if (!det) return;
-        var keep = Object.keys(det).map(function (pl) { return 100 + +pl; });
-        return A().api('vk_dataset?id=gt.100' + (keep.length ? '&id=not.in.(' + keep.join(',') + ')' : ''), { method: 'DELETE' });
+    var now = new Date().toISOString();
+    var b = VK.parcala(data, S.liveParca), eski = (S.liveParca || []).slice();
+    var isler = b.parcalar.map(function (x) { return function () { return yaz([{ id: x.id, data: x.data, updated_at: now }]); }; });
+    isler.push(function () { return yaz([{ id: 1, data: b.ana, updated_at: now }]); });
+    if (det) {
+      // il ayrıntı satırları: yaklaşık 1 MB'lık gruplar halinde
+      var grup = [], boy = 0, gruplar = [grup];
+      Object.keys(det).forEach(function (pl) {
+        var n = JSON.stringify(det[pl]).length;
+        if (boy + n > 1000000 && grup.length) { grup = []; gruplar.push(grup); boy = 0; }
+        grup.push({ id: 100 + +pl, data: det[pl], updated_at: now }); boy += n;
       });
+      gruplar.forEach(function (g) { if (g.length) isler.push(function () { return yaz(g); }); });
+    }
+    return sirayla(isler).then(function () {
+      S.live = data; S.liveAt = now; S.liveParca = b.ana.parcalar.slice(); renderStatus();
+      var sil = eski.filter(function (id) { return b.ana.parcalar.indexOf(id) < 0; });
+      var p = sil.length ? A().api('vk_dataset?id=in.(' + sil.join(',') + ')', { method: 'DELETE' }) : Promise.resolve();
+      if (!det) return p;
+      var keep = Object.keys(det).map(function (pl) { return 100 + +pl; });
+      return p.then(function () { return A().api('vk_dataset?id=gt.100' + (keep.length ? '&id=not.in.(' + keep.join(',') + ')' : ''), { method: 'DELETE' }); });
+    }).catch(function (e) {
+      if (/vk_dataset_id_check|check constraint/i.test(String(e && e.message))) {
+        throw new Error('Veritabanı güncellemesi gerekiyor: supabase/parcali-yayin.sql dosyasındaki komutu Supabase > SQL Editor\'da bir kez çalıştırın.');
+      }
+      throw e;
+    });
   }
   $('vk-stats').onclick = function () { A().showVkStats(); };
 

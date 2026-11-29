@@ -172,6 +172,47 @@
   };
 
   /* Veri setini kullanıma hazırlar: türetilmiş göstergeleri hesaplar. Orijinal nesneyi değiştirmez. */
+  /* Büyük veri setini Supabase'e parça parça yazmak için böler.
+     Ana satır (id 1) gösterge tanımlarını ve diğer alanları taşır; değerler ve Türkiye değerleri
+     gösterge gösterge parça satırlarına (id 2–49 ya da 50–97, sırayla) dağıtılır. */
+  D.PARCA_SINIR = 600000;
+  D.parcala = function (data, eskiler) {
+    var eski = (eskiler || []).length && eskiler[0] < 50, bas = eski ? 50 : 2;
+    var ana = {}, k;
+    for (k in data) if (k !== 'degerler' && k !== 'turkiye' && k !== 'parcalar') ana[k] = data[k];
+    var parcalar = [], cur = null, boy = 0;
+    Object.keys(data.degerler || {}).forEach(function (kod) {
+      var d = data.degerler[kod], t = data.turkiye && data.turkiye[kod];
+      var n = JSON.stringify(d).length + (t ? JSON.stringify(t).length : 0);
+      if (!cur || boy + n > D.PARCA_SINIR) { cur = { degerler: {}, turkiye: {} }; parcalar.push(cur); boy = 0; }
+      cur.degerler[kod] = d; if (t) cur.turkiye[kod] = t; boy += n;
+    });
+    Object.keys(data.turkiye || {}).forEach(function (kod) {
+      if (data.degerler && data.degerler[kod]) return;
+      if (!cur) { cur = { degerler: {}, turkiye: {} }; parcalar.push(cur); }
+      cur.turkiye[kod] = data.turkiye[kod];
+    });
+    if (parcalar.length > 47) throw new Error('Veri çok büyük (' + parcalar.length + ' parça).');
+    ana.parcalar = parcalar.map(function (_, i) { return bas + i; });
+    ana.degerler = {}; ana.turkiye = {};
+    return { ana: ana, parcalar: parcalar.map(function (x, i) { return { id: bas + i, data: x }; }) };
+  };
+  /* Ana satıra parça satırlarını geri ekler. */
+  D.birlestir = function (ana, rows) {
+    if (!ana || !ana.parcalar) return ana;
+    var out = {}, k;
+    for (k in ana) if (k !== 'parcalar') out[k] = ana[k];
+    out.degerler = {}; out.turkiye = {};
+    for (k in ana.degerler || {}) out.degerler[k] = ana.degerler[k];
+    for (k in ana.turkiye || {}) out.turkiye[k] = ana.turkiye[k];
+    (rows || []).forEach(function (r) {
+      var d = r.data || r;
+      for (var a in d.degerler || {}) out.degerler[a] = d.degerler[a];
+      for (var b in d.turkiye || {}) out.turkiye[b] = d.turkiye[b];
+    });
+    return out;
+  };
+
   D.prepare = function (src) {
     var ds = JSON.parse(JSON.stringify(src || {}));
     ds.gostergeler = ds.gostergeler || []; ds.degerler = ds.degerler || {}; ds.turkiye = ds.turkiye || {}; ds.iliskiler = ds.iliskiler || [];

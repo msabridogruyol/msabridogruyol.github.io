@@ -223,7 +223,8 @@ revoke all on public.vk_dataset from anon, authenticated;
 grant select on public.vk_dataset to anon, authenticated;
 grant insert, update, delete on public.vk_dataset to authenticated;
 alter table public.vk_dataset drop constraint if exists vk_dataset_id_check;
-alter table public.vk_dataset add constraint vk_dataset_id_check check (id = 1 or id between 101 and 181);
+-- id 1: ana satır, 2–97: değer parçaları (parçalı yayın), 101–181: il ayrıntıları
+alter table public.vk_dataset add constraint vk_dataset_id_check check (id between 1 and 97 or id between 101 and 181);
 
 drop policy if exists "vk_public_read" on public.vk_dataset;
 create policy "vk_public_read" on public.vk_dataset for select to anon, authenticated using (true);
