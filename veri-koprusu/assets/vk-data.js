@@ -610,11 +610,12 @@
   var ALT = {
     'nufus': [['Nüfus yapısı', /doğum yeri/i], ['Doğum ve doğurganlık', /doğ(um|urgan)|anne|bebek/i], ['Evlenme ve boşanma', /evlen|evlil|boşan/i], ['Hanehalkı ve aile', /hanehalk|aile/i],
       ['Göç', /göç/i], ['Ölüm ve yaşam süresi', /ölüm|yaşam süre/i], ['Nüfus yapısı', /./]],
-    'istihdam': [['İşgücü', /işgücü|istihdam oranı|işsiz/i], ['İşyerleri', /iş ?yeri|işyer/i], ['Sigortalılar', /./]],
-    'ekonomi': [['Gelir (GSYH)', /gsyh|hasıla/i], ['Girişimler', /girişim/i], ['Diğer', /./]],
+    'istihdam': [['İŞKUR', /işkur|açık iş|işe yerleştirme|işsizlik ödeneği|kayıtlı (iş|işsiz)/i], ['İşgücü', /işgücü|istihdam oranı|işsiz/i], ['İşyerleri', /iş ?yeri|işyer/i], ['Sigortalılar', /./]],
+    'egitim': [['Okul eğitimi (MEB)', /okul|derslik|öğretmen|öğrenci sayısı( \(meb\)| –)/i], ['Yükseköğretim', /yükseköğretim|lisans|üniversite|öğretim elemanı|öğretim üyesi|mezun/i], ['Eğitim düzeyi', /./]],
+    'ekonomi': [['Gelir (GSYH)', /gsyh|hasıla/i], ['Dış ticaret', /ihracat|ithalat/i], ['Şirketler', /şirket|ticari işletme|kooperatif/i], ['Girişimler', /girişim/i], ['Diğer', /./]],
     'konut': [['Satışlar', /satış/i], ['Yapı izinleri', /ruhsat|yapı|bina|daire/i], ['Diğer', /./]],
     'ulasim': [['Taşıtlar', /taşıt|otomobil|araç/i], ['Trafik kazaları', /kaza|ölü|yaralı/i], ['Diğer', /./]],
-    'cevre': [['Su ve atıksu', /su |suyu|atıksu|kanalizasyon|şebeke/i], ['Atık', /atık/i], ['Diğer', /./]]
+    'cevre': [['Deprem', /deprem/i], ['Su ve atıksu', /su |suyu|atıksu|kanalizasyon|şebeke/i], ['Atık', /atık/i], ['Diğer', /./]]
   };
   D.altTema = function (temaAd, g) {
     if (g.alttema) return g.alttema;

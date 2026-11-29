@@ -15,8 +15,8 @@ TABAN = 'https://istatistik.meb.gov.tr'
 KONULAR = [
     ('KurumSayisi', 'meb_okul', 'Okul / kurum sayısı', 'Adet', 'Resmî ve özel okul ve kurumlar, tüm eğitim kademeleri.'),
     ('DerslikSayisi', 'meb_derslik', 'Derslik sayısı', 'Adet', 'Tüm eğitim kademeleri.'),
-    ('OgrenciSayisi', 'meb_ogrenci', 'Öğrenci sayısı (MEB)', 'Kişi', 'Okul öncesi, ilkokul, ortaokul ve ortaöğretim; örgün eğitim.'),
-    ('OgretmenSayisi', 'meb_ogretmen', 'Öğretmen sayısı', 'Kişi', 'Resmî ve özel okullarda görevli öğretmenler.'),
+    ('OgrenciSayisi', 'meb_ogrenci', 'Öğrenci sayısı – Toplam', 'Kişi', 'Okul öncesi, ilkokul, ortaokul ve ortaöğretim; örgün eğitim.'),
+    ('OgretmenSayisi', 'meb_ogretmen', 'Öğretmen sayısı – Toplam', 'Kişi', 'Resmî ve özel okullarda görevli öğretmenler.'),
 ]
 
 
@@ -121,7 +121,7 @@ def topla(katalog, oturum, klasor=None):
         if konu in ('OgrenciSayisi', 'OgretmenSayisi'):
             for kad, ky in kademe_yil.items():
                 kk = p.kod(kod, kad)
-                p.il_gosterge({'kod': kk, 'ad': f'{ad.replace(" (MEB)", "")} – {kad}', 'kategori': 'Eğitim', 'birim': birim, 'kaynak': 'MEB',
+                p.il_gosterge({'kod': kk, 'ad': f'{ad.replace(" – Toplam", "")} – {kad}', 'kategori': 'Eğitim', 'birim': birim, 'kaynak': 'MEB',
                                'toplanabilir': True, 'ondalik': 0,
                                'aciklama': f'MEB Milli Eğitim İstatistikleri, {kad}. Yıl, eğitim-öğretim yılının başladığı yıldır.'},
                               ky, None, en_az_il=75)
