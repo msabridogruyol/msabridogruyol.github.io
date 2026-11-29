@@ -29,18 +29,43 @@ def baglantilar(html):
     return out
 
 
-def _gruplar(rows, bas, son):
-    """Başlık satırlarından (grup, alt) sütun eşleşmesi. Grup: ilk dolu üst başlık; alt: toplam/erkek/kadın."""
-    grup, out = None, {}
-    for c in range(1, max(len(r) for r in rows[bas:son + 1])):
-        ust = hucre_metin(rows[bas][c] if c < len(rows[bas]) else None)
-        if ust:
-            n = norm(ust)
-            grup = ('acik' if n.startswith('acik is') else 'yerlestirme' if n.startswith('ise yerlestirme') else
-                    'kayitli' if 'kayitli' in n else 'basvuru' if 'basvuru' in n else 'hakeden' if 'hakeden' in n.replace(' ', '') or 'hak eden' in n else None)
-        alt = ' '.join(norm(hucre_metin(rows[r][c] if c < len(rows[r]) else None)) for r in range(bas + 1, son + 1))
-        cins = 'kadin' if alt.startswith('kadin') else 'erkek' if alt.startswith('erkek') else 'toplam' if alt.startswith('toplam') or not alt.strip() else None
-        if grup and cins and (grup, cins) not in out:
+def _grup(etiket):
+    n = norm(etiket)
+    if 'issizlik odenegi' in n or 'unemployment pay' in n or 'unemployment insurance' in n:
+        return 'odenek_basvuru' if 'basvuru' in n else None
+    if 'acik is' in n:
+        return 'acik'
+    if 'yerlestirme' in n:
+        return 'yerlestirme'
+    if 'kayitli issiz' in n:
+        return 'issiz'
+    if 'kayitli isgucu' in n:
+        return 'isgucu'
+    if 'kayitli' in n and ('arayan' in n or 'job seeker' in n):
+        return 'arayan'
+    return None
+
+
+def _gruplar(rows, bas, ilk):
+    """Başlık bloklarından {(grup, cins): sütun}. Blok: başlık satırlarından birinde dolu hücresi olan sütunla başlar
+    (cinsiyet satırı hariç) ve bir sonraki blok başlangıcına kadar sürer."""
+    genis = max(len(r) for r in rows[bas:ilk])
+    hc = lambda r, c: hucre_metin(rows[r][c]) if c < len(rows[r]) else ''  # noqa: E731
+    cz = lambda t: next((k for k in ('toplam', 'erkek', 'kadin') if norm(t).startswith(k)), None)  # noqa: E731
+    cins_satir = next((r for r in range(ilk - 1, bas - 1, -1) if sum(1 for c in range(1, genis) if cz(hc(r, c))) >= 2), None)
+    ust = [r for r in range(bas, cins_satir if cins_satir is not None else ilk)]
+    out, grup = {}, None
+    for c in range(1, genis):
+        etiket = ' '.join(hc(r, c) for r in ust if hc(r, c))
+        if etiket:
+            grup = _grup(etiket)
+        if not grup:
+            continue
+        if cins_satir is None:
+            cins = 'toplam' if etiket else None
+        else:
+            cins = cz(hc(cins_satir, c))
+        if cins and (grup, cins) not in out:
             out[(grup, cins)] = c
     return out
 
@@ -51,7 +76,7 @@ def il_tablosu(rows):
     if bas is None:
         return {}
     ilk = next(i for i in range(bas + 1, len(rows)) if rows[i] and il_plaka(hucre_metin(rows[i][0])))
-    cols = _gruplar(rows, bas, ilk - 1)
+    cols = _gruplar(rows, bas, ilk)
     out = {}
     for r in rows[ilk:]:
         if not r:
@@ -64,11 +89,13 @@ def il_tablosu(rows):
 
 
 GOSTERGELER = [
-    ('iskur_kayitli', ('kayitli', 'toplam'), 'İŞKUR\'a kayıtlı iş arayan', 'Yıl içinde İŞKUR\'a kayıtlı iş arayanlar.', 'dusuk_iyi'),
-    ('iskur_kayitli_kadin', ('kayitli', 'kadin'), 'İŞKUR\'a kayıtlı iş arayan kadın', 'Yıl içinde İŞKUR\'a kayıtlı iş arayan kadınlar.', 'notr'),
+    ('iskur_kayitli', ('arayan', 'toplam'), 'İŞKUR\'a kayıtlı iş arayan', 'İŞKUR\'a kayıtlı iş arayanlar (2021 öncesinde yayımlanmıyor).', 'dusuk_iyi'),
+    ('iskur_kayitli_kadin', ('arayan', 'kadin'), 'İŞKUR\'a kayıtlı iş arayan kadın', 'İŞKUR\'a kayıtlı iş arayan kadınlar.', 'notr'),
+    ('iskur_kayitli_issiz', ('issiz', 'toplam'), 'Kayıtlı işsiz (İŞKUR)', 'İŞKUR\'a kayıtlı işsizler, yıl sonu (yeni yıllıklarda "kayıtlı iş arayan" olarak yayımlanıyor).', 'dusuk_iyi'),
+    ('iskur_kayitli_isgucu', ('isgucu', 'toplam'), 'Kayıtlı işgücü (İŞKUR)', 'İŞKUR\'a kayıtlı işgücü, yıl sonu.', 'notr'),
     ('iskur_acik_is', ('acik', 'toplam'), 'Açık iş (İŞKUR)', 'İşverenlerin İŞKUR\'a bildirdiği işçi istemi.', 'yuksek_iyi'),
     ('iskur_yerlestirme', ('yerlestirme', 'toplam'), 'İŞKUR aracılığıyla işe yerleştirme', 'İŞKUR aracılığıyla işe yerleştirilenler.', 'yuksek_iyi'),
-    ('iskur_odenek_basvuru', ('basvuru', 'toplam'), 'İşsizlik ödeneği başvurusu', 'İşsizlik sigortası ödeneği başvuru sayısı.', 'dusuk_iyi'),
+    ('iskur_odenek_basvuru', ('odenek_basvuru', 'toplam'), 'İşsizlik ödeneği başvurusu', 'İşsizlik sigortası ödeneği başvuru sayısı.', 'dusuk_iyi'),
 ]
 
 

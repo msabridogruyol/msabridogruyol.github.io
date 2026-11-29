@@ -244,8 +244,9 @@ def _tv(ad):
 def test_iskur():
     d = iskur.yil_oku(_tv('iskur_2025.xlsx'), 'x.xlsx')
     kontrol('iskur: 81 il', len(d) == 81, str(len(d)))
-    kontrol('iskur: Adana kayıtlı', d[1].get(('kayitli', 'toplam')) == 65839, str(d.get(1)))
-    kontrol('iskur: ödenek başvurusu', d[3].get(('basvuru', 'toplam')) == 11024)
+    kontrol('iskur: Adana kayıtlı', d[1].get(('arayan', 'toplam')) == 65839, str(d.get(1)))
+    kontrol('iskur: ödenek başvurusu', d[3].get(('odenek_basvuru', 'toplam')) == 11024, str(d.get(3)))
+    kontrol('iskur: açık iş ve yerleştirme', d[1].get(('acik', 'toplam')) == 67129 and d[1].get(('yerlestirme', 'toplam')) == 46490)
     kontrol('iskur: bağlantı', 2014 in iskur.baglantilar('<a href="https://www.iskur.gov.tr/medya/x/2014-y%C4%B1ll%C4%B1k-tablolar%C4%B1.xls"><span>2014 Yıllık Tabloları</span></a>'))
 
 
