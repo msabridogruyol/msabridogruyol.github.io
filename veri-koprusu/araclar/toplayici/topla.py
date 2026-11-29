@@ -28,6 +28,9 @@ from ortak import BURADA, CIKTI, oturum  # noqa: E402
 import bddk  # noqa: E402
 import sgk  # noqa: E402
 import yok  # noqa: E402
+import iskur  # noqa: E402
+import ktb  # noqa: E402
+import tim  # noqa: E402
 import tuik_cip  # noqa: E402
 import tuik_sdmx  # noqa: E402
 
@@ -37,6 +40,9 @@ KAYNAKLAR = {
     'bddk': ('BDDK FinTürk', bddk.topla),
     'sgk': ('SGK Veri Uygulaması', sgk.topla),
     'yok': ('YÖK Yükseköğretim İstatistikleri', yok.topla),
+    'tim': ('TİM İhracat Rakamları', tim.topla),
+    'iskur': ('İŞKUR İstatistik Yıllıkları', iskur.topla),
+    'ktb': ('Kültür ve Turizm Bakanlığı Konaklama İstatistikleri', ktb.topla),
 }
 
 

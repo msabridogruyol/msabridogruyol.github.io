@@ -9,6 +9,9 @@ import bddk  # noqa: E402
 import sgk  # noqa: E402
 import tuik_cip  # noqa: E402
 import tuik_sdmx  # noqa: E402
+import iskur  # noqa: E402
+import ktb  # noqa: E402
+import tim  # noqa: E402
 import yok  # noqa: E402
 from ortak import Paket, iller, ilceler  # noqa: E402
 
@@ -224,6 +227,39 @@ def test_sgk(yol):
     kontrol('sgk dilim tek yıl', sgk.dilimler([str(y) for y in range(2009, 2025)])[-1] == ['2023', '2024'])
 
 
+def test_tim():
+    icerik = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_veri', 'tim_2025_12.xlsx'), 'rb').read()
+    il, tr, dolu = tim.oku(icerik)
+    kontrol('tim: 81 il', len(il) == 81, str(len(il)))
+    kontrol('tim: 12 ay dolu', dolu == 12)
+    kontrol('tim: il toplamı = Türkiye', abs(sum(il.values()) - tr) < 1, f'{sum(il.values())} {tr}')
+    kontrol('tim: bağlantı', tim.baglantilar('<a href="https://tim.org.tr/files/downloads/rakamlar/2025/12/2025-12-iller-bazinda-rakamlar.xlsx?v=1&amp;l=x">')[2025][12].endswith('l=x'))
+
+
+def _tv(ad):
+    return open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_veri', ad), 'rb').read()
+
+
+def test_iskur():
+    d = iskur.yil_oku(_tv('iskur_2025.xlsx'), 'x.xlsx')
+    kontrol('iskur: 81 il', len(d) == 81, str(len(d)))
+    kontrol('iskur: Adana kayıtlı', d[1].get(('kayitli', 'toplam')) == 65839, str(d.get(1)))
+    kontrol('iskur: ödenek başvurusu', d[3].get(('basvuru', 'toplam')) == 11024)
+    kontrol('iskur: bağlantı', 2014 in iskur.baglantilar('<a href="https://www.iskur.gov.tr/medya/x/2014-y%C4%B1ll%C4%B1k-tablolar%C4%B1.xls"><span>2014 Yıllık Tabloları</span></a>'))
+
+
+def test_ktb():
+    d = ktb.konaklama_oku(_tv('ktb_konaklama_2025.xlsx'), 'x.xlsx')
+    kontrol('ktb: il toplamları', len(d['il']) >= 75, str(len(d['il'])))
+    kontrol('ktb: ilçeler eşleşti', len(d['ilce']) > 700 and not d['eslesmeyen'], str(d['eslesmeyen'][:5]))
+    kontrol('ktb: Antalya geceleme', d['il'][7]['geceleme'] == 111340634)
+    kontrol('ktb: Bolvadin doluluk', 0 < d['ilce'][3004]['doluluk'] < 100)
+    t = ktb.tesis_oku(_tv('ktb_tesis_2025.xlsx'), 'x.xlsx')
+    kontrol('ktb: tesis 81 il', len(t) == 81 and t[7]['yatak'] > 500000, str(t.get(7)))
+    ln = ktb.baglantilar(['<a href="/Eklenti/1,konaklama-yillik-b-lten-2025-ver2xlsx.xlsx?0">x</a><a href="/Eklenti/2,konaklama-aylik-b-lten-2026---eylul.xlsx?0">a</a>'])
+    kontrol('ktb: yıllık bülten bağlantısı, aylık değil', list(ln['konaklama']) == [2025], str(ln))
+
+
 def test_yok():
     icerik = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_veri', 'yok_t102.xls'), 'rb').read()
     d = yok.il_ilce_oku(icerik)
@@ -254,6 +290,9 @@ if __name__ == '__main__':
     test_cip()
     test_bddk()
     test_yok()
+    test_tim()
+    test_iskur()
+    test_ktb()
     test_sgk(sys.argv[1] if len(sys.argv) > 1 else None)
     print(f'{OK} PASS, {len(HATA)} FAIL')
     sys.exit(1 if HATA else 0)

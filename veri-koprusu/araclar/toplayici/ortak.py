@@ -267,3 +267,92 @@ def getir(s, url, method='GET', deneme=2, timeout=40, **kw):
     if _HATA.get(host, 0) >= 3:
         raise Ulasilamiyor(f'{host} sunucusuna ulaşılamıyor: {son}')
     raise son
+
+
+# ---------------------------------------------------------------- Excel
+def excel_sayfalar(icerik, ad=''):
+    """xls, xlsx ya da içinde bunlar olan zip içeriğinden [(sayfa_adı, [satır, ...])] döndürür.
+    Hücreler ham değerdir (sayı, metin ya da None)."""
+    import io
+    import zipfile
+    if icerik[:2] == b'PK' and not (ad.lower().endswith('.xlsx') or b'xl/workbook' in icerik[:4000]):
+        try:
+            z = zipfile.ZipFile(io.BytesIO(icerik))
+            out = []
+            for n in z.namelist():
+                if n.lower().endswith(('.xls', '.xlsx')):
+                    out += excel_sayfalar(z.read(n), n)
+            if out:
+                return out
+        except zipfile.BadZipFile:
+            pass
+    if icerik[:4] == b'\xd0\xcf\x11\xe0':
+        import xlrd
+        wb = xlrd.open_workbook(file_contents=icerik)
+        out = []
+        for sh in wb.sheets():
+            rows = [[(None if sh.cell_value(r, c) == '' else sh.cell_value(r, c)) for c in range(sh.ncols)] for r in range(sh.nrows)]
+            out.append((sh.name, rows))
+        return out
+    import openpyxl
+    wb = openpyxl.load_workbook(io.BytesIO(icerik), data_only=True, read_only=True)
+    return [(ws.title, [list(r) for r in ws.iter_rows(values_only=True)]) for ws in wb.worksheets]
+
+
+def hucre_metin(x):
+    return re.sub(r'\s+', ' ', str(x)).strip() if x is not None else ''
+
+
+def sayfa_bul(sayfalar, desen, satir=6):
+    """İlk satırlarında desen geçen sayfayı bulur."""
+    rx = re.compile(desen, re.I)
+    for ad, rows in sayfalar:
+        bas = ' '.join(hucre_metin(x) for r in rows[:satir] for x in r if x is not None)
+        if rx.search(norm(bas)) or rx.search(bas):
+            return ad, rows
+    return None, None
+
+
+def tarayici_indir(urller, baslangic=None, bekle=2.0):
+    """Dosyaları gerçek tarayıcıyla, sitenin kendi sayfasından (aynı köken) indirir.
+    Sertifika zinciri eksik ya da tarayıcı dışı istemcileri engelleyen siteler için.
+    Döner: {url: bytes} (inemeyenler None)."""
+    import base64
+    from urllib.parse import urlparse
+    from playwright.sync_api import sync_playwright
+    oku = """async (u) => { const r = await fetch(u, {credentials: 'same-origin'}); if (!r.ok) return null;
+      const b = new Uint8Array(await r.arrayBuffer()); let s = '';
+      for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+      return btoa(s); }"""
+    out = {}
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        s = b.new_page(locale='tr-TR')
+        koken = None
+        for u in urller:
+            k = urlparse(u)
+            k = f'{k.scheme}://{k.netloc}/'
+            if k != koken:
+                s.goto(baslangic or k, wait_until='domcontentloaded', timeout=90000)
+                time.sleep(bekle)
+                koken = k
+            try:
+                v = s.evaluate(oku, u)
+                out[u] = base64.b64decode(v) if v else None
+            except Exception:  # noqa: BLE001
+                out[u] = None
+        b.close()
+    return out
+
+
+def tarayici_sayfa(url, bekle=2.0):
+    """Sayfanın tarayıcıda oluşmuş HTML'i."""
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        s = b.new_page(locale='tr-TR')
+        s.goto(url, wait_until='networkidle', timeout=90000)
+        time.sleep(bekle)
+        h = s.content()
+        b.close()
+    return h
