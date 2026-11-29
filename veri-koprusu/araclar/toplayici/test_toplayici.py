@@ -277,6 +277,7 @@ def test_tobb():
 def test_afad_meb():
     kontrol('afad: ilçe (il)', afad.yer('Saimbeyli (Adana)') == (1, afad.ilce_bul(1, 'Saimbeyli')) and afad.yer('Saimbeyli (Adana)')[1])
     kontrol('afad: deniz alınmaz', afad.yer('Akdeniz') == (None, None) and afad.yer('Ege Denizi - [12 km] Gökçeada (Çanakkale)') == (None, None))
+    kontrol('afad: koordinattan ilçe', afad.en_yakin_ilce(38.97, 31.17)[0] == 3 and afad.en_yakin_ilce(35.0, 30.0) == (None, None), str(afad.en_yakin_ilce(38.97, 31.17)))
     kontrol('afad: gövde', afad.govde('2020-01-01', '2020-12-31', 4, 0)['EventSearchFilterList'][4] == {'FilterType': 11, 'Value': '4'})
     h = '<select name="egitim_yili_id"><option value="-1">Seçiniz</option><option value="17">2025-2026</option><option value="16">2024-2025</option></select>'
     kontrol('meb: yıllar', meb.yillar(h) == {'17': 2025, '16': 2024}, str(meb.yillar(h)))

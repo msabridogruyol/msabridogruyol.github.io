@@ -4,7 +4,8 @@ Uç nokta (sayfanın kendi kullandığı): POST https://deprem.afad.gov.tr/Event
   gövde: {"EventSearchFilterList": [{"FilterType": 1..4 enlem/boylam kutusu}, {"FilterType": 11, büyüklük alt sınırı},
           {"FilterType": 8, başlangıç}, {"FilterType": 9, bitiş}], "Skip", "Take", "SortDescriptor"}
   yanıt: {"eventList": [{eventDate, latitude, longitude, magnitude, location: "İlçe (İl)", ...}], "totalCount"?}
-Yer, AFAD'ın verdiği "İlçe (İl)" adından eşleştirilir; denizdeki ya da yurt dışındaki depremler alınmaz.
+Yer, AFAD'ın verdiği "İlçe (İl)" adından eşleştirilir; yer adı olmayan eski kayıtlarda koordinata en yakın ilçe
+merkezi (30 km içinde) kullanılır. Denizdeki ya da yurt dışındaki depremler alınmaz.
 """
 import datetime as dt
 import re
@@ -38,12 +39,36 @@ def yer(location):
     return (p, None) if p else (None, None)
 
 
+_MERKEZ = None
+
+
+def en_yakin_ilce(lat, lon, sinir_km=30):
+    """Yer adı olmayan (eski) kayıtlar için: en yakın ilçe merkezi, en fazla sinir_km uzaklıkta."""
+    import json
+    import math
+    import os
+    global _MERKEZ
+    if _MERKEZ is None:
+        _MERKEZ = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'ilce_merkezleri.json'), encoding='utf-8')).items()}
+    if lat is None or lon is None:
+        return None, None
+    k = math.cos(math.radians(lat))
+    en, ek = None, 1e9
+    for kod, (x, y) in _MERKEZ.items():
+        d = ((x - lon) * k) ** 2 + (y - lat) ** 2
+        if d < ek:
+            en, ek = kod, d
+    if en is None or math.sqrt(ek) * 111 > sinir_km:
+        return None, None
+    return en // 1000, en
+
+
 def yil_olaylari(oturum, yil, mag):
     out, skip = [], 0
     son = f'{yil}-12-31' if yil < dt.date.today().year else dt.date.today().isoformat()
     while True:
         j = None
-        for i in range(4):
+        for i in range(6):
             r = getir(oturum, UC, method='POST', json=govde(f'{yil}-01-01', son, mag, skip),
                       headers={'Referer': TABAN + '/event-instrumental', 'Content-Type': 'application/json',
                                'Accept': 'application/json, text/plain, */*', 'Origin': TABAN}, timeout=90)
@@ -52,7 +77,7 @@ def yil_olaylari(oturum, yil, mag):
                 break
             except ValueError:
                 print(f'    {yil}: JSON değil (HTTP {r.status_code}): {r.text[:200]!r}', flush=True)
-                time.sleep(15 * (i + 1))
+                time.sleep(45 * (i + 1) if r.status_code == 429 else 15 * (i + 1))
                 try:
                     getir(oturum, TABAN + '/Session/Init')
                 except Exception:  # noqa: BLE001
@@ -64,7 +89,7 @@ def yil_olaylari(oturum, yil, mag):
         if len(lst) < 500:
             break
         skip += 500
-        time.sleep(0.5)
+        time.sleep(5)
     return out
 
 
@@ -91,10 +116,13 @@ def topla(katalog, oturum, klasor=None):
         for o in olaylar:
             if norm(o.get('eventType') or 'deprem') not in ('deprem', 'earthquake'):
                 continue
-            pl, k = yer(o.get('location'))
+            loc = (o.get('location') or '').strip()
+            pl, k = yer(loc)
             if not pl and o.get('province'):
                 pl = il_plaka(o['province'])
                 k = ilce_bul(pl, o['district']) if pl and o.get('district') else None
+            if not pl and loc in ('', '-'):  # eski kayıtlarda yer adı yok: koordinattan en yakın ilçe merkezi
+                pl, k = en_yakin_ilce(o.get('latitude'), o.get('longitude'))
             if not pl:
                 eslesmeyen.add(re.sub(r'\s*\(.*', '', o.get('location') or '')[:30])
                 continue
@@ -107,11 +135,11 @@ def topla(katalog, oturum, klasor=None):
         sayi_il[y], enb_il[y] = si, ei
         sayi_ilce[y], enb_ilce[y] = sc, ec
         print(f'  {y}: {len(olaylar)} olay, {sum(si.values())} il eşleşti', flush=True)
-        time.sleep(2)
+        time.sleep(6)
     if not sayi_il:
         raise RuntimeError('AFAD deprem kataloğundan veri alınamadı.')
     p.mesaj(f'Deniz, yurt dışı ya da adı eşleşmeyen yerler (alınmadı): {len(eslesmeyen)} farklı yer.')
-    ack = f'AFAD deprem kataloğu, büyüklüğü {mag:g} ve üzeri depremler. Yer, AFAD\'ın verdiği ilçe-il adından eşleştirilir; denizdeki depremler dahil değildir.'
+    ack = f'AFAD deprem kataloğu, büyüklüğü {mag:g} ve üzeri depremler. Yer, AFAD\'ın verdiği ilçe-il adından eşleştirilir (yer adı olmayan eski kayıtlarda koordinata en yakın ilçe merkezi, yaklaşık); denizdeki depremler dahil değildir.'
     g = {'kod': 'afad_deprem', 'ad': f'Deprem sayısı (M≥{mag:g})', 'kategori': 'Çevre', 'birim': 'Adet', 'kaynak': 'AFAD',
          'toplanabilir': True, 'ondalik': 0, 'aciklama': ack}
     p.kodlar.add(g['kod'])
