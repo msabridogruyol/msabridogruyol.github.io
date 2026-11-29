@@ -442,7 +442,7 @@
     // Tema → alt başlık → gösterge
     var gruplar = VK.gGrupla(t.gs), grupOf = function (g) { return gruplar.filter(function (gr) { return gr.gs.some(function (x) { return x.g === g; }); })[0]; };
     // Kalabalık temada üst kademe: alt temalar (Nüfus → Doğum, Evlenme ve boşanma…)
-    gruplar.forEach(function (gr) { gr.alt = VK.altTema(t.ad, gr.gs[0].g) || ''; });
+    gruplar.forEach(function (gr) { gr.alt = VK.altTema(t.ad, { ad: gr.tek ? gr.gs[0].g.ad : gr.ad, alttema: gr.gs[0].g.alttema }) || ''; });
     var altlar = []; gruplar.forEach(function (gr) { if (altlar.indexOf(gr.alt) < 0) altlar.push(gr.alt); });
     var altVar = t.gs.length >= 12 && altlar.length >= 2;
     var cizSub = function () {

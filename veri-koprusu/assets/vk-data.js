@@ -611,7 +611,7 @@
     'nufus': [['Nüfus yapısı', /doğum yeri/i], ['Doğum ve doğurganlık', /doğ(um|urgan)|anne|bebek/i], ['Evlenme ve boşanma', /evlen|evlil|boşan/i], ['Hanehalkı ve aile', /hanehalk|aile/i],
       ['Göç', /göç/i], ['Ölüm ve yaşam süresi', /ölüm|yaşam süre/i], ['Nüfus yapısı', /./]],
     'istihdam': [['İŞKUR', /işkur|açık iş|işe yerleştirme|işsizlik ödeneği|kayıtlı (iş|işsiz)/i], ['İşgücü', /işgücü|istihdam oranı|işsiz/i], ['İşyerleri', /iş ?yeri|işyer/i], ['Sigortalılar', /./]],
-    'egitim': [['Okul eğitimi (MEB)', /okul|derslik|öğretmen|öğrenci sayısı( \(meb\)| –)/i], ['Yükseköğretim', /yükseköğretim|lisans|üniversite|öğretim elemanı|öğretim üyesi|mezun/i], ['Eğitim düzeyi', /./]],
+    'egitim': [['Okul eğitimi (MEB)', /okul|derslik|öğretmen|^öğrenci sayısı/i], ['Yükseköğretim', /yükseköğretim|lisans|üniversite|öğretim elemanı|öğretim üyesi|mezun/i], ['Eğitim düzeyi', /./]],
     'ekonomi': [['Gelir (GSYH)', /gsyh|hasıla/i], ['Dış ticaret', /ihracat|ithalat/i], ['Şirketler', /şirket|ticari işletme|kooperatif/i], ['Girişimler', /girişim/i], ['Diğer', /./]],
     'konut': [['Satışlar', /satış/i], ['Yapı izinleri', /ruhsat|yapı|bina|daire/i], ['Diğer', /./]],
     'ulasim': [['Taşıtlar', /taşıt|otomobil|araç/i], ['Trafik kazaları', /kaza|ölü|yaralı/i], ['Diğer', /./]],
