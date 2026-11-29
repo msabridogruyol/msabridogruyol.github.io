@@ -347,19 +347,35 @@
     <div class="wrap">
       <h1 class="vk-h1 vk-h1--sm" id="h-kars">Karşılaştır</h1>
       <p class="vk-sub">En fazla dört il ya da ilçeyi yan yana koyun. Benzer olanları sistem önerir.</p>
-      <div class="vk-controls panel vk-kctl">
-        <div class="seg vk-seg" role="group" aria-label="Düzey" id="k-level">
-          <button type="button" data-l="il" aria-pressed="true" data-track="Karşılaştır: İl">İller</button>
-          <button type="button" data-l="ilce" aria-pressed="false" data-track="Karşılaştır: İlçe">İlçeler</button>
+      <div class="panel vk-kpanel">
+        <div class="vk-kstep">
+          <span class="vk-kstep__n" aria-hidden="true">1</span>
+          <div>
+            <h2>Kimleri karşılaştırıyorsunuz? <small>En fazla dört</small></h2>
+            <div class="vk-krow">
+              <div class="seg vk-seg" role="group" aria-label="Düzey" id="k-level">
+                <button type="button" data-l="il" aria-pressed="true" data-track="Karşılaştır: İl">İller</button>
+                <button type="button" data-l="ilce" aria-pressed="false" data-track="Karşılaştır: İlçe">İlçeler</button>
+              </div>
+              <div class="vk-kadd">
+                <label class="sr" for="k-q">Eklenecek il ya da ilçe</label>
+                <input id="k-q" type="search" list="k-list" placeholder="İl adı yazın" autocomplete="off">
+                <datalist id="k-list"></datalist>
+                <button class="btn btn--sm" type="button" id="k-add" data-track="Karşılaştır: Ekle">Ekle</button>
+              </div>
+            </div>
+            <div class="vk-ksel" id="k-sel" aria-live="polite" style="margin-top:.7rem"></div>
+            <div class="vk-kmore"><label for="k-grp">İsterseniz bir grubun ortalamasını da ekleyin:</label><select id="k-grp" data-track="Karşılaştır: Grup"></select></div>
+          </div>
         </div>
-        <div class="vk-ksel" id="k-sel" aria-live="polite"></div>
-        <div class="vk-kadd">
-          <label class="sr" for="k-q">Eklenecek il ya da ilçe</label>
-          <input id="k-q" type="search" list="k-list" placeholder="Ekle: il adı" autocomplete="off">
-          <datalist id="k-list"></datalist>
-          <button class="btn btn--sm" type="button" id="k-add" data-track="Karşılaştır: Ekle">Ekle</button>
+        <div class="vk-kstep">
+          <span class="vk-kstep__n" aria-hidden="true">2</span>
+          <div>
+            <h2>Hangi konuda?</h2>
+            <div class="vk-ktemalar" id="k-temalar" role="group" aria-label="Konu"></div>
+          </div>
         </div>
-        <label class="fld-inline vk-kgrp"><span>Grup ortalaması ekle</span><select id="k-grp" data-track="Karşılaştır: Grup"></select></label>
+        <p class="vk-kozet" id="k-ozet" aria-live="polite"></p>
       </div>
       <p class="vk-meta" id="k-note" hidden></p>
       <div class="vk-grid2 vk-grid2--kars">
@@ -376,7 +392,7 @@
       <div class="vk-insights" id="k-ins" style="margin-top:var(--gap)"></div>
       <div class="vk-grid2 vk-grid2--tema">
         <article class="panel vk-card">
-          <div class="vk-card__head"><h2 class="vk-h3" id="k-line-title">Zaman içinde</h2><label class="fld-inline vk-inline-sel"><span class="sr">Gösterge</span><select id="k-g" data-track="Karşılaştır: Gösterge"></select></label></div>
+          <h2 class="vk-h3">Zaman içinde</h2><label class="fld-inline vk-kgsel"><span>Gösterge</span><select id="k-g" data-track="Karşılaştır: Gösterge"></select></label><p class="vk-meta" id="k-line-title" style="margin:.6rem 0 0"></p>
           <div class="vk-line" id="k-line"></div>
           <div class="vk-keys" id="k-line-keys"></div>
         </article>
@@ -387,7 +403,7 @@
         </article>
       </div>
       <article class="panel vk-card" style="margin-top:var(--gap)">
-        <div class="vk-card__head"><h2 class="vk-h3">Göstergeler</h2><button class="btn btn--sm" type="button" id="k-csv" data-track="Karşılaştır: CSV">CSV indir</button></div>
+        <div class="vk-card__head"><h2 class="vk-h3" id="k-table-title">Göstergeler</h2><button class="btn btn--sm" type="button" id="k-csv" data-track="Karşılaştır: CSV">CSV indir</button></div>
         <p class="vk-meta" id="k-table-meta"></p>
         <div class="vk-tablewrap"><table class="vk-table vk-ktable" id="k-table"></table></div>
       </article>
