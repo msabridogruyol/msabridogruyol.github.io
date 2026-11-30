@@ -26,6 +26,11 @@ from ortak import norm, oturum  # noqa: E402
 KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 BUYUKSEHIR = {1, 6, 7, 9, 10, 16, 20, 21, 25, 26, 27, 31, 33, 34, 35, 38, 41, 42, 44, 45, 46, 47, 48, 52, 54, 55, 59, 61, 63, 65}
 S = oturum()
+# Otomatik doğrulamanın geçemediği (sayfası betikle yüklenen ya da yurt dışından erişimi kısıtlı)
+# ama adresi kesin bilinen il belediyeleri. Doğrulama başarısız olursa bunlar kullanılır.
+IL_BELEDIYE_ELLE = {34: 'https://www.ibb.istanbul', 41: 'https://www.kocaeli.bel.tr', 26: 'https://www.eskisehir.bel.tr',
+                    48: 'https://www.mugla.bel.tr', 44: 'https://www.malatya.bel.tr', 65: 'https://www.van.bel.tr', 9: 'https://www.aydin.bel.tr',
+                    19: 'https://www.corum.bel.tr', 23: 'https://www.elazig.bel.tr', 32: 'https://www.isparta.bel.tr', 58: 'https://www.sivas.bel.tr'}
 
 
 def alan(s):
@@ -67,7 +72,8 @@ def main(cikti):
     with cf.ThreadPoolExecutor(max_workers=24) as ex:
         for pl, il in iller.items():
             a = alan(il['ad'])
-            isler[ex.submit(dogrula, [f'{a}.bel.tr'], il['ad'], 'belediye')] = ('il', pl, 'belediye')
+            ek = ['afyon.bel.tr'] if pl == 3 else []
+            isler[ex.submit(dogrula, [f'{a}.bel.tr'] + ek, il['ad'], 'belediye')] = ('il', pl, 'belediye')
             isler[ex.submit(dogrula, [f'{a}.gov.tr'], il['ad'], 'valilik')] = ('il', pl, 'valilik')
         for x in ilceler:
             il = iller[x['plaka']]
@@ -89,7 +95,10 @@ def main(cikti):
             if i % 200 == 0:
                 print(f'  {i}/{len(isler)}', flush=True)
     for pl in iller:
-        out['il'].setdefault(str(pl), {})['buyuksehir'] = pl in BUYUKSEHIR
+        r = out['il'].setdefault(str(pl), {})
+        r['buyuksehir'] = pl in BUYUKSEHIR
+        if 'belediye' not in r and pl in IL_BELEDIYE_ELLE:
+            r['belediye'] = IL_BELEDIYE_ELLE[pl]
     out['alindi'] = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
     nb = sum(1 for v in out['ilce'].values() if 'belediye' in v)
     nk = sum(1 for v in out['ilce'].values() if 'kaymakamlik' in v)

@@ -1092,7 +1092,7 @@
     $('il-sel').value = idx; $('il-cmp').value = ST.cmp;
     $('h-il').textContent = il.ad;
     $('il-meta').textContent = il.bolge + ' Bölgesi, plaka ' + il.kod;
-    tanitIl(idx); uniIl(idx); tarimIl(idx); egilimIl(idx);
+    tanitIl(idx); uniIl(idx); tarimIl(idx); egilimIl(idx); resmiIl(idx);
     $('locator').innerHTML = '<svg viewBox="' + ST.map.viewBox + '">' + ST.map.iller.map(function (x, i) { return '<path d="' + x.d + '"' + (i === idx ? ' class="on"' : '') + '/>'; }).join('') + '</svg>';
 
     // Radar
@@ -1451,6 +1451,45 @@
     ciz(null);
     wiki.then(ciz, function () { /* yalnızca sitenin verisi kalır */ });
   }
+  /* ---------- Resmî bağlantılar: belediye, kaymakamlık, valilik, açık veri portalı ----------
+     Adresler belediye_linkleri.py ile sayfası açılıp doğrulanarak toplanır; doğrulanamayan gösterilmez. */
+  var resmiP = null;
+  function loadResmi() { if (!resmiP) resmiP = fileJson('veri/otomatik/belediye_linkleri.json'); return resmiP; }
+  // Belediyelerin açık veri portalları (veri setlerini doğrudan yayımlayan belediyeler)
+  var ACIK_VERI = { 34: 'https://data.ibb.gov.tr', 6: 'https://seffaf.ankara.bel.tr', 35: 'https://acikveri.bizizmir.com', 7: 'https://acikveri.antalya.bel.tr',
+    41: 'https://veri.kocaeli.bel.tr', 42: 'https://acikveri.konya.bel.tr', 38: 'https://acikveri.kayseri.bel.tr', 17: 'https://acikveri.canakkale.bel.tr' };
+  var ACIK_VERI_ILCE = { 'kucukcekmece': 'https://acikveri.kucukcekmece.bel.tr', 'beyoglu': 'https://acikveri.beyoglu.bel.tr' };
+  var IKON_DIS = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6"/><path d="M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+  function resmiLink(url, ad, iz) { return '<a class="vk-resmi__a" href="' + esc(url) + '" target="_blank" rel="noopener" data-track="Resmî bağlantı: ' + esc(iz) + '">' + esc(ad) + IKON_DIS + '</a>'; }
+  function resmiIl(idx) {
+    var el = $('il-resmi'); if (!el) return; var il = VK.iller[idx], tok = el._tok = {}; el.hidden = true;
+    loadResmi().then(function (d) {
+      if (el._tok !== tok || !d) return;
+      var r = (d.il || {})[il.kod] || {}, h = [];
+      if (r.belediye) h.push(resmiLink(r.belediye, il.ad + (r.buyuksehir ? ' Büyükşehir Belediyesi' : ' Belediyesi'), il.ad + ' belediye'));
+      if (r.valilik) h.push(resmiLink(r.valilik, il.ad + ' Valiliği', il.ad + ' valilik'));
+      if (ACIK_VERI[il.kod]) h.push(resmiLink(ACIK_VERI[il.kod], 'Açık veri portalı', il.ad + ' açık veri'));
+      el.innerHTML = h.length ? '<span class="vk-resmi__h">Resmî siteler</span>' + h.join('') : '';
+      el.hidden = !h.length;
+    });
+  }
+  function resmiIlce(x) {
+    var el = $('ilcep-resmi'); if (!el) return; var tok = el._tok = {}; el.hidden = true;
+    var il = VK.byKod[x.plaka];
+    loadResmi().then(function (d) {
+      if (el._tok !== tok || !d) return;
+      var r = (d.ilce || {})[x.kod] || {}, ri = (d.il || {})[x.plaka] || {}, h = [];
+      if (r.belediye) h.push(resmiLink(r.belediye, x.ad + ' Belediyesi', ilceAdi(x) + ' belediye'));
+      else if (x.merkez && ri.belediye && !ri.buyuksehir) h.push(resmiLink(ri.belediye, il.ad + ' Belediyesi', il.ad + ' belediye'));
+      if (r.kaymakamlik) h.push(resmiLink(r.kaymakamlik, x.ad + ' Kaymakamlığı', ilceAdi(x) + ' kaymakamlık'));
+      if (ri.buyuksehir && ri.belediye) h.push(resmiLink(ri.belediye, il.ad + ' Büyükşehir Belediyesi', il.ad + ' belediye'));
+      if (ri.valilik) h.push(resmiLink(ri.valilik, il.ad + ' Valiliği', il.ad + ' valilik'));
+      var av = ACIK_VERI_ILCE[x.slug] || ACIK_VERI[x.plaka];
+      if (av) h.push(resmiLink(av, ACIK_VERI_ILCE[x.slug] ? 'Belediyenin açık veri portalı' : il.ad + ' açık veri portalı', ilceAdi(x) + ' açık veri'));
+      el.innerHTML = h.length ? '<span class="vk-resmi__h">Resmî siteler</span>' + h.join('') : '';
+      el.hidden = !h.length;
+    });
+  }
   /* ---------- Tarım ve hayvancılık (TÜİK MEDAS ayrıntı dökümü) ---------- */
   var tarimKatP = null, tarimP = {};
   function loadTarimKat() { if (!tarimKatP) tarimKatP = fileJson('veri/otomatik/tuik_medas_katalog.json'); return tarimKatP; }
@@ -1719,7 +1758,7 @@
     $('ilce-crumb').innerHTML = '<a href="#/">Türkiye</a><span aria-hidden="true">/</span><a href="#/il/' + il.slug + '?ilce=1">' + esc(il.ad) + '</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(x.ad) + '</span>';
     $('h-ilcep').textContent = ilceAdi(x);
     $('ilcep-meta').textContent = il.ad + ' ili, ' + il.bolge + ' Bölgesi';
-    tanitIlce(x); uniIlce(x); tarimIlce(x);
+    tanitIlce(x); uniIlce(x); tarimIlce(x); resmiIlce(x);
     $('ilcep-sel').innerHTML = (VK.ilceByPlaka[plaka] || []).map(function (z) { return '<option value="' + z.kod + '"' + (z === x ? ' selected' : '') + '>' + esc(z.ad) + '</option>'; }).join('');
     $('ilce-locator').innerHTML = ''; $('ilcep-durum').innerHTML = ''; $('ilcep-egilim').hidden = true;
     $('ilce-kars').hidden = !ST.ds.detay[plaka];

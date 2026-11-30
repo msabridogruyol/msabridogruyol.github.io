@@ -748,3 +748,10 @@ body.vk::before{content:"";position:fixed;inset:0 0 auto 0;height:6px;background
 .vk .fld-inline select,.vk .vk-search input{border-radius:8px}
 .vk .vk-sec__ara{border-radius:8px}
 .vk .vk-ins{border-radius:12px;box-shadow:none;border:1px solid var(--rule)}
+
+/* Resmî siteler (belediye, kaymakamlık, valilik, açık veri) */
+.vk-resmi{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:.9rem 0 0}
+.vk-resmi__h{font:700 .78rem/1 var(--sans);color:var(--ink-2);margin-right:.2rem}
+.vk-resmi__a{display:inline-flex;align-items:center;gap:.35rem;font:600 .82rem/1 var(--sans);color:var(--ink);text-decoration:none;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:.45rem .65rem}
+.vk-resmi__a:hover{border-color:var(--acc);color:var(--acc-ink)}
+.vk-resmi__a svg{color:var(--ink-2)}
