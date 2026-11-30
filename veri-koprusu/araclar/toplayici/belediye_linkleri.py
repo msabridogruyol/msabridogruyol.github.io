@@ -38,28 +38,38 @@ def alan(s):
 
 
 def sayfa(url):
+    """(son adres, normalleştirilmiş başlık, normalleştirilmiş metin) ya da None"""
     try:
         r = S.get(url, timeout=12, allow_redirects=True)
         if r.status_code != 200 or 'html' not in r.headers.get('content-type', 'text/html'):
             return None
         r.encoding = r.apparent_encoding if not r.encoding or r.encoding.lower() == 'iso-8859-1' else r.encoding
+        m = re.search(r'<title[^>]*>(.*?)</title>', r.text[:200000], re.S | re.I)
         metin = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', r.text[:400000], flags=re.S | re.I)
-        return r.url, norm(re.sub(r'<[^>]+>', ' ', metin))
+        return r.url, norm(m.group(1) if m else ''), norm(re.sub(r'<[^>]+>', ' ', metin))
     except Exception:  # noqa: BLE001
         return None
 
 
 def dogrula(adaylar, ad, kelime, il_ad=None):
-    """Adayları sırayla dener; doğrulanan ilk adresi döndürür."""
+    """Adayları sırayla dener; doğrulanan ilk adresi ve il adının sayfadaki ağırlığını döndürür.
+    Aynı adlı ilçelerde (Ereğli, Kemalpaşa…) il adının sayfanın başlığında ya da ilk bölümünde
+    geçmesi şarttır; sayfanın derinlerinde bir haberde geçmesi yetmez."""
     n_ad, n_il = norm(ad), norm(il_ad) if il_ad else None
     for host in adaylar:
         for url in (f'https://www.{host}', f'https://{host}', f'http://www.{host}'):
             s = sayfa(url)
             if not s:
                 continue
-            son_url, metin = s
-            if n_ad in metin and kelime in metin and (not n_il or n_il in metin):
-                return re.sub(r'(https?://[^/]+).*', r'\1', son_url)
+            son_url, baslik, metin = s
+            if n_ad in metin and kelime in metin:
+                agirlik = 0
+                if n_il:
+                    il_onde = n_il in baslik or n_il in metin[:1500] or n_il.replace(' ', '') in host
+                    if not il_onde:
+                        break
+                    agirlik = metin.count(n_il) + (50 if n_il in baslik else 0)
+                return re.sub(r'(https?://[^/]+).*', r'\1', son_url), agirlik
             break  # alan adı açıldı ama kuruma ait görünmüyor: diğer şemaları deneme
     return None
 
@@ -87,13 +97,27 @@ def main(cikti):
             isler[ex.submit(dogrula, bel, x['ad'], 'belediye', il_ad)] = ('ilce', x['kod'], 'belediye')
             isler[ex.submit(dogrula, kay, x['ad'], 'kaymakam', il_ad)] = ('ilce', x['kod'], 'kaymakamlik')
         out = {'il': {}, 'ilce': {}}
+        agir = {}
         for i, f in enumerate(cf.as_completed(isler)):
             tur, kod, alan_adi = isler[f]
-            url = f.result()
-            if url:
-                out[tur].setdefault(str(kod), {})[alan_adi] = url
+            sonuc = f.result()
+            if sonuc:
+                out[tur].setdefault(str(kod), {})[alan_adi] = sonuc[0]
+                agir[(str(kod), alan_adi)] = sonuc[1]
             if i % 200 == 0:
                 print(f'  {i}/{len(isler)}', flush=True)
+    # Aynı adres birden çok ilçeye düştüyse: il adının sayfada en ağır geçtiği ilçede bırak, diğerlerinden sil
+    sahip = {}
+    for kod, v in out['ilce'].items():
+        for t, url in v.items():
+            sahip.setdefault(url, []).append((agir.get((kod, t), 0), kod, t))
+    for url, liste in sahip.items():
+        if len(liste) > 1:
+            liste.sort(reverse=True)
+            esit = liste[0][0] == liste[1][0]
+            for _, kod, t in (liste if esit else liste[1:]):
+                out['ilce'][kod].pop(t, None)
+            print(f'  çakışma {url}: ' + ('hepsinden silindi' if esit else f'{liste[0][1]} ilçesinde bırakıldı'), flush=True)
     for pl in iller:
         r = out['il'].setdefault(str(pl), {})
         r['buyuksehir'] = pl in BUYUKSEHIR
