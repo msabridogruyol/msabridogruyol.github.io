@@ -402,7 +402,28 @@
     "tuik_db_tarama.json"
    ],
    "sure_sn": 2040
+  },
+  "vgm": {
+   "kaynak_id": "vgm",
+   "kaynak": "Vakıflar Genel Müdürlüğü Yeni Vakıf İstatistikleri",
+   "url": "https://www.vgm.gov.tr/vakif-islemleri/vakif-istatistikleri/yeni-vakiflar",
+   "alindi": "2026-11-30T12:39:07Z",
+   "durum": "tamam",
+   "il_gosterge": 1,
+   "ilce_gosterge": 1,
+   "yillar": [
+    "2001",
+    "2026"
+   ],
+   "mesajlar": [
+    "İl tablosu: 81 il, 2001–2026.",
+    "İlçe tablosu: 972 ilçe"
+   ],
+   "dosya": "vgm.json",
+   "boyut": 259977,
+   "ekler": [],
+   "sure_sn": 0
   }
  },
- "guncelleme": "2026-11-30T12:30:09Z"
+ "guncelleme": "2026-11-30T12:39:07Z"
 }

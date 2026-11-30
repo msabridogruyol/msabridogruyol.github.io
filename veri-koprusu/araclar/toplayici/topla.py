@@ -37,6 +37,7 @@ import tuik_medas  # noqa: E402
 import derbis  # noqa: E402
 import sege  # noqa: E402
 import tuik_db  # noqa: E402
+import vgm  # noqa: E402
 import tobb  # noqa: E402
 import tuik_cip  # noqa: E402
 import tuik_sdmx  # noqa: E402
@@ -56,6 +57,7 @@ KAYNAKLAR = {
     'tuik_medas': ('TÜİK Tarım İstatistikleri (MEDAS)', tuik_medas.topla),
     'derbis': ('DERBİS Dernek İstatistikleri', derbis.topla),
     'tuik_db': ('TÜİK Dağıtım Yönetim Sistemi', tuik_db.topla),
+    'vgm': ('Vakıflar Genel Müdürlüğü Yeni Vakıf İstatistikleri', vgm.topla),
     'sege': ('SEGE Sosyo-Ekonomik Gelişmişlik Sıralaması', sege.topla),
 }
 
