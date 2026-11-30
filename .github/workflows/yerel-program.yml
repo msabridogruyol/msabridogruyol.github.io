@@ -39,6 +39,8 @@ jobs:
           --add-data "../../assets/ilceler.json;assets"
           --hidden-import derbis --hidden-import ortak
           yerel.py
+      - name: Programı dene
+        run: veri-koprusu/araclar/toplayici/dist/VeriKoprusuToplayici.exe --deneme
       - name: Sürüme ekle
         shell: bash
         env:

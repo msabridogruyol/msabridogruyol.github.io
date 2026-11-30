@@ -61,6 +61,10 @@ def main():
 
 
 if __name__ == '__main__':
+    if '--deneme' in sys.argv:  # derleme sonrası kontrol: paketlenmiş il/ilçe listeleri okunuyor mu
+        from ortak import ilceler, iller
+        print(len(iller()[0]), 'il,', len(ilceler()[0]), 'ilçe;', derbis.ilce_kodu(42, 'SEYDİŞEHİR'), CIKTI)
+        sys.exit(0 if len(iller()[0]) == 81 and len(ilceler()[0]) > 900 else 1)
     kod = main()
     bekle()
     sys.exit(kod)
