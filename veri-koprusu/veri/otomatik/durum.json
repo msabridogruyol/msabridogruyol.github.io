@@ -493,7 +493,7 @@
    "kaynak_id": "oranlar",
    "kaynak": "Nüfusa oranlanmış göstergeler (türetilmiş)",
    "url": "https://data.tuik.gov.tr",
-   "alindi": "2026-11-30T16:25:53Z",
+   "alindi": "2026-11-30T16:35:57Z",
    "durum": "tamam",
    "il_gosterge": 11,
    "ilce_gosterge": 1,
@@ -505,10 +505,30 @@
     "Kaynak paketi henüz olmayan oranlar atlandı: derbis."
    ],
    "dosya": "oranlar.json",
-   "boyut": 156447,
+   "boyut": 156483,
    "ekler": [],
    "sure_sn": 0
+  },
+  "ogm": {
+   "kaynak_id": "ogm",
+   "kaynak": "Ormancılık İstatistikleri (Tarım ve Orman Bakanlığı)",
+   "url": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2363",
+   "alindi": "2026-11-30T16:36:14Z",
+   "durum": "tamam",
+   "il_gosterge": 9,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2003",
+    "2025"
+   ],
+   "mesajlar": [
+    "Bültenler: 2025, 2024"
+   ],
+   "dosya": "ogm.json",
+   "boyut": 29328,
+   "ekler": [],
+   "sure_sn": 7
   }
  },
- "guncelleme": "2026-11-30T16:25:53Z"
+ "guncelleme": "2026-11-30T16:36:14Z"
 }
