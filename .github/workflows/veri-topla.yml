@@ -86,10 +86,10 @@ jobs:
           git config user.name "veri-toplayici"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           # bu iş çalışırken depoya başka değişiklik gelmiş olabilir: çıktıyı en güncel sürümün üzerine koy
-          cp -r veri-koprusu/veri/otomatik /tmp/otomatik
+          # (bu arada elle eklenen paketler silinmesin diye birleştirme en güncel sürüm üzerinde yeniden yapılır)
           git fetch --depth=1 origin main
           git checkout -q -f -B main origin/main
-          rm -rf veri-koprusu/veri/otomatik && mkdir -p veri-koprusu/veri && cp -r /tmp/otomatik veri-koprusu/veri/otomatik
+          (cd veri-koprusu/araclar/toplayici && python durum_birlestir.py "$GITHUB_WORKSPACE/cikti")
           git add veri-koprusu/veri/otomatik
           if git diff --cached --quiet; then
             echo "Yeni veri yok."
