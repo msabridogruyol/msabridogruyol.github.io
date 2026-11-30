@@ -11,6 +11,8 @@ Seçim kuralı (katalog.json'da veri seti başına değiştirilebilir):
 """
 import csv
 import io
+import json
+import os
 import re
 import time
 from collections import defaultdict
@@ -232,9 +234,18 @@ def topla(katalog, oturum, klasor=None):
     p = Paket('tuik_sdmx', 'TÜİK Veri Portalı', TABAN + '/tr/bulk-download', 'tuik_')
     specler = [s for s in katalog.get('tuik_sdmx', []) if not s.get('kapali')]
     elle = {s['id'].split('+')[0] for s in katalog.get('tuik_sdmx', [])}
+    onceki, guncel = {}, {}
     try:
         liste = veri_setleri(oturum)
-        oto = [oto_spec(df) for df in liste if df.get('downloadable', True) and df['id'].split('+')[0] not in elle]
+        # önceki taramada il/ilçe düzeyinde olmadığı görülen ve o günden beri güncellenmeyen veri setleri yeniden indirilmez
+        try:
+            from ortak import CIKTI
+            onceki = json.load(open(os.path.join(CIKTI, 'tuik_sdmx_tarama.json'), encoding='utf-8')).get('il_degil') or {}
+        except Exception:  # noqa: BLE001
+            pass
+        guncel = {df['id']: df.get('updatedAt') for df in liste}
+        oto = [oto_spec(df) for df in liste if df.get('downloadable', True) and df['id'].split('+')[0] not in elle
+               and not (df['id'] in onceki and onceki[df['id']] == df.get('updatedAt'))]
         p.mesaj(f'Portalda {len(liste)} veri seti var; {len(specler)} tanesi katalogda tanımlı, {len(oto)} tanesi otomatik taranıyor.')
         specler += oto
     except Ulasilamiyor:
@@ -242,6 +253,7 @@ def topla(katalog, oturum, klasor=None):
     except Exception as e:  # noqa: BLE001
         p.mesaj(f'Veri seti listesi alınamadı, yalnızca katalogdakiler çekiliyor: {e}', True)
     il_yok, atlanan, alinan = 0, [], []
+    il_degil = dict(onceki)
     for spec in specler:
         url = f'{TABAN}/api/tr/dataflows/{spec["id"].replace("+", "%2B")}/file/csv'
         try:
@@ -259,6 +271,7 @@ def topla(katalog, oturum, klasor=None):
                     atlanan.append({'id': spec['id'], 'ad': spec['ad'], 'neden': spec['_atla']})
                 else:
                     il_yok += 1
+                    il_degil[spec['id']] = guncel.get(spec['id'])
             time.sleep(0.3)
         except Ulasilamiyor as e:
             p.mesaj(str(e), True)
@@ -268,5 +281,6 @@ def topla(katalog, oturum, klasor=None):
     if alinan or atlanan or il_yok:
         p.mesaj(f'Otomatik tarama: {len(alinan)} veri setinden gösterge alındı; {il_yok} veri seti il/ilçe düzeyinde değil; '
                 f'{len(atlanan)} veri seti toplamı olmayan çok değerli boyut nedeniyle atlandı (katalogda filtre tanımlanabilir).')
-        p.ek('tarama', {'alinan': alinan, 'atlanan': atlanan, 'il_duzeyinde_degil': il_yok})
+    if alinan or atlanan or il_yok or il_degil:
+        p.ek('tarama', {'alinan': alinan, 'atlanan': atlanan, 'il_duzeyinde_degil': il_yok, 'il_degil': il_degil})
     return p.yaz(klasor) if klasor else p.yaz()
