@@ -41,6 +41,7 @@ import vgm  # noqa: E402
 import muhasebat  # noqa: E402
 import mgm  # noqa: E402
 import tobb_kapasite  # noqa: E402
+import oranlar  # noqa: E402
 import tobb  # noqa: E402
 import tuik_cip  # noqa: E402
 import tuik_sdmx  # noqa: E402
@@ -64,6 +65,7 @@ KAYNAKLAR = {
     'muhasebat': ('Muhasebat Mahalli İdareler Bütçe İstatistikleri', muhasebat.topla),
     'mgm': ('MGM İl İklim İstatistikleri', mgm.topla),
     'tobb_kapasite': ('TOBB Sanayi Kapasite Raporu İstatistikleri', tobb_kapasite.topla),
+    'oranlar': ('Nüfusa oranlanmış göstergeler', oranlar.topla),
     'sege': ('SEGE Sosyo-Ekonomik Gelişmişlik Sıralaması', sege.topla),
 }
 

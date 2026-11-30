@@ -1,0 +1,92 @@
+"""Nüfusa oranlanmış göstergeler (kişi başı, 10 bin kişiye …) — diğer paketlerden türetilir.
+
+Sayı olarak toplanan göstergeler (dernek, vergi, harcama, sanayi çalışanı …) büyük illerde doğal olarak yüksek çıkar;
+iller arası karşılaştırma için nüfusa bölünmüş hâlleri gerekir. Bu toplayıcı ağ isteği yapmaz: depodaki
+veri/otomatik/*.json paketlerini okur, TÜİK ADNKS toplam nüfusuyla aynı yılın değerlerini oranlar.
+Kaynak paket henüz yoksa (ör. dernekler bilgisayardan yüklenir) o oran atlanır.
+"""
+import json
+import os
+
+from ortak import CIKTI, Paket
+
+IL_NUFUS = ('tuik_sdmx', 'tuik_nufus_t35_toplam')
+ILCE_NUFUS = ('tuik_sdmx', 'tuik_ilce_nufus_t22_toplam')
+
+# (paket, kaynak kod, yeni kod, ad, çarpan, birim, ondalık, yön, tema, alt tema, ilçe de?)
+ORANLAR = [
+    ('derbis', 'drn_faal', 'oran_dernek_10bin', '10 bin kişiye faal dernek', 1e4, 'Dernek', 1, 'yuksek', 'Sivil toplum', 'Dernekler', True),
+    ('derbis', 'drn_uye', 'oran_dernek_uye_100', '100 kişiye dernek üyeliği', 100, 'Üyelik', 1, 'yuksek', 'Sivil toplum', 'Dernekler', True),
+    ('vgm', 'vkf_yeni_vakif', 'oran_vakif_100bin', '100 bin kişiye yeni vakıf', 1e5, 'Vakıf', 1, 'yuksek', 'Sivil toplum', 'Vakıflar', True),
+    ('muhasebat', 'mhs_vergi_tahsilat', 'oran_vergi_kisi', 'Kişi başı genel bütçe vergi tahsilatı', 1000, 'TL', 0, 'yuksek', 'Ekonomi', 'Vergi gelirleri', False),
+    ('muhasebat', 'mhs_mb_gider', 'oran_mb_gider_kisi', 'Kişi başı merkezi yönetim harcaması', 1000, 'TL', 0, 'notr', 'Ekonomi', 'Merkezi yönetim', False),
+    ('muhasebat', 'mhs_mb_sermaye', 'oran_mb_yatirim_kisi', 'Kişi başı kamu yatırımı (merkezi yönetim)', 1000, 'TL', 0, 'yuksek', 'Ekonomi', 'Merkezi yönetim', False),
+    ('muhasebat', 'mhs_mi_gider', 'oran_mi_gider_kisi', 'Kişi başı mahalli idare harcaması', 1000, 'TL', 0, 'notr', 'Ekonomi', 'Yerel yönetim bütçeleri', False),
+    ('muhasebat', 'mhs_mi_vergi', 'oran_mi_vergi_kisi', 'Kişi başı yerel vergi geliri (mahalli idareler)', 1000, 'TL', 0, 'yuksek', 'Ekonomi', 'Yerel yönetim bütçeleri', False),
+    ('muhasebat', 'mhs_belediye_gider', 'oran_bel_gider_kisi', 'Kişi başı belediye harcaması', 1000, 'TL', 0, 'notr', 'Ekonomi', 'Yerel yönetim bütçeleri', False),
+    ('tobb_kapasite', 'tobbk_calisan', 'oran_sanayi_calisan_1000', '1000 kişiye kapasite raporlu sanayi çalışanı', 1000, 'Kişi', 1, 'yuksek', 'Ekonomi', 'Sanayi', False),
+    ('tobb_kapasite', 'tobbk_rapor', 'oran_sanayi_tesis_10bin', '10 bin kişiye sanayi tesisi', 1e4, 'Tesis', 1, 'yuksek', 'Ekonomi', 'Sanayi', False),
+    ('tobb_kapasite', 'tobbk_muhendis', 'oran_sanayi_muhendis_10bin', '10 bin kişiye sanayide çalışan mühendis', 1e4, 'Kişi', 1, 'yuksek', 'Ekonomi', 'Sanayi', False),
+    ('tobb', 'tobb_kurulan_sirket', 'oran_sirket_10bin', '10 bin kişiye kurulan şirket', 1e4, 'Şirket', 2, 'yuksek', 'Ekonomi', None, False),
+]
+
+
+def paket(ad):
+    p = os.path.join(CIKTI, ad + '.json')
+    try:
+        return json.load(open(p, encoding='utf-8'))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def il_seri(pk, kod):
+    """{yıl: {plaka: değer}}"""
+    out = {}
+    for y, arr in ((pk or {}).get('degerler', {}).get(kod) or {}).items():
+        if isinstance(arr, list):
+            out[int(y)] = {i + 1: v for i, v in enumerate(arr) if v is not None}
+        elif isinstance(arr, dict):
+            out[int(y)] = {int(k): v for k, v in arr.items() if v is not None}
+    return out
+
+
+def ilce_seri(pk, kod):
+    return {int(y): {int(k): v for k, v in m.items() if v is not None} for y, m in ((pk or {}).get('ilce', {}).get(kod) or {}).items()}
+
+
+def topla(katalog, s=None, klasor=None):
+    p = Paket('oranlar', 'Nüfusa oranlanmış göstergeler (türetilmiş)', 'https://data.tuik.gov.tr', 'oran_')
+    nuf_il = il_seri(paket(IL_NUFUS[0]), IL_NUFUS[1])
+    nuf_ilce = ilce_seri(paket(ILCE_NUFUS[0]), ILCE_NUFUS[1])
+    if not nuf_il:
+        raise RuntimeError('İl nüfusu (TÜİK ADNKS) paketi bulunamadı; önce tuik_sdmx toplanmalı.')
+    onbellek, eksik = {}, []
+    for pad, kk, kod, ad, carp, birim, od, yon, tema, alt, ilce_de in ORANLAR:
+        if pad not in onbellek:
+            onbellek[pad] = paket(pad)
+        pk = onbellek[pad]
+        if not pk:
+            eksik.append(pad)
+            continue
+        ac = (f'{ad}: ({kk} / toplam nüfus) × {int(carp) if carp >= 1 else carp}. Kaynak gösterge: {pk.get("kaynak", pad)}; '
+              f'nüfus: TÜİK ADNKS. Aynı yılın değerleri kullanılır' + ('; tutarlar cari fiyatlarla' if birim == 'TL' else '') + '.')
+        g = {'kod': kod, 'ad': ad, 'kategori': tema, 'birim': birim, 'ondalik': od, 'yon': yon, 'toplanabilir': False,
+             'kaynak': 'Türetilmiş (' + str(pk.get('kaynak', pad)) + ' / TÜİK nüfus)', 'aciklama': ac}
+        if alt:
+            g['alttema'] = alt
+        seri = il_seri(pk, kk)
+        d = {y: {pl: v / nuf_il[y][pl] * carp for pl, v in m.items() if nuf_il.get(y, {}).get(pl)} for y, m in seri.items() if y in nuf_il}
+        trv = {}
+        for y, v in ((pk.get('turkiye') or {}).get(kk) or {}).items():
+            n = sum(nuf_il.get(int(y), {}).values())
+            if v is not None and n:
+                trv[int(y)] = v / n * carp
+        p.il_gosterge(g, d, trv or None)
+        if ilce_de and nuf_ilce:
+            si = ilce_seri(pk, kk)
+            di = {y: {k: v / nuf_ilce[y][k] * carp for k, v in m.items() if nuf_ilce.get(y, {}).get(k)} for y, m in si.items() if y in nuf_ilce}
+            if di:
+                p.ilce_gosterge(dict(g), di)
+    if eksik:
+        p.mesaj('Kaynak paketi henüz olmayan oranlar atlandı: ' + ', '.join(sorted(set(eksik))) + '.')
+    return p.yaz(klasor) if klasor else p.yaz()

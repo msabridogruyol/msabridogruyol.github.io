@@ -162,6 +162,10 @@ def ilce_bul(plaka, ad):
 
 
 # ---------------------------------------------------------------- paket
+# Sitenin beklediği yön değerleri: yuksek_iyi | dusuk_iyi | notr
+YON = {'yuksek': 'yuksek_iyi', 'dusuk': 'dusuk_iyi', 'yuksek_iyi': 'yuksek_iyi', 'dusuk_iyi': 'dusuk_iyi', 'notr': 'notr'}
+
+
 class Paket:
     def __init__(self, kaynak_id, kaynak, url, onek):
         self.d = {'kaynak_id': kaynak_id, 'kaynak': kaynak, 'url': url, 'alindi': None, 'durum': 'tamam',
@@ -197,7 +201,7 @@ class Paket:
             self.mesaj(f'{g["ad"]}: il düzeyinde yeterli veri yok, alınmadı.')
             self.kodlar.discard(g['kod'])
             return False
-        g.setdefault('yon', 'notr')
+        g['yon'] = YON.get(g.get('yon') or 'notr', g.get('yon') or 'notr')
         g.setdefault('toplanabilir', False)
         self.d['gostergeler'].append(g)
         self.d['degerler'][g['kod']] = dict(sorted(out.items()))
@@ -212,7 +216,7 @@ class Paket:
         if not out:
             self.mesaj(f'{g["ad"]}: ilçe düzeyinde yeterli veri yok, alınmadı.')
             return False
-        g.setdefault('yon', 'notr')
+        g['yon'] = YON.get(g.get('yon') or 'notr', g.get('yon') or 'notr')
         g.setdefault('toplanabilir', False)
         self.d['ilce_gostergeler'].append(g)
         self.d['ilce'][g['kod']] = dict(sorted(out.items()))
