@@ -51,10 +51,11 @@ def sayfa(url):
         return None
 
 
-def dogrula(adaylar, ad, kelime, il_ad=None):
+def dogrula(adaylar, ad, kelime, il_ad=None, rakipler=()):
     """Adayları sırayla dener; doğrulanan ilk adresi ve il adının sayfadaki ağırlığını döndürür.
     Aynı adlı ilçelerde (Ereğli, Kemalpaşa…) il adının sayfanın başlığında ya da ilk bölümünde
-    geçmesi şarttır; sayfanın derinlerinde bir haberde geçmesi yetmez."""
+    geçmesi ya da sayfada il adı geçip aynı adlı öteki ilçelerin illerinin hiç geçmemesi şarttır
+    (ör. eregli.bel.tr'de Konya geçiyor, Zonguldak geçmiyor: Konya Ereğli)."""
     n_ad, n_il = norm(ad), norm(il_ad) if il_ad else None
     for host in adaylar:
         for url in (f'https://www.{host}', f'https://{host}', f'http://www.{host}'):
@@ -66,7 +67,8 @@ def dogrula(adaylar, ad, kelime, il_ad=None):
                 agirlik = 0
                 if n_il:
                     il_onde = n_il in baslik or n_il in metin[:1500] or n_il.replace(' ', '') in host
-                    if not il_onde:
+                    ayirt = n_il in metin and not any(norm(r) in metin for r in rakipler)
+                    if not (il_onde or ayirt):
                         break
                     agirlik = metin.count(n_il) + (50 if n_il in baslik else 0)
                 return re.sub(r'(https?://[^/]+).*', r'\1', son_url), agirlik
@@ -92,10 +94,12 @@ def main(cikti):
             a, ia = alan(x['ad']), alan(il['ad'])
             cift = say[norm(x['ad'])] > 1
             il_ad = il['ad'] if cift else None
-            bel = [f'{a}.bel.tr', f'{ia}{a}.bel.tr', f'{a}{ia}.bel.tr'] if not cift else [f'{ia}{a}.bel.tr', f'{a}{ia}.bel.tr', f'{a}.bel.tr']
-            kay = [f'{a}.gov.tr', f'{ia}{a}.gov.tr', f'{a}{ia}.gov.tr'] if not cift else [f'{ia}{a}.gov.tr', f'{a}{ia}.gov.tr', f'{a}.gov.tr']
-            isler[ex.submit(dogrula, bel, x['ad'], 'belediye', il_ad)] = ('ilce', x['kod'], 'belediye')
-            isler[ex.submit(dogrula, kay, x['ad'], 'kaymakam', il_ad)] = ('ilce', x['kod'], 'kaymakamlik')
+            rakip = [iller[z['plaka']]['ad'] for z in ilceler if cift and norm(z['ad']) == norm(x['ad']) and z['plaka'] != x['plaka']]
+            ek_ad = {('Ereğli', 67): ['karadenizeregli', 'kdzeregli']}.get((x['ad'], x['plaka']), [])
+            bel = [f'{e}.bel.tr' for e in ek_ad] + ([f'{a}.bel.tr', f'{ia}{a}.bel.tr', f'{a}{ia}.bel.tr'] if not cift else [f'{ia}{a}.bel.tr', f'{a}{ia}.bel.tr', f'{a}.bel.tr'])
+            kay = [f'{e}.gov.tr' for e in ek_ad] + ([f'{a}.gov.tr', f'{ia}{a}.gov.tr', f'{a}{ia}.gov.tr'] if not cift else [f'{ia}{a}.gov.tr', f'{a}{ia}.gov.tr', f'{a}.gov.tr'])
+            isler[ex.submit(dogrula, bel, x['ad'], 'belediye', il_ad, rakip)] = ('ilce', x['kod'], 'belediye')
+            isler[ex.submit(dogrula, kay, x['ad'], 'kaymakam', il_ad, rakip)] = ('ilce', x['kod'], 'kaymakamlik')
         out = {'il': {}, 'ilce': {}}
         agir = {}
         for i, f in enumerate(cf.as_completed(isler)):
