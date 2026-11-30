@@ -681,3 +681,70 @@
 .vk-egilim__dal{margin-top:.15rem;background:var(--soft);border-radius:999px;padding:.1rem .4rem}
 .vk-egilim .vk-spark{width:120px;height:34px}
 @media (max-width:560px){.vk-egilim__grid{grid-template-columns:1fr}.vk-egilim__r{grid-template-columns:1fr 84px}.vk-egilim .vk-spark{display:none}}
+
+/* =====================================================================
+   BÜLTEN GÖRÜNÜMÜ (Kasım 2026)
+   Resmî istatistik bülteni sadeliği: düz yüzeyler, ince çizgiler, numaralı şekiller.
+   Tema rengi (--acc) sayfanın üst şeridini, başlık bandını, bölüm başlıklarını ve
+   seçili kontrolleri boyar: ziyaretçi hangi temada olduğunu her yerde görür.
+   ===================================================================== */
+body.vk{--sans:'Public Sans',system-ui,sans-serif;--bg:#F4F5F8;--surface:#FFFFFF;--soft:#EEF0F4;--ink:#1B1F2A;--ink-2:#556072;--rule:#DCE0E7;--shadow:none;--shadow-lg:0 12px 32px -14px rgba(27,31,42,.28);font-family:var(--sans)}
+:root[data-theme="dark"] body.vk{--bg:#11151F;--surface:#181D29;--soft:#222839;--ink:#E9ECF2;--ink-2:#A3ABBB;--rule:#2B3242}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.vk{--bg:#11151F;--surface:#181D29;--soft:#222839;--ink:#E9ECF2;--ink-2:#A3ABBB;--rule:#2B3242}}
+body.vk button,body.vk input,body.vk select{font-family:var(--sans)}
+
+/* Üst şerit: bulunulan temanın rengi */
+body.vk::before{content:"";position:fixed;inset:0 0 auto 0;height:6px;background:var(--acc);z-index:60;transition:background .35s}
+.vk .bar{padding:6px 0 0;background:var(--surface);border-bottom:1px solid var(--rule)}
+.vk .bar__in{border:0;border-radius:0;box-shadow:none;background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;padding:0 clamp(.75rem,3vw,2rem)}
+
+/* Yüzeyler: gölge yerine ince çizgi, küçük köşe */
+.vk .panel{border-radius:12px;box-shadow:none;border:1px solid var(--rule)}
+.vk .vk-card{border-radius:12px}
+.vk .vk-h1{letter-spacing:-.035em}
+.vk .vk-h2{letter-spacing:-.025em;display:flex;align-items:center;gap:.55rem}
+.vk .vk-h2::before{content:"";flex:none;width:.5em;height:.5em;border-radius:2px;background:var(--acc)}
+.vk .vk-k,.vk .vk-tcard,.vk .vk-facts div,.vk .vk-search input,.vk .vk-tab{box-shadow:none}
+
+/* Tema sekmeleri: renkli nokta her zaman görünür, seçili sekme tema renginde dolu */
+.vk-themes-wrap{background:var(--surface);border-bottom:1px solid var(--rule);margin-top:0;padding-top:.6rem;padding-bottom:.2rem;max-width:none}
+.vk-themes{max-width:var(--wrap);margin:0 auto}
+.vk .vk-tab{border-radius:8px;border:1px solid var(--rule);background:var(--surface);padding:.45rem .85rem .45rem .45rem}
+.vk .vk-tab__ico{border-radius:6px;background:var(--c);color:#fff;width:28px;height:28px}
+.vk .vk-tab:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--surface))}
+.vk .vk-tab[aria-current="page"]{background:var(--c);border-color:var(--c);color:#fff}
+.vk .vk-tab[aria-current="page"] .vk-tab__ico{background:rgba(255,255,255,.22)}
+
+/* Tema başlık bandı */
+.vk .vk-theme-head{position:relative;background:color-mix(in srgb,var(--acc) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--acc) 30%,var(--rule));border-left:8px solid var(--acc);border-radius:12px;padding:1.2rem 1.4rem;margin-bottom:1rem}
+.vk .vk-theme-head .vk-h1{color:color-mix(in srgb,var(--acc) 78%,var(--ink))}
+.vk .vk-theme-head .vk-sub{margin-bottom:0}
+.vk .vk-theme-head::after{content:"Tema";position:absolute;top:.9rem;right:1.2rem;font:700 .78rem/1 var(--sans);color:var(--acc);background:var(--surface);border:1px solid color-mix(in srgb,var(--acc) 40%,var(--rule));border-radius:999px;padding:.35rem .7rem}
+.vk .vk-theme-ico{border-radius:12px;box-shadow:none;width:64px;height:64px}
+
+/* Ana sayfa tema kartları: üstte tema rengi şerit */
+.vk .vk-tcard{border-radius:12px;border:1px solid var(--rule);border-top:5px solid var(--c)}
+.vk .vk-tcard::before{display:none}
+.vk .vk-tcard:hover{transform:none;border-color:var(--c);box-shadow:var(--shadow-lg)}
+.vk .vk-tcard__ico{border-radius:10px}
+
+/* İl/ilçe sayfası tema bölümleri: renkli bant + kartlarda renk çizgisi */
+.vk .vk-ilth__h{background:color-mix(in srgb,var(--c) 10%,var(--surface));border-left:6px solid var(--c);border-radius:10px;padding:.65rem 1rem;margin:1.8rem 0 .9rem}
+.vk .vk-ilth__h h2{color:color-mix(in srgb,var(--c) 80%,var(--ink));font-size:1.3rem}
+.vk .vk-ilth__h .vk-tcard__ico{background:var(--c);color:#fff;border-radius:9px}
+.vk .vk-ilth .vk-k{border-top:3px solid var(--c)}
+.vk .vk-ilalt summary::before{border-color:var(--c)}
+.vk .vk-ilalt summary span{color:color-mix(in srgb,var(--c) 70%,var(--ink))}
+
+/* Numaralı şekiller: tema ve analiz sayfalarında kart başlıkları "Şekil n." ile başlar */
+#vk-tema,#vk-analiz{counter-reset:sekil}
+#vk-tema .vk-card > .vk-h3:first-child::before,#vk-tema .vk-card__head .vk-h3::before,
+#vk-analiz .vk-card > .vk-h3:first-child::before,#vk-analiz .vk-card__head .vk-h3::before{counter-increment:sekil;content:"Şekil " counter(sekil) ". ";color:var(--acc);font-weight:800}
+
+/* Kontroller */
+.vk .vk-chip{border-radius:8px}
+.vk .seg{border-radius:10px}
+.vk .seg button{border-radius:8px}
+.vk .fld-inline select,.vk .vk-search input{border-radius:8px}
+.vk .vk-sec__ara{border-radius:8px}
+.vk .vk-ins{border-radius:12px;box-shadow:none;border:1px solid var(--rule)}

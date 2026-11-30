@@ -14,10 +14,12 @@
   /* ------------------------------------------------------------------
      Tema renkleri ve simgeler
      ------------------------------------------------------------------ */
+  // Tema renkleri: her tema kendi rengiyle tanınır (sekme, başlık bandı, kartlar, harita). Sıra önemli: ilk eşleşen kazanır.
   var COLORS = [
-    ['egitim', '#2a78d6'], ['saglik', '#14967a'], ['nufus', '#6250d6'], ['ekonomi', '#d9682f'], ['kultur', '#c2457a'],
-    ['cevre', '#2f8f2f'], ['istihdam', '#c98500'], ['sosyal', '#d94848'], ['ulasim', '#3b6f9e'], ['tarim', '#6b8e23'],
-    ['turizm', '#0e9bb3'], ['sanayi', '#7a5c3e'], ['adalet', '#5b5f75'], ['enerji', '#b9770e']
+    ['guvenlik', '#0E7C86'], ['egitim', '#1F6FD1'], ['saglik', '#C2334D'], ['nufus', '#6A4FD3'], ['ekonomi', '#D9682F'],
+    ['kultur', '#9C4FB8'], ['cevre', '#2E8B57'], ['istihdam', '#A87B00'], ['sosyal', '#C2457A'], ['ulasim', '#4A5D78'],
+    ['tarim', '#6B8E23'], ['turizm', '#0A9CC2'], ['finans', '#24508C'], ['konut', '#8A5A3C'], ['sanayi', '#7A5C3E'],
+    ['adalet', '#5B5F75'], ['enerji', '#E07B00']
   ];
   var FALLBACK = ['#2a78d6', '#14967a', '#6250d6', '#d9682f', '#c2457a', '#2f8f2f', '#c98500', '#d94848'];
   var ICONS = {
@@ -31,6 +33,11 @@
     sosyal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21l-8-8a4.2 4.2 0 0 1 6-6l2 2 2-2a4.2 4.2 0 0 1 6 6z"/></svg>',
     ulasim: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l-1.5-6.5A2 2 0 0 0 15.6 9H8.4a2 2 0 0 0-1.9 1.5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>',
     turizm: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg>',
+    tarim: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 13c3 0 5-2 5-5-3 0-5 2-5 5zM12 9c-2.2 0-3.5-1.6-3.5-4 2.2 0 3.5 1.6 3.5 4zM12 9c2.2 0 3.5-1.6 3.5-4-2.2 0-3.5 1.6-3.5 4z"/></svg>',
+    finans: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>',
+    konut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
+    guvenlik: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+    enerji: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
     genel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
   };
   function temaKey(ad) {
