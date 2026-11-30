@@ -655,3 +655,29 @@
 .vk-pdfbtn{display:inline-flex;align-items:center;gap:.4rem}
 .vk-pdfbtn svg,.btn svg{flex:none}
 #csv,#ilce-csv,#koy-csv,#k-csv{display:inline-flex;align-items:center;gap:.4rem}
+
+/* Artış ve azalış eğilimleri */
+.vk-egilim{margin-top:var(--gap)}
+.vk-egilim__ust{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:flex-end;margin:-.4rem 0 .8rem}
+.vk-egilim__ust [hidden]{display:none}
+.vk-egilim__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:var(--gap)}
+.vk-egilim__h{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.vk-egilim__h small{font:500 .78rem/1.2 var(--sans);color:var(--ink-2)}
+.vk-egilim__h::before{content:"";width:10px;height:10px;border-radius:2px;align-self:center}
+.vk-egilim__h--up::before{background:#13795b}
+.vk-egilim__h--down::before{background:#b3261e}
+.vk-egilim__l{list-style:none;margin:.4rem 0 0;padding:0;display:grid}
+.vk-egilim__r{display:grid;grid-template-columns:1fr 120px 92px;align-items:center;gap:.8rem;padding:.6rem 0;border-bottom:1px solid var(--rule)}
+.vk-egilim__r:last-child{border-bottom:0}
+.vk-egilim__ad{display:flex;flex-direction:column;gap:.15rem;min-width:0}
+.vk-egilim__ad b{font:700 .88rem/1.25 var(--sans);color:var(--ink)}
+.vk-egilim__ad small{font-size:.74rem;color:var(--ink-2)}
+.vk-egilim__v{display:flex;flex-direction:column;align-items:flex-end;font:800 1rem/1.1 var(--sans);color:var(--ink);font-variant-numeric:tabular-nums}
+.vk-egilim__v small{font:500 .7rem/1.2 var(--sans);color:var(--ink-2)}
+.vk-egilim__r.is-iyi .vk-egilim__v{color:#13795b}
+.vk-egilim__r.is-kotu .vk-egilim__v{color:#b3261e}
+:root[data-theme="dark"] .vk-egilim__r.is-iyi .vk-egilim__v{color:#7fe0b5}
+:root[data-theme="dark"] .vk-egilim__r.is-kotu .vk-egilim__v{color:#ff9e98}
+.vk-egilim__dal{margin-top:.15rem;background:var(--soft);border-radius:999px;padding:.1rem .4rem}
+.vk-egilim .vk-spark{width:120px;height:34px}
+@media (max-width:560px){.vk-egilim__grid{grid-template-columns:1fr}.vk-egilim__r{grid-template-columns:1fr 84px}.vk-egilim .vk-spark{display:none}}

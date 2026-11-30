@@ -5,6 +5,7 @@ Uç nokta (sayfanın kendi kullandığı):  POST https://www.bddk.org.tr/BultenF
   yanıt: {Json: {colNames: [...], data: {rows: [{cell: [eft, yıl, ay, şehir, grup, değer...]}]}}}
 Yıllık değer: Aralık dönemi (yıl sonu stoku). Aralığı yayımlanmamış yıl alınmaz.
 """
+import html
 import re
 
 from ortak import Paket, Ulasilamiyor, getir, il_plaka, norm, sayi, turkiye_mi
@@ -88,7 +89,8 @@ def topla(katalog, oturum, klasor=None):
         for col, s in seriler.items():
             b = birim(tad)
             tkisa = re.sub(r'\s*\([^)]*\)\s*$', '', tad)
-            g = {'kod': p.kod(str(no), col), 'ad': f'{col} ({tkisa})', 'kategori': 'Finans', 'birim': b,
+            # Kod eski adla aynı kalsın (yayındaki göstergeler değişmesin); adda HTML karakter kodları çözülür
+            g = {'kod': p.kod(str(no), col), 'ad': html.unescape(f'{col} ({tkisa})'), 'kategori': 'Finans', 'birim': b,
                  'kaynak': 'BDDK FinTürk', 'aciklama': f'BDDK FinTürk, {tad}, bankacılık sektörü toplamı, yıl sonu (Aralık).',
                  'toplanabilir': b.startswith(('Bin TL', 'Adet'))}
             p.il_gosterge(g, s['il'], s['tr'] or None)

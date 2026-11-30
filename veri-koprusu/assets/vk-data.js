@@ -216,6 +216,9 @@
   D.prepare = function (src) {
     var ds = JSON.parse(JSON.stringify(src || {}));
     ds.gostergeler = ds.gostergeler || []; ds.degerler = ds.degerler || {}; ds.turkiye = ds.turkiye || {}; ds.iliskiler = ds.iliskiler || [];
+    // Kaynaktan HTML karakter kodlarıyla gelmiş adları çöz (ör. "Se&#231;ilmiş" → "Seçilmiş")
+    var cozAd = function (g) { if (g && g.ad && g.ad.indexOf('&#') >= 0) g.ad = g.ad.replace(/&#(\d+);/g, function (m, n) { return String.fromCharCode(+n); }); };
+    ds.gostergeler.forEach(cozAd); (ds.ilce_gostergeler || []).forEach(cozAd);
     var kodlar = ds.gostergeler.map(function (g) { return g.kod; });
     ds.byKod = {}; ds.gostergeler.forEach(function (g) { ds.byKod[g.kod] = g; });
     ds.hatalar = [];
