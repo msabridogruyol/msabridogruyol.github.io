@@ -377,9 +377,9 @@
    "kaynak_id": "tuik_db",
    "kaynak": "TÜİK Dağıtım Yönetim Sistemi (Veri Portalı tabloları)",
    "url": "https://databrowser2.tuik.gov.tr",
-   "alindi": "2026-11-30T11:54:42Z",
-   "durum": "kismi",
-   "il_gosterge": 80,
+   "alindi": "2026-11-30T12:30:09Z",
+   "durum": "tamam",
+   "il_gosterge": 93,
    "ilce_gosterge": 4,
    "yillar": [
     "2000",
@@ -387,31 +387,22 @@
    ],
    "mesajlar": [
     "Veri Portalı'nda toplu indirmeye kapalı 193 tablo taranıyor.",
-    "Bölgelerin Türkiye GSYH büyümesine katkısı (zincirlenmiş hacim endeksine göre) (%) – SR-1 (12 Region): il düzeyinde yeterli veri yok, alınmadı.",
-    "Bölgelerin Türkiye GSYH büyümesine katkısı (zincirlenmiş hacim endeksine göre) (%) – SR-2 (26 Region): il düzeyinde yeterli veri yok, alınmadı.",
-    "Kişi başına bölgesel gayrisafi yurt içi hasıla – SR-1 (12 Region): il düzeyinde yeterli veri yok, alınmadı.",
-    "Kişi başına bölgesel gayrisafi yurt içi hasıla – SR-2 (26 Region): il düzeyinde yeterli veri yok, alınmadı.",
-    "Kişi başına bölgesel gayrisafi yurt içi hasıla endeksi (cari fiyatlarla) [TR=100] – SR-1 (12 Region): il düzeyinde yeterli veri yok, alınmadı.",
-    "Kişi başına bölgesel gayrisafi yurt içi hasıla endeksi (cari fiyatlarla) [TR=100] – SR-2 (26 Region): il düzeyinde yeterli veri yok, alınmadı.",
-    "55 tablodan gösterge alındı; 12 tablo atlandı; 24 tablo indirilemedi.",
-    "DF_BR_BUYUKLUK_GIRISIM_V1+V1.0: could not convert string to float: ''",
-    "DF_BR_FAALIYET_BUYUKLUK_GIRISIM_IBBS3_09_13_V1+V1.0: could not convert string to float: ''",
-    "DF_BR_FAALIYET_BUYUKLUK_GIRISIM_IBBS3_14_18_V1+V1.0: could not convert string to float: ''",
-    "DF_BR_FAALIYET_BUYUKLUK_GIRISIM_IBBS3_19_23+V1.0: could not convert string to float: ''",
-    "DF_BR_FAALIYET_BUYUKLUK_GIRISIM_IBBS3_24_28+V1.0: could not convert string to float: ''",
-    "DF_BR_FAALIYET_BUYUKLUK_GIRISIM_TR_IBBS1_2_V1+V1.0: could not convert string to float: ''",
-    "DF_YAPISAL_EFGTG_NACEREV21+V1.0: could not convert string to float: ''",
-    "DF_TARIMSAL_ISLETME_ISGUCU_ILLERE_GORE_V2+V1.0: could not convert string to float: ''",
+    "61 tablodan gösterge alındı; 11 tablo atlandı; 7 tablo indirilemedi.",
     "DF_UGOC_T8+V1.0: HTTP 404: Dataflow not found",
-    "DF_UGOC_T6+V1.0: HTTP 404: Dataflow not found"
+    "DF_UGOC_T6+V1.0: HTTP 404: Dataflow not found",
+    "DF_UGOC_T1+V1.0: HTTP 404: Dataflow not found",
+    "DF_UGOC_T5+V1.0: HTTP 404: Dataflow not found",
+    "DF_UGOC_T4+V1.0: HTTP 404: Dataflow not found",
+    "DF_UGOC_T2+V1.0: HTTP 404: Dataflow not found",
+    "DF_UGOC_T3+V1.0: HTTP 404: Dataflow not found"
    ],
    "dosya": "tuik_db.json",
-   "boyut": 1239811,
+   "boyut": 1352308,
    "ekler": [
     "tuik_db_tarama.json"
    ],
-   "sure_sn": 1979
+   "sure_sn": 2040
   }
  },
- "guncelleme": "2026-11-30T11:54:42Z"
+ "guncelleme": "2026-11-30T12:30:09Z"
 }
