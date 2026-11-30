@@ -10,6 +10,8 @@ hedef = sys.argv[1]
 os.makedirs(hedef, exist_ok=True)
 s = requests.Session()
 s.headers['User-Agent'] = 'Mozilla/5.0 (VeriKoprusu toplayici; +https://msabridogruyol.com/veri-koprusu/)'
+s.headers['X-Requested-With'] = 'XMLHttpRequest'  # bazı tek sayfa uygulama API'leri bunu ister
+s.headers['Accept'] = 'application/json, text/plain, */*'
 for i, u in enumerate(sys.argv[2:]):
     ad = f'{i:02d}_' + re.sub(r'[^A-Za-z0-9._-]+', '_', u.split('?')[0].rsplit('/', 1)[-1])[:80]
     try:
