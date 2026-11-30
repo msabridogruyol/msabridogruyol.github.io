@@ -158,6 +158,18 @@
     return post('events', batch, keepalive).catch(function () {});
   }
 
+  /* ---------- Sayfa içi görüntüleme ve indirme olayları (Veri Köprüsü) ----------
+     Tıklama kuyruğundan ayrı gönderilir: veritabanı bu türleri henüz tanımıyorsa
+     (supabase/vk-istatistik.sql çalıştırılmadıysa) yalnızca bu kayıt düşer. */
+  window.SiteTrack = {
+    olay: function (type, label, target) {
+      if (type !== 'view' && type !== 'download') return;
+      startBase();
+      var row = { visit_id: S.id, type: type, label: String(label || '').slice(0, 160) || null, target: String(target || '').slice(0, 400) || null, section: type === 'view' ? 'sayfa' : 'indirme', t_offset: offset() };
+      (S.ready || Promise.resolve()).then(function () { if (S.ok) post('events', [row], type === 'download').catch(function () {}); });
+    }
+  };
+
   /* ---------- Tıklamalar ---------- */
   function onClick(e) {
     var el = e.target.closest && e.target.closest('a,button,[role="button"],summary,[data-track]');

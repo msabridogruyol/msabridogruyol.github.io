@@ -91,12 +91,15 @@ create table if not exists public.events (
   visit_id   uuid not null references public.visits (id) on delete cascade,
   ts         timestamptz not null default now(),
   t_offset   int check (t_offset between 0 and 86400),   -- oturum başından itibaren sn
-  type       text not null check (type in ('click', 'section')),   -- 'section' eski sürümden kalma
+  type       text not null check (type in ('click', 'section', 'view', 'download')),   -- 'section' eski sürümden kalma; view/download: Veri Köprüsü
   label      text check (char_length(label) <= 160),
   target     text check (char_length(target) <= 400),
   section    text check (char_length(section) <= 60),
   value      int  check (value between 0 and 86400)
 );
+-- Eski kurulumlarda tür listesini güncelle (Veri Köprüsü görüntüleme ve indirme olayları)
+alter table public.events drop constraint if exists events_type_check;
+alter table public.events add constraint events_type_check check (type in ('click', 'section', 'view', 'download'));
 create index if not exists events_visit_idx on public.events (visit_id);
 create index if not exists events_ts_idx on public.events (ts desc);
 alter table public.events enable row level security;

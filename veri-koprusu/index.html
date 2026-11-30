@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="assets/vk.css?v=202611292230">
+<link rel="stylesheet" href="assets/vk.css?v=202611300830">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -200,7 +200,7 @@
       <article class="panel vk-card" style="margin-top:var(--gap)">
         <div class="vk-card__head">
           <h2 class="vk-h3">Tablo</h2>
-          <button class="btn btn--sm" type="button" id="csv" data-track="Tablo: CSV indir">CSV indir</button>
+          <button class="btn btn--sm" type="button" id="csv" data-track="Tablo: PDF indir"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>PDF indir</button>
         </div>
         <div class="vk-tablewrap"><table class="vk-table" id="table"></table></div>
       </article>
@@ -220,6 +220,7 @@
             <label class="fld-inline"><span>İl</span><select id="il-sel" data-track="İl seçimi"></select></label>
             <label class="fld-inline"><span>Karşılaştır</span><select id="il-cmp" data-track="İl karşılaştırma"><option value="">Türkiye</option></select></label>
             <a class="btn btn--sm vk-cmpbtn" id="il-kars" href="#/karsilastir" data-track="İl: yan yana karşılaştır">Yan yana karşılaştır</a>
+            <button class="btn btn--sm vk-pdfbtn" type="button" id="il-pdf" data-track="İl: PDF rapor"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>İl raporunu indir (PDF)</button>
           </div>
         </div>
       </div>
@@ -263,7 +264,7 @@
         </div>
         <div class="vk-grid2 vk-grid2--tema" id="ilce-more" hidden>
           <article class="panel vk-card">
-            <div class="vk-card__head"><div><h3 class="vk-h3">İlçelerin mevcut durumu</h3><p class="vk-meta" id="ilce-table-meta"></p></div><button class="btn btn--sm" type="button" id="ilce-csv" data-track="İlçe tablosu: CSV">CSV indir</button></div>
+            <div class="vk-card__head"><div><h3 class="vk-h3">İlçelerin mevcut durumu</h3><p class="vk-meta" id="ilce-table-meta"></p></div><button class="btn btn--sm" type="button" id="ilce-csv" data-track="İlçe tablosu: PDF indir"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>PDF indir</button></div>
             <div class="vk-tablewrap"><table class="vk-table vk-table--wide" id="ilce-table"></table></div>
           </article>
           <article class="panel vk-card">
@@ -302,6 +303,7 @@
           <div class="vk-il-pick">
             <label class="fld-inline"><span>İlçe</span><select id="ilcep-sel" data-track="İlçe seçimi"></select></label>
             <a class="btn btn--sm vk-cmpbtn" id="ilce-kars" href="#/karsilastir" data-track="İlçe: yan yana karşılaştır">Başka ilçelerle karşılaştır</a>
+            <button class="btn btn--sm vk-pdfbtn" type="button" id="ilcep-pdf" data-track="İlçe: PDF rapor"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>İlçe raporunu indir (PDF)</button>
           </div>
         </div>
       </div>
@@ -357,7 +359,7 @@
             <div class="vk-koy-tools">
               <label class="sr" for="koy-q">Köy ara</label>
               <input id="koy-q" type="search" placeholder="Köy ara" autocomplete="off">
-              <button class="btn btn--sm" type="button" id="koy-csv" data-track="Köy listesi: CSV">CSV indir</button>
+              <button class="btn btn--sm" type="button" id="koy-csv" data-track="Köy listesi: PDF"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>PDF indir</button>
             </div>
           </div>
           <div class="vk-tablewrap vk-tablewrap--tall"><table class="vk-table" id="koy-table"></table></div>
@@ -427,7 +429,7 @@
         </article>
       </div>
       <article class="panel vk-card" style="margin-top:var(--gap)">
-        <div class="vk-card__head"><h2 class="vk-h3" id="k-table-title">Göstergeler</h2><button class="btn btn--sm" type="button" id="k-csv" data-track="Karşılaştır: CSV">CSV indir</button></div>
+        <div class="vk-card__head"><h2 class="vk-h3" id="k-table-title">Göstergeler</h2><button class="btn btn--sm" type="button" id="k-csv" data-track="Karşılaştır: PDF rapor"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>Raporu indir (PDF)</button></div>
         <p class="vk-meta" id="k-table-meta"></p>
         <div class="vk-tablewrap"><table class="vk-table vk-ktable" id="k-table"></table></div>
       </article>
@@ -579,7 +581,7 @@
       <h2 class="vk-h2" id="gostergeler">Göstergeler</h2>
       <div class="vk-metabar"><label class="fld-inline"><span>Kaynak</span><select id="meta-kaynak" data-track="Kaynak filtresi"><option value="">Tüm kaynaklar</option></select></label><span class="vk-meta" id="meta-say"></span></div>
       <div class="vk-tablewrap"><table class="vk-table" id="meta-table"></table></div>
-      <p><button class="btn btn--sm" type="button" id="csv-all" data-track="Tüm veriyi indir">Tüm veriyi CSV olarak indir</button></p>
+      <p><button class="btn btn--sm" type="button" id="csv-all" data-track="Gösterge listesi: PDF indir">Gösterge listesini PDF olarak indir</button></p>
       <h2 class="vk-h2">İller</h2>
       <p class="vk-illist" id="il-links"></p>
       <h2 class="vk-h2">Önceki Power BI paneli</h2>
@@ -612,9 +614,9 @@
 <noscript><p class="noscript">Veri Köprüsü'nün interaktif grafikleri için JavaScript gereklidir.</p></noscript>
 
 <script src="../assets/config.js"></script>
-<script src="assets/vk-data.js?v=202611292230"></script>
-<script src="assets/vk-wiki.js?v=202611292230"></script>
-<script src="assets/vk.js?v=202611292230"></script>
-<script src="../assets/tracker.js"></script>
+<script src="assets/vk-data.js?v=202611300830"></script>
+<script src="assets/vk-wiki.js?v=202611300830"></script>
+<script src="assets/vk.js?v=202611300830"></script>
+<script src="../assets/tracker.js?v=202611300830"></script>
 </body>
 </html>

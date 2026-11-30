@@ -202,6 +202,8 @@
       show('genel'); setAccent('#2a78d6'); renderGenel();
       setMeta('Veri Köprüsü | Türkiye\'nin 81 ili için açık veri paneli', null);
     }
+    // Görüntüleme sayacı: her farklı sayfa (il, ilçe, tema, karşılaştırma…) bir kez sayılır
+    if (ST.sonGor !== location.hash) { ST.sonGor = location.hash; olay('view', document.title.replace(/\s*\|\s*Veri Köprüsü.*$/, '').slice(0, 150)); }
     var nav = $('nav'); nav.classList.remove('is-open'); $('menu').setAttribute('aria-expanded', 'false');
     if (!ST.noScroll) scrollTo({ top: 0 });
     ST.noScroll = false;
@@ -279,7 +281,17 @@
     });
     $('rank').addEventListener('click', function (e) { var li = e.target.closest('li[data-i]'); if (li) selectIl(+li.dataset.i); });
     $('csv').onclick = function () { downloadTable(); };
-    $('csv-all').onclick = downloadAll;
+    $('csv-all').onclick = function () {
+      // Kaynaklar sayfasındaki gösterge listesi (seçili kaynak filtresiyle) PDF olarak
+      pdfIndir(this, function () {
+        var t = $('meta-table'), th = [].map.call(t.querySelectorAll('thead th'), function (x) { return x.textContent.trim(); });
+        var rows = [].map.call(t.querySelectorAll('tbody tr'), function (tr) { return { h: [].map.call(tr.children, function (td) { return td.textContent.replace(/\s+/g, ' ').trim(); }) }; });
+        var k = $('meta-kaynak'), ks = k && k.value ? k.options[k.selectedIndex].text : 'Bütün kaynaklar';
+        return raporTablo('Gösterge listesi', 'Veri Köprüsü göstergeleri', ks + ' · ' + rows.length + ' gösterge', th.map(function (b, i) { return { b: b, hiza: 'sol' }; }), rows, 'gosterge-listesi');
+      });
+    };
+    $('il-pdf').onclick = function () { pdfIndir(this, function () { return raporIl(ST.il); }); };
+    $('ilcep-pdf').onclick = function () { var x = ST.ilce; pdfIndir(this, function () { return raporIlce(x); }); };
 
     // İl
     var opts = VK.iller.map(function (il, i) { return '<option value="' + i + '">' + esc(il.ad) + '</option>'; }).join('');
@@ -762,12 +774,146 @@
     };
   }
 
+  /* ------------------------------------------------------------------
+     PDF RAPORLARI (vk-rapor.js modeli çizer) ve indirme sayacı
+     ------------------------------------------------------------------ */
+  var raporP = null;
+  function raporYukle() { if (!raporP) raporP = new Promise(function (ok, no) { var s = document.createElement('script'); s.src = 'assets/vk-rapor.js?v=' + VKSURUM; s.onload = ok; s.onerror = function () { raporP = null; no(new Error('rapor')); }; document.head.appendChild(s); }); return raporP; }
+  var VKSURUM = (function () { var s = document.querySelector('script[src*="vk.js"]'); var m = s && /v=(\d+)/.exec(s.src); return m ? m[1] : '1'; })();
+  function olay(tur, etiket) { try { if (window.SiteTrack) window.SiteTrack.olay(tur, etiket, location.hash || '#/'); } catch (e) {} }
+  function pdfIndir(btn, modelFn) {
+    if (btn.disabled) return;
+    var eski = btn.innerHTML; btn.disabled = true; btn.innerHTML = 'PDF hazırlanıyor…';
+    raporYukle().then(function () { return Promise.resolve(modelFn()); }).then(function (M) {
+      if (!M) throw new Error('bos');
+      M.url = location.href.split('?')[0].replace(/\?.*$/, '') ;
+      return window.VKRapor.indir(M).then(function () { olay('download', 'PDF: ' + M.tur + ' – ' + M.ad); });
+    }).catch(function (e) { console.error(e); alert('PDF hazırlanamadı. Sayfayı yenileyip tekrar deneyin.'); })
+      .then(function () { btn.disabled = false; btn.innerHTML = eski; });
+  }
+  function dosyaAd(s) { return 'veri-koprusu-' + VK.norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.pdf'; }
+  function hucre(v, alt2) { return alt2 ? v + '\n' + alt2 : v; }
+  function birimli(v, g) { return v == null ? '—' : VK.fmt(v, g, true) + (g.birim ? ' ' + g.birim : ''); }
+  function pdfGrupla(gs, satir) {
+    var out = [];
+    hiyerarsi(gs).forEach(function (t) {
+      var tRows = [];
+      t.altlar.forEach(function (a) {
+        var aRows = []; a.gs.forEach(function (g) { var r = satir(g, t); if (r) { r.renk = r.renk || t.renk; aRows.push(r); } });
+        if (aRows.length && t.altlar.length > 1) tRows.push({ grup: a.ad, duzey: 2 });
+        tRows = tRows.concat(aRows);
+      });
+      if (tRows.length) out.push({ grup: t.ad, renk: t.renk, duzey: 1 }); out = out.concat(tRows);
+    });
+    return out;
+  }
+  function raporIl(idx) {
+    var ds = ST.ds, il = VK.iller[idx], o = ilSayilar(idx);
+    var satirlar = pdfGrupla(ds.gostergeler, function (g) {
+      var ys = VK.years(ds, g.kod); if (!ys.length) return null;
+      var y = ys[ys.length - 1], arr = VK.values(ds, g.kod, y) || [], v = arr[idx]; if (v == null) return null;
+      var rk = VK.ranks(arr, g.yon), tr = VK.turkiye(ds, g, y), y0 = ys[0], a0 = (VK.values(ds, g.kod, y0) || [])[idx];
+      var trTxt = !tr || tr.v == null ? '—' : g.toplanabilir && tr.v ? hucre('%' + nf(v / tr.v * 100, 2) + ' pay', 'TR ' + VK.fmt(tr.v, g, true)) : hucre(VK.fmt(tr.v, g, true), tr.v ? 'fark ' + pctf((v - tr.v) / Math.abs(tr.v) * 100) : '');
+      return { h: [hucre(g.ad, g.birim || ''), y, VK.fmt(v, g, true), rk.r[idx] ? rk.r[idx] + ' / ' + rk.n : '—', trTxt, a0 != null && y0 !== y && a0 ? hucre(pctf((v - a0) / Math.abs(a0) * 100), y0 + '\'den beri') : '—', ''], spark: ilSeries(g, idx).vals };
+    });
+    var ozet = [['Bölge', il.bolge], ['İlçe sayısı', String(o.ilceN || '—')]];
+    if (o.nufus) ozet.unshift(['Nüfus (' + o.nufus.y + ')', VK.fmt(o.nufus.v, { ondalik: 0 }), '81 il içinde ' + o.nufus.r + '. sırada']);
+    if (o.alan) ozet.push(['Yüzölçümü', nf(o.alan, 0) + ' km²']);
+    var M = { tur: 'İl raporu', ad: il.ad, alt: il.bolge + ' Bölgesi · ' + satirlar.filter(function (r) { return r.h; }).length + ' gösterge, tema ve alt başlıklara göre', ozet: ozet, dosya: dosyaAd(il.ad + '-il-raporu'),
+      notlar: ['Her gösterge son yılıyla verilmiştir. "Türkiye\'de sıra" 81 il içindeki sıradır; yönü olmayan göstergelerde büyükten küçüğe sıralanır. Toplanabilir göstergelerde ilin Türkiye toplamındaki payı, diğerlerinde Türkiye değeri ve fark gösterilir.'],
+      kaynak: 'TÜİK, SGK, BDDK, YÖK, MEB, İŞKUR, TİM, TOBB, Kültür ve Turizm Bakanlığı, AFAD',
+      tablolar: [{ baslik: 'Göstergeler', kolonlar: [{ b: 'Gösterge', hiza: 'sol' }, { b: 'Yıl', gen: 12 }, { b: 'Değer', gen: 26 }, { b: 'Türkiye\'de sıra', gen: 22 }, { b: 'Türkiye', gen: 28 }, { b: 'Değişim', gen: 22 }, { b: 'Eğilim', gen: 20, spark: true }], satirlar: satirlar }] };
+    // Tarım ve hayvancılık ayrıntısı (varsa)
+    return Promise.all([loadTarimKat(), loadTarim(il.kod)]).then(function (r) {
+      var t = tarimTablo(r[0], r[1] && r[1].il, r[1] && r[1].yil); if (t) M.tablolar.push(t); return M;
+    }, function () { return M; });
+  }
+  function tarimTablo(kat, deg, yil) {
+    if (!kat || !deg) return null;
+    var rows = Object.keys(deg).map(function (i) { return { x: kat.kodlar[+i], v: deg[i] }; }).filter(function (r) { return r.x && r.v > 0; });
+    if (!rows.length) return null;
+    var sira = ['H', 'TR', 'BD', 'A', 'AL', 'T', 'M', 'S'], satirlar = [];
+    sira.forEach(function (gr) {
+      var g = rows.filter(function (r) { return r.x.g === gr; }).sort(function (a, b) { return b.v - a.v; }); if (!g.length) return;
+      if (gr === 'BD' || (gr === 'A' && rows.some(function (r) { return r.x.g === 'TR' || r.x.g === 'BD'; }))) { /* aynı grup başlığı altında devam */ } else satirlar.push({ grup: kat.gruplar[gr], renk: '#6b8e23', duzey: 1 });
+      g.slice(0, gr === 'A' ? 15 : 40).forEach(function (r) { satirlar.push({ h: [r.x.a, nf(r.v, 0), r.x.b] }); });
+    });
+    return { baslik: 'Tarım ve hayvancılık ayrıntısı (' + yil + ')', aciklama: 'TÜİK hayvancılık, bitkisel üretim ve tarımsal alet-makine istatistikleri (MEDAS). Ürünler üretim miktarına göre sıralıdır.', kolonlar: [{ b: 'Kalem', hiza: 'sol' }, { b: 'Değer', gen: 34 }, { b: 'Birim', gen: 22 }], satirlar: satirlar };
+  }
+  function raporIlce(x) {
+    var il = VK.byKod[x.plaka];
+    return loadDetay(x.plaka).then(function (det) {
+      if (!det) return null;
+      var o = ilceSayilar(x, det), gs = ST.ds.ilce_gostergeler;
+      var satirlar = pdfGrupla(gs, function (g) {
+        var ys = VK.ilceYears(det, g.kod), y = ys[ys.length - 1], m = VK.ilceVals(det, g.kod, y) || {}, v = m[x.kod]; if (v == null) return null;
+        var rk = VK.ilceRanks(m, g.yon), tr = VK.ilceTrSira(det, g.kod, x.kod), m0 = VK.ilceVals(det, g.kod, ys[0]) || {};
+        return { h: [hucre(g.ad, g.birim || ''), y, VK.fmt(v, g, true), rk.r[x.kod] ? rk.r[x.kod] + ' / ' + rk.n : '—', tr ? hucre(tr.r + ' / ' + tr.n, tr.y !== +y ? String(tr.y) : '') : '—', ys.length > 1 && m0[x.kod] ? hucre(pctf((v - m0[x.kod]) / Math.abs(m0[x.kod]) * 100), ys[0] + '\'den beri') : '—', ''],
+          spark: ys.map(function (yy) { return (VK.ilceVals(det, g.kod, yy) || {})[x.kod]; }) };
+      });
+      var koyN = (det.koyler || []).filter(function (k) { return k.ilce === x.kod; }).length;
+      var ozet = [['İl', il.ad], ['Bölge', il.bolge]];
+      if (o.nufus) ozet.unshift(['Nüfus (' + o.nufus.y + ')', VK.fmt(o.nufus.v, { ondalik: 0 }), il.ad + ' ilçeleri içinde ' + o.nufus.r + '. sırada']);
+      if (o.alan) ozet.push(['Yüzölçümü', nf(o.alan, 0) + ' km²']);
+      if (koyN) ozet.push(['Köy sayısı', String(koyN)]);
+      var M = { tur: 'İlçe raporu', ad: ilceAdi(x), alt: il.ad + ' ili, ' + il.bolge + ' Bölgesi · ' + satirlar.filter(function (r) { return r.h; }).length + ' gösterge', ozet: ozet, dosya: dosyaAd(il.ad + '-' + x.ad + '-ilce-raporu'),
+        notlar: ['"İl içinde sıra" ilçenin ' + il.ad + ' ilçeleri, "Türkiye\'de sıra" Türkiye\'deki bütün ilçeler içindeki sırasıdır. Yönü olmayan göstergelerde büyükten küçüğe sıralanır.'],
+        kaynak: 'TÜİK, YÖK, Kültür ve Turizm Bakanlığı, AFAD',
+        tablolar: [{ baslik: 'Göstergeler', kolonlar: [{ b: 'Gösterge', hiza: 'sol' }, { b: 'Yıl', gen: 12 }, { b: 'Değer', gen: 26 }, { b: 'İl içinde sıra', gen: 22 }, { b: 'Türkiye\'de sıra', gen: 24 }, { b: 'Değişim', gen: 22 }, { b: 'Eğilim', gen: 20, spark: true }], satirlar: satirlar }] };
+      return Promise.all([loadTarimKat(), loadTarim(x.plaka)]).then(function (r) {
+        var t = tarimTablo(r[0], r[1] && (r[1].ilce || {})[String(x.kod)], r[1] && r[1].yil); if (t) M.tablolar.push(t); return M;
+      }, function () { return M; });
+    });
+  }
+  function raporKars() {
+    var K = ST.K, lvl = K.lvl, items = K.items; if (!items.length) return null;
+    var gs = kGsF(), adlar = items.map(function (x) { return kName(lvl, x.id); });
+    var satirlar = pdfGrupla(gs, function (g) {
+      var ys = kYears(g), y = ys[ys.length - 1], vals = items.map(function (x) { return kVal(x.id, g, y); });
+      var nn = vals.filter(function (v) { return v != null; }); if (!nn.length) return null;
+      var dir = g.yon === 'dusuk_iyi' ? -1 : g.yon === 'yuksek_iyi' ? 1 : 0, best = dir && nn.length > 1 ? (dir > 0 ? Math.max : Math.min).apply(null, nn) : null, iyi = [];
+      var h = [hucre(g.ad, y + (g.birim ? ' · ' + g.birim : ''))].concat(items.map(function (x, i) {
+        var v = vals[i]; if (v == null) return '—';
+        if (best != null && v === best) iyi.push(i + 1);
+        var rk = kRank(x.id, g, y), tr = null;
+        if (lvl === 'ilce' && !isGrp(x.id)) { var t2 = VK.ilceTrSira(ST.kdets[VK.ilceByKod[x.id].plaka], g.kod, x.id); if (t2 && t2.y === +y) tr = t2; }
+        return hucre(VK.fmt(v, g, true), [rk ? (lvl === 'ilce' ? 'İl ' : 'Sıra ') + rk.r + '/' + rk.n : '', tr ? 'TR ' + tr.r + '/' + tr.n : ''].filter(Boolean).join(' · '));
+      }));
+      if (lvl === 'il') { var tr = VK.turkiye(ST.ds, g, y); h.push(tr ? VK.fmt(tr.v, g, true) : '—'); }
+      return { h: h, iyi: iyi };
+    });
+    var kol = [{ b: 'Gösterge', hiza: 'sol', gen: items.length > 3 ? 70 : 62 }].concat(adlar.map(function (a) { return { b: a }; }));
+    if (lvl === 'il') kol.push({ b: 'Türkiye', gen: 26 });
+    var ozet = items.map(function (x, i) {
+      if (lvl === 'il' && !isGrp(x.id)) { var o = ilSayilar(x.id); return [adlar[i], o.nufus ? VK.fmt(o.nufus.v, { ondalik: 0 }) + ' kişi' : VK.iller[x.id].bolge, VK.iller[x.id].bolge + ' Bölgesi']; }
+      if (lvl === 'ilce' && !isGrp(x.id)) { var z = VK.ilceByKod[x.id], d = ST.kdets[z.plaka], oo = ilceSayilar(z, d); return [adlar[i], oo.nufus ? VK.fmt(oo.nufus.v, { ondalik: 0 }) + ' kişi' : VK.byKod[z.plaka].ad, VK.byKod[z.plaka].ad + ' ili']; }
+      return [adlar[i], 'Grup', ''];
+    });
+    var tm = kTema();
+    return { tur: (lvl === 'il' ? 'İl' : 'İlçe') + ' karşılaştırma raporu', ad: adlar.join(' · '), alt: (tm ? tm.ad + ' göstergeleri' : 'Bütün göstergeler') + ', her biri son yılıyla', yatay: items.length > 2, ozet: ozet,
+      dosya: dosyaAd('karsilastirma-' + adlar.join('-')), kaynak: 'TÜİK ve ilgili kamu kurumları',
+      notlar: ['Yeşil değer, yönü tanımlı (yüksek ya da düşük değerin iyi olduğu) göstergelerde karşılaştırılanlar arasındaki en iyi değerdir. ' + (lvl === 'il' ? '"Sıra" 81 il içindeki sıradır.' : '"İl" kendi ilinin ilçeleri, "TR" Türkiye\'deki bütün ilçeler içindeki sıradır.')],
+      tablolar: [{ baslik: 'Karşılaştırma tablosu', kolonlar: kol, satirlar: satirlar }] };
+  }
+  /* Tek bir tabloyu PDF'e çevirir (tema sıralaması, ilçe tablosu, köy listesi) */
+  function raporTablo(tur, ad, alt, kolonlar, satirlar, dosya, not) {
+    return { tur: tur, ad: ad, alt: alt, dosya: dosyaAd(dosya), yatay: kolonlar.length > 6, notlar: not ? [not] : [], tablolar: [{ baslik: 'Tablo', kolonlar: kolonlar, satirlar: satirlar }] };
+  }
   function csvCell(v) { var s = v == null ? '' : String(v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
   function download(name, text) {
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
     a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
   function downloadTable() {
+    var g = ST.g, rows = tableRows().sort(function (a, b) { return (a.sira || 999) - (b.sira || 999); }), ys = curYears();
+    pdfIndir($('csv'), function () {
+      return raporTablo('Gösterge raporu', g.ad, (ST.temaOf[g.kod] || {}).ad + ' · ' + curYear() + ' · 81 il sıralaması' + (g.birim ? ' (' + g.birim + ')' : ''),
+        [{ b: 'Sıra', gen: 14 }, { b: 'İl', hiza: 'sol' }, { b: 'Bölge', hiza: 'sol' }, { b: 'Değer (' + curYear() + ')' }].concat(!g.toplanabilir ? [{ b: 'Türkiye\'ye göre' }] : []).concat(ys.length > 1 ? [{ b: ys[0] + '\'den beri' }] : []),
+        rows.map(function (r) { return { h: [r.sira || '—', r.il, r.bolge, VK.fmt(r.deger, g, true)].concat(!g.toplanabilir ? [r.tr == null ? '—' : pctf(r.tr)] : []).concat(ys.length > 1 ? [r.degisim == null ? '—' : pctf(r.degisim)] : []) }; }),
+        g.ad + '-' + curYear(), g.aciklama || '');
+    });
+  }
+  function downloadTableCsv() {
     var g = ST.g, rows = tableRows().sort(function (a, b) { return a.i - b.i; });
     var lines = [['Plaka', 'İl', 'Bölge', g.ad + ' (' + curYear() + ')', 'Sıra'].map(csvCell).join(';')];
     rows.forEach(function (r) { lines.push([r.i + 1, r.il, r.bolge, r.deger == null ? '' : String(r.deger).replace('.', ','), r.sira || ''].map(csvCell).join(';')); });
@@ -1426,6 +1572,15 @@
   }
   function downloadIlce() {
     var T = ST.itable; if (!T) return;
+    var il = VK.iller[ST.il], temiz = function (h) { return h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); };
+    pdfIndir($('ilce-csv'), function () {
+      return raporTablo('İlçe tablosu', il.ad + ' ilçeleri', (ST.itableBaslik || '') + ' · ' + T.rows.length + ' ilçe', T.cols.map(function (c, i) { return { b: temiz(c[1]), hiza: i ? 'orta' : 'sol' }; }),
+        T.rows.map(function (r) { return { h: T.cols.map(function (c) { var v = c[0] === 'ad' ? r.ad : r[c[0]]; return v == null ? '—' : typeof v === 'number' ? (c[3] ? VK.fmt(v, c[3], true) : nf(v, 0)) : v; }) }; }),
+        il.ad + '-ilceler-' + (ST.itableBaslik || ''));
+    });
+  }
+  function downloadIlceCsv() {
+    var T = ST.itable; if (!T) return;
     var lines = [T.cols.map(function (c) { return csvCell(c[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()); }).join(';')];
     T.rows.forEach(function (r) { lines.push(T.cols.map(function (c) { var v = c[0] === 'ad' ? r.ad : r[c[0]]; return csvCell(v == null ? '' : typeof v === 'number' ? String(+v.toFixed(6)).replace('.', ',') : v); }).join(';')); });
     download('veri-koprusu-' + VK.iller[ST.il].slug + '-ilceler.csv', lines.join('\n'));
@@ -1607,6 +1762,14 @@
     };
   }
   function downloadKoy() {
+    var cols = koyCols(), x = ST.ilce, temiz = function (h) { return h.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); };
+    pdfIndir($('koy-csv'), function () {
+      return raporTablo('Köy listesi', ilceAdi(x), VK.byKod[x.plaka].ad + ' ili · ' + ST.koyler.length + ' köy/mahalle', cols.map(function (c, i) { return { b: temiz(c[1]), hiza: i ? 'orta' : 'sol' }; }),
+        ST.koyler.map(function (k) { return { h: cols.map(function (c) { var v = koyCell(k, c); return v == null ? '—' : typeof v === 'number' ? nf(v, 1) : v; }) }; }),
+        VK.byKod[x.plaka].slug + '-' + x.slug + '-koyler');
+    });
+  }
+  function downloadKoyCsv() {
     var cols = koyCols(), x = ST.ilce;
     var lines = [cols.map(function (c) { return csvCell(c[1].replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()); }).join(';')];
     ST.koyler.forEach(function (k) { lines.push(cols.map(function (c) { var v = koyCell(k, c); return csvCell(v == null ? '' : typeof v === 'number' ? String(+v.toFixed(4)).replace('.', ',') : v); }).join(';')); });
@@ -1888,11 +2051,7 @@
     $('k-q').addEventListener('change', addQ);
     $('k-temalar').addEventListener('click', function (e) { var b = e.target.closest('button[data-t]'); if (!b || b.dataset.t === (ST.K.tema || '')) return; ST.K.tema = b.dataset.t; kHash(true); ST.kg = null; drawKars(); });
     $('k-g').onchange = function () { ST.kg = this.value; var g = kGs().filter(function (x) { return x.kod === ST.kg; })[0]; if (g) drawKLine(g); };
-    $('k-csv').onclick = function () {
-      var K = ST.K, gs = kGsF(), lines = [['Gösterge', 'Yıl', 'Birim'].concat(K.items.map(function (x) { return kName(K.lvl, x.id); })).map(csvCell).join(';')];
-      gs.forEach(function (g) { kYears(g).forEach(function (y) { lines.push([g.ad, y, g.birim || ''].concat(K.items.map(function (x) { var v = kVal(x.id, g, y); return v == null ? '' : String(+v.toFixed(6)).replace('.', ','); })).map(csvCell).join(';')); }); });
-      download('veri-koprusu-karsilastirma.csv', lines.join('\n'));
-    };
+    $('k-csv').onclick = function () { pdfIndir(this, raporKars); };
   }
 
   /* ------------------------------------------------------------------

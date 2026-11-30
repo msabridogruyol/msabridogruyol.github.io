@@ -652,3 +652,6 @@
 .vk-ktable td{border-bottom:1px solid color-mix(in srgb,var(--rule) 70%,transparent)}
 .vk-ktable td.vk-kt__g small{display:block;margin:.15rem 0 0;font-size:.72rem}
 .vk-ktable + *{margin-top:0}
+.vk-pdfbtn{display:inline-flex;align-items:center;gap:.4rem}
+.vk-pdfbtn svg,.btn svg{flex:none}
+#csv,#ilce-csv,#koy-csv,#k-csv{display:inline-flex;align-items:center;gap:.4rem}

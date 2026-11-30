@@ -197,6 +197,11 @@
       ['Geri dönen', full.length ? Math.round(returning / full.length * 100) + '%' : '—', 'İzin verenler arasında'],
       ['İzin oranı', vs.length ? Math.round(full.length / vs.length * 100) + '%' : '—', nf(full.length) + ' ziyaret konum paylaştı']
     ];
+    // Veri Köprüsü: sayfa görüntüleme ve PDF indirme olayları
+    var vkVis = vs.filter(function (v) { return pageGroup(v.page) === 'vk'; }), vkIds = {}; vkVis.forEach(function (v) { vkIds[v.id] = 1; });
+    var vkEv = A.events.filter(function (e) { return vkIds[e.visit_id]; }), vkView = vkEv.filter(function (e) { return e.type === 'view'; }), vkDl = vkEv.filter(function (e) { return e.type === 'download'; });
+    kp.push(['Veri Köprüsü', nf(vkVis.length) + ' ziyaret', nf(vkView.length) + ' sayfa görüntüleme']);
+    kp.push(['PDF indirme', nf(vkDl.length), 'Veri Köprüsü raporları']);
     $('kpis').innerHTML = kp.map(function (k) { return '<div class="kpi"><p class="kpi__l">' + k[0] + '</p><p class="kpi__v">' + k[1] + '</p><p class="kpi__s">' + esc(k[2]) + '</p></div>'; }).join('');
 
     var vf = $('visitor-filter');
@@ -216,6 +221,12 @@
     var evs = A.events.filter(function (e) { return ids[e.visit_id]; });
     bars('b-clicks', count(evs.filter(function (e) { return e.type === 'click'; }), function (e) { return e.label || e.target; }), 'tıklama');
 
+    bars('b-vkview', count(vkView, function (e) { return e.label || e.target; }), 'görüntüleme');
+    bars('b-vkdl', count(vkDl, function (e) { return (e.label || '').replace(/^PDF: /, ''); }), 'indirme');
+    bars('b-vkdltur', count(vkDl, function (e) { var m = /^PDF: (.*?) – /.exec(e.label || ''); return m ? m[1] : 'Diğer'; }), 'indirme');
+    var gun = {}; vkView.concat(vkDl).forEach(function (e) { var d = new Date(e.ts), k = pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear(); gun[k] = gun[k] || [0, 0, d]; gun[k][e.type === 'view' ? 0 : 1]++; });
+    bars('b-vkgun', Object.keys(gun).sort(function (a, b) { return gun[b][2] - gun[a][2]; }).map(function (k) { return [k, gun[k][0] + gun[k][1], gun[k][0], gun[k][1]]; }), null,
+      function (r) { return r[2] + ' görüntüleme · ' + r[3] + ' PDF'; });
     var secTot = {}, secN = {};
     vs.forEach(function (v) { sectionsOf(v).forEach(function (s) { secTot[s[0]] = (secTot[s[0]] || 0) + s[1]; secN[s[0]] = (secN[s[0]] || 0) + 1; }); });
     var secRows = Object.keys(secTot).map(function (k) { return [secName(k), secTot[k] / secN[k], secN[k]]; }).sort(function (a, b) { return b[1] - a[1]; });
@@ -239,7 +250,7 @@
   function bars(id, rows, unit, fmtV, fmtSub) {
     var el = $(id);
     if (!rows.length) { el.innerHTML = '<p class="empty">Henüz veri yok.</p>'; return; }
-    var max = rows[0][1], top = rows.slice(0, 8), rest = rows.slice(8);
+    var max = Math.max.apply(null, rows.map(function (r) { return r[1]; })), top = rows.slice(0, 8), rest = rows.slice(8);
     if (rest.length) top.push(['Diğer (' + rest.length + ')', rest.reduce(function (a, r) { return a + r[1]; }, 0)]);
     el.innerHTML = top.map(function (r) {
       var v = fmtV ? fmtV(r) : nf(r[1]);

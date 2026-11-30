@@ -1,0 +1,4 @@
+Bu klasördeki üçüncü taraf dosyaları (yalnızca PDF raporu istendiğinde yüklenir):
+- jspdf.umd.min.js — jsPDF 4.2.1, MIT Lisansı (jspdf-LICENSE.txt)
+- jspdf.plugin.autotable.min.js — jsPDF-AutoTable 5.0.9, MIT Lisansı (jspdf-autotable-LICENSE.txt)
+- vk-rapor-font.js — Plus Jakarta Sans (Tokotype), SIL Open Font License 1.1; Latin ve Türkçe karakter alt kümesi
