@@ -377,7 +377,7 @@
    "kaynak_id": "tuik_db",
    "kaynak": "TÜİK Dağıtım Yönetim Sistemi (Veri Portalı tabloları)",
    "url": "https://databrowser2.tuik.gov.tr",
-   "alindi": "2026-11-30T12:30:09Z",
+   "alindi": "2026-11-30T13:09:29Z",
    "durum": "tamam",
    "il_gosterge": 93,
    "ilce_gosterge": 4,
@@ -397,11 +397,11 @@
     "DF_UGOC_T3+V1.0: HTTP 404: Dataflow not found"
    ],
    "dosya": "tuik_db.json",
-   "boyut": 1352308,
+   "boyut": 1352036,
    "ekler": [
     "tuik_db_tarama.json"
    ],
-   "sure_sn": 2040
+   "sure_sn": 2266
   },
   "vgm": {
    "kaynak_id": "vgm",
@@ -425,5 +425,5 @@
    "sure_sn": 0
   }
  },
- "guncelleme": "2026-11-30T12:39:07Z"
+ "guncelleme": "2026-11-30T13:09:29Z"
 }
