@@ -1094,7 +1094,8 @@
     $('il-sel').value = idx; $('il-cmp').value = ST.cmp;
     $('h-il').textContent = il.ad;
     $('il-meta').textContent = il.bolge + ' Bölgesi, plaka ' + il.kod;
-    tanitIl(idx); uniIl(idx); tarimIl(idx); egilimIl(idx); resmiIl(idx);
+    tanitIl(idx); uniIl(idx); tarimIl(idx); egilimIl(idx); resmiIl(idx); piramitIl(idx);
+    guncelNot('il-guncel', ST.ds.gostergeler, function (g) { var ys = VK.years(ST.ds, g.kod); for (var i = ys.length - 1; i >= 0; i--) if ((VK.values(ST.ds, g.kod, ys[i]) || [])[idx] != null) return ys[i]; return null; });
     $('locator').innerHTML = '<svg viewBox="' + ST.map.viewBox + '">' + ST.map.iller.map(function (x, i) { return '<path d="' + x.d + '"' + (i === idx ? ' class="on"' : '') + '/>'; }).join('') + '</svg>';
 
     // Radar
@@ -1545,6 +1546,57 @@
     });
   }
 
+  /* ---------- Nüfus piramidi (TÜİK ADNKS, il × yaş grubu × cinsiyet) ----------
+     Çubuklar ilin kendi nüfusu içindeki payı (%); gri çizgi Türkiye'nin aynı yaş grubundaki payı. */
+  var piramitP = null;
+  function loadPiramit() { if (!piramitP) piramitP = fileJson('veri/otomatik/tuik_sdmx_piramit.json'); return piramitP; }
+  function piramitSvg(dz, tr, yaslar) {
+    var top = function (d) { return d.reduce(function (s, x) { return s + x[0] + x[1]; }, 0) || 1; };
+    var T = top(dz), TT = top(tr), n = yaslar.length;
+    var pay = dz.map(function (x) { return [x[0] / T * 100, x[1] / T * 100]; }), payTr = tr.map(function (x) { return [x[0] / TT * 100, x[1] / TT * 100]; });
+    var mx = Math.max.apply(null, pay.concat(payTr).map(function (x) { return Math.max(x[0], x[1]); })) * 1.08;
+    var W = 640, orta = 52, satir = 17, gen = (W - orta) / 2 - 10, H = n * satir + 34, x0 = W / 2;
+    var sx = function (v) { return v / mx * gen; };
+    var h = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Nüfus piramidi">';
+    h += '<text x="' + (x0 - orta / 2 - 6) + '" y="12" text-anchor="end" class="vk-pir-bas">Erkek</text><text x="' + (x0 + orta / 2 + 6) + '" y="12" class="vk-pir-bas">Kadın</text>';
+    var trE = [], trK = [];
+    for (var i = 0; i < n; i++) {
+      var j = n - 1 - i, y = 20 + i * satir, e = pay[j][0], k = pay[j][1];
+      var bilgi = yaslar[j] + ' yaş: erkek ' + nf(dz[j][0], 0) + ' (%' + nf(e, 1) + '), kadın ' + nf(dz[j][1], 0) + ' (%' + nf(k, 1) + '); Türkiye %' + nf(payTr[j][0], 1) + ' / %' + nf(payTr[j][1], 1);
+      h += '<g class="vk-pir-sat"><title>' + esc(bilgi) + '</title>' +
+        '<rect class="vk-pir-e" x="' + (x0 - orta / 2 - sx(e)).toFixed(1) + '" y="' + y + '" width="' + Math.max(1, sx(e)).toFixed(1) + '" height="' + (satir - 3) + '" rx="2"/>' +
+        '<rect class="vk-pir-k" x="' + (x0 + orta / 2).toFixed(1) + '" y="' + y + '" width="' + Math.max(1, sx(k)).toFixed(1) + '" height="' + (satir - 3) + '" rx="2"/>' +
+        '<text x="' + x0 + '" y="' + (y + satir - 6) + '" text-anchor="middle" class="vk-pir-yas">' + esc(yaslar[j]) + '</text></g>';
+      var ym = y + (satir - 3) / 2;
+      trE.push((x0 - orta / 2 - sx(payTr[j][0])).toFixed(1) + ',' + ym.toFixed(1));
+      trK.push((x0 + orta / 2 + sx(payTr[j][1])).toFixed(1) + ',' + ym.toFixed(1));
+    }
+    h += '<polyline class="vk-pir-tr" points="' + trE.join(' ') + '"/><polyline class="vk-pir-tr" points="' + trK.join(' ') + '"/>';
+    return h + '</svg>';
+  }
+  function piramitOzet(dz, yaslar) {
+    var top = 0, cocuk = 0, yasli = 0, cal = 0, e = 0, k = 0;
+    dz.forEach(function (x, i) {
+      var s = x[0] + x[1], alt = parseInt(yaslar[i], 10); top += s; e += x[0]; k += x[1];
+      if (alt < 15) cocuk += s; else if (alt >= 65) yasli += s; else cal += s;
+    });
+    var kutu = function (b, d, a) { return '<div class="vk-pir-kutu"><span>' + b + '</span><strong>' + d + '</strong>' + (a ? '<small>' + a + '</small>' : '') + '</div>'; };
+    return kutu('0–14 yaş payı', '%' + nf(cocuk / top * 100, 1)) + kutu('65 ve üzeri payı', '%' + nf(yasli / top * 100, 1)) +
+      kutu('Yaş bağımlılık oranı', nf((cocuk + yasli) / cal * 100, 1), 'çalışma çağındaki 100 kişiye') + kutu('Cinsiyet oranı', nf(e / k * 100, 1), '100 kadına erkek');
+  }
+  function piramitIl(idx) {
+    var el = $('il-piramit'); if (!el) return;
+    var il = VK.iller[idx], tok = el._tok = {}; el.hidden = true;
+    loadPiramit().then(function (d) {
+      if (el._tok !== tok || !d || !d.il || !d.il[String(il.kod)]) return;
+      var dz = d.il[String(il.kod)];
+      $('il-piramit-svg').innerHTML = piramitSvg(dz, d.tr, d.yaslar) + '<p class="vk-pir-not"><span class="vk-pir-lej vk-pir-lej--e"></span>Erkek <span class="vk-pir-lej vk-pir-lej--k"></span>Kadın <span class="vk-pir-lej vk-pir-lej--tr"></span>Türkiye (aynı yaş grubunun payı)</p>';
+      $('il-piramit-ozet').innerHTML = piramitOzet(dz, d.yaslar);
+      $('il-piramit-sub').textContent = il.ad + ', ' + d.yil + '. Her yaş grubunun il nüfusu içindeki payı. Kaynak: TÜİK Adrese Dayalı Nüfus Kayıt Sistemi.';
+      el.hidden = false;
+    });
+  }
+
   /* ---------- Yükseköğretim (YÖK): ilçe başına üniversite birimleri ---------- */
   var uniP = null;
   function loadUni() { if (!uniP) uniP = fileJson('veri/otomatik/yok_ilce_universiteler.json'); return uniP; }
@@ -1772,6 +1824,59 @@
       drawIlceP();
     });
   }
+  /* ---------- Veri güncelliği notu: son yayın tarihi ve göstergelerin son veri yılı dağılımı ---------- */
+  function guncelNot(id, gs, sonYil) {
+    var el = $(id); if (!el) return;
+    var say = {}, n = 0;
+    gs.forEach(function (g) { var y = sonYil(g); if (y) { say[y] = (say[y] || 0) + 1; n++; } });
+    var ys = Object.keys(say).map(Number).sort(function (a, b) { return b - a; });
+    if (!n) { el.textContent = ''; return; }
+    var parca = ys.slice(0, 2).map(function (y) { return '<b>' + y + '</b> (' + say[y] + ')'; }), eski = ys.slice(2).reduce(function (a, y) { return a + say[y]; }, 0);
+    if (eski) parca.push('daha eski (' + eski + ')');
+    el.innerHTML = 'Veri güncelliği: ' + n + ' göstergenin son verisi ' + parca.join(', ') + ' yılına ait' +
+      (ST.ds.guncelleme ? '; yayın ' + new Date(ST.ds.guncelleme).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : '') +
+      '. <a href="#/kaynaklar" data-track="Güncellik: kaynaklar">Kaynaklar ve toplama tarihleri</a>';
+  }
+
+  /* ---------- Benzer ilçeler: oran göstergeleri ve büyüklükler (log) standartlaştırılıp Öklid uzaklığı ----------
+     "İl içinde" yalnızca açık ilin verisiyle; "Türkiye genelinde" bütün illerin ilçe verisini bir kez yükler. */
+  function benzerSatirlar(dets) {
+    var gs = ST.ds.ilce_gostergeler, rows = [];
+    Object.keys(dets).forEach(function (p) {
+      var det = dets[p]; if (!det) return;
+      var son = gs.map(function (g) { var ys = VK.ilceYears(det, g.kod); return ys.length ? VK.ilceVals(det, g.kod, ys[ys.length - 1]) || {} : null; });
+      (VK.ilceByPlaka[p] || []).forEach(function (z) {
+        rows.push({ id: z.kod, v: gs.map(function (g, j) { var v = son[j] && son[j][z.kod]; if (v == null || !isFinite(v)) return null; return g.toplanabilir ? Math.log1p(Math.max(0, v)) : v; }) });
+      });
+    });
+    return rows;
+  }
+  function benzerIlce(x, det, kapsam) {
+    var el = $('ilcep-benzer'); if (!el) return;
+    var tok = el._tok = {};
+    el.hidden = true;
+    if (!det) return;
+    var yukle = kapsam === 'tr' ? Promise.all(Object.keys(ST.ds.detay).map(function (p) { return loadDetay(+p).then(function (d) { return [p, d]; }); }))
+      .then(function (ls) { var o = {}; ls.forEach(function (a) { o[a[0]] = a[1]; }); return o; }) : Promise.resolve((function () { var o = {}; o[x.plaka] = det; return o; })());
+    $('ilcep-benzer-kapsam').querySelectorAll('button').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.k === kapsam));
+      b.onclick = function () { if (b.dataset.k === kapsam) return; ST.benzerKapsam = b.dataset.k; $('ilcep-benzer-sub').textContent = b.dataset.k === 'tr' ? 'Bütün illerin ilçe verisi yükleniyor…' : ''; benzerIlce(x, det, b.dataset.k); };
+    });
+    if (kapsam === 'tr') el.hidden = false;
+    yukle.then(function (dets) {
+      if (el._tok !== tok) return;
+      var list = VK.benzerlik(benzerSatirlar(dets), x.kod).slice(0, 6);
+      if (!list.length) { el.hidden = true; return; }
+      $('ilcep-benzer-list').innerHTML = list.map(function (b) {
+        var z = VK.ilceByKod[b.id], il = VK.byKod[z.plaka];
+        return '<li><a href="#/il/' + il.slug + '/' + z.slug + '" data-track="Benzer ilçe">' + esc(ilceAdi(z)) + (z.plaka !== x.plaka ? ' <small>' + esc(il.ad) + '</small>' : '') + '</a>' +
+          '<span class="vk-benzer__bar" title="' + b.n + ' ortak göstergeye göre benzerlik"><i style="width:' + b.skor + '%"></i></span><span class="vk-benzer__skor">' + b.skor + '</span></li>';
+      }).join('');
+      $('ilcep-benzer-kars').href = '#/karsilastir?' + new URLSearchParams({ d: 'ilce', s: [x.kod].concat(list.slice(0, 3).map(function (b) { return b.id; })).join(',') });
+      $('ilcep-benzer-sub').textContent = (kapsam === 'tr' ? 'Türkiye\'deki bütün ilçeler' : VK.byKod[x.plaka].ad + ' ilçeleri') + ' içinde göstergelerin son yıl değerlerine göre en çok benzeyenler. Oranlar doğrudan, sayılar (nüfus, işyeri vb.) büyüklük olarak karşılaştırılır; puan 100\'e yaklaştıkça benzerlik artar.';
+      el.hidden = false;
+    });
+  }
   function drawIlceP() {
     var x = ST.ilce, il = VK.byKod[x.plaka], det = ST.idet, gs = det ? ilceGs(det) : [], has = gs.length > 0;
     var koyler = det ? det.koyler.filter(function (k) { return k.ilce === x.kod; }) : [];
@@ -1805,6 +1910,8 @@
     };
     $('ilcep-durum').innerHTML = (cards.length ? '<div class="vk-kgrid vk-kgrid--durum">' + cards.join('') + '</div>' : '') + (has ? kartBolumleri(gs, kart, 'ilcep') : '');
     if (has) egilimIlce(x, det); else $('ilcep-egilim').hidden = true;
+    benzerIlce(x, det, ST.benzerKapsam || 'il');
+    guncelNot('ilcep-guncel', gs, function (g) { var ys = VK.ilceYears(det, g.kod); for (var i = ys.length - 1; i >= 0; i--) if ((VK.ilceVals(det, g.kod, ys[i]) || {})[x.kod] != null) return +ys[i]; return null; });
     $('durum-sub').textContent = has ? 'Göstergeler tema ve alt başlıklara göre gruplu; her kart son yılı gösterir. Rozetler ilçenin ' + il.ad + ' ilçeleri içindeki ve Türkiye\'deki bütün ilçeler içindeki sırasıdır; yeşil üst üçte bir, kırmızı alt üçte bir. Yönü olmayan göstergelerde (ör. hayvan sayısı) sıra büyükten küçüğe verilir.' : '';
     $('ilcep-durum').onclick = function (e) { var k = e.target.closest('.vk-k[data-g]'); if (k) { ST.ipg = k.dataset.g; $('ilcep-g').value = ST.ipg; drawIlceTrend(); $('ilcep-grid').scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
     $('ilcep-durum').onkeydown = function (e) { if (e.key === 'Enter' && e.target.matches('.vk-k[data-g]')) e.target.click(); };

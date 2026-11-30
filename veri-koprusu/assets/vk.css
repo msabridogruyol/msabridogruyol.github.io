@@ -755,3 +755,38 @@ body.vk::before{content:"";position:fixed;inset:0 0 auto 0;height:6px;background
 .vk-resmi__a{display:inline-flex;align-items:center;gap:.35rem;font:600 .82rem/1 var(--sans);color:var(--ink);text-decoration:none;background:var(--surface);border:1px solid var(--rule);border-radius:8px;padding:.45rem .65rem}
 .vk-resmi__a:hover{border-color:var(--acc);color:var(--acc-ink)}
 .vk-resmi__a svg{color:var(--ink-2)}
+
+/* Nüfus piramidi */
+.vk-piramit{margin-top:var(--gap)}
+.vk-piramit__kart{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:1.2rem;align-items:center}
+@media (max-width:760px){.vk-piramit__kart{grid-template-columns:1fr}}
+.vk-piramit__grafik svg{width:100%;height:auto;display:block}
+.vk-pir-e{fill:#3E63B8}
+.vk-pir-k{fill:#C24A7A}
+.vk-pir-sat:hover rect{opacity:.8}
+.vk-pir-tr{fill:none;stroke:var(--ink-2,#555);stroke-width:1.5;stroke-dasharray:3 2}
+.vk-pir-yas{font-size:10px;fill:var(--ink-2,#555)}
+.vk-pir-bas{font-size:12px;font-weight:600;fill:var(--ink,#111)}
+.vk-pir-not{font-size:.78rem;color:var(--ink-2);margin:.4rem 0 0;display:flex;gap:.4rem;align-items:center;flex-wrap:wrap}
+.vk-pir-lej{display:inline-block;width:12px;height:8px;border-radius:2px;margin-left:.4rem}
+.vk-pir-lej--e{background:#3E63B8}.vk-pir-lej--k{background:#C24A7A}
+.vk-pir-lej--tr{background:none;border-top:2px dashed var(--ink-2,#555);height:0;width:14px}
+.vk-piramit__ozet{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.vk-pir-kutu{border:1px solid var(--line,#e5e5e5);border-radius:10px;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.1rem}
+.vk-pir-kutu span{font-size:.75rem;color:var(--ink-2)}
+.vk-pir-kutu strong{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.vk-pir-kutu small{font-size:.7rem;color:var(--ink-2)}
+
+/* Benzer ilçeler */
+.vk-benzer-ilce{margin-top:var(--gap)}
+.vk-benzer__ust{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-bottom:.6rem}
+#ilcep-benzer-list{list-style:decimal;margin:0;padding-left:1.4rem;display:grid;gap:.35rem}
+#ilcep-benzer-list li{display:grid;grid-template-columns:minmax(0,1fr) 140px 2.5rem;gap:.6rem;align-items:center}
+#ilcep-benzer-list a{font-weight:600;text-decoration:none}
+#ilcep-benzer-list a small{font-weight:400;color:var(--ink-2)}
+.vk-benzer__bar{height:8px;border-radius:4px;background:var(--line,#eee);overflow:hidden}
+.vk-benzer__bar i{display:block;height:100%;background:var(--acc,#7D1D33)}
+.vk-benzer__skor{font-variant-numeric:tabular-nums;text-align:right;font-size:.85rem}
+
+.vk-guncel{font-size:.78rem;color:var(--ink-2);margin:.35rem 0 0}
+.vk-guncel a{color:inherit}

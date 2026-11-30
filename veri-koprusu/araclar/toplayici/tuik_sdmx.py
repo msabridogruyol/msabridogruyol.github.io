@@ -211,6 +211,42 @@ def isle(paket, spec, metin):
     return n
 
 
+PIRAMIT_ID = 'DF_ADNKS_T16+V1.0'  # İl, yaş grubu ve cinsiyete göre nüfus
+YAS_SIRA = ['0-4', '5-9', '10-14', '15-19', '20-24', '25-29', '30-34', '35-39', '40-44', '45-49', '50-54', '55-59', '60-64',
+            '65-69', '70-74', '75-79', '80-84', '85-89', '90+']
+
+
+def piramit_oku(metin):
+    """Son yıl için {yil, yaslar, il: {plaka: [[erkek, kadın], ...]}, tr: [[erkek, kadın], ...]}"""
+    h, rows = csv_oku(metin)
+    hn = [baslik(x) for x in h]
+    try:
+        yi, ci, ai = hn.index('ikamet edilen yer'), hn.index('cinsiyet'), hn.index('yas grubu')
+    except ValueError:
+        return None
+    ti = next(i for i, x in enumerate(hn) if x.startswith('zaman') and 'format' not in x)
+    gi = hn.index('gozlem')
+    son = max(int(r[ti]) for r in rows if len(r) > ti and r[ti].isdigit())
+    il, tr = {}, [[0, 0] for _ in YAS_SIRA]
+    for r in rows:
+        if len(r) <= max(yi, ci, ai, ti, gi) or r[ti] != str(son) or r[ai] not in YAS_SIRA:
+            continue
+        cs = norm(r[ci])
+        if cs not in ('erkek', 'kadin'):
+            continue
+        v = sayi(r[gi])
+        if v is None:
+            continue
+        j, k = YAS_SIRA.index(r[ai]), 0 if cs == 'erkek' else 1
+        if toplam_mi(r[yi]) or turkiye_mi(r[yi]):
+            tr[j][k] = int(v)
+            continue
+        pl = il_plaka(r[yi])
+        if pl:
+            il.setdefault(pl, [[0, 0] for _ in YAS_SIRA])[j][k] = int(v)
+    return {'yil': son, 'yaslar': YAS_SIRA, 'il': {str(k): v for k, v in sorted(il.items())}, 'tr': tr} if len(il) >= 75 else None
+
+
 def veri_setleri(oturum):
     """Portaldaki tüm veri setleri: [{id, name, period, downloadable, category:{name, child:{name}}}]"""
     r = getir(oturum, TABAN + '/api/tr/dataflows', headers={'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json'})
@@ -281,6 +317,16 @@ def topla(katalog, oturum, klasor=None):
     if alinan or atlanan or il_yok:
         p.mesaj(f'Otomatik tarama: {len(alinan)} veri setinden gösterge alındı; {il_yok} veri seti il/ilçe düzeyinde değil; '
                 f'{len(atlanan)} veri seti toplamı olmayan çok değerli boyut nedeniyle atlandı (katalogda filtre tanımlanabilir).')
+    try:  # il nüfus piramidi (ek dosya)
+        r = getir(oturum, f'{TABAN}/api/tr/dataflows/{PIRAMIT_ID.replace("+", "%2B")}/file/csv', timeout=180)
+        pir = piramit_oku(r.content.decode('utf-8-sig', errors='replace')) if r.status_code == 200 else None
+        if pir:
+            p.ek('piramit', pir)
+            p.mesaj(f'Nüfus piramidi: {len(pir["il"])} il, {pir["yil"]}.')
+        else:
+            p.mesaj('Nüfus piramidi verisi okunamadı.', True)
+    except Exception as e:  # noqa: BLE001
+        p.mesaj(f'Nüfus piramidi: {str(e)[:80]}', True)
     if alinan or atlanan or il_yok or il_degil:
         p.ek('tarama', {'alinan': alinan, 'atlanan': atlanan, 'il_duzeyinde_degil': il_yok, 'il_degil': il_degil})
     return p.yaz(klasor) if klasor else p.yaz()

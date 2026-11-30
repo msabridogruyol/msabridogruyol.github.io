@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="assets/vk.css?v=202611300955">
+<link rel="stylesheet" href="assets/vk.css?v=202611301730">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -223,6 +223,7 @@
             <button class="btn btn--sm vk-pdfbtn" type="button" id="il-pdf" data-track="İl: PDF rapor"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>İl raporunu indir (PDF)</button>
           </div>
           <p class="vk-resmi" id="il-resmi" hidden></p>
+          <p class="vk-guncel" id="il-guncel"></p>
         </div>
       </div>
       <section class="vk-tanit panel" id="il-tanit" aria-label="Tanıtım" hidden></section>
@@ -275,6 +276,15 @@
         </div>
       </section>
 
+      <section class="vk-piramit" id="il-piramit" aria-labelledby="h-il-piramit" hidden>
+        <h2 class="vk-h2" id="h-il-piramit">Nüfus piramidi</h2>
+        <p class="vk-sub" id="il-piramit-sub"></p>
+        <article class="panel vk-card vk-piramit__kart">
+          <div class="vk-piramit__grafik" id="il-piramit-svg"></div>
+          <div class="vk-piramit__ozet" id="il-piramit-ozet"></div>
+        </article>
+      </section>
+
       <section class="vk-tarim" id="il-tarim" aria-labelledby="h-il-tarim" hidden>
         <h2 class="vk-h2" id="h-il-tarim">Tarım ve hayvancılık</h2>
         <p class="vk-sub" id="il-tarim-sub"></p>
@@ -314,6 +324,7 @@
             <button class="btn btn--sm vk-pdfbtn" type="button" id="ilcep-pdf" data-track="İlçe: PDF rapor"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>İlçe raporunu indir (PDF)</button>
           </div>
           <p class="vk-resmi" id="ilcep-resmi" hidden></p>
+          <p class="vk-guncel" id="ilcep-guncel"></p>
         </div>
       </div>
       <section class="vk-tanit panel" id="ilce-tanit" aria-label="Tanıtım" hidden></section>
@@ -341,6 +352,15 @@
           <div class="vk-insights vk-insights--col vk-insights--scroll" id="ins-ilcep"></div>
         </article>
       </div>
+
+      <section class="vk-benzer-ilce" id="ilcep-benzer" aria-labelledby="h-ilcep-benzer" hidden>
+        <h2 class="vk-h2" id="h-ilcep-benzer">Benzer ilçeler</h2>
+        <p class="vk-sub" id="ilcep-benzer-sub"></p>
+        <article class="panel vk-card">
+          <div class="vk-benzer__ust"><div class="seg vk-seg" role="group" aria-label="Kapsam" id="ilcep-benzer-kapsam"><button type="button" data-k="il" aria-pressed="true">İl içinde</button><button type="button" data-k="tr" aria-pressed="false">Türkiye genelinde</button></div><a class="btn btn--sm" id="ilcep-benzer-kars" href="#/karsilastir" data-track="Benzer ilçeleri karşılaştır">Benzerlerle karşılaştır</a></div>
+          <ol class="vk-benzer" id="ilcep-benzer-list"></ol>
+        </article>
+      </section>
 
       <section class="vk-tarim" id="ilce-tarim" aria-labelledby="h-ilce-tarim" hidden>
         <h2 class="vk-h2" id="h-ilce-tarim">Tarım ve hayvancılık</h2>
@@ -630,9 +650,9 @@
 <noscript><p class="noscript">Veri Köprüsü'nün interaktif grafikleri için JavaScript gereklidir.</p></noscript>
 
 <script src="../assets/config.js"></script>
-<script src="assets/vk-data.js?v=202611300955"></script>
-<script src="assets/vk-wiki.js?v=202611300955"></script>
-<script src="assets/vk.js?v=202611300955"></script>
-<script src="../assets/tracker.js?v=202611300955"></script>
+<script src="assets/vk-data.js?v=202611301730"></script>
+<script src="assets/vk-wiki.js?v=202611301730"></script>
+<script src="assets/vk.js?v=202611301730"></script>
+<script src="../assets/tracker.js?v=202611301730"></script>
 </body>
 </html>
