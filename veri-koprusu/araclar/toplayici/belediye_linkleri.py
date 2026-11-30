@@ -1,0 +1,103 @@
+"""İl ve ilçe resmî bağlantıları: belediye, kaymakamlık, valilik web siteleri.
+
+Türkiye'de alan adları büyük ölçüde düzenlidir (konya.bel.tr, meram.bel.tr, konya.gov.tr, meram.gov.tr),
+ama aynı adı taşıyan ilçelerde (Ereğli, Merkez…) ya da eski/yeni adlarda sapmalar olur. Bu yüzden
+her ilçe için birkaç aday adres denenir ve yalnızca sayfası gerçekten o kuruma ait görünenler alınır:
+  • sayfa açılmalı (HTTP 200),
+  • metinde ilçenin adı ve "belediye" (belediye için) ya da "kaymakam" (kaymakamlık için) geçmeli,
+  • aynı adlı başka ilçe varsa ilin adı da geçmeli.
+Doğrulanamayan adres yazılmaz; sitede o bağlantı görünmez.
+
+Çıktı: veri/otomatik/belediye_linkleri.json
+  {"alindi": "...", "il": {"42": {"belediye": url, "valilik": url, "buyuksehir": true}},
+   "ilce": {"42009": {"belediye": url, "kaymakamlik": url}}}
+"""
+import concurrent.futures as cf
+import datetime as dt
+import json
+import os
+import re
+import sys
+from collections import Counter
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ortak import norm, oturum  # noqa: E402
+
+KOK = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+BUYUKSEHIR = {1, 6, 7, 9, 10, 16, 20, 21, 25, 26, 27, 31, 33, 34, 35, 38, 41, 42, 44, 45, 46, 47, 48, 52, 54, 55, 59, 61, 63, 65}
+S = oturum()
+
+
+def alan(s):
+    return re.sub(r'[^a-z0-9]', '', norm(s))
+
+
+def sayfa(url):
+    try:
+        r = S.get(url, timeout=12, allow_redirects=True)
+        if r.status_code != 200 or 'html' not in r.headers.get('content-type', 'text/html'):
+            return None
+        r.encoding = r.apparent_encoding if not r.encoding or r.encoding.lower() == 'iso-8859-1' else r.encoding
+        metin = re.sub(r'<script.*?</script>|<style.*?</style>', ' ', r.text[:400000], flags=re.S | re.I)
+        return r.url, norm(re.sub(r'<[^>]+>', ' ', metin))
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def dogrula(adaylar, ad, kelime, il_ad=None):
+    """Adayları sırayla dener; doğrulanan ilk adresi döndürür."""
+    n_ad, n_il = norm(ad), norm(il_ad) if il_ad else None
+    for host in adaylar:
+        for url in (f'https://www.{host}', f'https://{host}', f'http://www.{host}'):
+            s = sayfa(url)
+            if not s:
+                continue
+            son_url, metin = s
+            if n_ad in metin and kelime in metin and (not n_il or n_il in metin):
+                return re.sub(r'(https?://[^/]+).*', r'\1', son_url)
+            break  # alan adı açıldı ama kuruma ait görünmüyor: diğer şemaları deneme
+    return None
+
+
+def main(cikti):
+    iller = {x['kod']: x for x in json.load(open(os.path.join(KOK, 'assets', 'tr-iller.json'), encoding='utf-8'))['iller']}
+    ilceler = json.load(open(os.path.join(KOK, 'assets', 'ilceler.json'), encoding='utf-8'))['ilceler']
+    say = Counter(norm(x['ad']) for x in ilceler)
+    isler = {}
+    with cf.ThreadPoolExecutor(max_workers=24) as ex:
+        for pl, il in iller.items():
+            a = alan(il['ad'])
+            isler[ex.submit(dogrula, [f'{a}.bel.tr'], il['ad'], 'belediye')] = ('il', pl, 'belediye')
+            isler[ex.submit(dogrula, [f'{a}.gov.tr'], il['ad'], 'valilik')] = ('il', pl, 'valilik')
+        for x in ilceler:
+            il = iller[x['plaka']]
+            if x.get('merkez') and x['plaka'] not in BUYUKSEHIR:
+                continue  # merkez ilçede belediye il belediyesidir, kaymakamlık yoktur (valilik)
+            a, ia = alan(x['ad']), alan(il['ad'])
+            cift = say[norm(x['ad'])] > 1
+            il_ad = il['ad'] if cift else None
+            bel = [f'{a}.bel.tr', f'{ia}{a}.bel.tr', f'{a}{ia}.bel.tr'] if not cift else [f'{ia}{a}.bel.tr', f'{a}{ia}.bel.tr', f'{a}.bel.tr']
+            kay = [f'{a}.gov.tr', f'{ia}{a}.gov.tr', f'{a}{ia}.gov.tr'] if not cift else [f'{ia}{a}.gov.tr', f'{a}{ia}.gov.tr', f'{a}.gov.tr']
+            isler[ex.submit(dogrula, bel, x['ad'], 'belediye', il_ad)] = ('ilce', x['kod'], 'belediye')
+            isler[ex.submit(dogrula, kay, x['ad'], 'kaymakam', il_ad)] = ('ilce', x['kod'], 'kaymakamlik')
+        out = {'il': {}, 'ilce': {}}
+        for i, f in enumerate(cf.as_completed(isler)):
+            tur, kod, alan_adi = isler[f]
+            url = f.result()
+            if url:
+                out[tur].setdefault(str(kod), {})[alan_adi] = url
+            if i % 200 == 0:
+                print(f'  {i}/{len(isler)}', flush=True)
+    for pl in iller:
+        out['il'].setdefault(str(pl), {})['buyuksehir'] = pl in BUYUKSEHIR
+    out['alindi'] = dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
+    nb = sum(1 for v in out['ilce'].values() if 'belediye' in v)
+    nk = sum(1 for v in out['ilce'].values() if 'kaymakamlik' in v)
+    print(f'İl belediyesi {sum(1 for v in out["il"].values() if "belediye" in v)}/81, valilik {sum(1 for v in out["il"].values() if "valilik" in v)}/81, '
+          f'ilçe belediyesi {nb}, kaymakamlık {nk} (toplam {len(ilceler)} ilçe)')
+    os.makedirs(os.path.dirname(cikti), exist_ok=True)
+    json.dump(out, open(cikti, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1] if len(sys.argv) > 1 else os.path.join(KOK, 'veri', 'otomatik', 'belediye_linkleri.json'))

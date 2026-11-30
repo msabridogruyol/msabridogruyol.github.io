@@ -1,0 +1,29 @@
+# İl/ilçe resmî bağlantıları (belediye, kaymakamlık, valilik): adresleri dener, doğrular, JSON'a yazar.
+name: Belediye bağlantıları
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 3 1 */3 *'   # üç ayda bir
+
+permissions:
+  contents: write
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests
+      - run: python veri-koprusu/araclar/toplayici/belediye_linkleri.py /tmp/belediye_linkleri.json
+      - run: |
+          git fetch -q origin main && git checkout -q -f -B main origin/main
+          cp /tmp/belediye_linkleri.json veri-koprusu/veri/otomatik/belediye_linkleri.json
+          git add veri-koprusu/veri/otomatik/belediye_linkleri.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Belediye ve kaymakamlık bağlantıları"
+          git push -q origin main
