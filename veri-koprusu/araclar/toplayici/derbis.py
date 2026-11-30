@@ -183,4 +183,41 @@ def topla(katalog, s, klasor=None):
         p.ilce_gosterge({'kod': kod, 'ad': f'Dernek sayısı – {k}', 'grup': 'Faaliyet alanına göre dernek sayısı', 'kategori': 'Sivil toplum',
                          'alttema': 'Faaliyet alanları', 'birim': 'Adet', 'kaynak': KAYNAK, 'toplanabilir': True, 'ondalik': 0, 'yon': 'notr'},
                         {yil: {kk: i_nevi[k].get(kk, 0) for kk in tum}})
+    nufusa_oranla(s, p, faal, i_faal, uye_il, i_uye, yil)
     return p.yaz(klasor) if klasor else p.yaz()
+
+
+NUFUS_URL = 'https://raw.githubusercontent.com/msabridogruyol/msabridogruyol.github.io/main/veri-koprusu/veri/otomatik/tuik_sdmx.json'
+
+
+def nufusa_oranla(s, p, faal, i_faal, uye_il, i_uye, yil):
+    """10 bin kişiye dernek ve 100 kişiye üyelik (il/ilçe). Nüfus, sitenin depodaki TÜİK paketinden okunur;
+    program bilgisayarda çalıştığında da GitHub'dan indirilebildiği için ayrı ağ izni gerekmez."""
+    try:
+        n = getir(s, NUFUS_URL, timeout=60).json()
+    except Exception as e:  # noqa: BLE001
+        p.mesaj(f'Nüfus paketi alınamadı, oranlar hesaplanmadı: {str(e)[:80]}')
+        return
+    il_n = {int(y): {i + 1: v for i, v in enumerate(arr) if v} for y, arr in (n.get('degerler', {}).get('tuik_nufus_t35_toplam') or {}).items()}
+    ic_n = {int(y): {int(k): v for k, v in m.items() if v} for y, m in (n.get('ilce', {}).get('tuik_ilce_nufus_t22_toplam') or {}).items()}
+    if not il_n:
+        return
+    son_n = max(il_n)
+
+    def oran(say, nuf, c, guncel=False):
+        out = {}
+        for y, m in say.items():
+            ny = son_n if guncel or y not in nuf else y  # içinde bulunulan yılın nüfusu henüz yok: son nüfus kullanılır
+            if ny in nuf:
+                out[y] = {k: v / nuf[ny][k] * c for k, v in m.items() if nuf[ny].get(k)}
+        return out
+    g = {'kategori': 'Sivil toplum', 'alttema': 'Dernekler', 'kaynak': KAYNAK + ' / TÜİK nüfus', 'toplanabilir': False, 'yon': 'yuksek_iyi'}
+    p.il_gosterge(dict(g, kod='drn_10bin', ad='10 bin kişiye faal dernek', birim='Dernek', ondalik=1,
+                       aciklama='Faal dernek sayısının toplam nüfusa oranı ×10.000 (içinde bulunulan yıl için son TÜİK nüfusu).'),
+                  oran({y: v for y, v in faal.items() if y >= min(il_n)}, il_n, 1e4))
+    p.il_gosterge(dict(g, kod='drn_uye_100', ad='100 kişiye dernek üyeliği', birim='Üyelik', ondalik=1,
+                       aciklama='Dernek üye sayısının nüfusa oranı ×100 (bir kişi birden çok derneğe üye olabilir).'), oran({yil: uye_il}, il_n, 100, True))
+    if ic_n:
+        p.ilce_gosterge(dict(g, kod='drn_10bin', ad='10 bin kişiye faal dernek', birim='Dernek', ondalik=1),
+                        oran({y: v for y, v in i_faal.items() if y >= min(ic_n)}, ic_n, 1e4))
+        p.ilce_gosterge(dict(g, kod='drn_uye_100', ad='100 kişiye dernek üyeliği', birim='Üyelik', ondalik=1), oran({yil: i_uye}, ic_n, 100, True))

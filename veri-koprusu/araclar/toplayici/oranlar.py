@@ -15,8 +15,7 @@ ILCE_NUFUS = ('tuik_sdmx', 'tuik_ilce_nufus_t22_toplam')
 
 # (paket, kaynak kod, yeni kod, ad, çarpan, birim, ondalık, yön, tema, alt tema, ilçe de?)
 ORANLAR = [
-    ('derbis', 'drn_faal', 'oran_dernek_10bin', '10 bin kişiye faal dernek', 1e4, 'Dernek', 1, 'yuksek', 'Sivil toplum', 'Dernekler', True),
-    ('derbis', 'drn_uye', 'oran_dernek_uye_100', '100 kişiye dernek üyeliği', 100, 'Üyelik', 1, 'yuksek', 'Sivil toplum', 'Dernekler', True),
+    # dernek oranları derbis paketinin içinde hesaplanır (dernekler bilgisayardan toplanır)
     ('vgm', 'vkf_yeni_vakif', 'oran_vakif_100bin', '100 bin kişiye yeni vakıf', 1e5, 'Vakıf', 1, 'yuksek', 'Sivil toplum', 'Vakıflar', True),
     ('muhasebat', 'mhs_vergi_tahsilat', 'oran_vergi_kisi', 'Kişi başı genel bütçe vergi tahsilatı', 1000, 'TL', 0, 'yuksek', 'Ekonomi', 'Vergi gelirleri', False),
     ('muhasebat', 'mhs_mb_gider', 'oran_mb_gider_kisi', 'Kişi başı merkezi yönetim harcaması', 1000, 'TL', 0, 'notr', 'Ekonomi', 'Merkezi yönetim', False),
