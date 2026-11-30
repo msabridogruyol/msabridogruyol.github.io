@@ -1793,29 +1793,41 @@
   function drawKTable(gs) {
     var K = ST.K, pal = kPal(), items = K.items, lvl = K.lvl;
     if (!items.length) { $('k-table').innerHTML = ''; return; }
-    var themes = lvl === 'il' ? ST.temalar.map(function (t) { return { ad: t.ad, gs: t.gs.filter(function (g) { return gs.indexOf(g) >= 0; }) }; })
-      : (function () { var o = {}, ord = []; gs.forEach(function (g) { var k = g.kategori || 'Genel'; if (!o[k]) { o[k] = []; ord.push(k); } o[k].push(g); }); return ord.map(function (k) { return { ad: k, gs: o[k] }; }); })();
-    var h = '<thead><tr><th>Gösterge</th>' + items.map(function (x) { return '<th class="num"><span class="vk-kdot" style="background:' + pal[x.slot] + '"></span>' + esc(kShort(lvl, x.id)) + '</th>'; }).join('') + (lvl === 'il' ? '<th class="num">Türkiye</th>' : '') + '</tr></thead><tbody>';
+    var ncol = items.length + (lvl === 'il' ? 2 : 1);
+    var h = '<thead><tr><th class="vk-kt__g">Gösterge</th>' + items.map(function (x) { return '<th class="vk-kt__v" style="--c:' + pal[x.slot] + '"><span class="vk-kt__ad"><span class="vk-kdot" style="background:' + pal[x.slot] + '"></span>' + esc(kShort(lvl, x.id)) + '</span></th>'; }).join('') + (lvl === 'il' ? '<th class="vk-kt__v vk-kt__tr">Türkiye</th>' : '') + '</tr></thead><tbody>';
     if (lvl === 'ilce') {
-      h += '<tr><td>Yüzölçümü <small>km²</small></td>' + items.map(function (x) { if (isGrp(x.id)) return '<td class="num">—</td>'; var a = VK.ilceAlan(ST.kdets[VK.ilceByKod[x.id].plaka], x.id); return '<td class="num">' + (a ? nf(a.v, 0) : '—') + '</td>'; }).join('') + '</tr>';
-      h += '<tr><td>Köy sayısı</td>' + items.map(function (x) { if (isGrp(x.id)) return '<td class="num">—</td>'; var d = ST.kdets[VK.ilceByKod[x.id].plaka]; var n = d ? d.koyler.filter(function (k) { return k.ilce === x.id; }).length : 0; return '<td class="num">' + (n || '—') + '</td>'; }).join('') + '</tr>';
+      h += '<tr class="vk-kth"><th colspan="' + ncol + '" style="--c:var(--ink-2)">Genel</th></tr>';
+      h += '<tr><td class="vk-kt__g">Yüzölçümü <small>km²</small></td>' + items.map(function (x) { if (isGrp(x.id)) return '<td class="vk-kt__v">—</td>'; var a = VK.ilceAlan(ST.kdets[VK.ilceByKod[x.id].plaka], x.id); return '<td class="vk-kt__v"><b>' + (a ? nf(a.v, 0) : '—') + '</b></td>'; }).join('') + '</tr>';
+      var koyN = items.map(function (x) { if (isGrp(x.id)) return 0; var d = ST.kdets[VK.ilceByKod[x.id].plaka]; return d ? d.koyler.filter(function (k) { return k.ilce === x.id; }).length : 0; });
+      if (koyN.some(function (n) { return n; })) h += '<tr><td class="vk-kt__g">Köy sayısı</td>' + koyN.map(function (n) { return '<td class="vk-kt__v"><b>' + (n || '—') + '</b></td>'; }).join('') + '</tr>';
     }
-    themes.forEach(function (t) {
-      if (!t.gs.length) return;
-      h += '<tr class="vk-kth"><th colspan="' + (items.length + (lvl === 'il' ? 2 : 1)) + '">' + esc(t.ad) + '</th></tr>';
-      t.gs.forEach(function (g) {
-        var ys = kYears(g), y = ys[ys.length - 1], vals = items.map(function (x) { return kVal(x.id, g, y); });
-        var dir = g.yon === 'dusuk_iyi' ? -1 : g.yon === 'yuksek_iyi' ? 1 : 0, nn = vals.filter(function (v) { return v != null; });
-        var best = dir && nn.length > 1 ? (dir > 0 ? Math.max : Math.min).apply(null, nn) : null;
-        h += '<tr><td>' + esc(g.ad) + ' <small>' + y + (g.birim ? ', ' + esc(g.birim) : '') + '</small></td>' + items.map(function (x, i) {
-          var v = vals[i], rk = v != null ? kRank(x.id, g, y) : null;
-          return '<td class="num' + (best != null && v === best ? ' is-best' : '') + '">' + VK.fmt(v, g, true) + (rk ? '<small class="vk-krk" title="' + esc(rk.of) + ' içinde sıra">' + rk.r + '/' + rk.n + '</small>' : '') + '</td>';
-        }).join('') + (lvl === 'il' ? '<td class="num">' + (function () { var tr = VK.turkiye(ST.ds, g, y); return tr ? VK.fmt(tr.v, g, true) : '—'; })() + '</td>' : '') + '</tr>';
+    var bos = 0;
+    hiyerarsi(gs).forEach(function (t) {
+      var tHtml = '';
+      t.altlar.forEach(function (al) {
+        var aHtml = '';
+        al.gs.forEach(function (g) {
+          var ys = kYears(g), y = ys[ys.length - 1], vals = items.map(function (x) { return kVal(x.id, g, y); });
+          var nn = vals.filter(function (v) { return v != null; });
+          if (!nn.length) { bos++; return; } // seçilenlerin hiçbirinde verisi olmayan gösterge gösterilmez
+          var dir = g.yon === 'dusuk_iyi' ? -1 : g.yon === 'yuksek_iyi' ? 1 : 0;
+          var best = dir && nn.length > 1 ? (dir > 0 ? Math.max : Math.min).apply(null, nn) : null;
+          aHtml += '<tr><td class="vk-kt__g">' + esc(g.ad) + ' <small>' + y + (g.birim ? ' · ' + esc(g.birim) : '') + '</small></td>' + items.map(function (x, i) {
+            var v = vals[i], rk = v != null ? kRank(x.id, g, y) : null, tr = null;
+            if (v != null && lvl === 'ilce' && !isGrp(x.id)) { var t2 = VK.ilceTrSira(ST.kdets[VK.ilceByKod[x.id].plaka], g.kod, x.id); if (t2 && t2.y === +y) tr = t2; }
+            var sira = (rk ? '<span title="' + esc(rk.of) + ' içinde sıra">' + (lvl === 'ilce' ? 'İl ' : '') + rk.r + '/' + rk.n + '</span>' : '') + (tr ? '<span title="Türkiye\'deki ' + tr.n + ' ilçe içinde sıra">TR ' + tr.r + '/' + tr.n + '</span>' : '');
+            return '<td class="vk-kt__v' + (best != null && v === best ? ' is-best' : '') + '"><b>' + VK.fmt(v, g, true) + '</b>' + (sira ? '<span class="vk-krk">' + sira + '</span>' : '') + '</td>';
+          }).join('') + (lvl === 'il' ? '<td class="vk-kt__v vk-kt__tr">' + (function () { var tr = VK.turkiye(ST.ds, g, y); return tr ? '<b>' + VK.fmt(tr.v, g, true) + '</b>' : '—'; })() + '</td>' : '') + '</tr>';
+        });
+        if (aHtml && t.altlar.length > 1) aHtml = '<tr class="vk-kta"><td colspan="' + ncol + '">' + esc(al.ad) + '</td></tr>' + aHtml;
+        tHtml += aHtml;
       });
+      if (tHtml) h += '<tr class="vk-kth"><th colspan="' + ncol + '" style="--c:' + t.renk + '">' + esc(t.ad) + '</th></tr>' + tHtml;
     });
+    ST.kBos = bos;
     $('k-table').innerHTML = h + '</tbody>';
     var tm = kTema(); $('k-table-title').textContent = tm ? tm.ad + ' göstergeleri' : 'Tüm göstergeler';
-    $('k-table-meta').textContent = 'Her göstergenin son yılı. Küçük sayı ' + (lvl === 'il' ? '81 il' : 'kendi ilinin ilçeleri') + ' içindeki sıradır; kalın değer, yönü tanımlı göstergelerde seçilenler arasındaki en iyi değerdir.';
+    $('k-table-meta').textContent = 'Göstergeler tema ve alt başlığa göre gruplu, her biri son yılıyla. Değerin altındaki ' + (lvl === 'il' ? 'sayı 81 il içindeki sıradır' : '"İl" kendi ilinin ilçeleri, "TR" Türkiye\'deki bütün ilçeler içindeki sıradır') + '; ● yönü tanımlı göstergelerde seçilenler arasındaki en iyi değeri gösterir.' + (ST.kBos ? ' Seçilenlerin hiçbirinde verisi olmayan ' + ST.kBos + ' gösterge gizlendi.' : '');
   }
   function kInsights(gs) {
     var K = ST.K, items = K.items, pal = kPal(), out = [];
