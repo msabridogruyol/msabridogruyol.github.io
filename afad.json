@@ -1,0 +1,596 @@
+{
+ "kaynak": "afad",
+ "sayfalar": [
+  {
+   "url": "https://deprem.afad.gov.tr/event-catalog",
+   "durum": 200,
+   "baslik": "AFAD | deprem.gov.tr",
+   "metin": "TRENG\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\ne-Devlet\nİçişleri Bakanlığı\nTürkçe\nEnglish\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\nDeprem\nDeprem Kataloğu\nDeprem Kataloğu\nTarih Aralığı\nUTC - TSİ\nUTC\nTSI\nEnlem Aralığı\nBoylam Aralığı\nDerinlik Aralığı\nBüyüklük Aralığı\nYer\nÖzellikler\nTemizleFiltrele\n© Copyright Harita Genel Müdürlüğü\n500 km\n⤢\nBüyüklük\n<3.0\n3.0-3.9\n4.0-4.9\n5.0-5.9\n6-6.9\n>7.0\nAra\nS-File\nİstatistik\nUTC\nTSI\nTarih(TS)\n\t\nEnlem\n\t\nBoylam\n\t\nDerinlik\n\t\nTip\n\t\nBüyüklük\n\t\nYer\n\t\nEventID\n\t\n\t\n\t\nNo records available.\n0 - 0 of 0 items\nKURUMSAL\nHakkımızda\nMisyon ve Vizyon\nAFAD Başkanımız\nOrganizasyon Şeması\nAFAD İl Müdürlükleri\nBaşkanlık Birimleri\nKurul ve Komisyonlar\nKurumsal Kimlik\nAFADEM\nFAALİYETLERİMİZ\nÖne Çıkan Faaliyetlerimiz\nProjelerimiz\nArama Kurtarma Ekip ve Ekipmanlarımız\nE-KÜTÜPHANE\nMevzuat\nAfet Raporları\nPlanlar\nSözlükler\nBilgilendirmeler\nAfete Hazır Türkiye\nYayınlar\nİnfografikler\nAfet Haritaları\nUygulamalar\nGÜNDEM\nHaberler\nDuyurular\nYardım Kampanyaları\nProje Çağrıları\nFoto Galeri\nVideo Galeri\nİletişim\nBaşkanlık Adres ve İletişim Bilgileri\nBaşkanlık Birimleri Listesi\nAFAD İl Müdürlükleri\nAFAD Arama ve Kurtarma Birlik Müdürlükleri\nBilgi Edinme\nArabuluculuk Komisyonu\n\n \n\nSosyal Medya\n\n \n\n+90 312 258 23 23 - Santral\n\n \n\nKurumsal E-Posta\n\nSitemizden alacağınız her türlü veriyi, haritayı ve bilgiyi Telif Hakları Yasası gereğince T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı Deprem Dairesi Başkanlığı'nı kaynak göstererek kullanmanızı rica ederiz. Tüm hakları saklıdır.\n© 2021 T.C. Afet ve Acil Durum Yönetimi Başkanlığı\n\nSizlere daha iyi hizmet verebilmek için sitemizde çerezlere yer veriyoruz 🍪 Çerez politikamız hakkında bilgi edinmek için tıklayınızKabul et",
+   "link_sayisi": 156,
+   "secimler": [
+    {
+     "id": "",
+     "name": "",
+     "n": 0,
+     "ilk": []
+    }
+   ],
+   "formlar": [],
+   "scriptler": [
+    "https://www.googletagmanager.com/gtag/js?id=G-SS9CC6715D&cx=c&gtm=4e6bh1",
+    "https://www.googletagmanager.com/gtag/js?id=UA-81499834-3",
+    "\n\n  window.dataLayer = window.dataLayer || [];\n\n  function gtag(){dataLayer.push(arguments);}\n\n  gtag('js', new Date());\n\n \n\n  gtag('config', 'UA-81499834-3');\n\n",
+    "https://deprem.afad.gov.tr/4-es2015.5187284f23d5d3acbffd.js",
+    "https://deprem.afad.gov.tr/9-es2015.a70ec71aff198e7f6270.js",
+    "https://deprem.afad.gov.tr/1-es2015.abadddf99dfdfd8f645b.js",
+    "https://deprem.afad.gov.tr/2-es2015.74877be2e2f756563d7a.js",
+    "https://deprem.afad.gov.tr/3-es2015.0b109dfe550f00193c68.js",
+    "https://deprem.afad.gov.tr/6-es2015.d58fd8c7248b41ec223d.js",
+    "https://deprem.afad.gov.tr/8-es2015.032b9bdebfd061a284ab.js",
+    "https://deprem.afad.gov.tr/common-es2015.743e23959d12bf70e894.js",
+    "https://deprem.afad.gov.tr/16-es2015.278b6b9a06664f869846.js",
+    "https://deprem.afad.gov.tr/runtime-es2015.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/runtime-es5.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/polyfills-es5.d481fdd22e527b614054.js",
+    "https://deprem.afad.gov.tr/polyfills-es2015.b953e322751d3b00fc33.js",
+    "https://deprem.afad.gov.tr/scripts.60a768fe51979bd2b818.js",
+    "https://deprem.afad.gov.tr/main-es2015.3c071f1caab9847b7857.js",
+    "https://deprem.afad.gov.tr/main-es5.3c071f1caab9847b7857.js"
+   ]
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/event-focal-mechanism",
+   "durum": 200,
+   "baslik": "AFAD | deprem.gov.tr",
+   "metin": "TRENG\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\ne-Devlet\nİçişleri Bakanlığı\nTürkçe\nEnglish\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\nDeprem\nOdak Mekanizması Çözümleri\nOdak Mekanizması Çözümleri\nTarih Aralığı\nUTC - TSİ\nUTC\nTSI\nEnlem Aralığı\nBoylam Aralığı\nDerinlik Aralığı\nBüyüklük Aralığı\nYer\nÖzellikler\nTemizleFiltrele\n© Copyright Harita Genel Müdürlüğü\n500 km\n⤢\nBüyüklük\n<3.0\n3.0-3.9\n4.0-4.9\n5.0-5.9\n6-6.9\n>7.0\nAra\nUTC\nTSI\nTarih(TS)\n\t\nEnlem\n\t\nBoylam\n\t\nDerinlik\n\t\nTip\n\t\nBüyüklük\n\t\nYer\n\t\nEventID\n\t\nStrike 1\n\t\nDip 1\n\t\nRake 1\n\t\nStrike 2\n\t\nDip 2\n\t\nRake 2\n\t\nFType\n\tResim\n\t\nNo records available.\n0 - 0 of 0 items\nKURUMSAL\nHakkımızda\nMisyon ve Vizyon\nAFAD Başkanımız\nOrganizasyon Şeması\nAFAD İl Müdürlükleri\nBaşkanlık Birimleri\nKurul ve Komisyonlar\nKurumsal Kimlik\nAFADEM\nFAALİYETLERİMİZ\nÖne Çıkan Faaliyetlerimiz\nProjelerimiz\nArama Kurtarma Ekip ve Ekipmanlarımız\nE-KÜTÜPHANE\nMevzuat\nAfet Raporları\nPlanlar\nSözlükler\nBilgilendirmeler\nAfete Hazır Türkiye\nYayınlar\nİnfografikler\nAfet Haritaları\nUygulamalar\nGÜNDEM\nHaberler\nDuyurular\nYardım Kampanyaları\nProje Çağrıları\nFoto Galeri\nVideo Galeri\nİletişim\nBaşkanlık Adres ve İletişim Bilgileri\nBaşkanlık Birimleri Listesi\nAFAD İl Müdürlükleri\nAFAD Arama ve Kurtarma Birlik Müdürlükleri\nBilgi Edinme\nArabuluculuk Komisyonu\n\n \n\nSosyal Medya\n\n \n\n+90 312 258 23 23 - Santral\n\n \n\nKurumsal E-Posta\n\nSitemizden alacağınız her türlü veriyi, haritayı ve bilgiyi Telif Hakları Yasası gereğince T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı Deprem Dairesi Başkanlığı'nı kaynak göstererek kullanmanızı rica ederiz. Tüm hakları saklıdır.\n© 2021 T.C. Afet ve Acil Durum Yönetimi Başkanlığı\n\nSizlere daha iyi hizmet verebilmek için sitemizde çerezlere yer veriyoruz 🍪 Çerez politikamız hakkında bilgi edinmek için tıklayınızKabul et",
+   "link_sayisi": 156,
+   "secimler": [
+    {
+     "id": "",
+     "name": "",
+     "n": 0,
+     "ilk": []
+    }
+   ],
+   "formlar": [],
+   "scriptler": [
+    "https://www.googletagmanager.com/gtag/js?id=G-SS9CC6715D&cx=c&gtm=4e6bh1",
+    "https://www.googletagmanager.com/gtag/js?id=UA-81499834-3",
+    "\n\n  window.dataLayer = window.dataLayer || [];\n\n  function gtag(){dataLayer.push(arguments);}\n\n  gtag('js', new Date());\n\n \n\n  gtag('config', 'UA-81499834-3');\n\n",
+    "https://deprem.afad.gov.tr/4-es2015.5187284f23d5d3acbffd.js",
+    "https://deprem.afad.gov.tr/9-es2015.a70ec71aff198e7f6270.js",
+    "https://deprem.afad.gov.tr/1-es2015.abadddf99dfdfd8f645b.js",
+    "https://deprem.afad.gov.tr/2-es2015.74877be2e2f756563d7a.js",
+    "https://deprem.afad.gov.tr/3-es2015.0b109dfe550f00193c68.js",
+    "https://deprem.afad.gov.tr/6-es2015.d58fd8c7248b41ec223d.js",
+    "https://deprem.afad.gov.tr/common-es2015.743e23959d12bf70e894.js",
+    "https://deprem.afad.gov.tr/21-es2015.c08017e9f2ab1d1b2080.js",
+    "https://deprem.afad.gov.tr/runtime-es2015.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/runtime-es5.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/polyfills-es5.d481fdd22e527b614054.js",
+    "https://deprem.afad.gov.tr/polyfills-es2015.b953e322751d3b00fc33.js",
+    "https://deprem.afad.gov.tr/scripts.60a768fe51979bd2b818.js",
+    "https://deprem.afad.gov.tr/main-es2015.3c071f1caab9847b7857.js",
+    "https://deprem.afad.gov.tr/main-es5.3c071f1caab9847b7857.js"
+   ]
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/event-instrumental",
+   "durum": 200,
+   "baslik": "AFAD | deprem.gov.tr",
+   "metin": "TRENG\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\ne-Devlet\nİçişleri Bakanlığı\nTürkçe\nEnglish\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\nDeprem\nAletsel Dönem Deprem Kataloğu(1900-Günümüz M>=4.0)\nAletsel Dönem Deprem Kataloğu(1900-Günümüz M>=4.0)\nTarih Aralığı\nUTC - TSİ\nUTC\nTSI\nEnlem Aralığı\nBoylam Aralığı\nDerinlik Aralığı\nBüyüklük Aralığı\nTemizleFiltrele\n© Copyright Harita Genel Müdürlüğü\n500 km\n⤢\nBüyüklük\n<3.0\n3.0-3.9\n4.0-4.9\n5.0-5.9\n6-6.9\n>7.0\nAra\nUTC\nTSI\nTarih(TS)\n\t\nEnlem\n\t\nBoylam\n\t\nDerinlik\n\t\nTip\n\t\nBüyüklük\n\t\nYer\n\tZaman Kaynak\n\tTip Kaynak\n\tBüyüklük Kaynak\n04-10-2026 22:51:29\t37.7583\t36.0965\t7\tMW\t4.1\tSaimbeyli (Adana)\tAFAD\tAFAD\tAFAD\n04-10-2026 17:28:12\t37.7638\t36.0938\t7\tMW\t4.3\tSaimbeyli (Adana)\tAFAD\tAFAD\tAFAD\n04-10-2026 16:00:24\t37.7667\t36.0977\t7\tMW\t4.4\tSaimbeyli (Adana)\tAFAD\tAFAD\tAFAD\n04-10-2026 11:43:21\t37.7417\t36.1008\t7\tMW\t5.2\tSaimbeyli (Adana)\tAFAD\tAFAD\tAFAD\n04-10-2026 11:36:24\t37.7607\t36.105\t8.67\tMW\t4.9\tSaimbeyli (Adana)\tAFAD\tAFAD\tAFAD\n04-10-2026 11:19:23\t37.7487\t36.091\t7.99\tMW\t4.8\tSaimbeyli (Adana)\tAFAD\tAFAD\tAFAD\n04-10-2026 00:48:42\t35.475\t24.6707\t6.73\tMW\t4.4\tEge Denizi\tAFAD\tAFAD\tAFAD\n02-10-2026 15:26:42\t38.1873\t21.9228\t6.76\tMW\t4.2\tAchaea, Dytiki Ellada (Yunanistan)\tAFAD\tAFAD\tAFAD\n01-10-2026 10:51:37\t41.4758\t46.5225\t7\tMW\t4.2\tZakatala (Azerbaycan)\tAFAD\tAFAD\tAFAD\n25-09-2026 02:42:32\t43.3913\t39.588\t8.27\tMW\t4.0\tKaradeniz\tAFAD\tAFAD\tAFAD\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n...\n1 - 10 of 16523 items\nKURUMSAL\nHakkımızda\nMisyon ve Vizyon\nAFAD Başkanımız\nOrganizasyon Şeması\nAFAD İl Müdürlükleri\nBaşkanlık Birimleri\nKurul ve Komisyonlar\nKurumsal Kimlik\nAFADEM\nFAALİYETLERİMİZ\nÖne Çıkan Faaliyetlerimiz\nProjelerimiz\nArama Kurtarma Ekip ve Ekipmanlarımız\nE-KÜTÜPHANE\nMevzuat\nAfet Raporları\nPlanlar\nSözlükler\nBilgilendirmeler\nAfete Hazır Türkiye\nYayınlar\nİnfografikler\nAfet Haritaları\nUygulamalar\nGÜNDEM\nHaberler\nDuyurular\nYardım Kampanyaları\nProje Çağrıları\nFoto Galeri\nVideo Galeri\nİletişim\nBaşkanlık Adres ve İletişim Bilgileri\nBaşkanlık Birimleri Listesi\nAFAD İl Müdürlükleri\nAFAD Arama ve Kurtarma Birlik Müdürlükleri\nBilgi Edinme\nArabuluculuk Komisyonu\n\n \n\nSosyal Medya\n\n \n\n+90 312 258 23 23 - Santral\n\n \n\nKurumsal E-Posta\n\nSitemizden alacağınız her türlü veriyi, haritayı ve bilgiyi Telif Hakları Yasası gereğince T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı Deprem Dairesi Başkanlığı'nı kaynak göstererek kullanmanızı rica ederiz. Tüm hakları saklıdır.\n© 2021 T.C. Afet ve Acil Durum Yönetimi Başkanlığı\n\nSizlere daha iyi hizmet verebilmek için sitemizde çerezlere yer veriyoruz 🍪 Çerez politikamız hakkında bilgi edinmek için tıklayınızKabul et",
+   "link_sayisi": 167,
+   "secimler": [
+    {
+     "id": "",
+     "name": "",
+     "n": 11,
+     "ilk": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "2",
+       "2"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "4",
+       "4"
+      ],
+      [
+       "5",
+       "5"
+      ],
+      [
+       "6",
+       "6"
+      ]
+     ]
+    }
+   ],
+   "formlar": [],
+   "scriptler": [
+    "https://www.googletagmanager.com/gtag/js?id=G-SS9CC6715D&cx=c&gtm=4e6bh1",
+    "https://www.googletagmanager.com/gtag/js?id=UA-81499834-3",
+    "\n\n  window.dataLayer = window.dataLayer || [];\n\n  function gtag(){dataLayer.push(arguments);}\n\n  gtag('js', new Date());\n\n \n\n  gtag('config', 'UA-81499834-3');\n\n",
+    "https://deprem.afad.gov.tr/4-es2015.5187284f23d5d3acbffd.js",
+    "https://deprem.afad.gov.tr/9-es2015.a70ec71aff198e7f6270.js",
+    "https://deprem.afad.gov.tr/1-es2015.abadddf99dfdfd8f645b.js",
+    "https://deprem.afad.gov.tr/2-es2015.74877be2e2f756563d7a.js",
+    "https://deprem.afad.gov.tr/3-es2015.0b109dfe550f00193c68.js",
+    "https://deprem.afad.gov.tr/6-es2015.d58fd8c7248b41ec223d.js",
+    "https://deprem.afad.gov.tr/common-es2015.743e23959d12bf70e894.js",
+    "https://deprem.afad.gov.tr/22-es2015.e691bd34172fa060d53f.js",
+    "https://deprem.afad.gov.tr/runtime-es2015.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/runtime-es5.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/polyfills-es5.d481fdd22e527b614054.js",
+    "https://deprem.afad.gov.tr/polyfills-es2015.b953e322751d3b00fc33.js",
+    "https://deprem.afad.gov.tr/scripts.60a768fe51979bd2b818.js",
+    "https://deprem.afad.gov.tr/main-es2015.3c071f1caab9847b7857.js",
+    "https://deprem.afad.gov.tr/main-es5.3c071f1caab9847b7857.js"
+   ]
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/event-historical",
+   "durum": 200,
+   "baslik": "AFAD | deprem.gov.tr",
+   "metin": "TRENG\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\ne-Devlet\nİçişleri Bakanlığı\nTürkçe\nEnglish\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\nDeprem\nTarihsel Dönem Deprem Kataloğu (2000 BC-1900 AD)\nTarihsel Dönem Deprem Kataloğu (2000 BC-1900 AD)\nTarih Aralığı\nEnlem Aralığı\nBoylam Aralığı\nŞiddet Aralığı\nYer\nTemizleFiltrele\n© Copyright Harita Genel Müdürlüğü\n500 km\n⤢\nBüyüklük\n<3.0\n3.0-3.9\n4.0-4.9\n5.0-5.9\n6-6.9\n>7.0\nAra\nMilat\n\tYıl\n\tAy\n\tGün\n\tSaat\n\tDakika\n\tVakit\n\t\nEnlem\n\t\nBoylam\n\t\nYer\n\t\nŞiddet\n\t\nAçıklama\nNo records available.\n0 - 0 of 0 items\n10\nitems per page\nKURUMSAL\nHakkımızda\nMisyon ve Vizyon\nAFAD Başkanımız\nOrganizasyon Şeması\nAFAD İl Müdürlükleri\nBaşkanlık Birimleri\nKurul ve Komisyonlar\nKurumsal Kimlik\nAFADEM\nFAALİYETLERİMİZ\nÖne Çıkan Faaliyetlerimiz\nProjelerimiz\nArama Kurtarma Ekip ve Ekipmanlarımız\nE-KÜTÜPHANE\nMevzuat\nAfet Raporları\nPlanlar\nSözlükler\nBilgilendirmeler\nAfete Hazır Türkiye\nYayınlar\nİnfografikler\nAfet Haritaları\nUygulamalar\nGÜNDEM\nHaberler\nDuyurular\nYardım Kampanyaları\nProje Çağrıları\nFoto Galeri\nVideo Galeri\nİletişim\nBaşkanlık Adres ve İletişim Bilgileri\nBaşkanlık Birimleri Listesi\nAFAD İl Müdürlükleri\nAFAD Arama ve Kurtarma Birlik Müdürlükleri\nBilgi Edinme\nArabuluculuk Komisyonu\n\n \n\nSosyal Medya\n\n \n\n+90 312 258 23 23 - Santral\n\n \n\nKurumsal E-Posta\n\nSitemizden alacağınız her türlü veriyi, haritayı ve bilgiyi Telif Hakları Yasası gereğince T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı Deprem Dairesi Başkanlığı'nı kaynak göstererek kullanmanızı rica ederiz. Tüm hakları saklıdır.\n© 2021 T.C. Afet ve Acil Durum Yönetimi Başkanlığı\n\nSizlere daha iyi hizmet verebilmek için sitemizde çerezlere yer veriyoruz 🍪 Çerez politikamız hakkında bilgi edinmek için tıklayınızKabul et",
+   "link_sayisi": 156,
+   "secimler": [
+    {
+     "id": "",
+     "name": "",
+     "n": 0,
+     "ilk": []
+    }
+   ],
+   "formlar": [],
+   "scriptler": [
+    "https://www.googletagmanager.com/gtag/js?id=G-SS9CC6715D&cx=c&gtm=4e6bh1",
+    "https://www.googletagmanager.com/gtag/js?id=UA-81499834-3",
+    "\n\n  window.dataLayer = window.dataLayer || [];\n\n  function gtag(){dataLayer.push(arguments);}\n\n  gtag('js', new Date());\n\n \n\n  gtag('config', 'UA-81499834-3');\n\n",
+    "https://deprem.afad.gov.tr/4-es2015.5187284f23d5d3acbffd.js",
+    "https://deprem.afad.gov.tr/9-es2015.a70ec71aff198e7f6270.js",
+    "https://deprem.afad.gov.tr/1-es2015.abadddf99dfdfd8f645b.js",
+    "https://deprem.afad.gov.tr/2-es2015.74877be2e2f756563d7a.js",
+    "https://deprem.afad.gov.tr/3-es2015.0b109dfe550f00193c68.js",
+    "https://deprem.afad.gov.tr/common-es2015.743e23959d12bf70e894.js",
+    "https://deprem.afad.gov.tr/29-es2015.4561e4026a6e6a494d81.js",
+    "https://deprem.afad.gov.tr/runtime-es2015.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/runtime-es5.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/polyfills-es5.d481fdd22e527b614054.js",
+    "https://deprem.afad.gov.tr/polyfills-es2015.b953e322751d3b00fc33.js",
+    "https://deprem.afad.gov.tr/scripts.60a768fe51979bd2b818.js",
+    "https://deprem.afad.gov.tr/main-es2015.3c071f1caab9847b7857.js",
+    "https://deprem.afad.gov.tr/main-es5.3c071f1caab9847b7857.js"
+   ]
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/event-statistics",
+   "durum": 200,
+   "baslik": "AFAD | deprem.gov.tr",
+   "metin": "TRENG\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\ne-Devlet\nİçişleri Bakanlığı\nTürkçe\nEnglish\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\nDeprem\nDeprem İstatistikleri\nDeprem İstatistikleri\nYıl\nSayı\nYıla Göre Deprem Sayısı Grafiği\n2000\n2001\n2002\n2003\n2004\n2005\n2006\n2007\n2008\n2009\n2010\n2011\n2012\n2013\n2014\n2015\n2016\n2017\n2018\n2019\n2020\n2021\n2022\n2023\n2024\n2025\n2026\n0\n10k\n20k\n30k\n40k\n50k\n60k\n70k\n80k\nİllere Göre Deprem İstatistikleri\nYıl\nSayı\nİllere Göre Deprem Sayısı Grafiği\n2000\n2001\n2002\n2003\n2004\n2005\n2006\n2007\n2008\n2009\n2010\n2011\n2012\n2013\n2014\n2015\n2016\n2017\n2018\n2019\n2020\n2021\n2022\n2023\n2024\n2025\n2026\n0\n10k\n20k\n30k\n40k\n50k\n60k\n70k\n80k\nKURUMSAL\nHakkımızda\nMisyon ve Vizyon\nAFAD Başkanımız\nOrganizasyon Şeması\nAFAD İl Müdürlükleri\nBaşkanlık Birimleri\nKurul ve Komisyonlar\nKurumsal Kimlik\nAFADEM\nFAALİYETLERİMİZ\nÖne Çıkan Faaliyetlerimiz\nProjelerimiz\nArama Kurtarma Ekip ve Ekipmanlarımız\nE-KÜTÜPHANE\nMevzuat\nAfet Raporları\nPlanlar\nSözlükler\nBilgilendirmeler\nAfete Hazır Türkiye\nYayınlar\nİnfografikler\nAfet Haritaları\nUygulamalar\nGÜNDEM\nHaberler\nDuyurular\nYardım Kampanyaları\nProje Çağrıları\nFoto Galeri\nVideo Galeri\nİletişim\nBaşkanlık Adres ve İletişim Bilgileri\nBaşkanlık Birimleri Listesi\nAFAD İl Müdürlükleri\nAFAD Arama ve Kurtarma Birlik Müdürlükleri\nBilgi Edinme\nArabuluculuk Komisyonu\n\n \n\nSosyal Medya\n\n \n\n+90 312 258 23 23 - Santral\n\n \n\nKurumsal E-Posta\n\nSitemizden alacağınız her türlü veriyi, haritayı ve bilgiyi Telif Hakları Yasası gereğince T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı Deprem Dairesi Başkanlığı'nı kaynak göstererek kullanmanızı rica ederiz. Tüm hakları saklıdır.\n© 2021 T.C. Afet ve Acil Durum Yönetimi Başkanlığı\n\nSizlere daha iyi hizmet verebilmek için sitemizde çerezlere yer veriyoruz 🍪 Çerez politikamız hakkında bilgi edinmek için tıklayınızKabul et",
+   "link_sayisi": 151,
+   "secimler": [],
+   "formlar": [],
+   "scriptler": [
+    "https://www.googletagmanager.com/gtag/js?id=G-SS9CC6715D&cx=c&gtm=4e6bh1",
+    "https://www.googletagmanager.com/gtag/js?id=UA-81499834-3",
+    "\n\n  window.dataLayer = window.dataLayer || [];\n\n  function gtag(){dataLayer.push(arguments);}\n\n  gtag('js', new Date());\n\n \n\n  gtag('config', 'UA-81499834-3');\n\n",
+    "https://deprem.afad.gov.tr/4-es2015.5187284f23d5d3acbffd.js",
+    "https://deprem.afad.gov.tr/9-es2015.a70ec71aff198e7f6270.js",
+    "https://deprem.afad.gov.tr/common-es2015.743e23959d12bf70e894.js",
+    "https://deprem.afad.gov.tr/30-es2015.b1fae685cecb681faed9.js",
+    "https://deprem.afad.gov.tr/runtime-es2015.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/runtime-es5.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/polyfills-es5.d481fdd22e527b614054.js",
+    "https://deprem.afad.gov.tr/polyfills-es2015.b953e322751d3b00fc33.js",
+    "https://deprem.afad.gov.tr/scripts.60a768fe51979bd2b818.js",
+    "https://deprem.afad.gov.tr/main-es2015.3c071f1caab9847b7857.js",
+    "https://deprem.afad.gov.tr/main-es5.3c071f1caab9847b7857.js"
+   ]
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/event-feel",
+   "durum": 200,
+   "baslik": "AFAD | deprem.gov.tr",
+   "metin": "TRENG\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\ne-Devlet\nİçişleri Bakanlığı\nTürkçe\nEnglish\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\nDeprem\nDepremi Hissettiniz mi?\nSon 7 Gün İçerisinde Gerçekleşen Depremler\n© Copyright Harita Genel Müdürlüğü\n500 km\n⤢\n\t\nTarih(UTC)\n\t\nEnlem\n\t\nBoylam\n\t\nDerinlik\n\t\nTip\n\t\nBüyüklük\n\t\nYer\n\t\nEventID\nHissettim\t30-11-2026 15:45:36\t38.283\t38.6483\t12.33\tML\t1.1\tBattalgazi (Malatya)\t735844\nHissettim\t30-11-2026 15:52:42\t39.2147\t27.8395\t7\tML\t1.4\tKırkağaç (Manisa)\t735843\nHissettim\t30-11-2026 15:24:53\t38.6425\t40.3267\t7.16\tML\t1.8\tGenç (Bingöl)\t735842\nHissettim\t30-11-2026 14:53:55\t39.8002\t41.927\t14.86\tML\t1.6\tKöprüköy (Erzurum)\t735841\nHissettim\t30-11-2026 14:57:55\t38.0075\t38.1863\t6.97\tML\t1.2\tÇelikhan (Adıyaman)\t735840\nHissettim\t30-11-2026 14:32:43\t39.218\t27.8205\t7\tML\t1.7\tKırkağaç (Manisa)\t735839\nHissettim\t30-11-2026 13:46:09\t40.928\t31.9228\t7\tML\t1.7\tMengen (Bolu)\t735838\nHissettim\t30-11-2026 13:47:14\t35.8025\t35.382\t20.32\tML\t3\tAkdeniz\t735837\nHissettim\t30-11-2026 13:39:37\t40.0165\t42.0252\t11.6\tML\t1.6\tHorasan (Erzurum)\t735836\nHissettim\t30-11-2026 13:16:58\t36.4205\t37.1008\t17.13\tML\t1.9\tAzez, Halep (Suriye) - [27.76 km] Merkez (Kilis)\t735835\n1\n2\n3\n4\n5\n6\n7\n8\n9\n10\n...\n1 - 10 of 888 items\nKURUMSAL\nHakkımızda\nMisyon ve Vizyon\nAFAD Başkanımız\nOrganizasyon Şeması\nAFAD İl Müdürlükleri\nBaşkanlık Birimleri\nKurul ve Komisyonlar\nKurumsal Kimlik\nAFADEM\nFAALİYETLERİMİZ\nÖne Çıkan Faaliyetlerimiz\nProjelerimiz\nArama Kurtarma Ekip ve Ekipmanlarımız\nE-KÜTÜPHANE\nMevzuat\nAfet Raporları\nPlanlar\nSözlükler\nBilgilendirmeler\nAfete Hazır Türkiye\nYayınlar\nİnfografikler\nAfet Haritaları\nUygulamalar\nGÜNDEM\nHaberler\nDuyurular\nYardım Kampanyaları\nProje Çağrıları\nFoto Galeri\nVideo Galeri\nİletişim\nBaşkanlık Adres ve İletişim Bilgileri\nBaşkanlık Birimleri Listesi\nAFAD İl Müdürlükleri\nAFAD Arama ve Kurtarma Birlik Müdürlükleri\nBilgi Edinme\nArabuluculuk Komisyonu\n\n \n\nSosyal Medya\n\n \n\n+90 312 258 23 23 - Santral\n\n \n\nKurumsal E-Posta\n\nSitemizden alacağınız her türlü veriyi, haritayı ve bilgiyi Telif Hakları Yasası gereğince T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı Deprem Dairesi Başkanlığı'nı kaynak göstererek kullanmanızı rica ederiz. Tüm hakları saklıdır.\n© 2021 T.C. Afet ve Acil Durum Yönetimi Başkanlığı\n\nSizlere daha iyi hizmet verebilmek için sitemizde çerezlere yer veriyoruz 🍪 Çerez politikamız hakkında bilgi edinmek için tıklayınızKabul et",
+   "link_sayisi": 167,
+   "secimler": [
+    {
+     "id": "",
+     "name": "",
+     "n": 11,
+     "ilk": [
+      [
+       "1",
+       "1"
+      ],
+      [
+       "2",
+       "2"
+      ],
+      [
+       "3",
+       "3"
+      ],
+      [
+       "4",
+       "4"
+      ],
+      [
+       "5",
+       "5"
+      ],
+      [
+       "6",
+       "6"
+      ]
+     ]
+    }
+   ],
+   "formlar": [],
+   "scriptler": [
+    "https://www.googletagmanager.com/gtag/js?id=G-SS9CC6715D&cx=c&gtm=4e6bh1",
+    "https://www.googletagmanager.com/gtag/js?id=UA-81499834-3",
+    "\n\n  window.dataLayer = window.dataLayer || [];\n\n  function gtag(){dataLayer.push(arguments);}\n\n  gtag('js', new Date());\n\n \n\n  gtag('config', 'UA-81499834-3');\n\n",
+    "https://deprem.afad.gov.tr/4-es2015.5187284f23d5d3acbffd.js",
+    "https://deprem.afad.gov.tr/9-es2015.a70ec71aff198e7f6270.js",
+    "https://deprem.afad.gov.tr/1-es2015.abadddf99dfdfd8f645b.js",
+    "https://deprem.afad.gov.tr/2-es2015.74877be2e2f756563d7a.js",
+    "https://deprem.afad.gov.tr/common-es2015.743e23959d12bf70e894.js",
+    "https://deprem.afad.gov.tr/20-es2015.7f7264c36703c9e0f9ff.js",
+    "https://deprem.afad.gov.tr/runtime-es2015.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/runtime-es5.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/polyfills-es5.d481fdd22e527b614054.js",
+    "https://deprem.afad.gov.tr/polyfills-es2015.b953e322751d3b00fc33.js",
+    "https://deprem.afad.gov.tr/scripts.60a768fe51979bd2b818.js",
+    "https://deprem.afad.gov.tr/main-es2015.3c071f1caab9847b7857.js",
+    "https://deprem.afad.gov.tr/main-es5.3c071f1caab9847b7857.js"
+   ]
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/event-service",
+   "durum": 200,
+   "baslik": "AFAD | deprem.gov.tr",
+   "metin": "TRENG\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\ne-Devlet\nİçişleri Bakanlığı\nTürkçe\nEnglish\nKurumsal\nDeprem\nİstasyon\nUygulamalar\nBilgilendirme\nE-Kütüphane\nİletişim\nDeprem\nDeprem Web Servisi\nDeprem Web Servisi\n\nAFAD tarafından kaydedilen güncel depremleri JSON, XML, CSV, KML ve GeoJSON formatlarında sunar.\n\nServis Adresi\nhttps://servisnet.afad.gov.tr/apigateway/deprem/apiv2/event/filter?[parametreler]\n\nÖnceki adrese (https://deprem.afad.gov.tr/apiv2/event/filter) gelen istekler yukarıdaki adrese yönlendirilir. Uygulamalarınızı yeni adresi kullanacak şekilde güncellemenizi rica ederiz.\n\nÖnemli\nServis en güncel 1000 depremi sunar. Tüm filtreler bu 1000 deprem üzerinde uygulanır; tek bir istekte en fazla 1000 deprem döner.\nYeni depremler ve güncellemeler birkaç saniye içinde servise yansır.\nTüm tarih ve saatler UTC'dir (Türkiye saati = UTC+3). start ve end parametreleri de UTC olarak verilmelidir.\nSonuçlar varsayılan olarak yeniden eskiye sıralanır.\nEn az bir parametre gönderilmelidir (ör. limit=1000).\nHızlı Başlangıç\n\nSon 10 deprem\n\nhttps://servisnet.afad.gov.tr/apigateway/deprem/apiv2/event/filter?limit=10\n\nBüyüklüğü 3.0 ve üzeri son 100 deprem\n\nhttps://servisnet.afad.gov.tr/apigateway/deprem/apiv2/event/filter?minmag=3&limit=100\n\nSon 1000 deprem, CSV olarak\n\nhttps://servisnet.afad.gov.tr/apigateway/deprem/apiv2/event/filter?limit=1000&format=csv\nSorgu Kullanımı\n\n/apiv2/event/filter? [zaman-sınırlamaları] [coğrafi-sınırlamalar] [derinlik-sınırlamaları] [büyüklük-sınırlamaları] [çeşitli-parametreler] [format-seçimi]\n\n/apiv2/event/filter? (id-seçeneği)\n\nzaman-sınırlamaları:: [start=(UTC zaman)] [end=(UTC zaman)]\n\ncoğrafi-sınırlamalar:: [dikdörtgen-sınırlar] YA DA [radyal-sınırlar]\n\ndikdörtgen-sınırlar:: [minlat=(derece)] [maxlat=(derece)] [minlon=(derece)] [maxlon=(derece)]\n\nradyal-sınırlar:: [lat=(derece)] [lon=(derece)] [maxrad=(metre)] [minrad=(metre)]\n\nderinlik-sınırlamaları:: [mindepth=(km)] [maxdepth=(km)]\n\nbüyüklük-sınırlamaları:: [minmag=(ondalık)] [maxmag=(ondalık)] [magtype=(metin)]\n\nçeşitli-parametreler:: [limit=(tam sayı)] [offset=(tam sayı)] [orderby=(timedesc|time|magnitudedesc|magnitude)]\n\nformat-seçimi:: [format=(json|xml|csv|kml|geojson)]\n\nid-seçeneği:: (eventid=(tam sayı))\n\nParametreler\nParametre\tÖrnek\tAçıklama\tVarsayılan\tTip\nZaman\nstart\t2026-10-13T08:00:00\tBu zamanda veya sonrasında olan depremler (UTC).\tyok\tDateTime\nend\t2026-10-13T12:00:00\tBu zamanda veya öncesinde olan depremler (UTC). start'tan sonra olmalıdır.\tyok\tDateTime\nDikdörtgen arama (radyal arama ile birlikte kullanılamaz)\nminlat\t36.0\tGüney sınırı (enlem).\tyok\tOndalık\nmaxlat\t42.0\tKuzey sınırı (enlem).\tyok\tOndalık\nminlon\t26.0\tBatı sınırı (boylam).\tyok\tOndalık\nmaxlon\t45.0\tDoğu sınırı (boylam).\tyok\tOndalık\nRadyal arama (dikdörtgen arama ile birlikte kullanılamaz)\nlat\t39.92\tMerkez noktanın enlemi.\tyok\tOndalık\nlon\t32.85\tMerkez noktanın boylamı.\tyok\tOndalık\nmaxrad\t200000\tMerkez noktaya en fazla uzaklık, metre cinsinden.\tyok\tOndalık\nminrad\t50000\tMer",
+   "link_sayisi": 151,
+   "secimler": [],
+   "formlar": [],
+   "scriptler": [
+    "https://www.googletagmanager.com/gtag/js?id=G-SS9CC6715D&cx=c&gtm=4e6bh1",
+    "https://www.googletagmanager.com/gtag/js?id=UA-81499834-3",
+    "\n\n  window.dataLayer = window.dataLayer || [];\n\n  function gtag(){dataLayer.push(arguments);}\n\n  gtag('js', new Date());\n\n \n\n  gtag('config', 'UA-81499834-3');\n\n",
+    "https://deprem.afad.gov.tr/4-es2015.5187284f23d5d3acbffd.js",
+    "https://deprem.afad.gov.tr/9-es2015.a70ec71aff198e7f6270.js",
+    "https://deprem.afad.gov.tr/37-es2015.f2e28fc88c30b04276ee.js",
+    "https://deprem.afad.gov.tr/runtime-es2015.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/runtime-es5.ab5114497ed8e81c4b06.js",
+    "https://deprem.afad.gov.tr/polyfills-es5.d481fdd22e527b614054.js",
+    "https://deprem.afad.gov.tr/polyfills-es2015.b953e322751d3b00fc33.js",
+    "https://deprem.afad.gov.tr/scripts.60a768fe51979bd2b818.js",
+    "https://deprem.afad.gov.tr/main-es2015.3c071f1caab9847b7857.js",
+    "https://deprem.afad.gov.tr/main-es5.3c071f1caab9847b7857.js"
+   ]
+  }
+ ],
+ "dosyalar": [
+  {
+   "url": "https://deprem.afad.gov.tr/assets/pdf/Kahramanmara%C5%9F%20Depremi%20%20Raporu_02.06.2023.pdf",
+   "metin": "6 Şubat 2023 Mw7.7 Pazarcık- Mw7.5 Elbistan Kahramanmaraş Deprem Bilgi Destek Sistemi (DEBIDES)",
+   "sayfa": "https://deprem.afad.gov.tr/event-catalog"
+  }
+ ],
+ "istekler": [
+  {
+   "url": "https://www.google-analytics.com/g/collect?v=2&tid=G-SS9CC6715D&gtm=45je6bh1v9122483287za20oxf1&_p=1796056405858&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=EAAI&cid=193379364.1796056406&frm=0&ir=1&ngs=1&pscdl=noapi&rcb=15&sr=1280x720&uaa=x86&uab=64&uafvl=HeadlessChrome%3B159.0.8154.6%7CNot%252FA)Brand%3B8.0.0.0%7CChromium%3B159.0.8154.6&uam=&uamb=0&uap=Linux&uapv=&uaw=0&ul=tr-tr&_s=1&tag_exp=115938466~115938469~120213116~120385423~120469145~120469153~121246026~121246034&sid=1796056406&sct=1&seg=0&dl=https%3A%2F%2Fdeprem.afad.gov.tr%2Fevent-catalog&dt=AFAD%20%7C%20deprem.gov.tr&en=page_view&_fv=1&_nsi=1&_ss=1&tfd=1450",
+   "yontem": "POST",
+   "veri": "",
+   "durum": 204,
+   "tur": "text/plain",
+   "govde": ""
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/app-config.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\n  \"apiEndpoint\": \"/\"\n}\n"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Session/Init",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 204,
+   "tur": null,
+   "govde": ""
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/i18n/tr.v1.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\r\n  \"GENERAL\": {\r\n    \"QUERYING\": \"Sorgulanıyor\",\r\n    \"COULD_NOT_BE_REACHED_SERVICE\": \"Servise ulaşılamadı\",\r\n    \"ERROR_OCCURED\": \"Hata oluştu\",\r\n    \"CHECK_FORM_VALUES\": \"Formu kontrol ediniz\",\r\n    \"ANNOUNCEMENT\": \"Duyuru\",\r\n    \"CLOSE\": \"Kapat\",\r\n    \"LOGOUT\": \"Çıkış\",\r\n    \"SUCCESS\": \"Başarılı\",\r\n    \"ERROR\": \"Hata\",\r\n    \"WARNING\": \"Uyarı\",\r\n    \"INFO\": \"Bilgi\",\r\n    \"NEXT\": \"İleri\",\r\n    \"PREVIOUS\": \"Geri\",\r\n    \"AND\": \"Ve\",\r\n    \"ITEM_PER_PAGE\": \"Sayfa başına eleman\",\r\n    \"PAGE\": \"Sayfa\",\r\n    \"TOTAL\": \"Toplam\",\r\n    \"SOCIAL_SHARE\": \"Paylaşım\",\r\n    \"DOWNLOAD\": \"İndir\",\r\n    \"LIST_STATION\": \"Lütfen istasyon listeleyiniz!\",\r\n    \"LIST_EARTHQUAKE\": \"Deprem bulunamadı!\"\r\n  },\r\n  \"MENU\": {\r\n    \"CORPORATE\": \"Kurumsal\",\r\n    \"EVENT\": \"Deprem\",\r\n    \"STATION\": \"İstasyon\",\r\n    \"APPLICATIONS\": \"Uygulamalar\",\r\n    \"NOTIFY\": \"Bilgilendirme\",\r\n    \"E-LIBRARY\": \"E-Kütüphane\",\r\n    \"CONTACT\": \"İletişim\",\r\n    \"LANGUAGE\": \"Dil\"\r\n  },\r\n  \"FOOTER\": {\r\n    \"FOOTER\": \"Sitemizden alacağınız her türlü veriyi, haritayı ve bilgiyi Telif Hakları Yasası gereğince T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı Deprem Dairesi Başkanlığı'nı kaynak göstererek kullanmanızı rica ederiz. Tüm hakları saklıdır.\",\r\n    \"FOOTER2\": \"© 2021 T.C. Afet ve Acil Durum Yönetimi Başkanlığı\",\r\n    \"AFAD\": \"AFAD Başkanlık\",\r\n    \"INSTITUTIVE\": \"KURUMSAL\",\r\n    \"ABOUT_US\": \"Hakkımızda\",\r\n    \"MISSION_VISION\": \"Misyon ve Vizyon\",\r\n    \"AFAD_PRESIDENT\": \"AFAD Başkanımız\",\r\n    \"ORGANIZATION_CHAR"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Nav/GetNav",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"header\":{\"id\":24,\"status\":0,\"headerName\":\"Kurumsal\",\"headerNameEng\":\"Organisation\",\"createdDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"headerDescription\":\"4 sayılı Cumhurbaşkanlığı Kararnamesinin 36 maddesinin 2. fıkrası hükmüne göre  deprem gözlemi yapan üniversiteler, mahalli idareler ve ilgili tüm kurum ve kuruluşlar deprem gözlem verilerini eş zamanlı olarak Başkanlığa aktarmaktadır. Meydana gelen depremin büyüklük ve şiddeti gibi temel veriler kamuoyuna resmî olarak sadece Başkanlık tarafından duyurulmaktadır.\",\"headerDescriptionEng\":\"According to the second paragraph of Article 36 of the Presidential Decree No. 4, universities, local administrations and all relevant institutions and organizations that make earthquake observations simultaneously transmit earthquake observation data to the Presidency. Basic data such as; magnitude, location and intensity are officially announced to the public only by the Presidency.\"},\"contents\":[{\"id\":161,\"status\":0,\"title\":\"Deprem ve Risk Azaltma Genel Müdürü\",\"titleEng\":\"Director General of Earthquake and Risk Reduction\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEng\":null,\"headerId\":24,\"redirect\":false,\"dynamic\":true,\"routerLink\":\"/home-page\",\"header\":null,\"headerEng\":null},{\"id\":162,\"status\":0,\"title\":\"Deprem Dairesi Başkanı\",\"titleEng\":\"Head of Earthquake Department\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEn"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Geography/GetSeas",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"id\":2,\"name\":\"Akdeniz\",\"nameEng\":\"Mediterranaen Sea\"},{\"id\":1,\"name\":\"Ege Denizi\",\"nameEng\":\"Aegean Sea\"},{\"id\":3,\"name\":\"Karadeniz\",\"nameEng\":\"Black Sea\"},{\"id\":4,\"name\":\"Marmara Denizi\",\"nameEng\":\"Sea Of Marmara\"}]"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Geography/GetCountries",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"id\":172719,\"name\":\"Türkiye\",\"nameEng\":\"Türkiye\"},{\"id\":172975,\"name\":\"Azerbaycan\",\"nameEng\":\"Azerbaijan\"},{\"id\":172999,\"name\":\"Bulgaristan\",\"nameEng\":\"Bulgaria\"},{\"id\":172972,\"name\":\"Ermenistan\",\"nameEng\":\"Armenia\"},{\"id\":69280,\"name\":\"Gürcistan\",\"nameEng\":\"Georgia\"},{\"id\":172981,\"name\":\"Irak\",\"nameEng\":\"Iraq\"},{\"id\":172976,\"name\":\"İran\",\"nameEng\":\"Iran\"},{\"id\":172955,\"name\":\"Kuzey Kıbrıs Türk Cumhuriyeti\",\"nameEng\":\"Turkish Republic Of Northern Cyprus\"},{\"id\":172986,\"name\":\"Suriye\",\"nameEng\":\"Syria\"},{\"id\":173006,\"name\":\"Yunanistan\",\"nameEng\":\"Greece\"}]"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Geography/GetProvinces",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"name\":\"Adana\",\"id\":1},{\"name\":\"Adıyaman\",\"id\":2},{\"name\":\"Afyonkarahisar\",\"id\":3},{\"name\":\"Ağrı\",\"id\":4},{\"name\":\"Aksaray\",\"id\":68},{\"name\":\"Amasya\",\"id\":5},{\"name\":\"Ankara\",\"id\":6},{\"name\":\"Antalya\",\"id\":7},{\"name\":\"Ardahan\",\"id\":75},{\"name\":\"Artvin\",\"id\":8},{\"name\":\"Aydın\",\"id\":9},{\"name\":\"Balıkesir\",\"id\":10},{\"name\":\"Bartın\",\"id\":74},{\"name\":\"Batman\",\"id\":72},{\"name\":\"Bayburt\",\"id\":69},{\"name\":\"Bilecik\",\"id\":11},{\"name\":\"Bingöl\",\"id\":12},{\"name\":\"Bitlis\",\"id\":13},{\"name\":\"Bolu\",\"id\":14},{\"name\":\"Burdur\",\"id\":15},{\"name\":\"Bursa\",\"id\":16},{\"name\":\"Çanakkale\",\"id\":17},{\"name\":\"Çankırı\",\"id\":18},{\"name\":\"Çorum\",\"id\":19},{\"name\":\"Denizli\",\"id\":20},{\"name\":\"Diyarbakır\",\"id\":21},{\"name\":\"Düzce\",\"id\":81},{\"name\":\"Edirne\",\"id\":22},{\"name\":\"Elazığ\",\"id\":23},{\"name\":\"Erzincan\",\"id\":24},{\"name\":\"Erzurum\",\"id\":25},{\"name\":\"Eskişehir\",\"id\":26},{\"name\":\"Gaziantep\",\"id\":27},{\"name\":\"Giresun\",\"id\":28},{\"name\":\"Gümüşhane\",\"id\":29},{\"name\":\"Hakkari\",\"id\":30},{\"name\":\"Hatay\",\"id\":31},{\"name\":\"Iğdır\",\"id\":76},{\"name\":\"Isparta\",\"id\":32},{\"name\":\"İstanbul\",\"id\":34},{\"name\":\"İzmir\",\"id\":35},{\"name\":\"Kahramanmaraş\",\"id\":46},{\"name\":\"Karabük\",\"id\":78},{\"name\":\"Karaman\",\"id\":70},{\"name\":\"Kars\",\"id\":36},{\"name\":\"Kastamonu\",\"id\":37},{\"name\":\"Kayseri\",\"id\":38},{\"name\":\"Kilis\",\"id\":79},{\"name\":\"Kırıkkale\",\"id\":71},{\"name\":\"Kırklareli\",\"id\":39},{\"name\":\"Kırşehir\",\"id\":40},{\"name\":\"Kocaeli\",\"id\":41},{\"name\":\"Konya\",\"id\":42},{\"name\":\"Kütahya\",\"id\":43},{\"name\":\"Malatya\",\"id\":44},{\"name\":\"Manisa\",\"id\":45}"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/app-config.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\n  \"apiEndpoint\": \"/\"\n}\n"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Session/Init",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 204,
+   "tur": null,
+   "govde": ""
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/i18n/tr.v1.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\r\n  \"GENERAL\": {\r\n    \"QUERYING\": \"Sorgulanıyor\",\r\n    \"COULD_NOT_BE_REACHED_SERVICE\": \"Servise ulaşılamadı\",\r\n    \"ERROR_OCCURED\": \"Hata oluştu\",\r\n    \"CHECK_FORM_VALUES\": \"Formu kontrol ediniz\",\r\n    \"ANNOUNCEMENT\": \"Duyuru\",\r\n    \"CLOSE\": \"Kapat\",\r\n    \"LOGOUT\": \"Çıkış\",\r\n    \"SUCCESS\": \"Başarılı\",\r\n    \"ERROR\": \"Hata\",\r\n    \"WARNING\": \"Uyarı\",\r\n    \"INFO\": \"Bilgi\",\r\n    \"NEXT\": \"İleri\",\r\n    \"PREVIOUS\": \"Geri\",\r\n    \"AND\": \"Ve\",\r\n    \"ITEM_PER_PAGE\": \"Sayfa başına eleman\",\r\n    \"PAGE\": \"Sayfa\",\r\n    \"TOTAL\": \"Toplam\",\r\n    \"SOCIAL_SHARE\": \"Paylaşım\",\r\n    \"DOWNLOAD\": \"İndir\",\r\n    \"LIST_STATION\": \"Lütfen istasyon listeleyiniz!\",\r\n    \"LIST_EARTHQUAKE\": \"Deprem bulunamadı!\"\r\n  },\r\n  \"MENU\": {\r\n    \"CORPORATE\": \"Kurumsal\",\r\n    \"EVENT\": \"Deprem\",\r\n    \"STATION\": \"İstasyon\",\r\n    \"APPLICATIONS\": \"Uygulamalar\",\r\n    \"NOTIFY\": \"Bilgilendirme\",\r\n    \"E-LIBRARY\": \"E-Kütüphane\",\r\n    \"CONTACT\": \"İletişim\",\r\n    \"LANGUAGE\": \"Dil\"\r\n  },\r\n  \"FOOTER\": {\r\n    \"FOOTER\": \"Sitemizden alacağınız her türlü veriyi, haritayı ve bilgiyi Telif Hakları Yasası gereğince T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı Deprem Dairesi Başkanlığı'nı kaynak göstererek kullanmanızı rica ederiz. Tüm hakları saklıdır.\",\r\n    \"FOOTER2\": \"© 2021 T.C. Afet ve Acil Durum Yönetimi Başkanlığı\",\r\n    \"AFAD\": \"AFAD Başkanlık\",\r\n    \"INSTITUTIVE\": \"KURUMSAL\",\r\n    \"ABOUT_US\": \"Hakkımızda\",\r\n    \"MISSION_VISION\": \"Misyon ve Vizyon\",\r\n    \"AFAD_PRESIDENT\": \"AFAD Başkanımız\",\r\n    \"ORGANIZATION_CHAR"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Nav/GetNav",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"header\":{\"id\":24,\"status\":0,\"headerName\":\"Kurumsal\",\"headerNameEng\":\"Organisation\",\"createdDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"headerDescription\":\"4 sayılı Cumhurbaşkanlığı Kararnamesinin 36 maddesinin 2. fıkrası hükmüne göre  deprem gözlemi yapan üniversiteler, mahalli idareler ve ilgili tüm kurum ve kuruluşlar deprem gözlem verilerini eş zamanlı olarak Başkanlığa aktarmaktadır. Meydana gelen depremin büyüklük ve şiddeti gibi temel veriler kamuoyuna resmî olarak sadece Başkanlık tarafından duyurulmaktadır.\",\"headerDescriptionEng\":\"According to the second paragraph of Article 36 of the Presidential Decree No. 4, universities, local administrations and all relevant institutions and organizations that make earthquake observations simultaneously transmit earthquake observation data to the Presidency. Basic data such as; magnitude, location and intensity are officially announced to the public only by the Presidency.\"},\"contents\":[{\"id\":161,\"status\":0,\"title\":\"Deprem ve Risk Azaltma Genel Müdürü\",\"titleEng\":\"Director General of Earthquake and Risk Reduction\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEng\":null,\"headerId\":24,\"redirect\":false,\"dynamic\":true,\"routerLink\":\"/home-page\",\"header\":null,\"headerEng\":null},{\"id\":162,\"status\":0,\"title\":\"Deprem Dairesi Başkanı\",\"titleEng\":\"Head of Earthquake Department\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEn"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Geography/GetProvinces",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"name\":\"Adana\",\"id\":1},{\"name\":\"Adıyaman\",\"id\":2},{\"name\":\"Afyonkarahisar\",\"id\":3},{\"name\":\"Ağrı\",\"id\":4},{\"name\":\"Aksaray\",\"id\":68},{\"name\":\"Amasya\",\"id\":5},{\"name\":\"Ankara\",\"id\":6},{\"name\":\"Antalya\",\"id\":7},{\"name\":\"Ardahan\",\"id\":75},{\"name\":\"Artvin\",\"id\":8},{\"name\":\"Aydın\",\"id\":9},{\"name\":\"Balıkesir\",\"id\":10},{\"name\":\"Bartın\",\"id\":74},{\"name\":\"Batman\",\"id\":72},{\"name\":\"Bayburt\",\"id\":69},{\"name\":\"Bilecik\",\"id\":11},{\"name\":\"Bingöl\",\"id\":12},{\"name\":\"Bitlis\",\"id\":13},{\"name\":\"Bolu\",\"id\":14},{\"name\":\"Burdur\",\"id\":15},{\"name\":\"Bursa\",\"id\":16},{\"name\":\"Çanakkale\",\"id\":17},{\"name\":\"Çankırı\",\"id\":18},{\"name\":\"Çorum\",\"id\":19},{\"name\":\"Denizli\",\"id\":20},{\"name\":\"Diyarbakır\",\"id\":21},{\"name\":\"Düzce\",\"id\":81},{\"name\":\"Edirne\",\"id\":22},{\"name\":\"Elazığ\",\"id\":23},{\"name\":\"Erzincan\",\"id\":24},{\"name\":\"Erzurum\",\"id\":25},{\"name\":\"Eskişehir\",\"id\":26},{\"name\":\"Gaziantep\",\"id\":27},{\"name\":\"Giresun\",\"id\":28},{\"name\":\"Gümüşhane\",\"id\":29},{\"name\":\"Hakkari\",\"id\":30},{\"name\":\"Hatay\",\"id\":31},{\"name\":\"Iğdır\",\"id\":76},{\"name\":\"Isparta\",\"id\":32},{\"name\":\"İstanbul\",\"id\":34},{\"name\":\"İzmir\",\"id\":35},{\"name\":\"Kahramanmaraş\",\"id\":46},{\"name\":\"Karabük\",\"id\":78},{\"name\":\"Karaman\",\"id\":70},{\"name\":\"Kars\",\"id\":36},{\"name\":\"Kastamonu\",\"id\":37},{\"name\":\"Kayseri\",\"id\":38},{\"name\":\"Kilis\",\"id\":79},{\"name\":\"Kırıkkale\",\"id\":71},{\"name\":\"Kırklareli\",\"id\":39},{\"name\":\"Kırşehir\",\"id\":40},{\"name\":\"Kocaeli\",\"id\":41},{\"name\":\"Konya\",\"id\":42},{\"name\":\"Kütahya\",\"id\":43},{\"name\":\"Malatya\",\"id\":44},{\"name\":\"Manisa\",\"id\":45}"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/app-config.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\n  \"apiEndpoint\": \"/\"\n}\n"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Session/Init",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 204,
+   "tur": null,
+   "govde": ""
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/i18n/tr.v1.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\r\n  \"GENERAL\": {\r\n    \"QUERYING\": \"Sorgulanıyor\",\r\n    \"COULD_NOT_BE_REACHED_SERVICE\": \"Servise ulaşılamadı\",\r\n    \"ERROR_OCCURED\": \"Hata oluştu\",\r\n    \"CHECK_FORM_VALUES\": \"Formu kontrol ediniz\",\r\n    \"ANNOUNCEMENT\": \"Duyuru\",\r\n    \"CLOSE\": \"Kapat\",\r\n    \"LOGOUT\": \"Çıkış\",\r\n    \"SUCCESS\": \"Başarılı\",\r\n    \"ERROR\": \"Hata\",\r\n    \"WARNING\": \"Uyarı\",\r\n    \"INFO\": \"Bilgi\",\r\n    \"NEXT\": \"İleri\",\r\n    \"PREVIOUS\": \"Geri\",\r\n    \"AND\": \"Ve\",\r\n    \"ITEM_PER_PAGE\": \"Sayfa başına eleman\",\r\n    \"PAGE\": \"Sayfa\",\r\n    \"TOTAL\": \"Toplam\",\r\n    \"SOCIAL_SHARE\": \"Paylaşım\",\r\n    \"DOWNLOAD\": \"İndir\",\r\n    \"LIST_STATION\": \"Lütfen istasyon listeleyiniz!\",\r\n    \"LIST_EARTHQUAKE\": \"Deprem bulunamadı!\"\r\n  },\r\n  \"MENU\": {\r\n    \"CORPORATE\": \"Kurumsal\",\r\n    \"EVENT\": \"Deprem\",\r\n    \"STATION\": \"İstasyon\",\r\n    \"APPLICATIONS\": \"Uygulamalar\",\r\n    \"NOTIFY\": \"Bilgilendirme\",\r\n    \"E-LIBRARY\": \"E-Kütüphane\",\r\n    \"CONTACT\": \"İletişim\",\r\n    \"LANGUAGE\": \"Dil\"\r\n  },\r\n  \"FOOTER\": {\r\n    \"FOOTER\": \"Sitemizden alacağınız her türlü veriyi, haritayı ve bilgiyi Telif Hakları Yasası gereğince T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı Deprem Dairesi Başkanlığı'nı kaynak göstererek kullanmanızı rica ederiz. Tüm hakları saklıdır.\",\r\n    \"FOOTER2\": \"© 2021 T.C. Afet ve Acil Durum Yönetimi Başkanlığı\",\r\n    \"AFAD\": \"AFAD Başkanlık\",\r\n    \"INSTITUTIVE\": \"KURUMSAL\",\r\n    \"ABOUT_US\": \"Hakkımızda\",\r\n    \"MISSION_VISION\": \"Misyon ve Vizyon\",\r\n    \"AFAD_PRESIDENT\": \"AFAD Başkanımız\",\r\n    \"ORGANIZATION_CHAR"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Nav/GetNav",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"header\":{\"id\":24,\"status\":0,\"headerName\":\"Kurumsal\",\"headerNameEng\":\"Organisation\",\"createdDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"headerDescription\":\"4 sayılı Cumhurbaşkanlığı Kararnamesinin 36 maddesinin 2. fıkrası hükmüne göre  deprem gözlemi yapan üniversiteler, mahalli idareler ve ilgili tüm kurum ve kuruluşlar deprem gözlem verilerini eş zamanlı olarak Başkanlığa aktarmaktadır. Meydana gelen depremin büyüklük ve şiddeti gibi temel veriler kamuoyuna resmî olarak sadece Başkanlık tarafından duyurulmaktadır.\",\"headerDescriptionEng\":\"According to the second paragraph of Article 36 of the Presidential Decree No. 4, universities, local administrations and all relevant institutions and organizations that make earthquake observations simultaneously transmit earthquake observation data to the Presidency. Basic data such as; magnitude, location and intensity are officially announced to the public only by the Presidency.\"},\"contents\":[{\"id\":161,\"status\":0,\"title\":\"Deprem ve Risk Azaltma Genel Müdürü\",\"titleEng\":\"Director General of Earthquake and Risk Reduction\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEng\":null,\"headerId\":24,\"redirect\":false,\"dynamic\":true,\"routerLink\":\"/home-page\",\"header\":null,\"headerEng\":null},{\"id\":162,\"status\":0,\"title\":\"Deprem Dairesi Başkanı\",\"titleEng\":\"Head of Earthquake Department\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEn"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/EventData/GetEventsByFilterForInstrumental",
+   "yontem": "POST",
+   "veri": "{\"EventSearchFilterList\":[{\"FilterType\":1,\"Value\":\"31.5772\"},{\"FilterType\":2,\"Value\":\"46.0417\"},{\"FilterType\":3,\"Value\":\"15.7874\"},{\"FilterType\":4,\"Value\":\"56.6126\"},{\"FilterType\":11,\"Value\":\"4\"},{\"FilterType\":8,\"Value\":\"1900-01-01T13:33:38.634Z\"},{\"FilterType\":9,\"Value\":\"2026-11-30T13:33:38.634Z\"}],\"Skip\":0,\"Take\":10,\"SortDescriptor\":{\"field\":\"eventDate\",\"dir\":\"desc\"}}",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "{\"eventList\":[{\"id\":730440,\"eventDate\":\"2026-10-04T22:51:29\",\"longitude\":36.0965,\"latitude\":37.7583,\"magnitude\":4.1,\"magnitudeType\":\"MW\",\"location\":\"Saimbeyli (Adana)\",\"explain\":null,\"depth\":7,\"rms\":0,\"erh\":0,\"erz\":0,\"gap\":0,\"eaeventId\":730440,\"crustModelId\":1,\"eventTypeId\":2,\"eventType\":\"Deprem\",\"magnitudeDescription\":null,\"formattedDate\":null,\"depthDescription\":null,\"refId\":1,\"province\":null,\"district\":null,\"typeName\":\"AFAD\",\"typeNameEng\":\"AFAD\",\"magnitudeName\":\"AFAD\",\"magnitudeNameEng\":\"AFAD\",\"timeName\":\"AFAD\",\"timeNameEng\":\"AFAD\",\"momentTensor\":null,\"distanceInformation\":null,\"bulletins\":null,\"moments\":null,\"amplitudes\":null},{\"id\":730402,\"eventDate\":\"2026-10-04T17:28:12\",\"longitude\":36.0938,\"latitude\":37.7638,\"magnitude\":4.3,\"magnitudeType\":\"MW\",\"location\":\"Saimbeyli (Adana)\",\"explain\":null,\"depth\":7,\"rms\":0,\"erh\":0,\"erz\":0,\"gap\":0,\"eaeventId\":730402,\"crustModelId\":1,\"eventTypeId\":2,\"eventType\":\"Deprem\",\"magnitudeDescription\":null,\"formattedDate\":null,\"depthDescription\":null,\"refId\":1,\"province\":null,\"district\":null,\"typeName\":\"AFAD\",\"typeNameEng\":\"AFAD\",\"magnitudeName\":\"AFAD\",\"magnitudeNameEng\":\"AFAD\",\"timeName\":\"AFAD\",\"timeNameEng\":\"AFAD\",\"momentTensor\":null,\"distanceInformation\":null,\"bulletins\":null,\"moments\":null,\"amplitudes\":null},{\"id\":730394,\"eventDate\":\"2026-10-04T16:00:24\",\"longitude\":36.0977,\"latitude\":37.7667,\"magnitude\":4.4,\"magnitudeType\":\"MW\",\"location\":\"Saimbeyli (Adana)\",\"explain\":null,\"depth\":7,\"rms\":0,\"erh\":0,\"erz\":0,\"gap\":0,\"eaeventId\":730394,\"crustMo"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/app-config.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\n  \"apiEndpoint\": \"/\"\n}\n"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Session/Init",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 204,
+   "tur": null,
+   "govde": ""
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/i18n/tr.v1.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\r\n  \"GENERAL\": {\r\n    \"QUERYING\": \"Sorgulanıyor\",\r\n    \"COULD_NOT_BE_REACHED_SERVICE\": \"Servise ulaşılamadı\",\r\n    \"ERROR_OCCURED\": \"Hata oluştu\",\r\n    \"CHECK_FORM_VALUES\": \"Formu kontrol ediniz\",\r\n    \"ANNOUNCEMENT\": \"Duyuru\",\r\n    \"CLOSE\": \"Kapat\",\r\n    \"LOGOUT\": \"Çıkış\",\r\n    \"SUCCESS\": \"Başarılı\",\r\n    \"ERROR\": \"Hata\",\r\n    \"WARNING\": \"Uyarı\",\r\n    \"INFO\": \"Bilgi\",\r\n    \"NEXT\": \"İleri\",\r\n    \"PREVIOUS\": \"Geri\",\r\n    \"AND\": \"Ve\",\r\n    \"ITEM_PER_PAGE\": \"Sayfa başına eleman\",\r\n    \"PAGE\": \"Sayfa\",\r\n    \"TOTAL\": \"Toplam\",\r\n    \"SOCIAL_SHARE\": \"Paylaşım\",\r\n    \"DOWNLOAD\": \"İndir\",\r\n    \"LIST_STATION\": \"Lütfen istasyon listeleyiniz!\",\r\n    \"LIST_EARTHQUAKE\": \"Deprem bulunamadı!\"\r\n  },\r\n  \"MENU\": {\r\n    \"CORPORATE\": \"Kurumsal\",\r\n    \"EVENT\": \"Deprem\",\r\n    \"STATION\": \"İstasyon\",\r\n    \"APPLICATIONS\": \"Uygulamalar\",\r\n    \"NOTIFY\": \"Bilgilendirme\",\r\n    \"E-LIBRARY\": \"E-Kütüphane\",\r\n    \"CONTACT\": \"İletişim\",\r\n    \"LANGUAGE\": \"Dil\"\r\n  },\r\n  \"FOOTER\": {\r\n    \"FOOTER\": \"Sitemizden alacağınız her türlü veriyi, haritayı ve bilgiyi Telif Hakları Yasası gereğince T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı Deprem Dairesi Başkanlığı'nı kaynak göstererek kullanmanızı rica ederiz. Tüm hakları saklıdır.\",\r\n    \"FOOTER2\": \"© 2021 T.C. Afet ve Acil Durum Yönetimi Başkanlığı\",\r\n    \"AFAD\": \"AFAD Başkanlık\",\r\n    \"INSTITUTIVE\": \"KURUMSAL\",\r\n    \"ABOUT_US\": \"Hakkımızda\",\r\n    \"MISSION_VISION\": \"Misyon ve Vizyon\",\r\n    \"AFAD_PRESIDENT\": \"AFAD Başkanımız\",\r\n    \"ORGANIZATION_CHAR"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Nav/GetNav",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"header\":{\"id\":24,\"status\":0,\"headerName\":\"Kurumsal\",\"headerNameEng\":\"Organisation\",\"createdDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"headerDescription\":\"4 sayılı Cumhurbaşkanlığı Kararnamesinin 36 maddesinin 2. fıkrası hükmüne göre  deprem gözlemi yapan üniversiteler, mahalli idareler ve ilgili tüm kurum ve kuruluşlar deprem gözlem verilerini eş zamanlı olarak Başkanlığa aktarmaktadır. Meydana gelen depremin büyüklük ve şiddeti gibi temel veriler kamuoyuna resmî olarak sadece Başkanlık tarafından duyurulmaktadır.\",\"headerDescriptionEng\":\"According to the second paragraph of Article 36 of the Presidential Decree No. 4, universities, local administrations and all relevant institutions and organizations that make earthquake observations simultaneously transmit earthquake observation data to the Presidency. Basic data such as; magnitude, location and intensity are officially announced to the public only by the Presidency.\"},\"contents\":[{\"id\":161,\"status\":0,\"title\":\"Deprem ve Risk Azaltma Genel Müdürü\",\"titleEng\":\"Director General of Earthquake and Risk Reduction\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEng\":null,\"headerId\":24,\"redirect\":false,\"dynamic\":true,\"routerLink\":\"/home-page\",\"header\":null,\"headerEng\":null},{\"id\":162,\"status\":0,\"title\":\"Deprem Dairesi Başkanı\",\"titleEng\":\"Head of Earthquake Department\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEn"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Geography/GetProvinces",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"name\":\"Adana\",\"id\":1},{\"name\":\"Adıyaman\",\"id\":2},{\"name\":\"Afyonkarahisar\",\"id\":3},{\"name\":\"Ağrı\",\"id\":4},{\"name\":\"Aksaray\",\"id\":68},{\"name\":\"Amasya\",\"id\":5},{\"name\":\"Ankara\",\"id\":6},{\"name\":\"Antalya\",\"id\":7},{\"name\":\"Ardahan\",\"id\":75},{\"name\":\"Artvin\",\"id\":8},{\"name\":\"Aydın\",\"id\":9},{\"name\":\"Balıkesir\",\"id\":10},{\"name\":\"Bartın\",\"id\":74},{\"name\":\"Batman\",\"id\":72},{\"name\":\"Bayburt\",\"id\":69},{\"name\":\"Bilecik\",\"id\":11},{\"name\":\"Bingöl\",\"id\":12},{\"name\":\"Bitlis\",\"id\":13},{\"name\":\"Bolu\",\"id\":14},{\"name\":\"Burdur\",\"id\":15},{\"name\":\"Bursa\",\"id\":16},{\"name\":\"Çanakkale\",\"id\":17},{\"name\":\"Çankırı\",\"id\":18},{\"name\":\"Çorum\",\"id\":19},{\"name\":\"Denizli\",\"id\":20},{\"name\":\"Diyarbakır\",\"id\":21},{\"name\":\"Düzce\",\"id\":81},{\"name\":\"Edirne\",\"id\":22},{\"name\":\"Elazığ\",\"id\":23},{\"name\":\"Erzincan\",\"id\":24},{\"name\":\"Erzurum\",\"id\":25},{\"name\":\"Eskişehir\",\"id\":26},{\"name\":\"Gaziantep\",\"id\":27},{\"name\":\"Giresun\",\"id\":28},{\"name\":\"Gümüşhane\",\"id\":29},{\"name\":\"Hakkari\",\"id\":30},{\"name\":\"Hatay\",\"id\":31},{\"name\":\"Iğdır\",\"id\":76},{\"name\":\"Isparta\",\"id\":32},{\"name\":\"İstanbul\",\"id\":34},{\"name\":\"İzmir\",\"id\":35},{\"name\":\"Kahramanmaraş\",\"id\":46},{\"name\":\"Karabük\",\"id\":78},{\"name\":\"Karaman\",\"id\":70},{\"name\":\"Kars\",\"id\":36},{\"name\":\"Kastamonu\",\"id\":37},{\"name\":\"Kayseri\",\"id\":38},{\"name\":\"Kilis\",\"id\":79},{\"name\":\"Kırıkkale\",\"id\":71},{\"name\":\"Kırklareli\",\"id\":39},{\"name\":\"Kırşehir\",\"id\":40},{\"name\":\"Kocaeli\",\"id\":41},{\"name\":\"Konya\",\"id\":42},{\"name\":\"Kütahya\",\"id\":43},{\"name\":\"Malatya\",\"id\":44},{\"name\":\"Manisa\",\"id\":45}"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/app-config.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\n  \"apiEndpoint\": \"/\"\n}\n"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Session/Init",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 204,
+   "tur": null,
+   "govde": ""
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/i18n/tr.v1.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\r\n  \"GENERAL\": {\r\n    \"QUERYING\": \"Sorgulanıyor\",\r\n    \"COULD_NOT_BE_REACHED_SERVICE\": \"Servise ulaşılamadı\",\r\n    \"ERROR_OCCURED\": \"Hata oluştu\",\r\n    \"CHECK_FORM_VALUES\": \"Formu kontrol ediniz\",\r\n    \"ANNOUNCEMENT\": \"Duyuru\",\r\n    \"CLOSE\": \"Kapat\",\r\n    \"LOGOUT\": \"Çıkış\",\r\n    \"SUCCESS\": \"Başarılı\",\r\n    \"ERROR\": \"Hata\",\r\n    \"WARNING\": \"Uyarı\",\r\n    \"INFO\": \"Bilgi\",\r\n    \"NEXT\": \"İleri\",\r\n    \"PREVIOUS\": \"Geri\",\r\n    \"AND\": \"Ve\",\r\n    \"ITEM_PER_PAGE\": \"Sayfa başına eleman\",\r\n    \"PAGE\": \"Sayfa\",\r\n    \"TOTAL\": \"Toplam\",\r\n    \"SOCIAL_SHARE\": \"Paylaşım\",\r\n    \"DOWNLOAD\": \"İndir\",\r\n    \"LIST_STATION\": \"Lütfen istasyon listeleyiniz!\",\r\n    \"LIST_EARTHQUAKE\": \"Deprem bulunamadı!\"\r\n  },\r\n  \"MENU\": {\r\n    \"CORPORATE\": \"Kurumsal\",\r\n    \"EVENT\": \"Deprem\",\r\n    \"STATION\": \"İstasyon\",\r\n    \"APPLICATIONS\": \"Uygulamalar\",\r\n    \"NOTIFY\": \"Bilgilendirme\",\r\n    \"E-LIBRARY\": \"E-Kütüphane\",\r\n    \"CONTACT\": \"İletişim\",\r\n    \"LANGUAGE\": \"Dil\"\r\n  },\r\n  \"FOOTER\": {\r\n    \"FOOTER\": \"Sitemizden alacağınız her türlü veriyi, haritayı ve bilgiyi Telif Hakları Yasası gereğince T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı Deprem Dairesi Başkanlığı'nı kaynak göstererek kullanmanızı rica ederiz. Tüm hakları saklıdır.\",\r\n    \"FOOTER2\": \"© 2021 T.C. Afet ve Acil Durum Yönetimi Başkanlığı\",\r\n    \"AFAD\": \"AFAD Başkanlık\",\r\n    \"INSTITUTIVE\": \"KURUMSAL\",\r\n    \"ABOUT_US\": \"Hakkımızda\",\r\n    \"MISSION_VISION\": \"Misyon ve Vizyon\",\r\n    \"AFAD_PRESIDENT\": \"AFAD Başkanımız\",\r\n    \"ORGANIZATION_CHAR"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Nav/GetNav",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"header\":{\"id\":24,\"status\":0,\"headerName\":\"Kurumsal\",\"headerNameEng\":\"Organisation\",\"createdDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"headerDescription\":\"4 sayılı Cumhurbaşkanlığı Kararnamesinin 36 maddesinin 2. fıkrası hükmüne göre  deprem gözlemi yapan üniversiteler, mahalli idareler ve ilgili tüm kurum ve kuruluşlar deprem gözlem verilerini eş zamanlı olarak Başkanlığa aktarmaktadır. Meydana gelen depremin büyüklük ve şiddeti gibi temel veriler kamuoyuna resmî olarak sadece Başkanlık tarafından duyurulmaktadır.\",\"headerDescriptionEng\":\"According to the second paragraph of Article 36 of the Presidential Decree No. 4, universities, local administrations and all relevant institutions and organizations that make earthquake observations simultaneously transmit earthquake observation data to the Presidency. Basic data such as; magnitude, location and intensity are officially announced to the public only by the Presidency.\"},\"contents\":[{\"id\":161,\"status\":0,\"title\":\"Deprem ve Risk Azaltma Genel Müdürü\",\"titleEng\":\"Director General of Earthquake and Risk Reduction\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEng\":null,\"headerId\":24,\"redirect\":false,\"dynamic\":true,\"routerLink\":\"/home-page\",\"header\":null,\"headerEng\":null},{\"id\":162,\"status\":0,\"title\":\"Deprem Dairesi Başkanı\",\"titleEng\":\"Head of Earthquake Department\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEn"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/EventData/GetEarthquakeStatisticByYear",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"year\":\"2000\",\"count\":745},{\"year\":\"2001\",\"count\":600},{\"year\":\"2002\",\"count\":1078},{\"year\":\"2003\",\"count\":1914},{\"year\":\"2004\",\"count\":7681},{\"year\":\"2005\",\"count\":9479},{\"year\":\"2006\",\"count\":5041},{\"year\":\"2007\",\"count\":7815},{\"year\":\"2008\",\"count\":11758},{\"year\":\"2009\",\"count\":15211},{\"year\":\"2010\",\"count\":19019},{\"year\":\"2011\",\"count\":29827},{\"year\":\"2012\",\"count\":26977},{\"year\":\"2013\",\"count\":23612},{\"year\":\"2014\",\"count\":24132},{\"year\":\"2015\",\"count\":22286},{\"year\":\"2016\",\"count\":20538},{\"year\":\"2017\",\"count\":38287},{\"year\":\"2018\",\"count\":22898},{\"year\":\"2019\",\"count\":23481},{\"year\":\"2020\",\"count\":33828},{\"year\":\"2021\",\"count\":23751},{\"year\":\"2022\",\"count\":21004},{\"year\":\"2023\",\"count\":74503},{\"year\":\"2024\",\"count\":32573},{\"year\":\"2025\",\"count\":53882},{\"year\":\"2026\",\"count\":34208}]"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/EventData/GetEarthquakeStatisticByProvince",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"year\":\"2000\",\"count\":745},{\"year\":\"2001\",\"count\":600},{\"year\":\"2002\",\"count\":1078},{\"year\":\"2003\",\"count\":1914},{\"year\":\"2004\",\"count\":7681},{\"year\":\"2005\",\"count\":9479},{\"year\":\"2006\",\"count\":5041},{\"year\":\"2007\",\"count\":7815},{\"year\":\"2008\",\"count\":11758},{\"year\":\"2009\",\"count\":15211},{\"year\":\"2010\",\"count\":19019},{\"year\":\"2011\",\"count\":29827},{\"year\":\"2012\",\"count\":26977},{\"year\":\"2013\",\"count\":23612},{\"year\":\"2014\",\"count\":24132},{\"year\":\"2015\",\"count\":22286},{\"year\":\"2016\",\"count\":20538},{\"year\":\"2017\",\"count\":38287},{\"year\":\"2018\",\"count\":22898},{\"year\":\"2019\",\"count\":23481},{\"year\":\"2020\",\"count\":33828},{\"year\":\"2021\",\"count\":23751},{\"year\":\"2022\",\"count\":21004},{\"year\":\"2023\",\"count\":74503},{\"year\":\"2024\",\"count\":32573},{\"year\":\"2025\",\"count\":53882},{\"year\":\"2026\",\"count\":34208}]"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/app-config.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\n  \"apiEndpoint\": \"/\"\n}\n"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Session/Init",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 204,
+   "tur": null,
+   "govde": ""
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/i18n/tr.v1.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\r\n  \"GENERAL\": {\r\n    \"QUERYING\": \"Sorgulanıyor\",\r\n    \"COULD_NOT_BE_REACHED_SERVICE\": \"Servise ulaşılamadı\",\r\n    \"ERROR_OCCURED\": \"Hata oluştu\",\r\n    \"CHECK_FORM_VALUES\": \"Formu kontrol ediniz\",\r\n    \"ANNOUNCEMENT\": \"Duyuru\",\r\n    \"CLOSE\": \"Kapat\",\r\n    \"LOGOUT\": \"Çıkış\",\r\n    \"SUCCESS\": \"Başarılı\",\r\n    \"ERROR\": \"Hata\",\r\n    \"WARNING\": \"Uyarı\",\r\n    \"INFO\": \"Bilgi\",\r\n    \"NEXT\": \"İleri\",\r\n    \"PREVIOUS\": \"Geri\",\r\n    \"AND\": \"Ve\",\r\n    \"ITEM_PER_PAGE\": \"Sayfa başına eleman\",\r\n    \"PAGE\": \"Sayfa\",\r\n    \"TOTAL\": \"Toplam\",\r\n    \"SOCIAL_SHARE\": \"Paylaşım\",\r\n    \"DOWNLOAD\": \"İndir\",\r\n    \"LIST_STATION\": \"Lütfen istasyon listeleyiniz!\",\r\n    \"LIST_EARTHQUAKE\": \"Deprem bulunamadı!\"\r\n  },\r\n  \"MENU\": {\r\n    \"CORPORATE\": \"Kurumsal\",\r\n    \"EVENT\": \"Deprem\",\r\n    \"STATION\": \"İstasyon\",\r\n    \"APPLICATIONS\": \"Uygulamalar\",\r\n    \"NOTIFY\": \"Bilgilendirme\",\r\n    \"E-LIBRARY\": \"E-Kütüphane\",\r\n    \"CONTACT\": \"İletişim\",\r\n    \"LANGUAGE\": \"Dil\"\r\n  },\r\n  \"FOOTER\": {\r\n    \"FOOTER\": \"Sitemizden alacağınız her türlü veriyi, haritayı ve bilgiyi Telif Hakları Yasası gereğince T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı Deprem Dairesi Başkanlığı'nı kaynak göstererek kullanmanızı rica ederiz. Tüm hakları saklıdır.\",\r\n    \"FOOTER2\": \"© 2021 T.C. Afet ve Acil Durum Yönetimi Başkanlığı\",\r\n    \"AFAD\": \"AFAD Başkanlık\",\r\n    \"INSTITUTIVE\": \"KURUMSAL\",\r\n    \"ABOUT_US\": \"Hakkımızda\",\r\n    \"MISSION_VISION\": \"Misyon ve Vizyon\",\r\n    \"AFAD_PRESIDENT\": \"AFAD Başkanımız\",\r\n    \"ORGANIZATION_CHAR"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Nav/GetNav",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"header\":{\"id\":24,\"status\":0,\"headerName\":\"Kurumsal\",\"headerNameEng\":\"Organisation\",\"createdDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"headerDescription\":\"4 sayılı Cumhurbaşkanlığı Kararnamesinin 36 maddesinin 2. fıkrası hükmüne göre  deprem gözlemi yapan üniversiteler, mahalli idareler ve ilgili tüm kurum ve kuruluşlar deprem gözlem verilerini eş zamanlı olarak Başkanlığa aktarmaktadır. Meydana gelen depremin büyüklük ve şiddeti gibi temel veriler kamuoyuna resmî olarak sadece Başkanlık tarafından duyurulmaktadır.\",\"headerDescriptionEng\":\"According to the second paragraph of Article 36 of the Presidential Decree No. 4, universities, local administrations and all relevant institutions and organizations that make earthquake observations simultaneously transmit earthquake observation data to the Presidency. Basic data such as; magnitude, location and intensity are officially announced to the public only by the Presidency.\"},\"contents\":[{\"id\":161,\"status\":0,\"title\":\"Deprem ve Risk Azaltma Genel Müdürü\",\"titleEng\":\"Director General of Earthquake and Risk Reduction\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEng\":null,\"headerId\":24,\"redirect\":false,\"dynamic\":true,\"routerLink\":\"/home-page\",\"header\":null,\"headerEng\":null},{\"id\":162,\"status\":0,\"title\":\"Deprem Dairesi Başkanı\",\"titleEng\":\"Head of Earthquake Department\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEn"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/EventData/GetEventsByFilter",
+   "yontem": "POST",
+   "veri": "{\"EventSearchFilterList\":[{\"FilterType\":8,\"Value\":\"2026-11-23T16:33:47.063Z\"},{\"FilterType\":9,\"Value\":\"2026-11-30T16:33:47.063Z\"}],\"Skip\":0,\"Take\":10,\"SortDescriptor\":{\"field\":\"eaeventId\",\"dir\":\"desc\"}}",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "{\"eventList\":[{\"id\":600742,\"eventDate\":\"2026-11-30T15:45:36\",\"longitude\":38.6483,\"latitude\":38.283,\"magnitude\":1.1,\"magnitudeType\":\"ML\",\"location\":\"Battalgazi (Malatya)\",\"explain\":null,\"depth\":12.33,\"rms\":0.15,\"erh\":0.5,\"erz\":0.79,\"gap\":109,\"eaeventId\":735844,\"crustModelId\":2,\"eventTypeId\":2,\"eventType\":\"Deprem\",\"magnitudeDescription\":null,\"formattedDate\":null,\"depthDescription\":null,\"refId\":735844,\"province\":null,\"district\":null,\"typeName\":null,\"typeNameEng\":null,\"magnitudeName\":null,\"magnitudeNameEng\":null,\"timeName\":null,\"timeNameEng\":null,\"momentTensor\":null,\"distanceInformation\":null,\"bulletins\":null,\"moments\":null,\"amplitudes\":null},{\"id\":600741,\"eventDate\":\"2026-11-30T15:52:42\",\"longitude\":27.8395,\"latitude\":39.2147,\"magnitude\":1.4,\"magnitudeType\":\"ML\",\"location\":\"Kırkağaç (Manisa)\",\"explain\":null,\"depth\":7,\"rms\":0.3,\"erh\":0.88,\"erz\":2.83,\"gap\":146,\"eaeventId\":735843,\"crustModelId\":2,\"eventTypeId\":2,\"eventType\":\"Deprem\",\"magnitudeDescription\":null,\"formattedDate\":null,\"depthDescription\":null,\"refId\":735843,\"province\":null,\"district\":null,\"typeName\":null,\"typeNameEng\":null,\"magnitudeName\":null,\"magnitudeNameEng\":null,\"timeName\":null,\"timeNameEng\":null,\"momentTensor\":null,\"distanceInformation\":null,\"bulletins\":null,\"moments\":null,\"amplitudes\":null},{\"id\":600740,\"eventDate\":\"2026-11-30T15:24:53\",\"longitude\":40.3267,\"latitude\":38.6425,\"magnitude\":1.8,\"magnitudeType\":\"ML\",\"location\":\"Genç (Bingöl)\",\"explain\":null,\"depth\":7.16,\"rms\":0.39,\"erh\":0.53,\"erz\":2.47,\"gap\":58,\"eaeve"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/app-config.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\n  \"apiEndpoint\": \"/\"\n}\n"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Session/Init",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 204,
+   "tur": null,
+   "govde": ""
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/assets/i18n/tr.v1.json",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json",
+   "govde": "{\r\n  \"GENERAL\": {\r\n    \"QUERYING\": \"Sorgulanıyor\",\r\n    \"COULD_NOT_BE_REACHED_SERVICE\": \"Servise ulaşılamadı\",\r\n    \"ERROR_OCCURED\": \"Hata oluştu\",\r\n    \"CHECK_FORM_VALUES\": \"Formu kontrol ediniz\",\r\n    \"ANNOUNCEMENT\": \"Duyuru\",\r\n    \"CLOSE\": \"Kapat\",\r\n    \"LOGOUT\": \"Çıkış\",\r\n    \"SUCCESS\": \"Başarılı\",\r\n    \"ERROR\": \"Hata\",\r\n    \"WARNING\": \"Uyarı\",\r\n    \"INFO\": \"Bilgi\",\r\n    \"NEXT\": \"İleri\",\r\n    \"PREVIOUS\": \"Geri\",\r\n    \"AND\": \"Ve\",\r\n    \"ITEM_PER_PAGE\": \"Sayfa başına eleman\",\r\n    \"PAGE\": \"Sayfa\",\r\n    \"TOTAL\": \"Toplam\",\r\n    \"SOCIAL_SHARE\": \"Paylaşım\",\r\n    \"DOWNLOAD\": \"İndir\",\r\n    \"LIST_STATION\": \"Lütfen istasyon listeleyiniz!\",\r\n    \"LIST_EARTHQUAKE\": \"Deprem bulunamadı!\"\r\n  },\r\n  \"MENU\": {\r\n    \"CORPORATE\": \"Kurumsal\",\r\n    \"EVENT\": \"Deprem\",\r\n    \"STATION\": \"İstasyon\",\r\n    \"APPLICATIONS\": \"Uygulamalar\",\r\n    \"NOTIFY\": \"Bilgilendirme\",\r\n    \"E-LIBRARY\": \"E-Kütüphane\",\r\n    \"CONTACT\": \"İletişim\",\r\n    \"LANGUAGE\": \"Dil\"\r\n  },\r\n  \"FOOTER\": {\r\n    \"FOOTER\": \"Sitemizden alacağınız her türlü veriyi, haritayı ve bilgiyi Telif Hakları Yasası gereğince T.C. İçişleri Bakanlığı Afet ve Acil Durum Yönetimi Başkanlığı Deprem Dairesi Başkanlığı'nı kaynak göstererek kullanmanızı rica ederiz. Tüm hakları saklıdır.\",\r\n    \"FOOTER2\": \"© 2021 T.C. Afet ve Acil Durum Yönetimi Başkanlığı\",\r\n    \"AFAD\": \"AFAD Başkanlık\",\r\n    \"INSTITUTIVE\": \"KURUMSAL\",\r\n    \"ABOUT_US\": \"Hakkımızda\",\r\n    \"MISSION_VISION\": \"Misyon ve Vizyon\",\r\n    \"AFAD_PRESIDENT\": \"AFAD Başkanımız\",\r\n    \"ORGANIZATION_CHAR"
+  },
+  {
+   "url": "https://deprem.afad.gov.tr/Nav/GetNav",
+   "yontem": "GET",
+   "veri": "",
+   "durum": 200,
+   "tur": "application/json;charset=utf-8",
+   "govde": "[{\"header\":{\"id\":24,\"status\":0,\"headerName\":\"Kurumsal\",\"headerNameEng\":\"Organisation\",\"createdDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"headerDescription\":\"4 sayılı Cumhurbaşkanlığı Kararnamesinin 36 maddesinin 2. fıkrası hükmüne göre  deprem gözlemi yapan üniversiteler, mahalli idareler ve ilgili tüm kurum ve kuruluşlar deprem gözlem verilerini eş zamanlı olarak Başkanlığa aktarmaktadır. Meydana gelen depremin büyüklük ve şiddeti gibi temel veriler kamuoyuna resmî olarak sadece Başkanlık tarafından duyurulmaktadır.\",\"headerDescriptionEng\":\"According to the second paragraph of Article 36 of the Presidential Decree No. 4, universities, local administrations and all relevant institutions and organizations that make earthquake observations simultaneously transmit earthquake observation data to the Presidency. Basic data such as; magnitude, location and intensity are officially announced to the public only by the Presidency.\"},\"contents\":[{\"id\":161,\"status\":0,\"title\":\"Deprem ve Risk Azaltma Genel Müdürü\",\"titleEng\":\"Director General of Earthquake and Risk Reduction\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEng\":null,\"headerId\":24,\"redirect\":false,\"dynamic\":true,\"routerLink\":\"/home-page\",\"header\":null,\"headerEng\":null},{\"id\":162,\"status\":0,\"title\":\"Deprem Dairesi Başkanı\",\"titleEng\":\"Head of Earthquake Department\",\"creationDate\":\"0001-01-01T00:00:00\",\"updateDate\":\"0001-01-01T00:00:00\",\"source\":null,\"sourceEn"
+  }
+ ],
+ "sure": 27
+}
