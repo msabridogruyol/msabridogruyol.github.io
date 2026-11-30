@@ -9,7 +9,7 @@ Yıl: eğitim-öğretim yılının başladığı yıl (2025 = 2025-2026).
 import html as _h
 import re
 
-from ortak import Paket, getir, il_plaka, norm, sayi
+from ortak import Paket, getir, il_plaka, norm, sayi, turkiye_mi
 
 TABAN = 'https://istatistik.meb.gov.tr'
 KONULAR = [
@@ -70,6 +70,86 @@ def toplam_turu(turler):
     return t[0] if t else '-1'
 
 
+# Okullaşma oranı: kademe adı (MEB'deki) -> (kod eki, gösterge adı)
+OKULLASMA = [
+    ('okul oncesi 5 yas', 'okuloncesi5', 'Okul öncesi (5 yaş)'),
+    ('ilkokul', 'ilkokul', 'İlkokul'),
+    ('ortaokul', 'ortaokul', 'Ortaokul'),
+    ('ortaogretim lise', 'lise', 'Ortaöğretim (lise)'),
+]
+
+
+def okullasma_oku(html):
+    """Okullaşma sonucu: satır '# | Şehir | Brüt T | Brüt E | Brüt K | Net T | Net E | Net K'.
+    {'il': {plaka: (net_toplam, net_kadin)}, 'tr': (net_toplam, net_kadin)}"""
+    html = _h.unescape(html)
+    out = {'il': {}, 'tr': None}
+    for tr in re.findall(r'<tr.*?</tr>', html, re.S | re.I):
+        h = [re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', x)).strip() for x in re.findall(r'<t[hd][^>]*>(.*?)</t[hd]>', tr, re.S | re.I)]
+        if len(h) < 8:
+            continue
+        ad, sayilar = h[1], [sayi(x.replace('.', '').replace(',', '.')) if x else None for x in h[2:8]]
+        if sayilar[3] is None:
+            continue
+        deger = (sayilar[3], sayilar[5])
+        if turkiye_mi(ad):
+            out['tr'] = deger
+        else:
+            pl = il_plaka(ad)
+            if pl:
+                out['il'][pl] = deger
+    return out
+
+
+def okullasma(p, oturum, en_eski):
+    """MEB net okullaşma oranları (toplam ve kızlar), kademe kademe, il bazında."""
+    try:
+        sayfa = getir(oturum, f'{TABAN}/OkullasmaOrani/Index').text
+    except Exception as e:  # noqa: BLE001
+        p.mesaj(f'Okullaşma oranı: sayfa açılamadı ({str(e)[:100]})', hata=True)
+        return
+    seri = {}  # ek -> {'t': {yil: {pl: v}}, 'k': {...}, 'trt': {yil: v}, 'trk': {...}}
+    for yid, y in sorted(yillar(sayfa).items(), key=lambda t: t[1]):
+        if y < en_eski:
+            continue
+        try:
+            sev = secenekler(getir(oturum, f'{TABAN}/OkullasmaOrani/EgitimSeviyesi', params={'egitim_yili_id': yid}).text)
+        except Exception as e:  # noqa: BLE001
+            p.mesaj(f'Okullaşma {y}: seviye listesi alınamadı ({str(e)[:80]})', hata=True)
+            continue
+        for sid, sad in sev:
+            hedef = [o for o in OKULLASMA if norm(sad) == o[0]]
+            if not hedef:
+                continue
+            ek = hedef[0][1]
+            try:
+                r = getir(oturum, f'{TABAN}/OkullasmaOrani/SorguSonucu', method='POST', data={'egitim_yili_id': yid, 'egitim_seviyesi_id': sid},
+                          headers={'X-Requested-With': 'XMLHttpRequest', 'Referer': f'{TABAN}/OkullasmaOrani/Index'}, timeout=90)
+            except Exception as e:  # noqa: BLE001
+                p.mesaj(f'Okullaşma {y} {sad}: alınamadı ({str(e)[:60]})', hata=True)
+                continue
+            d = okullasma_oku(r.text)
+            if len(d['il']) < 75:
+                p.mesaj(f'Okullaşma {y} {sad}: {len(d["il"])} il okundu, atlandı.')
+                continue
+            s = seri.setdefault(ek, {'t': {}, 'k': {}, 'trt': {}, 'trk': {}})
+            s['t'][y] = {pl: v[0] for pl, v in d['il'].items()}
+            s['k'][y] = {pl: v[1] for pl, v in d['il'].items() if v[1] is not None}
+            if d['tr']:
+                s['trt'][y], s['trk'][y] = d['tr']
+    for _, ek, ad in OKULLASMA:
+        s = seri.get(ek)
+        if not s:
+            continue
+        for alt, nad, tr in (('t', f'Net okullaşma oranı – {ad}', 'trt'), ('k', f'Net okullaşma oranı (kızlar) – {ad}', 'trk')):
+            kod = p.kod('okullasma', ek, alt)
+            p.kodlar.add(kod)
+            p.il_gosterge({'kod': kod, 'ad': nad, 'kategori': 'Eğitim', 'alttema': 'Okullaşma', 'birim': '%', 'kaynak': 'MEB', 'toplanabilir': False,
+                           'yon': 'yuksek_iyi', 'ondalik': 1,
+                           'aciklama': 'MEB Milli Eğitim İstatistikleri. Net okullaşma oranı: kademenin teorik yaş grubundaki öğrencilerin aynı yaş grubundaki toplam nüfusa oranı. Yıl, eğitim-öğretim yılının başladığı yıldır (2025 = 2025-2026).'},
+                          s[alt], s[tr] or None, en_az_il=75)
+
+
 def topla(katalog, oturum, klasor=None):
     p = Paket('meb', 'MEB Milli Eğitim İstatistikleri', TABAN, 'meb_')
     ayar = katalog.get('meb', {})
@@ -125,4 +205,5 @@ def topla(katalog, oturum, klasor=None):
                                'toplanabilir': True, 'ondalik': 0,
                                'aciklama': f'MEB Milli Eğitim İstatistikleri, {kad}. Yıl, eğitim-öğretim yılının başladığı yıldır.'},
                               ky, None, en_az_il=75)
+    okullasma(p, oturum, int(ayar.get('en_eski_yil', 2012)))
     return p.yaz(klasor) if klasor else p.yaz()
