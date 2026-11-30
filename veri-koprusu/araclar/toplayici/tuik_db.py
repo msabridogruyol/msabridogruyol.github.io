@@ -25,9 +25,19 @@ TEMA = {'Nüfus ve Demografi': 'Nüfus', 'Eğitim': 'Eğitim', 'Çevre': 'Çevre
         'Bilim, Teknoloji ve Bilgi Toplumu': 'Bilim ve teknoloji', 'İstihdam, İşsizlik ve Ücret': 'İstihdam',
         'Uluslararası Ticaret': 'Ekonomi', 'Ulusal Hesaplar': 'Ekonomi', 'Adalet ve Seçim': 'Adalet', 'Enerji': 'Enerji',
         'Tarım': 'Tarım', 'Sağlık ve Sosyal Koruma': 'Sağlık', 'Turizm': 'Turizm', 'Gelir, Yaşam, Tüketim ve Yoksulluk': 'Sosyal'}
-SINIR = 15
-TOPLAM_KOD = {'_T', 'T', 'TOTAL', '_TOTAL', 'TOPLAM'}
+SINIR = 20
+TOPLAM_KOD = {'_T', 'T', 'TOTAL', '_TOTAL', 'TOPLAM', 'B1GQ'}
 TL_KOD = {'TTRY', 'TRY', 'TL', 'BTRY', 'MTRY'}
+
+
+def sayi(x):
+    """SDMX-JSON gözlem değeri (sayı ya da '.' ondalıklı metin); boş → None"""
+    if x is None or x == '':
+        return None
+    try:
+        return float(x)
+    except (TypeError, ValueError):
+        return None
 
 
 def toplam_mi(v):
@@ -69,16 +79,18 @@ def coz(j):
         for k, sv in ds['series'].items():
             idx = tuple(int(x) for x in k.split(':'))
             for ok, ov in (sv.get('observations') or {}).items():
-                if ov and ov[0] is not None:
-                    out.append((idx, zaman[int(ok.split(':')[zi])]['id'], float(ov[0])))
+                v = sayi(ov[0]) if ov else None
+                if v is not None:
+                    out.append((idx, zaman[int(ok.split(':')[zi])]['id'], v))
     else:  # düz gözlem biçimi
         boyut = [{'id': d['id'], 'ad': d.get('name', d['id']), 'degerler': d['values']} for d in obs_d if d['id'] != 'TIME_PERIOD']
         for ok, ov in (ds.get('observations') or {}).items():
             p = [int(x) for x in ok.split(':')]
             t = zaman[p[zi]]['id']
             idx = tuple(x for i, x in enumerate(p) if i != zi)
-            if ov and ov[0] is not None:
-                out.append((idx, t, float(ov[0])))
+            v = sayi(ov[0]) if ov else None
+            if v is not None:
+                out.append((idx, t, v))
     return st.get('name', ''), boyut, out
 
 
@@ -127,7 +139,9 @@ def isle(p, df, j, tema, alt):
             if not a:
                 return 0, 'yıllık veri yok'
             secim[i] = set(a)
-        elif 'YAYIM' in bid or 'REVIZ' in bid:
+        elif 'DUZEY' in bid or 'KIRILIM' in bid or 'LEVEL' in bid:
+            continue  # düzey bilgisi: il satırları zaten süzüldü; aynı değerin tekrarı
+        elif 'YAYIM' in bid or 'REVIZ' in bid or 'BAZ_YIL' in bid:
             secim[i] = {max(kullan, key=lambda k: b['degerler'][k]['id'])}
         elif any(toplam_mi(v) for v in vals):
             secim[i] = {sorted((k for k in kullan if toplam_mi(b['degerler'][k])), key=lambda k: len(b['degerler'][k]['id']))[0]}
