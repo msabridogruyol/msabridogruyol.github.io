@@ -68,7 +68,7 @@
    "kaynak_id": "bddk",
    "kaynak": "BDDK FinTürk",
    "url": "https://www.bddk.org.tr/BultenFinturk",
-   "alindi": "2026-11-29T07:35:51Z",
+   "alindi": "2026-11-30T05:06:20Z",
    "durum": "kismi",
    "il_gosterge": 76,
    "ilce_gosterge": 0,
@@ -87,8 +87,9 @@
     "Altın Kredileri ve Altın Mevduatı (Bin TL) 2014-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir"
    ],
    "dosya": "bddk.json",
-   "boyut": 755697,
-   "sure_sn": 133
+   "boyut": 755412,
+   "ekler": [],
+   "sure_sn": 88
   },
   "yok": {
    "kaynak_id": "yok",
@@ -340,5 +341,5 @@
    "sure_sn": 210
   }
  },
- "guncelleme": "2026-11-29T18:25:55Z"
+ "guncelleme": "2026-11-30T05:06:20Z"
 }
