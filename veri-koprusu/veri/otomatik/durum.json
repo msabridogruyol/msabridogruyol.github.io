@@ -23,7 +23,7 @@
    "kaynak_id": "tuik_sdmx",
    "kaynak": "TÜİK Veri Portalı",
    "url": "https://veriportali.tuik.gov.tr/tr/bulk-download",
-   "alindi": "2026-11-29T09:00:04Z",
+   "alindi": "2026-11-30T10:56:10Z",
    "durum": "kismi",
    "il_gosterge": 120,
    "ilce_gosterge": 4,
@@ -32,17 +32,22 @@
     "2025"
    ],
    "mesajlar": [
+    "Portalda 534 veri seti var; 59 tanesi katalogda tanımlı, 297 tanesi otomatik taranıyor.",
     "DF_ULUSAL_EGITIM_ISTATISTIK_BED_NUFUS+V1.0: \"Yaş Grubu\" boyutunda 2 değer var (15+, 6+…), toplam yok; veri seti atlandı (katalogda filtre tanımlayın).",
     "İl/ilçe merkezi ve belde/köy nüfusu – Belde ve köyler: il düzeyinde yeterli veri yok, alınmadı.",
     "Medeni duruma göre nüfus – Bilinmeyen: il düzeyinde yeterli veri yok, alınmadı.",
     "Yabancılara konut satışı – Konut Satış Sayıları: il düzeyinde yeterli veri yok, alınmadı.",
     "Yabancılara konut satışı – İş Yeri Satış Sayıları: il düzeyinde yeterli veri yok, alınmadı.",
     "Büyüklük grubuna göre girişim sayısı – İBBS-1 (12 Bölge): il düzeyinde yeterli veri yok, alınmadı.",
-    "Büyüklük grubuna göre girişim sayısı – İBBS-2 (26 Bölge): il düzeyinde yeterli veri yok, alınmadı."
+    "Büyüklük grubuna göre girişim sayısı – İBBS-2 (26 Bölge): il düzeyinde yeterli veri yok, alınmadı.",
+    "Otomatik tarama: 0 veri setinden gösterge alındı; 297 veri seti il/ilçe düzeyinde değil; 0 veri seti toplamı olmayan çok değerli boyut nedeniyle atlandı (katalogda filtre tanımlanabilir)."
    ],
    "dosya": "tuik_sdmx.json",
-   "boyut": 935435,
-   "sure_sn": 395
+   "boyut": 935763,
+   "ekler": [
+    "tuik_sdmx_tarama.json"
+   ],
+   "sure_sn": 4212
   },
   "tuik_cip": {
    "kaynak_id": "tuik_cip",
@@ -346,28 +351,7 @@
    "durum": "hata",
    "son_deneme": "2026-11-30T07:23:55Z",
    "son_hata": "HTTP 504: https://derbis.dernekler.gov.tr/dernek/api/SisCityInfo/GetAllCache"
-  },
-  "sege": {
-   "kaynak_id": "sege",
-   "kaynak": "SEGE Sosyo-Ekonomik Gelişmişlik Sıralaması",
-   "url": "https://www.sanayi.gov.tr/merkez-birimi/b94224510b7b/sege",
-   "alindi": "2026-11-30T10:39:00Z",
-   "durum": "tamam",
-   "il_gosterge": 11,
-   "ilce_gosterge": 2,
-   "yillar": [
-    "2022",
-    "2025"
-   ],
-   "mesajlar": [
-    "İl SEGE-2025: 81 il, alt boyut 81 il.",
-    "İlçe SEGE-2022: 973 ilçe"
-   ],
-   "dosya": "sege.json",
-   "boyut": 33842,
-   "ekler": [],
-   "sure_sn": 1
   }
  },
- "guncelleme": "2026-11-30T10:39:00Z"
+ "guncelleme": "2026-11-30T10:56:10Z"
 }
