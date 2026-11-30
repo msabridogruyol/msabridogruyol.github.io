@@ -19,7 +19,7 @@
     ['guvenlik', '#0E7C86'], ['egitim', '#1F6FD1'], ['saglik', '#C2334D'], ['nufus', '#6A4FD3'], ['ekonomi', '#D9682F'],
     ['kultur', '#9C4FB8'], ['cevre', '#2E8B57'], ['istihdam', '#A87B00'], ['sosyal', '#C2457A'], ['ulasim', '#4A5D78'],
     ['tarim', '#6B8E23'], ['turizm', '#0A9CC2'], ['finans', '#24508C'], ['konut', '#8A5A3C'], ['sanayi', '#7A5C3E'],
-    ['adalet', '#5B5F75'], ['enerji', '#E07B00']
+    ['adalet', '#5B5F75'], ['enerji', '#E07B00'], ['sivil', '#8E3B5E']
   ];
   var FALLBACK = ['#2a78d6', '#14967a', '#6250d6', '#d9682f', '#c2457a', '#2f8f2f', '#c98500', '#d94848'];
   var ICONS = {
@@ -37,6 +37,7 @@
     finans: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-6 9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 21h18"/></svg>',
     konut: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>',
     guvenlik: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
+    sivil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="16" r="2.2"/><circle cx="19" cy="16" r="2.2"/><path d="M12 7.2v4.3M10.2 12.8l-3.4 1.9M13.8 12.8l3.4 1.9"/><circle cx="12" cy="12.5" r="1.3"/></svg>',
     enerji: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
     genel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
   };

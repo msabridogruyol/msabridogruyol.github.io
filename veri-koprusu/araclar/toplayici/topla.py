@@ -34,6 +34,7 @@ import meb  # noqa: E402
 import ktb  # noqa: E402
 import tim  # noqa: E402
 import tuik_medas  # noqa: E402
+import derbis  # noqa: E402
 import tobb  # noqa: E402
 import tuik_cip  # noqa: E402
 import tuik_sdmx  # noqa: E402
@@ -51,6 +52,7 @@ KAYNAKLAR = {
     'meb': ('MEB Milli Eğitim İstatistikleri', meb.topla),
     'afad': ('AFAD Deprem Kataloğu', afad.topla),
     'tuik_medas': ('TÜİK Tarım İstatistikleri (MEDAS)', tuik_medas.topla),
+    'derbis': ('DERBİS Dernek İstatistikleri', derbis.topla),
 }
 
 
