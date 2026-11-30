@@ -97,7 +97,7 @@ def iller():
         d = json.load(open(os.path.join(ASSETS, 'tr-iller.json'), encoding='utf-8'))
         by = {i['kod']: {'kod': i['kod'], 'ad': i['ad']} for i in d['iller']}
         ad = {norm(i['ad']): i['kod'] for i in d['iller']}
-        for eski, yeni in (('afyon', 'afyonkarahisar'), ('k maras', 'kahramanmaras'), ('icel', 'mersin'),
+        for eski, yeni in (('afyon', 'afyonkarahisar'), ('afyon karahisar', 'afyonkarahisar'), ('k maras', 'kahramanmaras'), ('icel', 'mersin'),
                            ('kahramanmaras', 'kahramanmaras'), ('sanliurfa', 'sanliurfa'), ('urfa', 'sanliurfa'),
                            ('s urfa', 'sanliurfa'), ('s.urfa', 'sanliurfa'), ('k.maras', 'kahramanmaras'), ('maras', 'kahramanmaras')):
             if yeni in ad:
@@ -293,6 +293,20 @@ def excel_sayfalar(icerik, ad=''):
             pass
     if icerik[:4] == b'\xd0\xcf\x11\xe0':
         import xlrd
+        import xlrd.book
+        import xlrd.formatting
+        if not getattr(xlrd.book.Book, '_vk_yama', False):
+            # Bazı kurum dosyalarında bozuk sayı biçimi kaydı var; biçimler kullanılmadığı için atlanır.
+            asil = xlrd.formatting.handle_format
+
+            def guvenli(self, data, rtype=1054):
+                try:
+                    return asil(self, data, rtype)
+                except UnicodeDecodeError:
+                    return None
+            xlrd.formatting.handle_format = guvenli
+            xlrd.book.Book.handle_format = guvenli
+            xlrd.book.Book._vk_yama = True
         wb = xlrd.open_workbook(file_contents=icerik)
         out = []
         for sh in wb.sheets():
