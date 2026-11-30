@@ -448,7 +448,27 @@
    "boyut": 151491,
    "ekler": [],
    "sure_sn": 232
+  },
+  "mgm": {
+   "kaynak_id": "mgm",
+   "kaynak": "MGM İl İklim İstatistikleri",
+   "url": "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx",
+   "alindi": "2026-11-30T13:43:33Z",
+   "durum": "tamam",
+   "il_gosterge": 8,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2025",
+    "2025"
+   ],
+   "mesajlar": [
+    "81 il bağlantısı bulundu."
+   ],
+   "dosya": "mgm.json",
+   "boyut": 6759,
+   "ekler": [],
+   "sure_sn": 130
   }
  },
- "guncelleme": "2026-11-30T13:40:53Z"
+ "guncelleme": "2026-11-30T13:43:33Z"
 }
