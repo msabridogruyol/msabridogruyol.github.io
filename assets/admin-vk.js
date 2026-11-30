@@ -759,7 +759,32 @@
   function autoPaket(id) {
     if (AUTO.paket[id]) return Promise.resolve(AUTO.paket[id]);
     var k = AUTO.durum.kaynaklar[id];
-    return autoFetch(k.dosya || id + '.json').then(function (p) {
+    return autoFetch(k.dosya || id + '.json').then(function (p) { return autoSecHazirla(id, p); });
+  }
+  /* Bilgisayardaki toplayıcının (VeriKoprusuToplayici.exe) yazdığı paketleri karta ekler */
+  function autoYerel(files) {
+    var oku = function (f) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { try { res(JSON.parse(r.result)); } catch (e) { rej(new Error(f.name + ': JSON okunamadı')); } }; r.onerror = function () { rej(new Error(f.name + ': okunamadı')); }; r.readAsText(f, 'utf-8'); }); };
+    return Promise.all([].slice.call(files).map(oku)).then(function (ps) {
+      var n = 0;
+      ps.forEach(function (p) {
+        if (!p || !p.kaynak_id || !Array.isArray(p.gostergeler) || !p.degerler) return;
+        var yil = {}; Object.keys(p.degerler).forEach(function (k) { Object.keys(p.degerler[k]).forEach(function (y) { yil[y] = 1; }); });
+        Object.keys(p.ilce || {}).forEach(function (k) { Object.keys(p.ilce[k]).forEach(function (y) { yil[y] = 1; }); });
+        var ys = Object.keys(yil).sort();
+        AUTO.durum = AUTO.durum || { kaynaklar: {}, guncelleme: new Date().toISOString() };
+        AUTO.durum.kaynaklar[p.kaynak_id] = { kaynak_id: p.kaynak_id, kaynak: p.kaynak + ' (bilgisayardan)', url: p.url, alindi: p.alindi, durum: p.durum,
+          il_gosterge: p.gostergeler.length, ilce_gosterge: (p.ilce_gostergeler || []).length, yillar: ys.length ? [ys[0], ys[ys.length - 1]] : null, yerel: true };
+        p.ilce_gostergeler = p.ilce_gostergeler || []; p.ilce = p.ilce || {}; p.turkiye = p.turkiye || {};
+        delete AUTO.paket[p.kaynak_id]; delete AUTO.sec[p.kaynak_id];
+        autoSecHazirla(p.kaynak_id, p); AUTO.acik = p.kaynak_id; n++;
+      });
+      if (!n) throw new Error('Seçilen dosya Veri Köprüsü paketi değil.');
+      AUTO.err = null; renderAuto();
+      $('auto-progress').textContent = n + ' paket bilgisayardan eklendi. Göstergeleri kontrol edip "Seçilenleri yayına ekle" ile yayına alın.';
+    });
+  }
+  function autoSecHazirla(id, p) {
+    {
       AUTO.paket[id] = p;
       if (!AUTO.sec[id]) {
         // Daha önce yayına alındıysa o seçim korunur; o günden sonra kaynağa eklenen yeni göstergeler seçili gelir.
@@ -771,7 +796,7 @@
         AUTO.sec[id] = s;
       }
       return p;
-    });
+    }
   }
   function autoDurumEt(k) {
     if (k.son_hata && (!k.alindi || k.son_deneme > k.alindi)) return '<span style="color:#b3261e">Son deneme başarısız</span><div class="dim">' + esc(k.son_hata.slice(0, 160)) + '</div>';
@@ -834,6 +859,12 @@
       if (AUTO.acik === id) { AUTO.acik = null; renderAuto(); return; }
       autoPaket(id).then(function () { AUTO.acik = id; renderAuto(); $('auto-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); })
         .catch(function (er) { $('auto-progress').textContent = 'Paket okunamadı: ' + er.message; });
+    });
+    var yf = $('auto-yerel-dosya');
+    if (yf) yf.addEventListener('change', function () {
+      if (!yf.files.length) return;
+      $('auto-progress').textContent = 'Dosya okunuyor…';
+      autoYerel(yf.files).catch(function (er) { $('auto-progress').textContent = er.message; }).then(function () { yf.value = ''; });
     });
     $('auto-detail').addEventListener('change', function (e) {
       if (!e.target.matches('.auto-g')) return;

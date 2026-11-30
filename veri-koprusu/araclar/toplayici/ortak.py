@@ -24,6 +24,10 @@ BURADA = os.path.dirname(os.path.abspath(__file__))
 VK = os.path.normpath(os.path.join(BURADA, '..', '..'))
 ASSETS = os.path.join(VK, 'assets')
 CIKTI = os.path.join(VK, 'veri', 'otomatik')
+if getattr(__import__('sys'), 'frozen', False):  # bilgisayarda çalışan tek dosyalık program (PyInstaller)
+    BURADA = VK = getattr(__import__('sys'), '_MEIPASS')
+    ASSETS = os.path.join(BURADA, 'assets')
+    CIKTI = os.path.join(os.path.expanduser('~'), 'Downloads', 'VeriKoprusu')
 
 TR_LOWER = str.maketrans({'I': 'ı', 'İ': 'i'})
 UA = 'Mozilla/5.0 (VeriKoprusu veri toplayici; +https://msabridogruyol.com/veri-koprusu/)'

@@ -113,6 +113,8 @@ def topla(katalog, s, klasor=None):
             nevi_il.setdefault(k, {})[pl] = nevi_il.get(k, {}).get(pl, 0) + (x.get('sayi') or 0)
             uye += x.get('uyeSayi') or 0
         uye_il[pl] = uye
+        if pl % 10 == 0 or pl == 81:
+            print(f'  il {pl}/81', flush=True)
         time.sleep(0.2)
     tr = lambda d: {y: sum(v.values()) for y, v in d.items()}  # noqa: E731
     p.il_gosterge({'kod': 'drn_faal', 'ad': 'Faal dernek sayısı', 'kategori': 'Sivil toplum', 'alttema': 'Dernekler', 'birim': 'Adet',
@@ -144,7 +146,9 @@ def topla(katalog, s, klasor=None):
     # ------------------------------------------------ ilçe
     i_faal, i_uye, i_nevi = {}, {}, {}
     esl, eslesmeyen = 0, []
-    for x in ilceler:
+    for sira, x in enumerate(ilceler, 1):
+        if sira % 100 == 0:
+            print(f'  ilçe {sira}/{len(ilceler)}', flush=True)
         pl = x['plaka']
         if not pl or not 1 <= pl <= 81:
             continue

@@ -1,0 +1,55 @@
+# Veri Köprüsü — bilgisayarda çalışan toplayıcı programını (VeriKoprusuToplayici.exe) derler.
+# Yurt dışından erişime kapalı kaynaklar (DERBİS vb.) bu programla kullanıcının bilgisayarından çekilir.
+# Program "yerel-program" sürümüne eklenir; yönetim panelindeki bağlantı hep en son derlemeyi indirir.
+name: Yerel program
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'veri-koprusu/araclar/toplayici/yerel.py'
+      - 'veri-koprusu/araclar/toplayici/derbis.py'
+      - 'veri-koprusu/araclar/toplayici/ortak.py'
+      - '.github/workflows/yerel-program.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: yerel-program
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Bağımlılıklar
+        run: python -m pip install requests pyinstaller
+      - name: Derle
+        working-directory: veri-koprusu/araclar/toplayici
+        run: >
+          pyinstaller --onefile --console --name VeriKoprusuToplayici
+          --add-data "../../assets/tr-iller.json;assets"
+          --add-data "../../assets/ilceler.json;assets"
+          --hidden-import derbis --hidden-import ortak
+          yerel.py
+      - name: Sürüme ekle
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          EXE=veri-koprusu/araclar/toplayici/dist/VeriKoprusuToplayici.exe
+          ls -l "$EXE"
+          NOT="Veri Köprüsü bilgisayar toplayıcısı. Çift tıklayın; veriler İndirilenler\\VeriKoprusu klasörüne yazılır, ardından yönetim panelinde 'Bilgisayardan yükle' ile ekleyin. Derleme: ${GITHUB_SHA::7}"
+          if gh release view yerel-program >/dev/null 2>&1; then
+            gh release upload yerel-program "$EXE" --clobber
+            gh release edit yerel-program --notes "$NOT"
+          else
+            gh release create yerel-program "$EXE" --title "Veri Köprüsü bilgisayar toplayıcısı" --notes "$NOT" --latest=false
+          fi

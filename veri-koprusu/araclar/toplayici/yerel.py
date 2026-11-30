@@ -1,0 +1,66 @@
+"""Veri Köprüsü — bilgisayarda çalışan toplayıcı.
+
+Yurt dışından erişime kapalı kaynakları (şimdilik DERBİS dernek istatistikleri) sizin bilgisayarınızdan çeker.
+Çift tıklayınca çalışır; sonuç İndirilenler\\VeriKoprusu klasörüne paket olarak yazılır ve yönetim paneli açılır.
+Panelde "Otomatik veri kaynakları" kartındaki "Bilgisayardan yükle" ile dosyayı seçip yayına eklersiniz.
+Şifre, oturum ya da anahtar kullanmaz; yalnızca herkese açık istatistik sayfalarının verisini okur.
+"""
+import os
+import sys
+import time
+import traceback
+import webbrowser
+
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import derbis  # noqa: E402
+from ortak import CIKTI, oturum  # noqa: E402
+
+PANEL = 'https://msabridogruyol.com/admin.html'
+KAYNAKLAR = [('derbis', 'DERBİS dernek istatistikleri', derbis.topla)]
+
+
+def bekle():
+    if getattr(sys, 'frozen', False):
+        try:
+            input('\nKapatmak için Enter tuşuna basın...')
+        except EOFError:
+            pass
+
+
+def main():
+    print('Veri Köprüsü — bilgisayardan veri toplama\n' + '=' * 44)
+    os.makedirs(CIKTI, exist_ok=True)
+    s = oturum()
+    yazilan = []
+    for kid, ad, f in KAYNAKLAR:
+        print(f'\n== {ad} (birkaç dakika sürebilir)', flush=True)
+        t0 = time.time()
+        try:
+            p = f({}, s, CIKTI)
+            yazilan.append(p)
+            print(f'   Tamam ({round(time.time() - t0)} sn): {p}')
+        except Exception as e:  # noqa: BLE001
+            traceback.print_exc()
+            print(f'   ! {ad} alınamadı: {e}')
+    if not yazilan:
+        print('\nHiçbir kaynak alınamadı. İnternet bağlantınızı kontrol edip tekrar deneyin.')
+        return 1
+    print('\nDosyalar hazır:\n  ' + '\n  '.join(yazilan))
+    print('\nŞimdi yönetim paneli açılıyor: "Otomatik veri kaynakları" kartında "Bilgisayardan yükle" ile bu dosyaları seçin.')
+    try:
+        if os.name == 'nt':
+            os.startfile(CIKTI)  # noqa: S606 — klasörü Gezgin'de göster
+        webbrowser.open(PANEL)
+    except Exception:  # noqa: BLE001
+        pass
+    return 0
+
+
+if __name__ == '__main__':
+    kod = main()
+    bekle()
+    sys.exit(kod)

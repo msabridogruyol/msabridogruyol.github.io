@@ -206,10 +206,14 @@
         </div>
         <div class="vkadm-row" style="margin:0">
           <a class="btn btn--sm" id="auto-run" href="https://github.com/msabridogruyol/msabridogruyol.github.io/actions/workflows/veri-topla.yml" target="_blank" rel="noopener">Şimdi çek</a>
+          <label class="btn btn--sm" title="Bilgisayardaki toplayıcının İndirilenler\VeriKoprusu klasörüne yazdığı .json dosyalarını seçin">Bilgisayardan yükle<input type="file" id="auto-yerel-dosya" accept=".json,application/json" multiple hidden></label>
           <button class="btn btn--sm" type="button" id="auto-preview" disabled>Sitede önizle</button>
           <button class="btn btn--sm btn--wine" type="button" id="auto-publish" disabled>Seçilenleri yayına ekle</button>
         </div>
       </div>
+      <p class="muted small" style="margin:.2rem 0 .6rem">Yurt dışından erişime kapalı kaynaklar (DERBİS dernek istatistikleri) bilgisayarınızdan toplanır:
+        <a href="https://github.com/msabridogruyol/msabridogruyol.github.io/releases/download/yerel-program/VeriKoprusuToplayici.exe">toplayıcı programı indirin</a>, çift tıklayın;
+        bitince açılan bu sayfada "Bilgisayardan yükle" ile İndirilenler\VeriKoprusu klasöründeki dosyayı seçin.</p>
       <div class="tablewrap"><table class="sessions" id="auto-table"></table></div>
       <div id="auto-detail"></div>
       <p class="muted small" id="auto-progress"></p>
@@ -244,6 +248,6 @@
 <script src="data.js"></script>
 <script src="veri-koprusu/assets/vk-data.js?v=202611300835"></script>
 <script src="assets/admin.js?v=202611300835"></script>
-<script src="assets/admin-vk.js?v=202611300835"></script>
+<script src="assets/admin-vk.js?v=202611301210"></script>
 </body>
 </html>
