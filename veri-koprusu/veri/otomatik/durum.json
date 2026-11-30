@@ -346,7 +346,28 @@
    "durum": "hata",
    "son_deneme": "2026-11-30T07:23:55Z",
    "son_hata": "HTTP 504: https://derbis.dernekler.gov.tr/dernek/api/SisCityInfo/GetAllCache"
+  },
+  "sege": {
+   "kaynak_id": "sege",
+   "kaynak": "SEGE Sosyo-Ekonomik Gelişmişlik Sıralaması",
+   "url": "https://www.sanayi.gov.tr/merkez-birimi/b94224510b7b/sege",
+   "alindi": "2026-11-30T10:39:00Z",
+   "durum": "tamam",
+   "il_gosterge": 11,
+   "ilce_gosterge": 2,
+   "yillar": [
+    "2022",
+    "2025"
+   ],
+   "mesajlar": [
+    "İl SEGE-2025: 81 il, alt boyut 81 il.",
+    "İlçe SEGE-2022: 973 ilçe"
+   ],
+   "dosya": "sege.json",
+   "boyut": 33842,
+   "ekler": [],
+   "sure_sn": 1
   }
  },
- "guncelleme": "2026-11-30T07:23:55Z"
+ "guncelleme": "2026-11-30T10:39:00Z"
 }
