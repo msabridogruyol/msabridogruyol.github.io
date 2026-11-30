@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       kaynaklar:
-        description: 'Kaynaklar (virgüllü; boş = hepsi): tuik_sdmx,tuik_db,tuik_cip,bddk,sgk,yok,tim,iskur,ktb,tobb,meb,afad,tuik_medas,vgm,muhasebat,mgm,sege'
+        description: 'Kaynaklar (virgüllü; boş = hepsi): tuik_sdmx,tuik_db,tuik_cip,bddk,sgk,yok,tim,iskur,ktb,tobb,meb,afad,tuik_medas,vgm,muhasebat,mgm,tobb_kapasite,sege'
         required: false
         default: ''
 
@@ -31,7 +31,7 @@ jobs:
       - id: l
         run: |
           K="${{ github.event.inputs.kaynaklar }}"
-          [ -z "$K" ] && K="tuik_sdmx,tuik_db,tuik_cip,bddk,sgk,yok,tim,iskur,ktb,tobb,meb,afad,tuik_medas,vgm,muhasebat,mgm"
+          [ -z "$K" ] && K="tuik_sdmx,tuik_db,tuik_cip,bddk,sgk,yok,tim,iskur,ktb,tobb,meb,afad,tuik_medas,vgm,muhasebat,mgm,tobb_kapasite"
           echo "liste=$(echo "$K" | tr -d ' ' | jq -R -c 'split(",")')" >> "$GITHUB_OUTPUT"
 
   topla:
@@ -50,7 +50,7 @@ jobs:
       - name: Bağımlılıklar
         run: |
           pip install -r veri-koprusu/araclar/toplayici/requirements.txt
-          if echo " sgk yok tim tobb " | grep -q " ${{ matrix.kaynak }} "; then python -m playwright install --with-deps chromium; fi
+          if echo " sgk yok tim tobb tobb_kapasite " | grep -q " ${{ matrix.kaynak }} "; then python -m playwright install --with-deps chromium; fi
           if echo " sege vgm " | grep -q " ${{ matrix.kaynak }} "; then sudo apt-get install -y -q poppler-utils; fi
       - name: Birim testleri
         run: python veri-koprusu/araclar/toplayici/test_toplayici.py
