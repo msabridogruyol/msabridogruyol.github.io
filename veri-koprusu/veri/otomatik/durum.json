@@ -428,12 +428,12 @@
    "kaynak_id": "muhasebat",
    "kaynak": "Muhasebat Mahalli İdareler Bütçe İstatistikleri",
    "url": "https://muhasebat.hmb.gov.tr/mahalli-idareler-alt-sektoru-mali-istatistikleri",
-   "alindi": "2026-11-30T13:10:28Z",
+   "alindi": "2026-11-30T13:40:53Z",
    "durum": "kismi",
-   "il_gosterge": 2,
+   "il_gosterge": 12,
    "ilce_gosterge": 0,
    "yillar": [
-    "2015",
+    "2004",
     "2025"
    ],
    "mesajlar": [
@@ -441,13 +441,14 @@
     "2012: tablo okunamadı (başlık satırı (TOPLAM) bulunamadı)",
     "2013: tablo okunamadı (başlık satırı (TOPLAM) bulunamadı)",
     "2014: tablo okunamadı (başlık satırı (TOPLAM) bulunamadı)",
-    "2026: yıl henüz tamamlanmadı (dört çeyrek yok); alınmadı."
+    "2026: yıl henüz tamamlanmadı (dört çeyrek yok); alınmadı.",
+    "İller itibarıyla tablolar: mhs_mb_gider 2004–2025, mhs_mb_sermaye 2004–2025, mhs_mb_personel 2004–2025, mhs_vergi_tahakkuk 2004–2025, mhs_vergi_tahsilat 2004–2025, mhs_vergi_oran 2004–2025, mhs_mb_gelir 2007–2025, mhs_mi_gelir 2007–2025, mhs_mi_vergi 2007–2025, mhs_mi_gider 2009–2025"
    ],
    "dosya": "muhasebat.json",
-   "boyut": 17234,
+   "boyut": 151491,
    "ekler": [],
-   "sure_sn": 23
+   "sure_sn": 232
   }
  },
- "guncelleme": "2026-11-30T13:10:32Z"
+ "guncelleme": "2026-11-30T13:40:53Z"
 }
