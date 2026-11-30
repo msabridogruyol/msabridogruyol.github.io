@@ -356,7 +356,7 @@
    "kaynak_id": "sege",
    "kaynak": "SEGE Sosyo-Ekonomik Gelişmişlik Sıralaması",
    "url": "https://www.sanayi.gov.tr/merkez-birimi/b94224510b7b/sege",
-   "alindi": "2026-11-30T11:05:18Z",
+   "alindi": "2026-11-30T13:10:32Z",
    "durum": "tamam",
    "il_gosterge": 11,
    "ilce_gosterge": 2,
@@ -371,7 +371,7 @@
    "dosya": "sege.json",
    "boyut": 33842,
    "ekler": [],
-   "sure_sn": 1
+   "sure_sn": 15
   },
   "tuik_db": {
    "kaynak_id": "tuik_db",
@@ -407,7 +407,7 @@
    "kaynak_id": "vgm",
    "kaynak": "Vakıflar Genel Müdürlüğü Yeni Vakıf İstatistikleri",
    "url": "https://www.vgm.gov.tr/vakif-islemleri/vakif-istatistikleri/yeni-vakiflar",
-   "alindi": "2026-11-30T12:39:07Z",
+   "alindi": "2026-11-30T13:10:14Z",
    "durum": "tamam",
    "il_gosterge": 1,
    "ilce_gosterge": 1,
@@ -422,8 +422,32 @@
    "dosya": "vgm.json",
    "boyut": 259977,
    "ekler": [],
-   "sure_sn": 0
+   "sure_sn": 3
+  },
+  "muhasebat": {
+   "kaynak_id": "muhasebat",
+   "kaynak": "Muhasebat Mahalli İdareler Bütçe İstatistikleri",
+   "url": "https://muhasebat.hmb.gov.tr/mahalli-idareler-alt-sektoru-mali-istatistikleri",
+   "alindi": "2026-11-30T13:10:28Z",
+   "durum": "kismi",
+   "il_gosterge": 2,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2015",
+    "2025"
+   ],
+   "mesajlar": [
+    "15 yılın kurumsal gider tablosu bulundu: 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026.",
+    "2012: tablo okunamadı (başlık satırı (TOPLAM) bulunamadı)",
+    "2013: tablo okunamadı (başlık satırı (TOPLAM) bulunamadı)",
+    "2014: tablo okunamadı (başlık satırı (TOPLAM) bulunamadı)",
+    "2026: yıl henüz tamamlanmadı (dört çeyrek yok); alınmadı."
+   ],
+   "dosya": "muhasebat.json",
+   "boyut": 17234,
+   "ekler": [],
+   "sure_sn": 23
   }
  },
- "guncelleme": "2026-11-30T13:09:29Z"
+ "guncelleme": "2026-11-30T13:10:32Z"
 }
