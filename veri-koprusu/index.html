@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veri Köprüsü | Türkiye'nin 81 ili için açık veri paneli</title>
+<meta name="description" content="Veri Köprüsü: Türkiye'nin 81 ili için eğitim, sağlık, nüfus, ekonomi ve kültür göstergelerini harita, il profili, karşılaştırma ve dünya kıyasıyla tek panelde inceleyin.">
+<meta name="keywords" content="Veri Köprüsü, il bazında veri, açık veri, TÜİK, il istatistikleri, Türkiye haritası, il karşılaştırma">
+<meta name="author" content="Mustafa Sabri Doğruyol">
+<link rel="canonical" href="https://msabridogruyol.com/veri-koprusu/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Veri Köprüsü">
+<meta property="og:title" content="Veri Köprüsü | Türkiye'nin 81 ili için açık veri paneli">
+<meta property="og:description" content="81 il için eğitim, sağlık, nüfus, ekonomi ve kültür göstergeleri: harita, il profili, ilişkiler ve dünya karşılaştırması.">
+<meta property="og:url" content="https://msabridogruyol.com/veri-koprusu/">
+<meta property="og:locale" content="tr_TR">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#F2F3F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C1128" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/png" sizes="64x64" href="assets/img/favicon-64.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="assets/vk.css?v=202611300835">
+<script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": "https://msabridogruyol.com/veri-koprusu/#app",
+      "name": "Veri Köprüsü",
+      "alternateName": ["Veri Koprusu", "VeriKöprüsü"],
+      "url": "https://msabridogruyol.com/veri-koprusu/",
+      "description": "Türkiye'nin 81 ili için açık kamu verilerini harita, il profili, ilişki analizi ve dünya karşılaştırmasıyla sunan interaktif veri paneli.",
+      "applicationCategory": "Veri görselleştirme",
+      "operatingSystem": "Tüm tarayıcılar",
+      "inLanguage": "tr",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TRY" },
+      "creator": { "@type": "Person", "name": "Mustafa Sabri Doğruyol", "url": "https://msabridogruyol.com/" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Mustafa Sabri Doğruyol", "item": "https://msabridogruyol.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Veri Köprüsü", "item": "https://msabridogruyol.com/veri-koprusu/" }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body class="vk">
+<a class="skip" href="#main">İçeriğe geç</a>
+
+<header class="bar">
+  <div class="bar__in">
+    <a class="mark" href="#/" data-track="Logo"><span class="vk-isaret" aria-hidden="true"></span><span class="mark__name">Veri Köprüsü</span></a>
+    <nav class="nav" id="nav" aria-label="Veri Köprüsü bölümleri">
+      <a href="#/" data-route="genel">Genel bakış</a>
+      <a href="#/il" data-route="il">İl ve ilçeler</a>
+      <a href="#/karsilastir" data-route="kars">Karşılaştır</a>
+      <a href="#/analizler" data-route="analiz">Analizler</a>
+      <a href="#/iliskiler" data-route="iliski">İlişkiler</a>
+      <a href="#/dunya" data-route="dunya">Dünya</a>
+      <a href="#/kaynaklar" data-route="kaynak">Veri ve kaynaklar</a>
+    </nav>
+    <div class="bar__tools">
+      <button class="tool" id="theme" type="button" aria-label="Temayı değiştir"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+      <a class="bar__cta vk-home" href="../" data-track="Ana siteye dön">msabridogruyol.com</a>
+      <button class="tool menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü"><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap vk-themes-wrap"><nav class="vk-themes" id="themes" aria-label="Temalar"></nav></div>
+
+<div class="wrap" id="demo-note" hidden>
+  <p class="vk-demo" role="note"><strong>Örnek veri.</strong> Bu görünüm tasarımı önizlemek için üretilmiş sentetik verilerle çalışıyor; sayılar gerçek istatistik değildir.</p>
+</div>
+
+<main id="main">
+
+  <!-- GENEL BAKIŞ -->
+  <section class="vk-view" id="vk-genel" data-view="genel" aria-labelledby="h-genel">
+    <div class="wrap">
+      <div class="vk-hero">
+        <div class="vk-hero__txt">
+          <div class="vk-brand">
+            <img class="vk-brand__img vk-brand__img--acik" src="assets/img/amblem.png" alt="" width="480" height="478">
+            <img class="vk-brand__img vk-brand__img--koyu" src="assets/img/amblem-beyaz.png" alt="" width="480" height="478">
+            <div>
+              <p class="status">81 il, tek panel</p>
+              <h1 id="h-genel" class="vk-h1">Veri Köprüsü</h1>
+            </div>
+          </div>
+          <p class="vk-lead">Türkiye'nin 81 ili için açık kamu verilerini temalara ayrılmış haritalar, il ve ilçe profilleri, köy bilgileri, analizler ve dünya karşılaştırmasıyla bir arada sunar.</p>
+          <div class="vk-search">
+            <label for="il-search" class="sr">İl ya da ilçe ara</label>
+            <input id="il-search" type="search" list="il-list" placeholder="İl ya da ilçe ara: Afyonkarahisar, Bolvadin…" autocomplete="off">
+            <datalist id="il-list"></datalist>
+            <button class="btn btn--solid" type="button" id="il-go" data-track="İl ara: Git">Profili aç</button>
+          </div>
+        </div>
+        <dl class="vk-facts" id="facts"></dl>
+      </div>
+
+      <div id="empty" class="vk-empty panel" hidden>
+        <h2>Veriler hazırlanıyor</h2>
+        <p>Panel yakında yeni altyapısıyla burada olacak. Bu sürede önceki Power BI paneli aşağıda kullanılabilir.</p>
+        <a class="btn" href="#/kaynaklar">Power BI panelini aç</a>
+      </div>
+
+      <h2 class="vk-h2" id="h-temalar">Temalar</h2>
+      <div class="vk-cards" id="theme-cards"></div>
+
+      <div id="detay-wrap" hidden>
+        <h2 class="vk-h2">İlçe ve köy ayrıntısı olan iller</h2>
+        <p class="vk-sub">Bu illerde ilçe göstergeleri ve köy bilgileri de var.</p>
+        <div class="vk-dcards" id="detay-cards"></div>
+      </div>
+
+      <h2 class="vk-h2">Öne çıkanlar</h2>
+      <p class="vk-sub" id="ins-sub">Göstergelerin son yıllardaki hareketinden otomatik çıkarılan bulgular.</p>
+      <div class="vk-insights" id="ins-genel"></div>
+    </div>
+  </section>
+
+  <!-- TEMA -->
+  <section class="vk-view" id="vk-tema" data-view="tema" aria-labelledby="h-tema" hidden>
+    <div class="wrap">
+      <div class="vk-theme-head" id="tema-head">
+        <div class="vk-theme-ico" id="tema-ico" aria-hidden="true"></div>
+        <div><h1 class="vk-h1 vk-h1--sm" id="h-tema">Tema</h1><p class="vk-sub" id="tema-desc"></p></div>
+      </div>
+
+      <div class="vk-controls panel">
+        <div class="seg vk-seg vk-altema" id="ind-sub" role="group" aria-label="Alt tema" hidden></div>
+        <div class="vk-chips" id="ind-chips" role="group" aria-label="Gösterge başlıkları"></div>
+        <div class="vk-altchips" id="ind-alt" role="group" aria-label="Alt göstergeler" hidden></div>
+        <label class="fld-inline vk-grpsel"><span>Grup</span><select id="tema-grp" data-track="Tema: Grup"></select></label>
+        <div class="vk-year">
+          <button class="tool vk-play" id="play" type="button" aria-label="Yılları oynat" data-track="Yılları oynat"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
+          <label class="sr" for="year">Yıl</label>
+          <input type="range" id="year" min="0" max="0" step="1" value="0">
+          <output id="year-out" for="year">—</output>
+        </div>
+      </div>
+
+      <div class="vk-grid-map">
+        <article class="panel vk-card vk-mapcard">
+          <div class="vk-card__head">
+            <div><h2 class="vk-h3" id="map-title">Harita</h2><p class="vk-meta" id="map-meta"></p></div>
+            <div class="seg vk-seg" role="group" aria-label="Harita görünümü">
+              <button type="button" data-mode="2d" aria-pressed="true" data-track="Harita: 2B">2B</button>
+              <button type="button" data-mode="3d" aria-pressed="false" data-track="Harita: 3B">3B</button>
+            </div>
+          </div>
+          <div class="vk-map" id="map"></div>
+          <div class="vk-map3d" id="map3d" hidden><p class="vk-meta vk-3dhint">Sürükleyerek döndürün, tekerlekle yakınlaştırın. Yükseklik ve renk değeri gösterir.</p></div>
+          <div class="vk-legend" id="legend"></div>
+          <div class="vk-stripwrap">
+            <h3 class="vk-h3">81 ilin dağılımı</h3>
+            <p class="vk-meta">Her nokta bir il. Siyah çizgi Türkiye değeri, gri bant illerin ortadaki yarısı.</p>
+            <div class="vk-strip" id="strip"></div>
+          </div>
+        </article>
+
+        <aside class="vk-side">
+          <article class="panel vk-card vk-kpi" id="tr-kpi"></article>
+          <article class="panel vk-card">
+            <div class="vk-card__head">
+              <h2 class="vk-h3">Sıralama</h2>
+              <div class="seg vk-seg" role="group" aria-label="Sıralama yönü" id="rank-dir">
+                <button type="button" data-dir="top" aria-pressed="true">İlk 10</button>
+                <button type="button" data-dir="bottom" aria-pressed="false">Son 10</button>
+              </div>
+            </div>
+            <ol class="vk-rank" id="rank"></ol>
+          </article>
+        </aside>
+      </div>
+
+      <div class="vk-grid2 vk-grid2--tema">
+        <article class="panel vk-card">
+          <div class="vk-card__head"><h2 class="vk-h3" id="trend-title">Zaman içinde</h2></div>
+          <div class="vk-line" id="trend"></div>
+          <div class="vk-keys" id="trend-keys"></div>
+        </article>
+        <article class="panel vk-card">
+          <h2 class="vk-h3">Bu temada öne çıkanlar</h2>
+          <div class="vk-insights vk-insights--col vk-insights--scroll" id="ins-tema"></div>
+        </article>
+      </div>
+
+      <article class="panel vk-card" style="margin-top:var(--gap)">
+        <div class="vk-card__head">
+          <h2 class="vk-h3">Tablo</h2>
+          <button class="btn btn--sm" type="button" id="csv" data-track="Tablo: PDF indir"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>PDF indir</button>
+        </div>
+        <div class="vk-tablewrap"><table class="vk-table" id="table"></table></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- İL PROFİLİ -->
+  <section class="vk-view" id="vk-il" data-view="il" aria-labelledby="h-il" hidden>
+    <div class="wrap">
+      <div class="vk-il-head">
+        <div class="vk-locator" id="locator" aria-hidden="true"></div>
+        <div class="vk-il-title">
+          <p class="vk-meta" id="il-meta"></p>
+          <h1 class="vk-h1 vk-h1--sm" id="h-il">İl profili</h1>
+          <p class="vk-kats" id="il-kat"></p>
+          <div class="vk-il-pick">
+            <label class="fld-inline"><span>İl</span><select id="il-sel" data-track="İl seçimi"></select></label>
+            <label class="fld-inline"><span>Karşılaştır</span><select id="il-cmp" data-track="İl karşılaştırma"><option value="">Türkiye</option></select></label>
+            <a class="btn btn--sm vk-cmpbtn" id="il-kars" href="#/karsilastir" data-track="İl: yan yana karşılaştır">Yan yana karşılaştır</a>
+            <button class="btn btn--sm vk-pdfbtn" type="button" id="il-pdf" data-track="İl: PDF rapor"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>İl raporunu indir (PDF)</button>
+          </div>
+        </div>
+      </div>
+      <section class="vk-tanit panel" id="il-tanit" aria-label="Tanıtım" hidden></section>
+
+      <div class="vk-grid2 vk-grid2--il">
+        <article class="panel vk-card">
+          <h2 class="vk-h3">Tema karnesi</h2>
+          <p class="vk-meta">Her tema için ilin 81 il içindeki ortalama yüzdelik konumu (100 = en iyi). Yalnızca iyi/kötü yönü tanımlı göstergeler hesaba katılır.</p>
+          <div class="vk-radar" id="radar"></div>
+          <div class="vk-keys" id="radar-keys"></div>
+        </article>
+        <article class="panel vk-card">
+          <h2 class="vk-h3">Bu ilde öne çıkanlar</h2>
+          <div class="vk-insights vk-insights--col" id="ins-il"></div>
+        </article>
+      </div>
+
+      <section class="vk-ilce" id="il-ilce" aria-labelledby="h-ilce">
+        <div class="vk-sechead">
+          <h2 class="vk-h2" id="h-ilce">İlçeler</h2>
+          <p class="vk-sub" id="ilce-sub"></p>
+        </div>
+        <div class="vk-controls panel" id="ilce-ctrl" hidden>
+          <div class="vk-chips" id="ilce-chips" role="group" aria-label="İlçe göstergesi"></div>
+          <label class="fld-inline vk-yrsel"><span>Yıl</span><select id="ilce-year" data-track="İlçe: Yıl"></select></label>
+        </div>
+        <div class="vk-grid-map">
+          <article class="panel vk-card vk-mapcard">
+            <div class="vk-card__head"><div><h3 class="vk-h3" id="ilce-map-title">İlçe haritası</h3><p class="vk-meta" id="ilce-map-meta"></p></div></div>
+            <div class="vk-map vk-imap" id="ilce-map"><p class="vk-meta">Harita yükleniyor…</p></div>
+            <div class="vk-legend" id="ilce-legend"></div>
+          </article>
+          <aside class="vk-side">
+            <article class="panel vk-card vk-kpi" id="ilce-kpi"></article>
+            <article class="panel vk-card" id="ilce-rank-card">
+              <h3 class="vk-h3">İlçe sıralaması</h3>
+              <ol class="vk-rank vk-rank--scroll" id="ilce-rank"></ol>
+            </article>
+          </aside>
+        </div>
+        <div class="vk-grid2 vk-grid2--tema" id="ilce-more" hidden>
+          <article class="panel vk-card">
+            <div class="vk-card__head"><div><h3 class="vk-h3">İlçelerin mevcut durumu</h3><p class="vk-meta" id="ilce-table-meta"></p></div><button class="btn btn--sm" type="button" id="ilce-csv" data-track="İlçe tablosu: PDF indir"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>PDF indir</button></div>
+            <div class="vk-tablewrap"><table class="vk-table vk-table--wide" id="ilce-table"></table></div>
+          </article>
+          <article class="panel vk-card">
+            <h3 class="vk-h3">İlçelerde öne çıkanlar</h3>
+            <div class="vk-insights vk-insights--col vk-insights--scroll" id="ins-ilce"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="vk-tarim" id="il-tarim" aria-labelledby="h-il-tarim" hidden>
+        <h2 class="vk-h2" id="h-il-tarim">Tarım ve hayvancılık</h2>
+        <p class="vk-sub" id="il-tarim-sub"></p>
+        <div id="il-tarim-icerik"></div>
+      </section>
+
+      <section class="vk-uni" id="il-uni" aria-labelledby="h-il-uni" hidden>
+        <h2 class="vk-h2" id="h-il-uni">Yükseköğretim</h2>
+        <p class="vk-sub" id="il-uni-sub"></p>
+        <article class="panel vk-card"><div class="vk-tablewrap"><table class="vk-table" id="il-uni-table"></table></div></article>
+      </section>
+
+      <section class="vk-egilim" id="il-egilim" aria-labelledby="h-il-egilim" hidden>
+        <h2 class="vk-h2" id="h-il-egilim">Artış ve azalış eğilimleri</h2>
+        <p class="vk-sub" id="il-egilim-sub"></p>
+        <div class="vk-egilim__ust"><div class="seg vk-seg" role="group" aria-label="Sıralama" id="il-egilim-gore"><button type="button" data-g="degisim" aria-pressed="true">Değişime göre</button><button type="button" data-g="fark" aria-pressed="false">Türkiye'ye göre</button></div><div class="seg vk-seg" role="group" aria-label="Dönem" id="il-egilim-donem"><button type="button" data-d="5" aria-pressed="false">Son 5 yıl</button><button type="button" data-d="10" aria-pressed="true">Son 10 yıl</button><button type="button" data-d="0" aria-pressed="false">Bütün dönem</button></div></div>
+        <div class="vk-egilim__grid" id="il-egilim-icerik"></div>
+      </section>
+
+      <div id="il-themes"></div>
+    </div>
+  </section>
+
+  <!-- İLÇE PROFİLİ -->
+  <section class="vk-view" id="vk-ilce" data-view="ilce" aria-labelledby="h-ilcep" hidden>
+    <div class="wrap">
+      <nav class="vk-crumb" aria-label="Konum" id="ilce-crumb"></nav>
+      <div class="vk-il-head">
+        <div class="vk-locator vk-locator--ilce" id="ilce-locator" aria-hidden="true"></div>
+        <div class="vk-il-title">
+          <p class="vk-meta" id="ilcep-meta"></p>
+          <h1 class="vk-h1 vk-h1--sm" id="h-ilcep">İlçe</h1>
+          <p class="vk-kats" id="ilcep-kat"></p>
+          <div class="vk-il-pick">
+            <label class="fld-inline"><span>İlçe</span><select id="ilcep-sel" data-track="İlçe seçimi"></select></label>
+            <a class="btn btn--sm vk-cmpbtn" id="ilce-kars" href="#/karsilastir" data-track="İlçe: yan yana karşılaştır">Başka ilçelerle karşılaştır</a>
+            <button class="btn btn--sm vk-pdfbtn" type="button" id="ilcep-pdf" data-track="İlçe: PDF rapor"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>İlçe raporunu indir (PDF)</button>
+          </div>
+        </div>
+      </div>
+      <section class="vk-tanit panel" id="ilce-tanit" aria-label="Tanıtım" hidden></section>
+      <div id="ilcep-empty" class="vk-empty panel" hidden></div>
+
+      <section class="vk-egilim" id="ilcep-egilim" aria-labelledby="h-ilcep-egilim" hidden>
+        <h2 class="vk-h2" id="h-ilcep-egilim">Artış ve azalış eğilimleri</h2>
+        <p class="vk-sub" id="ilcep-egilim-sub"></p>
+        <div class="vk-egilim__ust"><div class="seg vk-seg" role="group" aria-label="Sıralama" id="ilcep-egilim-gore"><button type="button" data-g="degisim" aria-pressed="true">Değişime göre</button><button type="button" data-g="fark" aria-pressed="false">Türkiye'ye göre</button></div><div class="seg vk-seg" role="group" aria-label="Dönem" id="ilcep-egilim-donem"><button type="button" data-d="5" aria-pressed="false">Son 5 yıl</button><button type="button" data-d="10" aria-pressed="true">Son 10 yıl</button><button type="button" data-d="0" aria-pressed="false">Bütün dönem</button></div></div>
+        <div class="vk-egilim__grid" id="ilcep-egilim-icerik"></div>
+      </section>
+
+      <h2 class="vk-h2" id="h-durum">Mevcut durum</h2>
+      <p class="vk-sub" id="durum-sub"></p>
+      <div id="ilcep-durum"></div>
+
+      <div class="vk-grid2 vk-grid2--tema" id="ilcep-grid">
+        <article class="panel vk-card">
+          <div class="vk-card__head"><h3 class="vk-h3" id="ilcep-trend-title">Zaman içinde</h3><label class="fld-inline vk-inline-sel"><span class="sr">Gösterge</span><select id="ilcep-g" data-track="İlçe: Gösterge"></select></label></div>
+          <div class="vk-line" id="ilcep-trend"></div>
+          <div class="vk-keys" id="ilcep-trend-keys"></div>
+        </article>
+        <article class="panel vk-card">
+          <h3 class="vk-h3">Bu ilçede öne çıkanlar</h3>
+          <div class="vk-insights vk-insights--col vk-insights--scroll" id="ins-ilcep"></div>
+        </article>
+      </div>
+
+      <section class="vk-tarim" id="ilce-tarim" aria-labelledby="h-ilce-tarim" hidden>
+        <h2 class="vk-h2" id="h-ilce-tarim">Tarım ve hayvancılık</h2>
+        <p class="vk-sub" id="ilce-tarim-sub"></p>
+        <div id="ilce-tarim-icerik"></div>
+      </section>
+
+      <section class="vk-uni" id="ilce-uni" aria-labelledby="h-ilce-uni" hidden>
+        <h2 class="vk-h2" id="h-ilce-uni">Yükseköğretim</h2>
+        <p class="vk-sub" id="ilce-uni-sub"></p>
+        <div class="vk-unigrid" id="ilce-uni-list"></div>
+      </section>
+
+      <section id="koy-wrap" hidden aria-labelledby="h-koy">
+        <h2 class="vk-h2" id="h-koy">Köyler</h2>
+        <p class="vk-sub" id="koy-sub"></p>
+        <div class="vk-grid2 vk-grid2--koy">
+          <article class="panel vk-card">
+            <h3 class="vk-h3" id="koy-hist-title">Köylerde nüfus değişimi</h3>
+            <p class="vk-meta" id="koy-hist-meta"></p>
+            <div class="vk-hist" id="koy-hist"></div>
+          </article>
+          <article class="panel vk-card">
+            <h3 class="vk-h3">Büyüklüğe göre köyler</h3>
+            <p class="vk-meta">Her nokta bir köy; yatay eksen son nüfus (logaritmik).</p>
+            <div class="vk-strip" id="koy-strip"></div>
+          </article>
+        </div>
+        <article class="panel vk-card" style="margin-top:var(--gap)">
+          <div class="vk-card__head vk-card__head--wrap">
+            <h3 class="vk-h3">Köy listesi</h3>
+            <div class="vk-koy-tools">
+              <label class="sr" for="koy-q">Köy ara</label>
+              <input id="koy-q" type="search" placeholder="Köy ara" autocomplete="off">
+              <button class="btn btn--sm" type="button" id="koy-csv" data-track="Köy listesi: PDF"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>PDF indir</button>
+            </div>
+          </div>
+          <div class="vk-tablewrap vk-tablewrap--tall"><table class="vk-table" id="koy-table"></table></div>
+        </article>
+      </section>
+    </div>
+  </section>
+
+  <!-- KARŞILAŞTIR -->
+  <section class="vk-view" id="vk-kars" data-view="kars" aria-labelledby="h-kars" hidden>
+    <div class="wrap">
+      <h1 class="vk-h1 vk-h1--sm" id="h-kars">Karşılaştır</h1>
+      <p class="vk-sub">En fazla dört il ya da ilçeyi yan yana koyun. Benzer olanları sistem önerir.</p>
+      <div class="panel vk-kpanel">
+        <div class="vk-kstep">
+          <span class="vk-kstep__n" aria-hidden="true">1</span>
+          <div>
+            <h2>Kimleri karşılaştırıyorsunuz? <small>En fazla dört</small></h2>
+            <div class="vk-krow">
+              <div class="seg vk-seg" role="group" aria-label="Düzey" id="k-level">
+                <button type="button" data-l="il" aria-pressed="true" data-track="Karşılaştır: İl">İller</button>
+                <button type="button" data-l="ilce" aria-pressed="false" data-track="Karşılaştır: İlçe">İlçeler</button>
+              </div>
+              <div class="vk-kadd">
+                <label class="sr" for="k-q">Eklenecek il ya da ilçe</label>
+                <input id="k-q" type="search" list="k-list" placeholder="İl adı yazın" autocomplete="off">
+                <datalist id="k-list"></datalist>
+                <button class="btn btn--sm" type="button" id="k-add" data-track="Karşılaştır: Ekle">Ekle</button>
+              </div>
+            </div>
+            <div class="vk-ksel" id="k-sel" aria-live="polite" style="margin-top:.7rem"></div>
+            <div class="vk-kmore"><label for="k-grp">İsterseniz bir grubun ortalamasını da ekleyin:</label><select id="k-grp" data-track="Karşılaştır: Grup"></select></div>
+          </div>
+        </div>
+        <div class="vk-kstep">
+          <span class="vk-kstep__n" aria-hidden="true">2</span>
+          <div>
+            <h2>Hangi konuda?</h2>
+            <div class="vk-ktemalar" id="k-temalar" role="group" aria-label="Konu"></div>
+          </div>
+        </div>
+        <p class="vk-kozet" id="k-ozet" aria-live="polite"></p>
+      </div>
+      <p class="vk-meta" id="k-note" hidden></p>
+      <div class="vk-grid2 vk-grid2--kars">
+        <article class="panel vk-card">
+          <h2 class="vk-h3" id="k-map-title">Konum</h2>
+          <div class="vk-kmap" id="k-map"></div>
+        </article>
+        <article class="panel vk-card">
+          <h2 class="vk-h3" id="k-benzer-title">Benzerleri</h2>
+          <p class="vk-meta" id="k-benzer-meta"></p>
+          <ol class="vk-benzer" id="k-benzer"></ol>
+        </article>
+      </div>
+      <div class="vk-insights" id="k-ins" style="margin-top:var(--gap)"></div>
+      <div class="vk-grid2 vk-grid2--tema">
+        <article class="panel vk-card">
+          <h2 class="vk-h3">Zaman içinde</h2><label class="fld-inline vk-kgsel"><span>Gösterge</span><select id="k-g" data-track="Karşılaştır: Gösterge"></select></label><p class="vk-meta" id="k-line-title" style="margin:.6rem 0 0"></p>
+          <div class="vk-line" id="k-line"></div>
+          <div class="vk-keys" id="k-line-keys"></div>
+        </article>
+        <article class="panel vk-card" id="k-tema-card">
+          <h2 class="vk-h3">Tema karnesi</h2>
+          <p class="vk-meta">Her temada 81 il içindeki ortalama yüzdelik konum (100 = en iyi).</p>
+          <div class="vk-tdots" id="k-tema"></div>
+        </article>
+      </div>
+      <article class="panel vk-card" style="margin-top:var(--gap)">
+        <div class="vk-card__head"><h2 class="vk-h3" id="k-table-title">Göstergeler</h2><button class="btn btn--sm" type="button" id="k-csv" data-track="Karşılaştır: PDF rapor"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>Raporu indir (PDF)</button></div>
+        <p class="vk-meta" id="k-table-meta"></p>
+        <div class="vk-tablewrap"><table class="vk-table vk-ktable" id="k-table"></table></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ANALİZLER -->
+  <section class="vk-view" id="vk-analiz" data-view="analiz" aria-labelledby="h-analiz" hidden>
+    <div class="wrap">
+      <h1 class="vk-h1 vk-h1--sm" id="h-analiz">Analizler</h1>
+      <p class="vk-sub">Bir gösterge seçin. Önce bölgelerin (ya da seçtiğiniz başka bir gruplamanın) zaman içindeki seyri, Türkiye içindeki payı ve aralarındaki fark; ardından iller arası farkın değişimi, yetişme eğilimi ve sıralama hareketleri hesaplanır.</p>
+      <div class="vk-controls panel"><div id="ag-sec"></div></div>
+
+      <h2 class="vk-h2" id="h-bolge">Bölgesel görünüm</h2>
+      <div class="vk-bolge-ust">
+        <p class="vk-sub" id="b-sub"></p>
+        <label class="fld-inline"><span>Gruplama</span><select id="b-grp" data-track="Analiz: Bölge gruplaması"></select></label>
+      </div>
+      <div class="vk-insights" id="ins-bolge"></div>
+      <div class="vk-grid2">
+        <article class="panel vk-card">
+          <h3 class="vk-h3" id="b-line-title">Bölgeler zaman içinde</h3>
+          <p class="vk-meta" id="b-line-meta"></p>
+          <div class="vk-line" id="b-line"></div><div class="vk-keys" id="b-line-keys"></div>
+        </article>
+        <article class="panel vk-card">
+          <h3 class="vk-h3" id="b-pay-title">Türkiye içindeki pay</h3>
+          <p class="vk-meta" id="b-pay-meta"></p>
+          <div class="vk-line" id="b-pay"></div><div class="vk-keys" id="b-pay-keys"></div>
+        </article>
+        <article class="panel vk-card vk-card--wide">
+          <h3 class="vk-h3">Bölge karnesi</h3>
+          <p class="vk-meta" id="b-karne-meta"></p>
+          <div class="vk-tablewrap"><table class="vk-table" id="b-karne"></table></div>
+        </article>
+        <article class="panel vk-card">
+          <h3 class="vk-h3">En yüksek ve en düşük bölge arasındaki fark</h3>
+          <p class="vk-meta" id="b-fark-meta"></p>
+          <div class="vk-line" id="b-fark"></div><div class="vk-keys" id="b-fark-keys"></div>
+        </article>
+        <article class="panel vk-card vk-card--wide">
+          <h3 class="vk-h3">Bölgeler hangi alanlarda öne çıkıyor?</h3>
+          <p class="vk-meta">Konum katsayısı: bölgenin göstergedeki Türkiye payı, nüfus payına bölünür. 1 nüfusuyla orantılı demektir; 2, nüfusunun iki katı pay alması. Her alt başlıktan öne çıkan göstergelerin son yılı kullanılır; gösterge seçiminden bağımsızdır.</p>
+          <div id="b-heat"></div>
+          <div class="vk-sonuc" id="b-heat-sonuc"></div>
+        </article>
+      </div>
+
+      <h2 class="vk-h2">İller arası analizler</h2>
+      <div class="vk-insights" id="ins-analiz"></div>
+      <div class="vk-grid2">
+        <article class="panel vk-card">
+          <h2 class="vk-h3">İller arasındaki fark zamanla</h2>
+          <p class="vk-meta">Değişim katsayısı: illerin standart sapmasının ortalamaya oranı. Düşüş, illerin birbirine yaklaştığını gösterir.</p>
+          <div class="vk-line" id="a-sigma"></div><div class="vk-keys" id="a-sigma-keys"></div>
+        </article>
+        <article class="panel vk-card">
+          <h2 class="vk-h3">Geride olan iller yetişiyor mu?</h2>
+          <p class="vk-meta" id="a-beta-meta">Her nokta bir il: başlangıç yılındaki değer ve sonraki yıllık ortalama değişim.</p>
+          <div class="vk-scatter" id="a-beta"></div>
+        </article>
+        <article class="panel vk-card">
+          <div class="vk-card__head"><h2 class="vk-h3" id="a-theil-title">Fark gruplar arasında mı, grup içinde mi?</h2><label class="fld-inline vk-inline-sel"><span class="sr">Gruplama</span><select id="a-grp" data-track="Analiz: Gruplama"></select></label></div>
+          <p class="vk-meta" id="a-theil-meta">Theil endeksiyle iller arası eşitsizliğin bölgeler arası ve bölge içi paylara ayrışması.</p>
+          <div id="a-theil"></div>
+        </article>
+        <article class="panel vk-card">
+          <h2 class="vk-h3" id="a-rank-title">Sıralamada en çok hareket edenler</h2>
+          <p class="vk-meta" id="a-rank-meta"></p>
+          <div class="vk-moves" id="a-rank"></div>
+        </article>
+        <article class="panel vk-card" id="a-top-card">
+          <h2 class="vk-h3">En büyük illerin payı</h2>
+          <p class="vk-meta">Toplanabilir göstergelerde en büyük 5 ve 10 ilin Türkiye toplamındaki payı.</p>
+          <div class="vk-line" id="a-top"></div><div class="vk-keys" id="a-top-keys"></div>
+        </article>
+        <article class="panel vk-card" id="a-ilce-card">
+          <h2 class="vk-h3">İl içinde ilçeler arası fark</h2>
+          <p class="vk-meta">İlçe verisi olan illerde, ilçeler arasındaki değişim katsayısı ve en büyük ilçenin payı.</p>
+          <div id="a-ilce"></div>
+        </article>
+      </div>
+      <h2 class="vk-h2">Göstergeler arası korelasyon</h2>
+      <p class="vk-sub">Oran ve ortalama göstergeler arasında, her çiftin ortak son yılında 81 il üzerinden Pearson korelasyonu. Bir hücreye tıklayınca iki gösterge dağılım grafiğinde açılır.</p>
+      <article class="panel vk-card"><div class="vk-heat" id="a-corr"></div><div class="vk-heat-legend" id="a-corr-legend"></div></article>
+    </div>
+  </section>
+
+  <!-- İLİŞKİLER -->
+  <section class="vk-view" id="vk-iliski" data-view="iliski" aria-labelledby="h-iliski" hidden>
+    <div class="wrap">
+      <h1 class="vk-h1 vk-h1--sm" id="h-iliski">Göstergeler arası ilişkiler</h1>
+      <p class="vk-sub">İki göstergeyi seçin; her nokta bir il. Kabarcık büyüklüğü için üçüncü bir gösterge seçebilirsiniz.</p>
+      <div class="vk-controls panel vk-controls--grid">
+        <label class="fld-inline"><span>Yatay eksen</span><select id="sx" data-track="İlişki: X"></select></label>
+        <label class="fld-inline"><span>Dikey eksen</span><select id="sy" data-track="İlişki: Y"></select></label>
+        <label class="fld-inline"><span>Kabarcık</span><select id="ss" data-track="İlişki: Kabarcık"><option value="">Yok</option></select></label>
+        <label class="fld-inline"><span>Bölge</span><select id="sb" data-track="İlişki: Bölge"><option value="">Tüm bölgeler</option></select></label>
+        <label class="fld-inline"><span>Yıl</span><select id="syear" data-track="İlişki: Yıl"></select></label>
+      </div>
+      <div class="vk-grid-scatter">
+        <article class="panel vk-card"><div class="vk-scatter" id="scatter"></div></article>
+        <aside class="panel vk-card vk-corr" id="corr"></aside>
+      </div>
+      <h2 class="vk-h2">Tanımlı ilişkiler</h2>
+      <p class="vk-sub">Birlikte okunması gereken gösterge çiftleri ve Türkiye genelindeki hareketleri.</p>
+      <div class="vk-insights" id="ins-iliski"></div>
+    </div>
+  </section>
+
+  <!-- DÜNYA -->
+  <section class="vk-view" id="vk-dunya" data-view="dunya" aria-labelledby="h-dunya" hidden>
+    <div class="wrap">
+      <h1 class="vk-h1 vk-h1--sm" id="h-dunya">Türkiye ve dünya</h1>
+      <p class="vk-sub" id="dunya-sub">Türkiye'nin seçili göstergelerde ülke gruplarına göre konumu.</p>
+      <div class="vk-controls panel vk-controls--grid" id="dunya-ctrl">
+        <label class="fld-inline"><span>Gösterge</span><select id="wg" data-track="Dünya: Gösterge"></select></label>
+        <label class="fld-inline"><span>Ülke grubu</span><select id="wgr" data-track="Dünya: Grup"></select></label>
+        <label class="fld-inline"><span>Kıyas ülkesi</span><select id="wc" data-track="Dünya: Ülke"></select></label>
+      </div>
+      <div id="dunya-empty" class="vk-empty panel" hidden><h2>Dünya verisi henüz eklenmedi</h2><p>Ülke karşılaştırmaları Dünya Bankası açık verisiyle yönetim panelinden eklenir.</p></div>
+      <div class="vk-grid2" id="dunya-body">
+        <article class="panel vk-card"><h2 class="vk-h3" id="wbar-title">Ülkeler</h2><p class="vk-meta" id="wbar-meta"></p><div id="wbar" class="vk-wbar"></div></article>
+        <article class="panel vk-card"><h2 class="vk-h3">Zaman içinde</h2><div class="vk-line" id="wline"></div><div class="vk-keys" id="wline-keys"></div><div class="vk-insights vk-insights--col" id="ins-dunya"></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- VERİ VE KAYNAKLAR -->
+  <section class="vk-view" id="vk-kaynak" data-view="kaynak" aria-labelledby="h-kaynak" hidden>
+    <div class="wrap vk-prose">
+      <h1 class="vk-h1 vk-h1--sm" id="h-kaynak">Veri ve kaynaklar</h1>
+      <p>Veri Köprüsü, Türkiye'nin 81 ili için kamuya açık istatistikleri tek bir yerde toplar. Göstergeler temalara ayrılır; her gösterge için birim, kaynak ve varsa hesaplama formülü aşağıdaki tabloda yer alır.</p>
+      <h2 class="vk-h2" id="kaynaklar">Veri kaynakları</h2>
+      <p>Otomatik kaynaklar her ayın 3'ünde sistem tarafından toplanır, yönetici kontrolünden sonra yayına alınır. Kartlardaki sayılar yayındaki veriye göredir.</p>
+      <div class="vk-kz" id="kz-ozet"></div>
+      <div class="vk-kgrid" id="kz-kartlar"></div>
+      <details class="vk-kplan" id="kz-plan"><summary>Eklenmesi planlanan kaynaklar</summary><ul id="kz-plan-list"></ul></details>
+      <h2 class="vk-h2">Yöntem</h2>
+      <ul>
+        <li><strong>Türkiye değeri:</strong> Kaynakta Türkiye toplamı verilmişse o kullanılır. Verilmemişse toplanabilir göstergelerde (nüfus, öğrenci sayısı gibi) 81 ilin toplamı, oran göstergelerinde il ortalaması gösterilir ve bu durum belirtilir.</li>
+        <li><strong>Oranlar:</strong> Kişi ya da öğrenci başına düşen değerler, ham göstergelerden formülle hesaplanır.</li>
+        <li><strong>Sıralama:</strong> Yüksek değerin iyi olduğu göstergelerde en yüksek değer, düşük değerin iyi olduğu göstergelerde en düşük değer 1. sıradadır.</li>
+        <li><strong>Harita renkleri:</strong> İller değerlerine göre beş eşit büyüklükte gruba (beşte birlik dilimler) ayrılır.</li>
+        <li><strong>İlçe ve köy katmanı:</strong> İlçe göstergeleri il içindeki ilçelerle karşılaştırılır; il değeri, toplanabilir göstergelerde ilçe toplamı, diğerlerinde ilçe ortalamasıdır. Köy bilgileri ilçe sayfalarında listelenir.</li>
+        <li><strong>Analizler:</strong> İller arası fark değişim katsayısıyla (standart sapma / ortalama), yetişme eğilimi başlangıç düzeyi ile yıllık büyüme arasındaki eğimle, bölgesel ayrışma Theil endeksiyle ölçülür.</li>
+        <li><strong>Otomatik yorumlar:</strong> Göstergelerin ilk ve son yıl arasındaki değişiminden, tanımlı gösterge çiftlerinin birlikte hareketinden ve sıralama değişimlerinden üretilir. Yorumlar nedensellik iddiası taşımaz.</li>
+      </ul>
+      <h2 class="vk-h2" id="gostergeler">Göstergeler</h2>
+      <div class="vk-metabar"><label class="fld-inline"><span>Kaynak</span><select id="meta-kaynak" data-track="Kaynak filtresi"><option value="">Tüm kaynaklar</option></select></label><span class="vk-meta" id="meta-say"></span></div>
+      <div class="vk-tablewrap"><table class="vk-table" id="meta-table"></table></div>
+      <p><button class="btn btn--sm" type="button" id="csv-all" data-track="Gösterge listesi: PDF indir">Gösterge listesini PDF olarak indir</button></p>
+      <h2 class="vk-h2">İller</h2>
+      <p class="vk-illist" id="il-links"></p>
+      <h2 class="vk-h2">Önceki Power BI paneli</h2>
+      <details class="vk-pbi" id="pbi">
+        <summary data-track="Power BI panelini aç">Power BI panelini göster</summary>
+        <div class="seg vk-seg" role="group" aria-label="Power BI sayfası" id="pbi-tabs">
+          <button type="button" data-i="0" aria-pressed="true">Türkiye geneli</button>
+          <button type="button" data-i="1" aria-pressed="false">Afyonkarahisar</button>
+        </div>
+        <div class="vk-pbi__frame"><iframe id="pbi-frame" title="Veri Köprüsü Power BI paneli" loading="lazy" allowfullscreen></iframe></div>
+      </details>
+      <p class="vk-meta">İl sınırları: alpers/Turkey-Maps-GeoJSON (Apache 2.0). İlçe sınırları: OCHA / HDX, Türkiye idari sınırları (COD-AB); yüzölçümü resmî değer yüklenmemişse bu sınırlardan hesaplanan yaklaşık değerdir. Ülke verileri: Dünya Bankası Açık Veri (CC BY 4.0). Afyonkarahisar paneli Bolvadinliler Dayanışma Vakfı (Bol-Dav) ile birlikte hazırlandı.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <span>© <span id="yr"></span> <a href="../">Mustafa Sabri Doğruyol</a></span>
+    <span class="foot__links">
+      <a href="../gizlilik.html">Gizlilik</a>
+      <a href="#/kaynaklar">Veri ve kaynaklar</a>
+      <a class="foot__admin" href="../admin.html" rel="nofollow">Yönetici</a>
+    </span>
+  </div>
+</footer>
+
+<div class="vk-tip" id="tip" role="tooltip" hidden></div>
+<div class="vk-pop" id="pop" role="dialog" aria-labelledby="pop-h" hidden></div>
+<noscript><p class="noscript">Veri Köprüsü'nün interaktif grafikleri için JavaScript gereklidir.</p></noscript>
+
+<script src="../assets/config.js"></script>
+<script src="assets/vk-data.js?v=202611300835"></script>
+<script src="assets/vk-wiki.js?v=202611300835"></script>
+<script src="assets/vk.js?v=202611300835"></script>
+<script src="../assets/tracker.js?v=202611300835"></script>
+</body>
+</html>
