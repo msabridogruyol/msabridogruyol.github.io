@@ -30,6 +30,32 @@ TOPLAM_KOD = {'_T', 'T', 'TOTAL', '_TOTAL', 'TOPLAM', 'B1GQ'}
 TL_KOD = {'TTRY', 'TRY', 'TL', 'BTRY', 'MTRY'}
 
 
+# Veri tarayıcısı boyut adlarını İngilizce veriyor; sık görülenler Türkçeleştirilir
+CEVIRI = {
+    'male': 'Erkek', 'female': 'Kadın', 'total': 'Toplam', 'unknown': 'Bilinmeyen', 'never married': 'Hiç evlenmemiş',
+    'divorced': 'Boşanmış', 'widowed': 'Eşi ölmüş', 'married': 'Evli', 'urban': 'Kent', 'rural': 'Kır',
+    'human development index': 'Beşeri kalkınma endeksi', 'education index': 'Eğitim endeksi', 'income index': 'Gelir endeksi',
+    'life expectancy index': 'Yaşam beklentisi endeksi', 'index': 'Endeks', 'annual change (%)': 'Yıllık değişim (%)',
+    'proportion of marriages between first cousins': 'Akraba evliliği oranı (%)',
+    'the number of marriages between first cousins': 'Akraba evliliği sayısı', 'total number of marriages': 'Toplam evlenme sayısı',
+    'average duration between last two births': 'Son iki doğum arası ortalama süre',
+    '5th and above birth': '5. ve üzeri doğum', 'chain linked volume value': 'Zincirlenmiş hacim',
+    'current prices': 'Cari fiyatlarla', 'value': 'Değer', 'rate': 'Oran', 'number': 'Sayı', 'percentage': 'Yüzde',
+}
+
+
+def cevir(s):
+    s = ' '.join(str(s or '').split())
+    k = s.lower()
+    if k in CEVIRI:
+        return CEVIRI[k]
+    m = re.match(r'^(\d+)(?:st|nd|rd|th) birth\b', s, re.I)
+    if m:
+        return f'{m.group(1)}. doğum'
+    s = re.sub(r'\bYears?\b', 'yaş', s)
+    return s
+
+
 def sayi(x):
     """SDMX-JSON gözlem değeri (sayı ya da '.' ondalıklı metin); boş → None"""
     if x is None or x == '':
@@ -160,7 +186,7 @@ def isle(p, df, j, tema, alt):
     kod0 = df['id'].split('+')[0].replace('DF_', '').lower()
     n = 0
     for kombi in product(*[k for _, k in ayir]) if ayir else [()]:
-        etiket = ' – '.join(boyut[i]['degerler'][k].get('name', boyut[i]['degerler'][k]['id']) for (i, _), k in zip(ayir, kombi))
+        etiket = ' – '.join(cevir(boyut[i]['degerler'][k].get('name', boyut[i]['degerler'][k]['id'])) for (i, _), k in zip(ayir, kombi))
         ilv, trv, icv = defaultdict(dict), {}, defaultdict(dict)
         for idx, t, v in obs:
             if any(idx[i] != k for (i, _), k in zip(ayir, kombi)):
@@ -177,14 +203,15 @@ def isle(p, df, j, tema, alt):
                     ilv[y][pl_of[g]] = v
             elif g in ilce_of:
                 icv[y][ilce_of[g]] = v
+        kodek = '_'.join(boyut[i]['degerler'][k]['id'] for (i, _), k in zip(ayir, kombi))  # kod etiket dilinden bağımsız kalsın
         ad = ad0 + (f' – {etiket}' if etiket else '')
         ac = f'TÜİK, {df["id"].split("+")[0]} (Dağıtım Yönetim Sistemi).'
-        g = {'kod': p.kod(kod0, etiket), 'ad': ad, 'kategori': tema, 'alttema': alt, 'kaynak': 'TÜİK', 'aciklama': ac,
+        g = {'kod': p.kod(kod0, kodek), 'ad': ad, 'kategori': tema, 'alttema': alt, 'kaynak': 'TÜİK', 'aciklama': ac,
              'birim': '', 'toplanabilir': False}
         if ilv and p.il_gosterge(g, ilv, trv):
             n += 1
         if icv:
-            gi_ = dict(g, kod=p.kod('ilce', kod0, etiket))
+            gi_ = dict(g, kod=p.kod('ilce', kod0, kodek))
             if p.ilce_gosterge(gi_, icv):
                 n += 1
     return n, None
