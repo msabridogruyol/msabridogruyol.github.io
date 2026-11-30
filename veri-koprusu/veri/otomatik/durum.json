@@ -339,7 +339,14 @@
     "tuik_medas_tarim_81.json"
    ],
    "sure_sn": 210
+  },
+  "derbis": {
+   "kaynak_id": "derbis",
+   "kaynak": "DERBİS Dernek İstatistikleri",
+   "durum": "hata",
+   "son_deneme": "2026-11-30T07:23:55Z",
+   "son_hata": "HTTP 504: https://derbis.dernekler.gov.tr/dernek/api/SisCityInfo/GetAllCache"
   }
  },
- "guncelleme": "2026-11-30T05:41:55Z"
+ "guncelleme": "2026-11-30T07:23:55Z"
 }
