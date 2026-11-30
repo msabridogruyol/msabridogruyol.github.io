@@ -11,6 +11,8 @@ on:
       - 'veri-koprusu/araclar/toplayici/yerel.py'
       - 'veri-koprusu/araclar/toplayici/derbis.py'
       - 'veri-koprusu/araclar/toplayici/ortak.py'
+      - 'veri-koprusu/araclar/toplayici/tuik_sdmx.py'
+      - 'veri-koprusu/araclar/toplayici/katalog.json'
       - '.github/workflows/yerel-program.yml'
 
 permissions:
@@ -37,7 +39,8 @@ jobs:
           pyinstaller --onefile --console --name VeriKoprusuToplayici
           --add-data "../../assets/tr-iller.json;assets"
           --add-data "../../assets/ilceler.json;assets"
-          --hidden-import derbis --hidden-import ortak
+          --add-data "katalog.json;."
+          --hidden-import derbis --hidden-import ortak --hidden-import tuik_sdmx
           yerel.py
       - name: Programı dene
         run: veri-koprusu/araclar/toplayici/dist/VeriKoprusuToplayici.exe --deneme

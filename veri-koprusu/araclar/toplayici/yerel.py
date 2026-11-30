@@ -16,11 +16,15 @@ if hasattr(sys.stdout, 'reconfigure'):
     sys.stderr.reconfigure(encoding='utf-8', errors='replace')
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import json  # noqa: E402
+
 import derbis  # noqa: E402
-from ortak import CIKTI, oturum  # noqa: E402
+import tuik_sdmx  # noqa: E402
+from ortak import BURADA, CIKTI, oturum  # noqa: E402
 
 PANEL = 'https://msabridogruyol.com/admin.html'
-KAYNAKLAR = [('derbis', 'DERBİS dernek istatistikleri', derbis.topla)]
+KAYNAKLAR = [('derbis', 'DERBİS dernek istatistikleri', derbis.topla),
+             ('tuik_sdmx', 'TÜİK Veri Portalı (tüm il/ilçe veri setleri)', tuik_sdmx.topla)]
 
 
 def bekle():
@@ -35,12 +39,19 @@ def main():
     print('Veri Köprüsü — bilgisayardan veri toplama\n' + '=' * 44)
     os.makedirs(CIKTI, exist_ok=True)
     s = oturum()
+    try:
+        katalog = json.load(open(os.path.join(BURADA, 'katalog.json'), encoding='utf-8'))
+    except Exception:  # noqa: BLE001
+        katalog = {}
+    secili = [a for a in sys.argv[1:] if not a.startswith('-')]
     yazilan = []
     for kid, ad, f in KAYNAKLAR:
+        if secili and kid not in secili:
+            continue
         print(f'\n== {ad} (birkaç dakika sürebilir)', flush=True)
         t0 = time.time()
         try:
-            p = f({}, s, CIKTI)
+            p = f(katalog, s, CIKTI)
             yazilan.append(p)
             print(f'   Tamam ({round(time.time() - t0)} sn): {p}')
         except Exception as e:  # noqa: BLE001

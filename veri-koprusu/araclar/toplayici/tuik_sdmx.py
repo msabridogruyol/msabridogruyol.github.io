@@ -12,6 +12,7 @@ Seçim kuralı (katalog.json'da veri seti başına değiştirilebilir):
 import csv
 import io
 import re
+import time
 from collections import defaultdict
 
 from ortak import Paket, Ulasilamiyor, getir, il_plaka, ilce_bul, iller, norm, sayi, turkiye_mi
@@ -21,7 +22,13 @@ META = {'gozlem', 'gozlem durumu', 'zaman formati', 'ondalik basamak sayisi', 'o
         'gizlilik durumu', 'olcu birimi', 'duzeltme', 'gozlem sikligi'}
 TEMA = {'Nüfus ve Demografi': 'Nüfus', 'Eğitim': 'Eğitim', 'Çevre': 'Çevre', 'Ulaştırma ve Haberleşme': 'Ulaşım',
         'Kısa Dönemli Ekonomik Göstergeler': 'Konut', 'Yapısal Ekonomik Göstergeler ve İş Demografisi': 'Ekonomi',
-        'Çok Boyutlu İstatistikler': 'Sosyal', 'Kültür ve Spor': 'Kültür', 'Fiyat İstatistikleri': 'Ekonomi'}
+        'Çok Boyutlu İstatistikler': 'Sosyal', 'Kültür ve Spor': 'Kültür', 'Fiyat İstatistikleri': 'Ekonomi',
+        'Bilim, Teknoloji ve Bilgi Toplumu': 'Bilim ve teknoloji', 'İstihdam, İşsizlik ve Ücret': 'İstihdam',
+        'Uluslararası Ticaret': 'Ekonomi', 'Ulusal Hesaplar': 'Ekonomi', 'Adalet ve Seçim': 'Adalet', 'Enerji': 'Enerji',
+        'Tarım': 'Tarım', 'Sağlık ve Sosyal Koruma': 'Sağlık', 'Turizm': 'Turizm', 'Gelir, Yaşam, Tüketim ve Yoksulluk': 'Sosyal'}
+# Aylık veride 12 ayın toplanacağı (akım) göstergeler; diğerlerinde yıl sonu (stok) değeri alınır
+AKIM = re.compile(r'satı[sş]|ihracat|ithalat|do[gğ]um|ölüm|olum|evlen|bo[sş]an|kayıt|kayit|üretim|uretim|tüketim|tuketim|giri[sş]|çıkı[sş]|'
+                  r'kaza|ziyaret|yolcu|ta[sş]ıma|tasima|kurulan|kapanan|tescil|ruhsat|izin|göç|goc|geceleme|gelen|mezun', re.I)
 
 
 def baslik(h):
@@ -68,12 +75,14 @@ def isle(paket, spec, metin):
     gozlem = [i for i, x in enumerate(hn) if x in ('gozlem', 'gozlem degeri', 'obs value', 'deger', 'value')] or \
         [i for i, x in enumerate(hn) if x.startswith('gozlem') and not x.startswith(('gozlem durumu', 'gozlem sikligi'))]
     if not zaman or not gozlem:
-        paket.mesaj(f'{spec["id"]}: Zaman/Gözlem sütunu bulunamadı (sütunlar: {" | ".join(h)[:300]}).', True)
+        if not spec.get('oto'):
+            paket.mesaj(f'{spec["id"]}: Zaman/Gözlem sütunu bulunamadı (sütunlar: {" | ".join(h)[:300]}).', True)
         return 0
     ti, gi = zaman[0], gozlem[0]
     ci = cografya_sutunu(h, rows)
     if ci is None:
-        paket.mesaj(f'{spec["id"]}: il sütunu bulunamadı.', True)
+        if not spec.get('oto'):
+            paket.mesaj(f'{spec["id"]}: il sütunu bulunamadı.', True)
         return 0
     birim_i = hn.index('olcu birimi') if 'olcu birimi' in hn else None
     karisik = ilce_karisik({r[ci] for r in rows})
@@ -107,7 +116,10 @@ def isle(paket, spec, metin):
         elif carpim(len(vals)) <= sinir:
             ayirlar.append(i)
         else:
-            paket.mesaj(f'{spec["id"]}: "{h[i]}" boyutunda {len(vals)} değer var ({", ".join(vals[:5])}…), toplam yok; veri seti atlandı (katalogda filtre tanımlayın).', True)
+            if spec.get('oto'):
+                spec['_atla'] = f'"{h[i]}" boyutunda {len(vals)} değer, toplam yok'
+            else:
+                paket.mesaj(f'{spec["id"]}: "{h[i]}" boyutunda {len(vals)} değer var ({", ".join(vals[:5])}…), toplam yok; veri seti atlandı (katalogda filtre tanımlayın).', True)
             return 0
 
     # (ayir değeri) -> düzey -> yıl -> yer -> [(ay, değer)]
@@ -182,34 +194,79 @@ def isle(paket, spec, metin):
                  'toplanabilir': bool(spec.get('toplanabilir', False))}
             if 'ondalik' in spec:
                 g['ondalik'] = spec['ondalik']
+            if spec.get('alttema'):
+                g['alttema'] = spec['alttema']
             if paket.il_gosterge(g, il_yil, tr_yil):
                 n += 1
         if d['ilce']:
             ilce_yil = {y: {ik: yillik(l, top) for ik, l in kv.items()} for y, kv in d['ilce'].items()}
             g = {'kod': paket.kod('ilce', spec.get('kod') or spec['id'].split('+')[0].replace('DF_', ''), k), 'ad': ad, 'kategori': tema,
                  'birim': spec.get('birim') or birim.get(k, ''), 'kaynak': 'TÜİK', 'aciklama': aciklama}
+            if spec.get('alttema'):
+                g['alttema'] = spec['alttema']
             if paket.ilce_gosterge(g, ilce_yil):
                 n += 1
     return n
 
 
+def veri_setleri(oturum):
+    """Portaldaki tüm veri setleri: [{id, name, period, downloadable, category:{name, child:{name}}}]"""
+    r = getir(oturum, TABAN + '/api/tr/dataflows', headers={'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json'})
+    if r.status_code != 200:
+        raise RuntimeError(f'veri seti listesi alınamadı (HTTP {r.status_code})')
+    return r.json()
+
+
+def oto_spec(df):
+    kat = (df.get('category') or {})
+    alt = (kat.get('child') or {}).get('name') or ''
+    ad = ' '.join(str(df.get('name') or df['id']).split())
+    tema = TEMA.get(kat.get('name', ''), kat.get('name') or 'Genel')
+    if kat.get('name') == 'Kısa Dönemli Ekonomik Göstergeler' and not re.search(r'konut|yapı|bina|ruhsat|iskan', ad + ' ' + alt, re.I):
+        tema = 'Ekonomi'
+    return {'id': df['id'], 'ad': ad, 'tema': tema, 'alttema': alt or None, 'oto': True,
+            'kod': 'o_' + df['id'].split('+')[0].replace('DF_', '').lower(), 'toplam': bool(AKIM.search(ad))}
+
+
 def topla(katalog, oturum, klasor=None):
     p = Paket('tuik_sdmx', 'TÜİK Veri Portalı', TABAN + '/tr/bulk-download', 'tuik_')
-    for spec in katalog.get('tuik_sdmx', []):
-        if spec.get('kapali'):
-            continue
+    specler = [s for s in katalog.get('tuik_sdmx', []) if not s.get('kapali')]
+    elle = {s['id'].split('+')[0] for s in katalog.get('tuik_sdmx', [])}
+    try:
+        liste = veri_setleri(oturum)
+        oto = [oto_spec(df) for df in liste if df.get('downloadable', True) and df['id'].split('+')[0] not in elle]
+        p.mesaj(f'Portalda {len(liste)} veri seti var; {len(specler)} tanesi katalogda tanımlı, {len(oto)} tanesi otomatik taranıyor.')
+        specler += oto
+    except Ulasilamiyor:
+        raise
+    except Exception as e:  # noqa: BLE001
+        p.mesaj(f'Veri seti listesi alınamadı, yalnızca katalogdakiler çekiliyor: {e}', True)
+    il_yok, atlanan, alinan = 0, [], []
+    for spec in specler:
         url = f'{TABAN}/api/tr/dataflows/{spec["id"].replace("+", "%2B")}/file/csv'
         try:
-            r = getir(oturum, url)
+            r = getir(oturum, url, timeout=180)
             metin = r.content.decode('utf-8-sig', errors='replace')
             if r.status_code != 200 or not metin.lstrip().startswith('"'):
                 p.mesaj(f'{spec["id"]}: indirilemedi (HTTP {r.status_code}, {r.headers.get("content-type", "?")}: {metin[:60]!r}).', True)
                 continue
             n = isle(p, spec, metin)
             print(f'  {spec["id"]}: {n} gösterge', flush=True)
+            if spec.get('oto'):
+                if n:
+                    alinan.append({'id': spec['id'], 'ad': spec['ad'], 'tema': spec['tema'], 'gosterge': n})
+                elif spec.get('_atla'):
+                    atlanan.append({'id': spec['id'], 'ad': spec['ad'], 'neden': spec['_atla']})
+                else:
+                    il_yok += 1
+            time.sleep(0.3)
         except Ulasilamiyor as e:
             p.mesaj(str(e), True)
             break
         except Exception as e:  # noqa: BLE001
-            p.mesaj(f'{spec["id"]}: {e}', True)
+            p.mesaj(f'{spec["id"]}: {e}', not spec.get('oto'))
+    if alinan or atlanan or il_yok:
+        p.mesaj(f'Otomatik tarama: {len(alinan)} veri setinden gösterge alındı; {il_yok} veri seti il/ilçe düzeyinde değil; '
+                f'{len(atlanan)} veri seti toplamı olmayan çok değerli boyut nedeniyle atlandı (katalogda filtre tanımlanabilir).')
+        p.ek('tarama', {'alinan': alinan, 'atlanan': atlanan, 'il_duzeyinde_degil': il_yok})
     return p.yaz(klasor) if klasor else p.yaz()
