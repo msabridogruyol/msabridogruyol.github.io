@@ -295,6 +295,16 @@ def test_ktb():
     kontrol('ktb: yıllık bülten bağlantısı, aylık değil', list(ln['konaklama']) == [2025], str(ln))
 
 
+def test_turkpatent():
+    import turkpatent
+    rows = [['TASARIM'], [], [None, None, 2023.0, None, 2024.0, None], ['İl kodu', 'İller', 'Dosya Sayısı', 'Tasarım Sayısı', 'Dosya Sayısı', 'Tasarım Sayısı'],
+            ['01', 'ADANA', 10, 30, 12, 40], ['06', 'ANKARA', 5, 9, 6, 8], [None, 'TOPLAM', 15, 39, 18, 48]]
+    kontrol('turkpatent: tasarımda dosya sayısı', turkpatent.tablo_oku(rows) == {2023: {1: 10.0, 6: 5.0}, 2024: {1: 12.0, 6: 6.0}}, str(turkpatent.tablo_oku(rows)))
+    js = {'payload': {'media': [{'title': 'Patent Başvurularının İllere Göre Dağılımı', 'slug': 'a'}, {'title': 'Patent Başvurularının İllere Göre Dağılımı Aylık', 'slug': 'b'},
+                                {'title': 'Patent Tescillerinin İllere Göre Dağılımı', 'slug': 'c'}]}}
+    kontrol('turkpatent: aylık tablo seçilmez', turkpatent.dosyalar(js) == {'basvuru': 'a', 'tescil': 'c'})
+
+
 def test_iskur_ek():
     rows = [['T'], ['İller \nProvinces', 'İlköğretim', None, None, 'Önlisans', None, None, 'Lisans', None, None, 'Yüksek Lisans', None, None, 'Doktora', None, None],
             [None] + ['Erkek', 'Kadın', 'Toplam'] * 5, ['ADANA', 1, 2, 3, 4, 5, 9, 6, 7, 13, 1, 1, 2, 0, 1, 1]]
@@ -593,6 +603,7 @@ if __name__ == '__main__':
     test_ktb()
     test_tobb()
     test_iskur_ek()
+    test_turkpatent()
     test_afad_meb()
     test_medas()
     test_epdk()

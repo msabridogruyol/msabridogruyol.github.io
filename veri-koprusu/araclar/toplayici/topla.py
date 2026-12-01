@@ -53,6 +53,7 @@ import epdk  # noqa: E402
 import btk  # noqa: E402
 import dhmi  # noqa: E402
 import tuik_bulten  # noqa: E402
+import turkpatent  # noqa: E402
 
 KAYNAKLAR = {
     'tuik_sdmx': ('TÜİK Veri Portalı', tuik_sdmx.topla),
@@ -81,6 +82,7 @@ KAYNAKLAR = {
     'btk': ('BTK İl Bazında Elektronik Haberleşme İstatistikleri', btk.topla),
     'dhmi': ('DHMİ Havalimanı İstatistikleri', dhmi.topla),
     'tuik_bulten': ('TÜİK Haber Bültenleri İl Tabloları', tuik_bulten.topla),
+    'turkpatent': ('TÜRKPATENT Sınai Mülkiyet İstatistikleri', turkpatent.topla),
 }
 
 
