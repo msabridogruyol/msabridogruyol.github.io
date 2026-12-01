@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       kaynaklar:
-        description: 'Kaynaklar (virgüllü; boş = hepsi): tuik_sdmx,tuik_db,tuik_cip,bddk,sgk,yok,tim,iskur,ktb,tobb,meb,afad,tuik_medas,vgm,muhasebat,mgm,tobb_kapasite,ogm,sege,epdk,btk,dhmi,oranlar'
+        description: 'Kaynaklar (virgüllü; boş = hepsi): tuik_sdmx,tuik_db,tuik_cip,bddk,sgk,yok,tim,iskur,ktb,tobb,meb,afad,tuik_medas,vgm,muhasebat,mgm,tobb_kapasite,ogm,sege,epdk,btk,dhmi,tuik_bulten,oranlar'
         required: false
         default: ''
 
@@ -31,7 +31,7 @@ jobs:
       - id: l
         run: |
           K="${{ github.event.inputs.kaynaklar }}"
-          [ -z "$K" ] && K="tuik_sdmx,tuik_db,tuik_cip,bddk,sgk,yok,tim,iskur,ktb,tobb,meb,afad,tuik_medas,vgm,muhasebat,mgm,tobb_kapasite,ogm,epdk,btk,dhmi,oranlar"
+          [ -z "$K" ] && K="tuik_sdmx,tuik_db,tuik_cip,bddk,sgk,yok,tim,iskur,ktb,tobb,meb,afad,tuik_medas,vgm,muhasebat,mgm,tobb_kapasite,ogm,epdk,btk,dhmi,tuik_bulten,oranlar"
           echo "liste=$(echo "$K" | tr -d ' ' | jq -R -c 'split(",")')" >> "$GITHUB_OUTPUT"
 
   topla:

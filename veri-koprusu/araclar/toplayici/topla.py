@@ -52,6 +52,7 @@ import tuik_sdmx  # noqa: E402
 import epdk  # noqa: E402
 import btk  # noqa: E402
 import dhmi  # noqa: E402
+import tuik_bulten  # noqa: E402
 
 KAYNAKLAR = {
     'tuik_sdmx': ('TÜİK Veri Portalı', tuik_sdmx.topla),
@@ -79,6 +80,7 @@ KAYNAKLAR = {
     'epdk': ('EPDK Elektrik ve Doğal Gaz Piyasası Gelişim Raporları', epdk.topla),
     'btk': ('BTK İl Bazında Elektronik Haberleşme İstatistikleri', btk.topla),
     'dhmi': ('DHMİ Havalimanı İstatistikleri', dhmi.topla),
+    'tuik_bulten': ('TÜİK Haber Bültenleri İl Tabloları', tuik_bulten.topla),
 }
 
 

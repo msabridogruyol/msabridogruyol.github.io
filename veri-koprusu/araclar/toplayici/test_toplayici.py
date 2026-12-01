@@ -23,6 +23,7 @@ import yok  # noqa: E402
 import epdk  # noqa: E402
 import btk  # noqa: E402
 import dhmi  # noqa: E402
+import tuik_bulten  # noqa: E402
 from ortak import Paket, iller, ilceler  # noqa: E402
 
 OK = 0
@@ -547,6 +548,32 @@ def test_dhmi():
     kontrol('dhmi: yıl sonu eki', dhmi.aralik_eki(h) == 'https://www.dhmi.gov.tr/Lists/Istatislikler/Attachments/429/T%C3%9CM%C3%9C.xlsx', str(dhmi.aralik_eki(h)))
 
 
+def test_tuik_bulten():
+    import io as _io
+    import openpyxl
+    def xl(sayfalar):
+        wb = openpyxl.Workbook()
+        wb.remove(wb.active)
+        for ad, rows in sayfalar:
+            ws = wb.create_sheet(ad)
+            for r in rows:
+                ws.append(r)
+        b = _io.BytesIO()
+        wb.save(b)
+        return b.getvalue()
+    goc = [c for c in tuik_bulten.TANIM if c[1].startswith('illerin aldigi')][0][4]
+    x = xl([('Tablo', [['İllerin aldığı göç, verdiği göç, net göç ve net göç hızı, 2024-2025'], [None, None, '2024-2025', None, None, None],
+                       ['İBBS', 'İl', 'Aldığı göç', 'Verdiği göç', 'Net göç', 'Net göç hızı (‰)'],
+                       ['TR621', 'Adana', 52000, 55000, -3000, -1.3], ['TR100', 'İstanbul', 400000, 420000, -20000, -1.2], ['', 'Toplam', 1, 1, 0, 0]])])
+    o = tuik_bulten.tablo_oku(x, 2025, goc)
+    kontrol('tuik_bulten: göç sütunları ve yıl', o.get('goc_alinan') == {2025: {1: 52000, 34: 400000}} and o.get('goc_net', {}).get(2025, {}).get(34) == -20000
+            and o.get('goc_net_hiz', {}).get(2025, {}).get(1) == -1.3, str(o))
+    x2 = xl([('2025', [['İllere göre müze, eser ve ziyaretçi sayıları'], ['İl', 'Müze sayısı', 'Eser sayısı', 'Ziyaretçi sayısı'], ['TR100 İstanbul', 120, 5, 18307485], ['Ankara', 40, 3, 4642683]])])
+    m = [c for c in tuik_bulten.TANIM if 'muze' in c[1]][0][4]
+    o2 = tuik_bulten.tablo_oku(x2, 2024, m)
+    kontrol('tuik_bulten: müze (sayfa yılı, TR kodlu il)', o2.get('muze') == {2025: {34: 120, 6: 40}} and o2['muze_ziyaretci'][2025][6] == 4642683, str(o2))
+
+
 if __name__ == '__main__':
     test_sdmx()
     test_cip()
@@ -562,6 +589,7 @@ if __name__ == '__main__':
     test_epdk()
     test_btk()
     test_dhmi()
+    test_tuik_bulten()
     test_sgk(sys.argv[1] if len(sys.argv) > 1 else None)
     print(f'{OK} PASS, {len(HATA)} FAIL')
     sys.exit(1 if HATA else 0)

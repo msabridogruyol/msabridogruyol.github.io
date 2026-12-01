@@ -36,6 +36,10 @@ ORANLAR = [
     ('btk', 'btk_fiber_abone', 'oran_fiber_100', '100 kişiye fiber internet abonesi', 100, 'Abone', 1, 'yuksek', 'Bilim ve teknoloji', 'İletişim ve internet', False),
     ('btk', 'btk_mobil_genisbant', 'oran_mobil_genisbant_100', '100 kişiye mobil genişbant abonesi', 100, 'Abone', 1, 'yuksek', 'Bilim ve teknoloji', 'İletişim ve internet', False),
     ('dhmi', 'dhmi_yolcu', 'oran_hava_yolcu_kisi', 'Kişi başı havalimanı yolcusu', 1, 'Yolcu', 2, 'notr', 'Ulaşım', 'Havalimanları', False),
+    ('tuik_bulten', 'tbl_sinema_seyirci', 'oran_sinema_seyirci_kisi', 'Kişi başı sinema seyircisi', 1, 'Seyirci', 2, 'yuksek', 'Kültür', 'Sinema ve tiyatro', False),
+    ('tuik_bulten', 'tbl_tiyatro_seyirci', 'oran_tiyatro_seyirci_1000', '1000 kişiye tiyatro seyircisi', 1000, 'Seyirci', 0, 'yuksek', 'Kültür', 'Sinema ve tiyatro', False),
+    ('tuik_bulten', 'tbl_kutuphane_uye', 'oran_kutuphane_uye_1000', '1000 kişiye halk kütüphanesi üyesi', 1000, 'Üye', 1, 'yuksek', 'Kültür', 'Kütüphaneler', False),
+    ('tuik_bulten', 'tbl_hukumlu_giren', 'oran_hukumlu_100bin', '100 bin kişiye ceza infaz kurumuna giren hükümlü', 1e5, 'Kişi', 1, 'dusuk_iyi', 'Adalet ve güvenlik', 'Ceza infaz', False),
     ('tobb', 'tobb_kurulan_sirket', 'oran_sirket_10bin', '10 bin kişiye kurulan şirket', 1e4, 'Şirket', 2, 'yuksek', 'Ekonomi', None, False),
 ]
 
