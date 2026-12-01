@@ -295,6 +295,14 @@ def test_ktb():
     kontrol('ktb: yıllık bülten bağlantısı, aylık değil', list(ln['konaklama']) == [2025], str(ln))
 
 
+def test_iskur_ek():
+    rows = [['T'], ['İller \nProvinces', 'İlköğretim', None, None, 'Önlisans', None, None, 'Lisans', None, None, 'Yüksek Lisans', None, None, 'Doktora', None, None],
+            [None] + ['Erkek', 'Kadın', 'Toplam'] * 5, ['ADANA', 1, 2, 3, 4, 5, 9, 6, 7, 13, 1, 1, 2, 0, 1, 1]]
+    t = [x for x in iskur.EK if 'ogrenim' in x[0]][0][1]
+    kontrol('iskur: yükseköğretim mezunu (önlisans lisans sayılmaz)', iskur.ek_tablo(rows, t) == {1: {'iskur_arayan_yuksekogretim': 25.0, 'iskur_arayan_ilkogretim': 3.0}},
+            str(iskur.ek_tablo(rows, t)))
+
+
 def test_tobb():
     y, d = tobb.iller_oku(_tv('tobb_2026_10.xlsx'), 'x.xlsx')
     kontrol('tobb: yıl ve 81 il', y == 2026 and len(d) == 81, f'{y} {len(d)}')
@@ -584,6 +592,7 @@ if __name__ == '__main__':
     test_iskur()
     test_ktb()
     test_tobb()
+    test_iskur_ek()
     test_afad_meb()
     test_medas()
     test_epdk()

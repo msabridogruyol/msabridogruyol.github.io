@@ -101,6 +101,68 @@ GOSTERGELER = [
 ]
 
 
+# Ayrıntı tabloları: (sayfa başlığı deseni, [(kod, ad, açıklama, yön, [toplanacak sütun desenleri])]).
+# Sütun adı = birleşik üst başlık (sağa doğru devralınır) + alt başlıklar, normlu; örn. "lisans toplam".
+EK = [
+    (r'kayitli is arayanlarin ogrenim durumlarina gore', [
+        ('iskur_arayan_yuksekogretim', 'Kayıtlı iş arayan yükseköğretim mezunu', 'Önlisans, lisans, yüksek lisans ve doktora mezunu kayıtlı iş arayanlar.', 'notr',
+         [r'^onlisans toplam', r'^lisans toplam', r'^yuksek lisans toplam', r'^doktora toplam']),
+        ('iskur_arayan_ilkogretim', 'Kayıtlı iş arayan ilköğretim mezunu', 'İlköğretim (ilkokul ve ortaokul) mezunu kayıtlı iş arayanlar.', 'notr', [r'^ilkogretim toplam'])]),
+    (r'yas gruplarina ve illere gore yerlestirmeler', [
+        ('iskur_yerlestirme_genc', 'Gençlerin (15-24) işe yerleştirilmesi', '15-24 yaş grubunda İŞKUR aracılığıyla işe yerleştirilenler.', 'yuksek_iyi', [r'^15 24 toplam'])]),
+    (r'engellilere iliskin sayisal veriler', [
+        ('iskur_engelli_calisan', 'Kontenjan kapsamında çalışan engelli', 'Kamu ve özel sektörde engelli kontenjanı kapsamında halen çalışan engelliler.', 'yuksek_iyi', [r'halen calisan engelli.* toplam$']),
+        ('iskur_engelli_acik', 'Engelli açık kontenjanı', 'Doldurulmamış engelli kontenjanı (kamu ve özel).', 'dusuk_iyi', [r'acik kontenjan.* toplam$'])]),
+    (r'iller bazinda issizlik sigortasi faaliyetleri', [
+        ('iskur_odenek_hak', 'İşsizlik ödeneği hak kazanan', 'İşsizlik ödeneğine hak kazanan kişi sayısı.', 'dusuk_iyi', [r'hak kazan'])]),
+    (r'illere gore aktif isgucu piyasasi programlari', [
+        ('iskur_kursiyer', 'Mesleki eğitim kursiyeri', 'İŞKUR mesleki eğitim kurslarına katılanlar.', 'yuksek_iyi', [r'^mesleki egitim kur.* kursiyer sayisi toplam$']),
+        ('iskur_isbasi', 'İşbaşı eğitim programı katılımcısı', 'İŞKUR işbaşı eğitim programlarına katılanlar.', 'yuksek_iyi', [r'^isbasi egitim prog.* katilimci sayisi toplam$'])]),
+]
+
+
+def ek_tablo(rows, tanimlar):
+    """{plaka: {kod: değer}} — il satırları, birleşik başlıklı sütunlardan."""
+    bas = next((i for i, r in enumerate(rows[:14]) if r and norm(hucre_metin(r[0])).startswith('iller')), None)
+    if bas is None:
+        return {}
+    ilk = next((i for i in range(bas + 1, len(rows)) if rows[i] and il_plaka(hucre_metin(rows[i][0]))), None)
+    if ilk is None:
+        return {}
+    gen = max(len(r) for r in rows[bas:ilk + 3])
+    ust = rows[bas:ilk]
+    dolu = []
+    for j, r in enumerate(ust):
+        sat, son = [], ''
+        for c in range(gen):
+            v = hucre_metin(r[c]) if c < len(r) and r[c] is not None else ''
+            v = v.split('\n')[0].strip()
+            if v and not re.fullmatch(r'provinces?', v, re.I):
+                son = v
+            # alt satırlar (erkek/kadın/toplam) devralınmaz, üst gruplar devralınır
+            sat.append(v if (v or j == len(ust) - 1) else son)
+        dolu.append(sat)
+    etiket = [norm(' '.join(dolu[j][c] for j in range(len(dolu)) if dolu[j][c])) for c in range(gen)]
+    out = {}
+    for r in rows[ilk:]:
+        if not r:
+            continue
+        pl = il_plaka(hucre_metin(r[0]))
+        if not pl:
+            continue
+        for kod, _, _, _, desenler in tanimlar:
+            top, n = 0.0, 0
+            for d in desenler:
+                c = next((i for i in range(1, gen) if re.search(d, etiket[i])), None)
+                v = sayi(r[c]) if c is not None and c < len(r) else None
+                if v is not None:
+                    top += v
+                    n += 1
+            if n == len(desenler):
+                out.setdefault(pl, {})[kod] = top
+    return out
+
+
 def yil_oku(icerik, ad=''):
     sayfalar = excel_sayfalar(icerik, ad)
     out = {}
@@ -111,6 +173,11 @@ def yil_oku(icerik, ad=''):
     if odenek:
         for p, v in il_tablosu(odenek).items():
             out.setdefault(p, {}).update(v)
+    for desen, tanimlar in EK:
+        _, t = sayfa_bul(sayfalar, desen)
+        if t:
+            for p, v in ek_tablo(t, tanimlar).items():
+                out.setdefault(p, {}).update(v)
     return out
 
 
@@ -135,6 +202,14 @@ def topla(katalog, oturum, klasor=None):
             continue
         veri[y] = d
         print(f'  {y}: {len(d)} il, ' + ', '.join(sorted({k[0] for v in d.values() for k in v})), flush=True)
+    for _, tanimlar in EK:
+        for kod, ad, ack, yon, _ in tanimlar:
+            il_yil = {y: {pl: v.get(kod) for pl, v in d.items()} for y, d in veri.items()}
+            if sum(1 for m in il_yil.values() if sum(1 for x in m.values() if x is not None) >= 75) == 0:
+                continue
+            p.kodlar.add(kod)
+            p.il_gosterge({'kod': kod, 'ad': ad, 'kategori': 'İstihdam', 'alttema': 'İŞKUR', 'birim': 'Kişi', 'kaynak': 'İŞKUR', 'toplanabilir': True,
+                           'tur_kesin': True, 'ondalik': 0, 'yon': yon, 'aciklama': f'İŞKUR İstatistik Yıllığı, illere göre tablolar. {ack}'}, il_yil, None, en_az_il=75)
     for kod, anahtar, ad, ack, yon in GOSTERGELER:
         il_yil = {y: {pl: v.get(anahtar) for pl, v in d.items()} for y, d in veri.items()}
         p.kodlar.add(kod)
