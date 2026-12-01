@@ -85,7 +85,7 @@ def sutunlar(sh, bas=1, son=3):
 
 def _olcu(sh, r, cols):
     """Bir satırdan ölçüler: açık öğretim hariç toplam/kadın, düzeylere göre (açık hariç), açık öğretim."""
-    o = {'toplam': 0.0, 'kadin': 0.0, 'onlisans': 0.0, 'lisans': 0.0, 'lisansustu': 0.0, 'acik': 0.0}
+    o = {'toplam': 0.0, 'kadin': 0.0, 'onlisans': 0.0, 'lisans': 0.0, 'lisansustu': 0.0, 'acik': 0.0, 'acik_onlisans': 0.0, 'acik_lisans': 0.0}
     var = False
     for c, (duz, tur, z) in cols.items():
         if duz == 'toplam':
@@ -97,6 +97,8 @@ def _olcu(sh, r, cols):
         if tur == 'acik':
             if z == 'T':
                 o['acik'] += v
+                if duz in ('onlisans', 'lisans'):
+                    o['acik_' + duz] += v
             continue
         if z == 'T':
             o['toplam'] += v
@@ -255,10 +257,13 @@ def ilce_universiteleri(d):
 
 GOSTERGELER = [
     # (kod, tablo, ölçü, ad, açıklama-ek, toplanabilir, birim, ondalık)
-    ('yok_ogrenci', 'ogrenci', 'toplam', 'Yükseköğretim öğrenci sayısı', 'Önlisans, lisans ve lisansüstü; örgün, ikinci ve uzaktan öğretim. Açık öğretim hariç.', True, 'Kişi', 0),
-    ('yok_ogrenci_onlisans', 'ogrenci', 'onlisans', 'Önlisans öğrenci sayısı', 'Meslek yüksekokulları dahil. Açık öğretim hariç.', True, 'Kişi', 0),
-    ('yok_ogrenci_lisans', 'ogrenci', 'lisans', 'Lisans öğrenci sayısı', 'Açık öğretim hariç.', True, 'Kişi', 0),
-    ('yok_ogrenci_lisansustu', 'ogrenci', 'lisansustu', 'Lisansüstü öğrenci sayısı', 'Yüksek lisans ve doktora.', True, 'Kişi', 0),
+    ('yok_ogrenci', 'ogrenci', 'toplam', 'Yükseköğretim öğrenci sayısı (açık öğretim hariç)', 'Önlisans, lisans ve lisansüstü; örgün, ikinci ve uzaktan öğretim. Açık öğretim hariç. YÖK\'ün duyurduğu Türkiye toplamı açık öğretimi de içerir; açık öğretim öğrencileri kayıtlı oldukları üniversitenin bulunduğu ilde (çoğunlukla Eskişehir, İstanbul, Erzurum) sayıldığı için il karşılaştırmasında hariç tutulur. Bu nedenle buradaki Türkiye toplamı YÖK\'ün duyurduğu sayıdan düşüktür; açık öğretim ayrı göstergede verilir.', True, 'Kişi', 0),
+    ('yok_ogrenci_onlisans', 'ogrenci', 'onlisans', 'Önlisans öğrenci sayısı (açık öğretim hariç)', 'Meslek yüksekokulları dahil; örgün, ikinci ve uzaktan öğretim. Açık öğretim hariç. YÖK\'ün duyurduğu Türkiye toplamı açık öğretimi de içerir; açık öğretim öğrencileri kayıtlı oldukları üniversitenin bulunduğu ilde (çoğunlukla Eskişehir, İstanbul, Erzurum) sayıldığı için il karşılaştırmasında hariç tutulur. Bu nedenle buradaki Türkiye toplamı YÖK\'ün duyurduğu sayıdan düşüktür; açık öğretim ayrı göstergede verilir.', True, 'Kişi', 0),
+    ('yok_ogrenci_lisans', 'ogrenci', 'lisans', 'Lisans öğrenci sayısı (açık öğretim hariç)', 'Örgün, ikinci ve uzaktan öğretim. Açık öğretim hariç. YÖK\'ün duyurduğu Türkiye toplamı açık öğretimi de içerir; açık öğretim öğrencileri kayıtlı oldukları üniversitenin bulunduğu ilde (çoğunlukla Eskişehir, İstanbul, Erzurum) sayıldığı için il karşılaştırmasında hariç tutulur. Bu nedenle buradaki Türkiye toplamı YÖK\'ün duyurduğu sayıdan düşüktür; açık öğretim ayrı göstergede verilir.', True, 'Kişi', 0),
+    ('yok_ogrenci_lisansustu', 'ogrenci', 'lisansustu', 'Lisansüstü öğrenci sayısı', 'Yüksek lisans ve doktora (örgün, ikinci ve uzaktan öğretim); YÖK toplamıyla aynıdır.', True, 'Kişi', 0),
+    ('yok_ogrenci_acik', 'ogrenci', 'acik', 'Açık öğretim öğrenci sayısı', 'Önlisans ve lisans açık öğretim programları; öğrenci, kayıtlı olduğu üniversitenin (birimin) bulunduğu ilde sayılır, il nüfusuyla karşılaştırılmamalıdır.', True, 'Kişi', 0),
+    ('yok_ogrenci_acik_onlisans', 'ogrenci', 'acik_onlisans', 'Açık öğretim önlisans öğrenci sayısı', 'Öğrenci, kayıtlı olduğu üniversitenin (birimin) bulunduğu ilde sayılır. YÖK toplamındaki önlisans = bu gösterge + önlisans öğrenci sayısı.', True, 'Kişi', 0),
+    ('yok_ogrenci_acik_lisans', 'ogrenci', 'acik_lisans', 'Açık öğretim lisans öğrenci sayısı', 'Öğrenci, kayıtlı olduğu üniversitenin (birimin) bulunduğu ilde sayılır. YÖK toplamındaki lisans = bu gösterge + lisans öğrenci sayısı.', True, 'Kişi', 0),
     ('yok_ogrenci_kadin', 'ogrenci', 'kadin_oran', 'Yükseköğretimde kadın öğrenci oranı', 'Açık öğretim hariç öğrenciler içinde kadınların payı.', False, '%', 1),
     ('yok_yeni_kayit', 'yeni', 'toplam', 'Yükseköğretime yeni kayıt olan öğrenci', 'Açık öğretim hariç.', True, 'Kişi', 0),
     ('yok_mezun', 'mezun', 'toplam', 'Yükseköğretim mezun sayısı', 'Açık öğretim hariç. Öğretim yılı içinde verilen mezuniyetler.', True, 'Kişi', 0),
