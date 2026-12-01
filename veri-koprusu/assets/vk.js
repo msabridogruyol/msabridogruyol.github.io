@@ -1653,9 +1653,11 @@
       var s = x[0] + x[1], alt = parseInt(yaslar[i], 10); top += s; e += x[0]; k += x[1];
       if (alt < 15) cocuk += s; else if (alt >= 65) yasli += s; else cal += s;
     });
+    var co = e / k * 100;
     var kutu = function (b, d, a) { return '<div class="vk-pir-kutu"><span>' + b + '</span><strong>' + d + '</strong>' + (a ? '<small>' + a + '</small>' : '') + '</div>'; };
     return kutu('0–14 yaş payı', '%' + nf(cocuk / top * 100, 1)) + kutu('65 ve üzeri payı', '%' + nf(yasli / top * 100, 1)) +
-      kutu('Yaş bağımlılık oranı', nf((cocuk + yasli) / cal * 100, 1), 'çalışma çağındaki 100 kişiye') + kutu('Cinsiyet oranı', nf(e / k * 100, 1), '100 kadına erkek');
+      kutu('Yaş bağımlılık oranı', nf((cocuk + yasli) / cal * 100, 1), 'Çalışma çağındaki (15–64) her 100 kişiye düşen çocuk (0–14) ve yaşlı (65+) sayısı') +
+      kutu('Cinsiyet oranı', nf(co, 1), 'Her 100 kadına düşen erkek sayısı · ' + (co > 101 ? 'erkek nüfus fazla' : co < 99 ? 'kadın nüfus fazla' : 'dengeli'));
   }
   function piramitIl(idx) {
     var el = $('il-piramit'); if (!el) return;

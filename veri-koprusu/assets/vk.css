@@ -777,7 +777,7 @@ body.vk::before{content:"";position:fixed;inset:0 0 auto 0;height:6px;background
 .vk-pir-kutu{border:1px solid var(--line,#e5e5e5);border-radius:10px;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.1rem}
 .vk-pir-kutu span{font-size:.75rem;color:var(--ink-2)}
 .vk-pir-kutu strong{font-size:1.25rem;font-variant-numeric:tabular-nums}
-.vk-pir-kutu small{font-size:.7rem;color:var(--ink-2)}
+.vk-pir-kutu small{font-size:.72rem;line-height:1.35;color:var(--ink-2)}
 
 /* Benzer ilçeler */
 .vk-benzer-ilce{margin-top:var(--gap)}
