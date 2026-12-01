@@ -100,7 +100,9 @@
       if (t != null) return { v: t, tur: 'resmi' };
       var st = D.stats(D.values(ds, g.kod, yil));
       if (!st) return null;
+      if (g.pay_dagilim) return null; // illerin Türkiye içindeki payları: Türkiye değeri yok (toplam %100)
       if (g.toplanabilir && (st.n === 81 || g.eksik_sifir)) return { v: st.sum, tur: 'toplam' }; // eksik_sifir: verisi olmayan il = üretim yok
+      if (g.toplanabilir) return null; // bazı illeri eksik bir sayının ortalaması Türkiye değeri değildir
       return { v: st.mean, tur: 'ortalama' };
     },
 
@@ -218,7 +220,7 @@
     return out;
   };
 
-  D.prepare = function (src) {
+  D.prepare = function (src, opt) {
     var ds = JSON.parse(JSON.stringify(src || {}));
     ds.gostergeler = ds.gostergeler || []; ds.degerler = ds.degerler || {}; ds.turkiye = ds.turkiye || {}; ds.iliskiler = ds.iliskiler || [];
     // Kaynaktan HTML karakter kodlarıyla gelmiş adları çöz (ör. "Se&#231;ilmiş" → "Seçilmiş")
@@ -249,7 +251,55 @@
       });
     }
     pending.forEach(function (g) { ds.hatalar.push(g.kod + ': döngüsel formül'); });
+    if (opt && opt.kopyaGizle) D.kopyalariAyikla(ds);
     return ds;
+  };
+
+  /* Aynı verinin farklı kaynaklardan (ya da aynı adla iki tablodan) gelen kopyaları listelerden çıkarılır.
+     Kopya göstergeler byKod ve degerler içinde kalır: eski bağlantılar ve formüller çalışmaya devam eder.
+     Korunan: en çok yılı olan; eşitlikte elle yüklenen, sonra TÜİK Veri Portalı, Dağıtım Sistemi, CİP. */
+  var KAYNAK_ONCELIK = ['tuik', 'tdb', 'cip'];
+  function kaynakOnek(kod) { var m = /^([a-z]+)_/.exec(kod); return m ? m[1] : ''; }
+  D.kopyalariAyikla = function (ds) {
+    ds.kopyalar = {};
+    var formulde = {}; ds.gostergeler.forEach(function (g) { if (g._c) g._c.refs.forEach(function (r) { formulde[r] = 1; }); });
+    var grup = {};
+    ds.gostergeler.forEach(function (g) {
+      if (g.formul) return;
+      var ys = D.years(ds, g.kod); if (!ys.length) return;
+      var a = ds.degerler[g.kod][ys[ys.length - 1]], n = 0;
+      var k = ys[ys.length - 1] + '|' + a.map(function (v) { if (v != null) n++; return v == null ? '' : +(+v).toPrecision(6); }).join(',');
+      if (n >= 60) (grup[k] = grup[k] || []).push(g);
+    });
+    var ayni = function (p, q) {
+      var yp = D.years(ds, p.kod), ortak = D.years(ds, q.kod).filter(function (y) { return yp.indexOf(y) >= 0; });
+      return ortak.every(function (y) { var a = ds.degerler[p.kod][y], b = ds.degerler[q.kod][y]; for (var i = 0; i < 81; i++) { if ((a[i] == null) !== (b[i] == null)) return false; if (a[i] != null && Math.abs(a[i] - b[i]) > 1e-6 * Math.max(1, Math.abs(a[i]))) return false; } return true; });
+    };
+    var puan = function (g) { var o = kaynakOnek(g.kod), i = KAYNAK_ONCELIK.indexOf(o); return (formulde[g.kod] ? 1e6 : 0) + (i < 0 && !/_/.test(g.kod) ? 5e5 : 0) + D.years(ds, g.kod).length * 10 + (i < 0 ? 0 : 3 - i) - (/\bgöre\b/i.test(g.ad) ? 2 : 0) - (/ – /.test(g.ad) ? 1 : 0); };
+    Object.keys(grup).forEach(function (k) {
+      var l = grup[k]; if (l.length < 2) return;
+      l.sort(function (p, q) { return puan(q) - puan(p); });
+      var tut = [];
+      l.forEach(function (g) {
+        // bütün ortak yıllarda il il aynı değerler: aynı veri (kırılım tablolarının toplam satırı ya da başka kaynaktaki kopyası)
+        var es = tut.filter(function (t) { return ayni(t, g); })[0];
+        if (es && !formulde[g.kod]) {
+          ds.kopyalar[g.kod] = es.kod;
+          // Kırılım tablosunun toplam satırı "… göre …" adıyla gelir; kopyanın adı daha yalınsa onu kullan
+          var kirilim = /\bgöre\b/i;
+          if (kirilim.test(es.ad) && !kirilim.test(g.ad) && !es._adAlindi) { es.ad = g.ad; es._adAlindi = true; }
+        } else tut.push(g);
+      });
+      // Kalan gösterge hâlâ "… göre …" adlı bir kırılım tablosundan geliyorsa ve grupta yalın ad yoksa: "göre"den sonraki kısım
+      tut.forEach(function (t) {
+        if (t._adAlindi || !/\bgöre\b/i.test(t.ad) || !l.some(function (g) { return ds.kopyalar[g.kod] === t.kod; })) return;
+        var son = t.ad.split(/\bgöre\b/i).pop().replace(/^[\s–-]+/, '').trim();
+        if (son.length > 3 && !/ – /.test(son)) { t.ad = son.charAt(0).toLocaleUpperCase('tr-TR') + son.slice(1); t._adAlindi = true; }
+      });
+    });
+    var gizli = ds.kopyalar;
+    ds.gostergeler = ds.gostergeler.filter(function (g) { return !gizli[g.kod]; });
+    return ds.kopyalar;
   };
 
   /* ------------------------------------------------------------------
@@ -626,7 +676,28 @@
     var pr = D.pearson(X, Y); if (!pr) return null;
     return { y0: y0, y1: y1, b: pr.b, a: pr.a, r: pr.r, n: pr.n, pts: pts };
   };
-  /* En büyük k ilin toplamdaki payı */
+  /* Seri kırılması: art arda iki veri yılı arasında illerin değeri tipik olarak yıllık 4 kattan fazla değişiyorsa
+     (ya da dörtte birine iniyorsa) tanım, birim ya da kapsam değişikliği olasıdır. İl bazında oranların ortancası kullanılır;
+     sıfır çevresinde dalgalanan seriler (göç hızı gibi) için hesaplanmaz. */
+  D.kirilmalar = function (ds, kod) {
+    ds._kir = ds._kir || {}; if (ds._kir[kod]) return ds._kir[kod];
+    var ys = D.years(ds, kod).filter(function (y) { return clean(D.values(ds, kod, y)).length >= 40; }), out = [];
+    for (var k = 1; k < ys.length; k++) {
+      var a = D.values(ds, kod, ys[k - 1]), b = D.values(ds, kod, ys[k]), r = [];
+      for (var i = 0; i < 81; i++) if (a[i] > 0 && b[i] > 0) r.push(b[i] / a[i]);
+      if (r.length < 30) continue;
+      r.sort(function (p, q) { return p - q; });
+      var md = r[Math.floor(r.length / 2)], yil = Math.max(1, ys[k] - ys[k - 1]), yillik = Math.pow(md, 1 / yil);
+      if (yillik > 4 || yillik < 0.25) out.push({ y0: ys[k - 1], y1: ys[k], kat: md });
+    }
+    ds._kir[kod] = out; return out;
+  };
+  D.kirilmaMetni = function (l) {
+    if (!l || !l.length) return '';
+    var f = function (x) { return x.y0 + '→' + x.y1 + ' (' + (x.kat >= 1 ? NF({ maximumFractionDigits: 1 }).format(x.kat) + ' katına çıkıyor' : NF({ maximumFractionDigits: 1 }).format(1 / x.kat) + ' kat düşüyor') + ')'; };
+    return 'Seride olağan dışı sıçrama var: ' + l.map(f).join(', ') + '. Gerçek bir değişim olabileceği gibi kaynaktaki tanım, birim ya da kapsam değişikliğinden de kaynaklanabilir; bu yılların öncesi ve sonrası karşılaştırılırken dikkatli olunmalı.';
+  };
+    /* En büyük k ilin toplamdaki payı */
   D.topShare = function (arr, k) {
     var v = clean(arr).filter(function (x) { return x >= 0; }).sort(function (a, b) { return b - a; });
     var t = v.reduce(function (a, b) { return a + b; }, 0); if (!t || v.length < k) return null;

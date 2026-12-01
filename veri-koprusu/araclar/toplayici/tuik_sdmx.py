@@ -270,6 +270,7 @@ def oto_spec(df):
 
 def topla(katalog, oturum, klasor=None):
     p = Paket('tuik_sdmx', 'TÜİK Veri Portalı', TABAN + '/tr/bulk-download', 'tuik_')
+    p.tur_tahmin = True   # kaynak sayı/oran bilgisi vermiyor; addan ve birimden belirlenir
     specler = [s for s in katalog.get('tuik_sdmx', []) if not s.get('kapali')]
     elle = {s['id'].split('+')[0] for s in katalog.get('tuik_sdmx', [])}
     onceki, guncel = {}, {}

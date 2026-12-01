@@ -36,6 +36,17 @@
     for (var k = ys.length - 1; k >= 0; k--) { var a = VK.values(ST.ds, kod, ys[k]); if (a && a.filter(function (x) { return x != null; }).length >= (en || 60)) return ys[k]; }
     return null;
   }
+  /* İki göstergenin, ikisinde de en az n ilde verisi olan son ortak yılı */
+  function ortakYil(k1, k2, en) {
+    var y1 = VK.years(ST.ds, k1), y2 = VK.years(ST.ds, k2);
+    for (var i = y1.length - 1; i >= 0; i--) {
+      if (y2.indexOf(y1[i]) < 0) continue;
+      var a = VK.values(ST.ds, k1, y1[i]), b = VK.values(ST.ds, k2, y1[i]), n = 0;
+      for (var j = 0; j < 81; j++) if (a[j] != null && b[j] != null) n++;
+      if (n >= (en || 40)) return y1[i];
+    }
+    return null;
+  }
   function vek(kod, en) { var y = sonYil(kod, en); return y ? { y: y, v: VK.values(ST.ds, kod, y) } : null; }
   function g(kod) { return ST.ds.byKod[kod]; }
   function ilAd(i) { return VK.iller[i].ad; }
@@ -166,8 +177,14 @@
         if ((Ii >= 0 && Ip >= Ii) || (Ii < 0 && Ip <= Ii)) c++;
       }
       pI[i] = (c + 1) / (lp + 1);
-      if (pI[i] < 0.05) sinifI[i] = z[i] >= 0 ? (L[i] >= 0 ? 'HH' : 'HL') : (L[i] >= 0 ? 'LH' : 'LL');
     });
+    // Çoklu test: 81 il ayrı ayrı sınandığında tesadüfen "anlamlı" çıkanları sınırlamak için Benjamini–Hochberg (FDR %5)
+    if (X.fdr == null) X.fdr = true;
+    var esik = 0.05, ps = idx.filter(function (i) { return pI[i] != null; }).map(function (i) { return pI[i]; }).sort(function (a, b) { return a - b; });
+    if (X.fdr) { esik = 0; ps.forEach(function (p, k) { if (p <= (k + 1) / ps.length * 0.05) esik = p; }); }
+    idx.forEach(function (i) { if (pI[i] != null && pI[i] <= esik && esik > 0) sinifI[i] = z[i] >= 0 ? (L[i] >= 0 ? 'HH' : 'HL') : (L[i] >= 0 ? 'LH' : 'LL'); });
+    var fdrK = $('x-lisa-fdr');
+    if (fdrK) { fdrK.checked = X.fdr; fdrK.onchange = function () { X.fdr = this.checked; lisa(); }; }
     var dk = I.isDark();
     var RENK = { HH: dk ? '#e0605a' : '#b3261e', LL: dk ? '#5b9cf0' : '#1d5fb3', HL: dk ? '#f2a49e' : '#ef9a94', LH: dk ? '#a9c9f5' : '#9cbff0' };
     var AD = { HH: 'Yüksek–yüksek kümesi', LL: 'Düşük–düşük kümesi', HL: 'Düşük komşular içinde yüksek il', LH: 'Yüksek komşular içinde düşük il' };
@@ -185,8 +202,8 @@
     pts.forEach(function (i) { s += '<circle cx="' + PX(z[i]).toFixed(1) + '" cy="' + PY(L[i]).toFixed(1) + '" r="4.5" fill="' + (sinifI[i] ? RENK[sinifI[i]] : nsR) + '" stroke="' + cssv('--ink-2') + '" stroke-width=".6" data-tip="' + esc('<b>' + ilAd(i) + '</b><span>z: ' + nf(z[i], 2) + ', komşular: ' + nf(L[i], 2) + '</span>') + '"/>'; });
     s += '<text class="vk-tick" x="' + (W - m.r) + '" y="' + (H - 8) + '" text-anchor="end">İlin değeri (z)</text><text class="vk-tick" x="' + (m.l + 2) + '" y="' + (m.t + 10) + '">Komşuların ortalaması (z)</text></svg>';
     $('x-lisa-yan').innerHTML = '<div class="vk-xstat"><div><b>' + nf(Ig, 3) + '</b><span>Moran\'s I</span></div><div><b>' + (pG < 0.001 ? '<0,001' : nf(pG, 3)) + '</b><span>p değeri (999 permütasyon)</span></div><div><b>' + n + '</b><span>il</span></div></div>' +
-      '<div class="vk-scatter">' + s + '</div>' + lejant([[RENK.HH, AD.HH + ' (' + say.HH.length + ')'], [RENK.LL, AD.LL + ' (' + say.LL.length + ')'], [RENK.HL, AD.HL + ' (' + say.HL.length + ')'], [RENK.LH, AD.LH + ' (' + say.LH.length + ')'], [nsR, 'Anlamlı değil (p ≥ 0,05)']]);
-    $('x-lisa-meta').textContent = v.y + ' yılı, ' + n + ' il. Komşuluk: ortak sınırı olan iller (satır standartlaştırılmış). Yerel kümeler 499 koşullu permütasyonla, p < 0,05.' + (gg.toplanabilir ? ' Not: ham sayılarda kümelenme il büyüklüğünü de yansıtır; mümkünse kişi başı göstergeyi seçin.' : '');
+      '<div class="vk-scatter">' + s + '</div>' + lejant([[RENK.HH, AD.HH + ' (' + say.HH.length + ')'], [RENK.LL, AD.LL + ' (' + say.LL.length + ')'], [RENK.HL, AD.HL + ' (' + say.HL.length + ')'], [RENK.LH, AD.LH + ' (' + say.LH.length + ')'], [nsR, 'Anlamlı değil']]);
+    $('x-lisa-meta').textContent = v.y + ' yılı, ' + n + ' il. Komşuluk: ortak sınırı olan iller (satır standartlaştırılmış). Yerel kümeler 499 koşullu permütasyonla; ' + (X.fdr ? 'çoklu test düzeltmesi (Benjamini–Hochberg, yanlış keşif oranı %5) uygulanır' + (esik > 0 ? ', eşik p ≤ ' + nf(esik, 3) : ', bu düzeltmeyle anlamlı il kalmadı') + '.' : 'p < 0,05 (düzeltmesiz: 81 il sınandığı için 3–4 il tesadüfen anlamlı çıkabilir).') + (gg.toplanabilir ? ' Not: ham sayılarda kümelenme il büyüklüğünü de yansıtır; mümkünse kişi başı göstergeyi seçin.' : '');
     var anl = pG < 0.05, yorum = !anl ? 'İllerin değerleri coğrafi olarak rastgele dağılıyor sayılabilir; komşu illerin birbirine benzediğine dair istatistiksel kanıt yok.' : Ig > 0 ? 'Benzer değerli iller yan yana toplanıyor: ' + D(gg.ad) + ' coğrafi bir örüntü izliyor.' : 'Komşu iller birbirinden farklılaşma eğiliminde (dama tahtası örüntüsü).';
     var li = function (k) { return say[k].length ? '<li><b>' + AD[k] + ':</b> ' + say[k].map(ilLink).join(', ') + '</li>' : ''; };
     $('x-lisa-sonuc').innerHTML = '<h4>' + (anl ? (Ig > 0 ? 'Belirgin coğrafi kümelenme var' : 'Komşular arasında belirgin karşıtlık var') : 'Belirgin coğrafi örüntü yok') + '</h4><p>Moran\'s I = ' + nf(Ig, 3) + ' (p ' + (pG < 0.001 ? '< 0,001' : '= ' + nf(pG, 3)) + '). ' + yorum + '</p><ul>' + li('HH') + li('LL') + li('HL') + li('LH') + '</ul>';
@@ -658,7 +675,8 @@
       var o = mv.list.slice().sort(function (p, q) { return q.d - p.d; }), up = o[0], dn = o[o.length - 1];
       if (up.d > 0 && dn.d < 0) cumle.push(mv.y0 + '–' + mv.y1 + ' sıralamasında en çok yükselen ' + ilAd(up.i) + ' (' + up.r0 + '. sıradan ' + up.r1 + '. sıraya), en çok gerileyen ' + ilAd(dn.i) + ' (' + dn.r0 + '. sıradan ' + dn.r1 + '. sıraya).');
     }
-    el.innerHTML = '<div class="vk-ozet__metin"><h2 class="vk-h3">Özet: ' + esc(gg.ad) + '</h2><p>' + esc(cumle.join(' ')) + '</p></div><dl class="vk-ozet__kart">' + kart.map(function (k) { return '<div><dt>' + esc(k[0]) + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('') + '</dl>';
+    var kir = VK.kirilmalar(ST.ds, gg.kod); if (kir.length) kart.push(['Seri kırılması', kir.map(function (x) { return x.y0 + '→' + x.y1; }).join(', ')]);
+    el.innerHTML = '<div class="vk-ozet__metin"><h2 class="vk-h3">Özet: ' + esc(gg.ad) + '</h2><p>' + esc(cumle.join(' ')) + '</p>' + I.kirilmaNotu(gg) + '</div><dl class="vk-ozet__kart">' + kart.map(function (k) { return '<div><dt>' + esc(k[0]) + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('') + '</dl>';
   }
 
   /* ================================================================ 11. Gruplar içinde il dağılımı */
@@ -738,7 +756,8 @@
     ad.forEach(function (x) { if (!gruplar[x.kategori]) { gruplar[x.kategori] = []; sira.push(x.kategori); } gruplar[x.kategori].push(x); });
     sel.innerHTML = sira.map(function (k) { return '<optgroup label="' + esc(k) + '">' + gruplar[k].map(function (x) { return '<option value="' + x.kod + '"' + (x.kod === q ? ' selected' : '') + '>' + esc(x.ad) + '</option>'; }).join('') + '</optgroup>'; }).join('');
     sel.onchange = function () { X.biY = this.value; ST.aq = ST.aq || {}; ST.aq.y2 = this.value; I.analizHash(); ikiDegisken(); disaAktarKur(); };
-    var gy = g(q), vy = vek(q, 60);
+    var gy = g(q), oy = ortakYil(gx.kod, q, 50), vy;
+    if (oy) { vx = { y: oy, v: VK.values(ST.ds, gx.kod, oy) }; vy = { y: oy, v: VK.values(ST.ds, q, oy) }; } else vy = vek(q, 60);
     if (!vy) return bos('İkinci gösterge için en az 60 ilde veri gerekir.');
     var ids = []; for (var i = 0; i < 81; i++) if (vx.v[i] != null && vy.v[i] != null) ids.push(i);
     if (ids.length < 30) return bos('İki göstergenin ortak verisi olan il sayısı yetersiz (' + ids.length + ').');
@@ -760,7 +779,7 @@
     var liste = kose.map(function (k) { var l = ids.filter(function (j) { return sx[j] === k[0] && sy[j] === k[1]; }); return { k: k, l: l }; });
     $('x-bi-yan').innerHTML = '<div class="vk-xstat"><div><b>' + (pr ? (pr.r < 0 ? '−' : '') + nf(Math.abs(pr.r), 2) : '—') + '</b><span>Korelasyon (r)</span></div><div><b>' + ids.length + '</b><span>il</span></div></div>' + lg +
       '<p class="vk-meta vk-bitanim"><b>1.</b> ' + esc(gx.ad) + '<br><b>2.</b> ' + esc(gy.ad) + '</p><ul class="vk-bikose">' + liste.map(function (o) { return '<li><i style="background:' + BIP[o.k[1]][o.k[0]] + '"></i><b>' + o.k[2] + '</b> <small>(' + o.l.length + ' il)</small></li>'; }).join('') + '</ul>';
-    $('x-bi-meta').textContent = gx.ad + ' (' + vx.y + ') ve ' + gy.ad + ' (' + vy.y + '). Her gösterge illerin üçte birlik dilimlerine (düşük, orta, yüksek) ayrılır; renk iki dilimin birleşimidir. Açık gri ikisinde de düşük, koyu mor ikisinde de yüksek; kırmızı tonlar 1. göstergenin, mavi tonlar 2. göstergenin öne çıktığı illerdir.';
+    $('x-bi-meta').textContent = gx.ad + ' (' + vx.y + ') ve ' + gy.ad + ' (' + vy.y + '). ' + (oy ? 'İki gösterge de aynı yılın (' + oy + ') verisiyle karşılaştırılır. ' : 'Ortak yıl bulunamadığı için her gösterge kendi son yılıyla kullanılır. ') + 'Her gösterge illerin üçte birlik dilimlerine (düşük, orta, yüksek) ayrılır; renk iki dilimin birleşimidir. Açık gri ikisinde de düşük, koyu mor ikisinde de yüksek; kırmızı tonlar 1. göstergenin, mavi tonlar 2. göstergenin öne çıktığı illerdir.';
     var bas = !pr || Math.abs(pr.r) < 0.2 ? 'Belirgin bir ilişki yok' : pr.r > 0 ? 'İki gösterge birlikte artma eğiliminde' : 'İki gösterge ters yönde hareket ediyor';
     var yorum = !pr ? '' : Math.abs(pr.r) < 0.2 ? 'Korelasyon zayıf (r = ' + (pr.r < 0 ? '−' : '') + nf(Math.abs(pr.r), 2) + '); iller dört köşeye dağılıyor.' : pr.r > 0 ? 'Korelasyon ' + nf(pr.r, 2) + '; iller çoğunlukla "ikisi de yüksek" ya da "ikisi de düşük" köşelerinde. Ters köşelerdeki iller genel eğilimden ayrışanlardır.' : 'Korelasyon −' + nf(Math.abs(pr.r), 2) + '; iller çoğunlukla karşıt köşelerde ("1. yüksek, 2. düşük" ya da tersi).';
     $('x-bi-sonuc').innerHTML = '<h4>' + bas + '</h4><p>' + yorum + ' İlişki nedensellik göstermez.</p><ul>' + liste.filter(function (o) { return o.l.length; }).map(function (o) { return '<li><b>' + o.k[2] + ':</b> ' + o.l.map(ilLink).join(', ') + '</li>'; }).join('') + '</ul>';
@@ -882,9 +901,16 @@
     var gg = X.g, ad = adaylar(), vx = vek(gg.kod, 50), el = $('x-kor-liste');
     if (vx) {
       var rs = [];
-      ad.forEach(function (x) { if (x.kod === gg.kod) return; var v = vek(x.kod, 50); if (!v) return; var p = VK.pearson(vx.v, v.v); if (p && p.n >= 40 && Math.abs(p.r) < 0.97) rs.push({ g: x, r: p.r, n: p.n, y: v.y }); });
+      ad.forEach(function (x) {
+        if (x.kod === gg.kod) return;
+        var y = ortakYil(gg.kod, x.kod, 40); if (!y) return;
+        var p = VK.pearson(VK.values(ST.ds, gg.kod, y), VK.values(ST.ds, x.kod, y));
+        if (p && p.n >= 40 && Math.abs(p.r) < 0.97) rs.push({ g: x, r: p.r, n: p.n, y: y });
+      });
       // aynı göstergenin farklı kaynaklardaki kopyalarını ayıkla (ör. "İllere Göre …")
-      var gor = {}; rs = rs.filter(function (x) { var k = VK.norm(x.g.ad.replace(/^İllere Göre /i, '')) + '|' + x.r.toFixed(3); if (gor[k]) return false; gor[k] = 1; return true; });
+      // aynı göstergenin kopyaları ya da doğrusal dönüşümleri (ör. kişi başı GSYH ve TR=100 endeksi) aynı korelasyonu verir: biri yeter
+      var kalan = []; rs.sort(function (p, q) { return p.g.ad.length - q.g.ad.length; });
+      rs.forEach(function (x) { if (!kalan.some(function (k) { return k.g.kategori === x.g.kategori && Math.abs(k.r - x.r) < 0.005; })) kalan.push(x); }); rs = kalan;
       var poz = rs.filter(function (x) { return x.r > 0; }).sort(function (p, q) { return q.r - p.r; }).slice(0, 8), neg = rs.filter(function (x) { return x.r < 0; }).sort(function (p, q) { return p.r - q.r; }).slice(0, 8);
       var row = function (x) { return '<li><button type="button" data-y="' + x.g.kod + '" title="Dağılım grafiğinde aç"><span class="vk-kor__ad">' + esc(x.g.ad) + '<small>' + esc(x.g.kategori) + ' · ' + x.y + ' · ' + x.n + ' il</small></span><span class="vk-kor__bar"><i style="width:' + (Math.abs(x.r) * 100).toFixed(0) + '%;background:' + renkYon(x.r > 0) + '"></i></span><b>' + (x.r < 0 ? '−' : '+') + nf(Math.abs(x.r), 2) + '</b></button></li>'; };
       el.innerHTML = '<h3 class="vk-h4">' + esc(kisalt(gg.ad, 60)) + ' ile birlikte artanlar</h3><ol class="vk-kor__l">' + (poz.map(row).join('') || '<li class="vk-none">Yok</li>') + '</ol><h3 class="vk-h4">Ters yönde hareket edenler</h3><ol class="vk-kor__l">' + (neg.map(row).join('') || '<li class="vk-none">Yok</li>') + '</ol>';

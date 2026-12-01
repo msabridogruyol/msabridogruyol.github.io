@@ -90,11 +90,16 @@ def topla(katalog, oturum, klasor=None):
                             s['il'].setdefault(yil, {})[pl] = v
         for col, s in seriler.items():
             b = birim(tad)
+            # Tablo birimi her sütun için geçerli değil: "Şube Sayısı" adet, "Şubeye Düşen Nüfus" kişi
+            if re.search(r'şube sayısı|personel sayısı', col.lower()):
+                b = 'Adet'
+            elif re.search(r'düşen nüfus', col.lower()):
+                b = 'Kişi'
             tkisa = re.sub(r'\s*\([^)]*\)\s*$', '', tad)
             # Kod eski adla aynı kalsın (yayındaki göstergeler değişmesin); adda HTML karakter kodları çözülür
             g = {'kod': p.kod(str(no), col), 'ad': html.unescape(f'{col} ({tkisa})'), 'kategori': 'Finans', 'birim': b,
                  'kaynak': 'BDDK FinTürk', 'aciklama': f'BDDK FinTürk, {tad}, bankacılık sektörü toplamı, yıl sonu (Aralık).',
-                 'toplanabilir': b.startswith(('Bin TL', 'Adet'))}
+                 'toplanabilir': b.startswith(('Bin TL', 'Adet')) and not re.search(r'başı|düşen', col.lower())}
             p.il_gosterge(g, s['il'], s['tr'] or None)
         print(f'  {tad}: {len(seriler)} sütun', flush=True)
     return p.yaz(klasor) if klasor else p.yaz()

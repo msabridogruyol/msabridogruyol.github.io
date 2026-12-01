@@ -168,11 +168,129 @@ def ilce_bul(plaka, ad):
 YON = {'yuksek': 'yuksek_iyi', 'dusuk': 'dusuk_iyi', 'yuksek_iyi': 'yuksek_iyi', 'dusuk_iyi': 'dusuk_iyi', 'notr': 'notr'}
 
 
+# ---------------------------------------------------------------- gösterge türü (sayı mı, oran mı?)
+# "toplanabilir": illerin değeri toplanınca bölge/Türkiye değeri çıkar (kişi, adet, TL, ton...).
+# Oran, ortalama, hız, yüzde, kişi başı ve endeksler toplanamaz. Kaynağın kendisi bu bilgiyi vermeyen
+# toplayıcılar (TÜİK CİP, Veri Portalı, Dağıtım Yönetim Sistemi) adı ve birimden tahmin eder.
+_ORAN = re.compile(r'oran|%|‰|yüzde|\bpay\b|payı|payları|paylar|başı|başına|hızı|\bhız\b|yoğunluğu|ortalama|ortanca|medyan|'
+                   r'endeks|indeks|katsayı|süresi\b|\bsüre\b|süreleri|beklenen|büyüklüğü|düşen|\byaşı\b|\bskor|\bpuan|kademe|sıra(sı)?\b|'
+                   r'sıcaklık|metreküp/kişi|/kişi|l/kişi|gün sayısı')
+_SAYI = re.compile(r'sayısı|sayıları|\bsayı\b|\badet\b|nüfus\b|nüfusu|doğumlar|ölümler|evlilikler|evlenenler|evlenmeler|'
+                   r'boşanmalar|intiharlar|hasıla|gsyh|miktar|kapasite|alanı|\balan\b|değeri|tutar|\bkişi\b|\bbin tl\b|\btl\b|'
+                   r'\bton\b|hektar|dekar|metrekare|metreküp|\bm³|\bkwh\b|yayınlar|evliliği\b|taşıtı\b|taşıt\b')
+# Adın sonundaki kırılım ("– Erkek", "– 15-19", "– Toplam") ölçüyü söylemez; ölçü baştaki adda ya da "… göre X" kısmındadır
+_KIRILIM_OLCU = re.compile(r'oran|sayı|hız|pay|ortalama|endeks|nüfus|miktar|süre|%|‰|alan|değer|doğum|ölüm|evlil|boşanma|girişim')
+# Ad tek başına yanıltıcı olan göstergeler: kod → (toplanabilir, yeni ad ya da None)
+TUR_KESIN = {
+    'cip_snm_gk160951_o33303': (False, None),   # sinema film sayısı: aynı film birçok ilde gösterilir, toplanamaz
+    'tuik_su_atiksu_sebeke_tes': (True, 'Şebeke ve arıtma tesisiyle hizmet verilen belediye sayısı'),   # değerler belediye sayısı
+    'tuik_atik_belediye_hizmet': (True, 'Atık hizmeti verilen belediye sayısı'),
+    'tuik_nufus_t38': (None, 'Yıllık nüfus artış hızı (‰), ilçe tablosundan'),
+    'bddk_6_yurtici_sube_sayisi': (True, None),   # tablo birimi TL yazıyor; sütun adet
+}
+BIRIM_KESIN = {'bddk_6_yurtici_sube_sayisi': 'Adet', 'bddk_6_subeye_dusen_nufus': 'Kişi'}
+
+
+def _kucuk(s):
+    return str(s or '').replace('İ', 'i').replace('I', 'ı').lower()
+
+
+def tur_tahmin(ad, birim=''):
+    """Addan ve birimden toplanabilirliği tahmin eder: True (sayı), False (oran), None (belirsiz).
+    Önce adın son kırılımına ("– Kadın" gibi ölçü söylemeyenler atlanır), sonra baştaki ada, en son tüm ada bakılır."""
+    ad = str(ad or '')
+    parca = [p.strip() for p in re.split(r'\s+[–-]\s+', ad) if p.strip()]
+    adaylar = []
+    if len(parca) > 1:
+        if _KIRILIM_OLCU.search(_kucuk(parca[-1])):
+            adaylar.append(parca[-1])
+        bas = ' – '.join(parca[:-1])
+        m = re.split(r'\bgöre\b', bas, flags=re.I)
+        adaylar.append(m[-1] if len(m) > 1 and len(m[-1].strip()) > 2 else bas)
+    m = re.split(r'\bgöre\b', ad, flags=re.I)
+    if len(m) > 1 and len(m[-1].strip()) > 2:
+        adaylar.append(m[-1])
+    adaylar.append(ad)
+    for olcu in adaylar:
+        t = _kucuk(olcu + ' ' + (birim or ''))
+        if _ORAN.search(t):
+            return False
+        if _SAYI.search(t):
+            return True
+    return None
+
+
+def _yillar_dizi(degerler):
+    """{yıl: [81]} ya da {yıl: {plaka: v}} → {yıl: [81]}"""
+    out = {}
+    for y, a in degerler.items():
+        if isinstance(a, dict):
+            arr = [None] * 81
+            for pl, v in a.items():
+                pl = int(pl)
+                if 1 <= pl <= 81:
+                    arr[pl - 1] = v
+            a = arr
+        out[str(y)] = a
+    return out
+
+
+def tur_denetle(g, degerler, turkiye, tahmin=False):
+    """Gösterge tanımını veriyle tutarlı hale getirir ve yaptığı değişiklikleri açıklayan notlar döndürür.
+    g ve turkiye yerinde değiştirilir; turkiye boş sözlük olabilir. Aynı girdiyle tekrar çağrılınca değişiklik yapmaz."""
+    notlar = []
+    once = bool(g.get('toplanabilir'))
+    neden = ''
+    kesin = TUR_KESIN.get(g.get('kod'))
+    if kesin and kesin[1] and g.get('ad') != kesin[1]:
+        notlar.append(f"ad düzeltildi: {g.get('ad')} → {kesin[1]}"); g['ad'] = kesin[1]
+    if g.get('kod') in BIRIM_KESIN and g.get('birim') != BIRIM_KESIN[g['kod']]:
+        notlar.append(f"birim düzeltildi: {g.get('birim')} → {BIRIM_KESIN[g['kod']]}"); g['birim'] = BIRIM_KESIN[g['kod']]
+    if kesin and kesin[0] is not None:
+        g['toplanabilir'] = kesin[0]; neden = ' (elle)'
+    elif tahmin and not g.get('tur_kesin') and not g.get('pay_dagilim'):
+        t = tur_tahmin(g.get('ad'), g.get('birim'))
+        if t is not None:
+            g['toplanabilir'] = t; neden = ' (ad ve birimden)'
+    D = _yillar_dizi(degerler or {})
+    tam = {y: [v for v in a if v is not None] for y, a in D.items()}
+    tam = {y: v for y, v in tam.items() if len(v) >= 78}
+    hep = [v for a in D.values() for v in a if v is not None]
+    adk = _kucuk(g.get('ad', '') + ' ' + (g.get('birim') or ''))
+    # Değerleri toplamı her yıl ~100 olan yüzdeler: ilin Türkiye içindeki payı (dağılım)
+    if g.get('pay_dagilim') or (tam and all(99 <= sum(v) <= 101 and max(v) <= 100 and min(v) >= 0 for v in tam.values()) and re.search(r'%|oran|pay', adk)):
+        if not g.get('pay_dagilim'):
+            if not re.search(r'pay', _kucuk(g['ad'])):
+                parca = [p for p in re.split(r'\s+–\s+', g['ad']) if not re.search(r'oran', _kucuk(p))]
+                g['ad'] = ' – '.join(parca) + ' (ilin Türkiye içindeki payı, %)'
+            g['birim'] = '%'; g['pay_dagilim'] = True
+            notlar.append('değerler illerin Türkiye içindeki payı; ad ve tür düzeltildi')
+        g['toplanabilir'] = True; neden = ''
+        if turkiye:
+            turkiye.clear(); notlar.append('Türkiye değeri kaldırıldı (pay dağılımında anlamsız)')
+    else:
+        # Yüzde/binde birimli ya da adı pay/oran olup bütün değerleri 0–100 arasında kalan gösterge toplanamaz
+        if g.get('toplanabilir') and (g.get('birim') in ('%', '‰') or re.search(r'\((%|‰)\)', g.get('ad', '')) or
+                                      (hep and min(hep) >= 0 and max(hep) <= 100 and re.search(r'\bpay|payı|oran', _kucuk(g.get('ad'))))):
+            g['toplanabilir'] = False; neden = ' (yüzde/pay değerleri)'
+        # Toplanabilir göstergede kaynağın Türkiye değeri il toplamıyla uyuşmuyorsa güvenilmez
+        if g.get('toplanabilir') and turkiye:
+            oran = sorted(sum(v) / turkiye[y] for y, v in tam.items() if turkiye.get(y))
+            if oran:
+                md = oran[len(oran) // 2]
+                if not 0.9 <= md <= 1.1:
+                    turkiye.clear(); notlar.append(f'kaynağın Türkiye değeri il toplamıyla uyuşmuyor (oran {md:.2f}); kaldırıldı, site il toplamını kullanır')
+    if bool(g.get('toplanabilir')) != once:
+        notlar.append(('sayı (toplanabilir)' if g.get('toplanabilir') else 'oran/ortalama') + ' olarak işaretlendi' + neden)
+    return notlar
+
+
 class Paket:
     def __init__(self, kaynak_id, kaynak, url, onek):
         self.d = {'kaynak_id': kaynak_id, 'kaynak': kaynak, 'url': url, 'alindi': None, 'durum': 'tamam',
                   'mesajlar': [], 'gostergeler': [], 'degerler': {}, 'turkiye': {}, 'ilce_gostergeler': [], 'ilce': {}}
         self.onek = onek
+        self.tur_tahmin = False   # True: toplanabilirlik addan/birimden tahmin edilir (kaynak vermiyorsa)
         self.kodlar = set()
         self.ekler = {}
 
@@ -205,10 +323,13 @@ class Paket:
             return False
         g['yon'] = YON.get(g.get('yon') or 'notr', g.get('yon') or 'notr')
         g.setdefault('toplanabilir', False)
+        tr = {str(y): yuvarla(v) for y, v in sorted(tr_yil.items()) if v is not None} if tr_yil else {}
+        for n in tur_denetle(g, out, tr, self.tur_tahmin):
+            self.mesaj(f"{g['ad']}: {n}")
         self.d['gostergeler'].append(g)
         self.d['degerler'][g['kod']] = dict(sorted(out.items()))
-        if tr_yil:
-            self.d['turkiye'][g['kod']] = {str(y): yuvarla(v) for y, v in sorted(tr_yil.items()) if v is not None}
+        if tr:
+            self.d['turkiye'][g['kod']] = tr
         return True
 
     def ilce_gosterge(self, g, ilce_yil, en_az=100):
@@ -220,6 +341,10 @@ class Paket:
             return False
         g['yon'] = YON.get(g.get('yon') or 'notr', g.get('yon') or 'notr')
         g.setdefault('toplanabilir', False)
+        if self.tur_tahmin and not g.get('tur_kesin'):
+            t = tur_tahmin(g.get('ad'), g.get('birim'))
+            if t is not None:
+                g['toplanabilir'] = t
         self.d['ilce_gostergeler'].append(g)
         self.d['ilce'][g['kod']] = dict(sorted(out.items()))
         return True

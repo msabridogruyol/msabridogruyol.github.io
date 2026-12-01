@@ -903,6 +903,12 @@
     });
   }
   /* Seçimleri yayındaki veriye uygular. det: il ayrıntı satırları (ilçe göstergesi varsa gerekir). */
+  /* Yayındaki göstergenin tanımını paketten günceller. Tür (sayı/oran) ve birim düzeltmeleri de taşınır;
+     yön yalnızca yayındaki gösterge yönsüzse alınır (panelde elle verilen yön korunur). */
+  function metaGuncelle(mev, g) {
+    ['ad', 'birim', 'kaynak', 'aciklama', 'toplanabilir', 'eksik_sifir', 'pay_dagilim', 'ondalik'].forEach(function (f) { if (g[f] != null) mev[f] = g[f]; });
+    if (g.yon && g.yon !== 'notr' && (!mev.yon || mev.yon === 'notr')) mev.yon = g.yon;
+  }
   function autoMerge(base, det) {
     var uyari = [], ozet = { eklenen: 0, guncellenen: 0, cikarilan: 0 };
     base.gostergeler = base.gostergeler || []; base.degerler = base.degerler || {}; base.turkiye = base.turkiye || {};
@@ -927,7 +933,7 @@
       p.gostergeler.forEach(function (g) {
         if (!s.il[g.kod]) return;
         var mev = base.gostergeler.filter(function (x) { return x.kod === g.kod; })[0];
-        if (mev) { ['ad', 'birim', 'kaynak', 'aciklama'].forEach(function (f) { if (g[f] != null) mev[f] = g[f]; }); ozet.guncellenen++; }
+        if (mev) { metaGuncelle(mev, g); ozet.guncellenen++; }
         else { base.gostergeler.push(JSON.parse(JSON.stringify(g))); ozet.eklenen++; }
         base.degerler[g.kod] = p.degerler[g.kod];
         if (p.turkiye && p.turkiye[g.kod] && Object.keys(p.turkiye[g.kod]).length) base.turkiye[g.kod] = p.turkiye[g.kod]; else delete base.turkiye[g.kod];
@@ -937,7 +943,7 @@
         p.ilce_gostergeler.forEach(function (g) {
           if (!s.ilce[g.kod]) return;
           var mev = base.ilce_gostergeler.filter(function (x) { return x.kod === g.kod; })[0];
-          if (mev) { ['ad', 'birim', 'kaynak', 'aciklama'].forEach(function (f) { if (g[f] != null) mev[f] = g[f]; }); ozet.guncellenen++; }
+          if (mev) { metaGuncelle(mev, g); ozet.guncellenen++; }
           else { base.ilce_gostergeler.push(JSON.parse(JSON.stringify(g))); ozet.eklenen++; }
           var v = p.ilce[g.kod] || {};
           Object.keys(v).forEach(function (y) {

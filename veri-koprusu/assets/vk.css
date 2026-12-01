@@ -898,3 +898,5 @@ body.vk::before{content:"";position:fixed;inset:0 0 auto 0;height:6px;background
 .vk-kor>div{min-width:0}
 .vk-xsec{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr))}
 .vk-card__arac>span{display:contents}
+.vk-kirilma{margin:.6rem 0 0;padding:.5rem .7rem;border-radius:10px;background:color-mix(in srgb,#eda100 14%,var(--surface));border-left:3px solid #eda100;font-size:.8rem;line-height:1.45;color:var(--ink)}
+.vk-onay{display:inline-flex;align-items:center;gap:.35rem;font:600 .8rem var(--sans);color:var(--ink-2);cursor:pointer}.vk-onay input{accent-color:var(--acc)}

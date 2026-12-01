@@ -221,6 +221,7 @@ def isle(p, df, j, tema, alt):
 
 def topla(katalog, s, klasor=None):
     p = Paket('tuik_db', 'TÜİK Dağıtım Yönetim Sistemi (Veri Portalı tabloları)', 'https://databrowser2.tuik.gov.tr', 'tdb_')
+    p.tur_tahmin = True   # kaynak sayı/oran bilgisi vermiyor; addan ve birimden belirlenir
     liste = veri_setleri(s)
     kapali = set(katalog.get('tuik_db_kapali') or [])  # katalogda kapatılan tablo kimlikleri (ör. DF_X)
     p.mesaj(f'Veri Portalı\'nda toplu indirmeye kapalı {len(liste)} tablo taranıyor.')

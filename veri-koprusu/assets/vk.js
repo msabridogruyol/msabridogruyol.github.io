@@ -131,7 +131,7 @@
     ST.map = r[0]; VK.init(r[0]); VK.initIlce(r[2]);
     var raw = r[1] || {};
     ST.raw = raw;
-    ST.ds = VK.prepare(raw);
+    ST.ds = VK.prepare(raw, { kopyaGizle: true });
     ST.ds.ilce_gostergeler = ST.ds.ilce_gostergeler || []; ST.ds.koy_alanlar = ST.ds.koy_alanlar || []; ST.ds.detay = ST.ds.detay || {};
     delete ST.ds.detay_veri;
     ST.has = ST.ds.gostergeler.length > 0;
@@ -163,6 +163,8 @@
   function parseHash() {
     var h = location.hash.replace(/^#\/?/, ''), q = {}, i = h.indexOf('?');
     if (i >= 0) { new URLSearchParams(h.slice(i + 1)).forEach(function (v, k) { q[k] = v; }); h = h.slice(0, i); }
+    // listeden çıkarılan kopya göstergelere verilmiş eski bağlantılar asıl göstergeye gider
+    var kp = ST.ds && ST.ds.kopyalar; if (kp) ['g', 'x', 'y', 'y2', 's'].forEach(function (k) { if (q[k] && kp[q[k]]) q[k] = kp[q[k]]; });
     var p = h.split('/').filter(Boolean);
     return { p: p, q: q };
   }
@@ -690,8 +692,9 @@
     var lt = (ST.tr && ST.tr.tur === 'ortalama') ? 'Türkiye (il ortalaması), ' : (ST.tr && ST.tr.tur === 'toplam' ? 'Türkiye (81 il toplamı), ' : 'Türkiye, ');
     $('tr-kpi').innerHTML = '<p class="vk-kpi__l">' + lt + y + '</p><p class="vk-kpi__v">' + VK.fmt(v, g) + '</p><p class="vk-kpi__u">' + esc(g.birim || '') + '</p>' +
       (chg != null && isFinite(chg) ? '<span class="vk-kpi__chg ' + good + '">' + pctf(chg) + ' önceki yıla göre</span>' : '') +
-      spark(s.vals, ST.tema.renk, 300, 56);
+      spark(s.vals, ST.tema.renk, 300, 56) + kirilmaNotu(g);
   }
+  function kirilmaNotu(g) { var t = VK.kirilmaMetni(VK.kirilmalar(ST.ds, g.kod)); return t ? '<p class="vk-kirilma" role="note">' + esc(t) + '</p>' : ''; }
 
   function renderRank() {
     var g = ST.g, arr = ST.arr, idx = [], RK = ST.rkG || ST.rk;
@@ -2967,6 +2970,6 @@
     $('csv-all').hidden = !ds.gostergeler.length;
   }
   // Çok göstergeli analiz modülü (vk-analiz.js) için iç yardımcılar
-  window.VKI = { IMZA: IMZA, analizHash: analizHash, yenidenCiz: function () { ST.atKey = {}; renderAnaliz(true); }, logTicks: logTicks, niceTicksF: niceTicks, ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
+  window.VKI = { kirilmaNotu: kirilmaNotu, IMZA: IMZA, analizHash: analizHash, yenidenCiz: function () { ST.atKey = {}; renderAnaliz(true); }, logTicks: logTicks, niceTicksF: niceTicks, ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
     niceTicks: niceTicks, download: download, csvCell: csvCell, ilNufusKod: ilNufusKod, bPal: bPal, setHash: setHash, shouldLog: shouldLog, olay: olay };
 })();

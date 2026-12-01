@@ -8,6 +8,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bddk  # noqa: E402
+import ortak  # noqa: E402
 import sgk  # noqa: E402
 import tuik_cip  # noqa: E402
 import tuik_sdmx  # noqa: E402
@@ -193,6 +194,28 @@ def test_cip():
     kontrol('cip ilçe göstergesi', len(d['ilce_gostergeler']) == 1, d['mesajlar'])
 
 
+def test_tur():
+    T = ortak.tur_tahmin
+    for ad, b, beklenen in [('Sinema Salon Sayısı', '', True), ('Kişi Başına GSYH', 'TL', False), ('İl ve Dava Süresine Göre Boşanmalar', '', True),
+                            ('İllere Göre Bebek Ölüm Hızı', '', False), ('Konut satışlarının cinsiyete göre payı – Erkek', '', False),
+                            ('Girişim Sayısı – Doğan Girişimler', '', True), ('Ortalama hanehalkı büyüklüğü', '', False),
+                            ('Bin kişi başına otomobil sayısı', '', False), ('Resmî ilan yayımlayan süreli yayınlar', '', True),
+                            ('Son iki doğum arası ortalama süre – 2. Doğum', '', False), ('Yıllık yağışlı gün sayısı', '', False)]:
+        kontrol('tür: ' + ad, T(ad, b) is beklenen, T(ad, b))
+    # pay dağılımı: il değerleri toplamı 100
+    g = {'kod': 'x', 'ad': 'Girişim Oranı(%) – Doğan', 'toplanabilir': False}
+    deg = {'2024': [100 / 81] * 81}; tr = {'2024': 15.8}
+    ortak.tur_denetle(g, deg, tr, True)
+    kontrol('pay dağılımı', g.get('pay_dagilim') and g['toplanabilir'] and not tr, (g, tr))
+    # tutarsız Türkiye değeri kaldırılır, tutarlısı kalır
+    g = {'kod': 'y', 'ad': 'Taşıt sayısı', 'toplanabilir': True}; tr = {'2024': 81 * 7.0}
+    ortak.tur_denetle(g, {'2024': [1.0] * 81}, tr); kontrol('tutarsız Türkiye kaldırıldı', not tr)
+    tr = {'2024': 81.0}; ortak.tur_denetle(g, {'2024': [1.0] * 81}, tr); kontrol('tutarlı Türkiye korundu', tr == {'2024': 81.0})
+    # ikinci çağrı değişiklik yapmaz
+    g = {'kod': 'z', 'ad': 'Konut satışlarının cinsiyete göre payı – Erkek – Konut Satış Sayıları', 'toplanabilir': True}
+    ortak.tur_denetle(g, {'2024': [55.0] * 81}, {}, True); kontrol('tekrar çağrı boş', ortak.tur_denetle(g, {'2024': [55.0] * 81}, {}, True) == [] and g['toplanabilir'] is False)
+
+
 def test_bddk():
     html = ('<select id="ddlDonem"><option value="2025-9">2025-9</option><option value="2024-12">2024-12</option><option value="2025-12">2025-12</option></select>'
             '<select id="ddlTablo"><option value="1">Krediler (Bin TL)</option><option value="5">Oranlar (%)</option></select>'
@@ -202,7 +225,8 @@ def test_bddk():
         y = int(d['donem'][:4])
         cols = ['Eftodu', 'Yıl', 'Ay', 'Şehir', 'Grup', 'Toplam Nakdi Krediler', 'Takipteki Alacaklar']
         rows = [{'cell': [10001, y, 12, il['ad'].upper().replace('i', 'İ'), 'SEKTÖR', pl * 1000 + y, pl]} for pl, il in IL.items()]
-        rows.append({'cell': [10001, y, 12, 'TOPLAM', 'SEKTÖR', 999, 9]})
+        # Türkiye satırı: il toplamıyla tutarlı (tutarsız olsaydı ortak.tur_denetle kaldırırdı)
+        rows.append({'cell': [10001, y, 12, 'TOPLAM', 'SEKTÖR', sum(pl * 1000 + y for pl in IL), sum(IL)]})
         return Yanit(json.dumps({'Json': {'colNames': cols, 'colModels': [], 'data': {'page': '1', 'rows': rows}, 'uyari': None}}))
     s = Oturum({'VeriGetir': veri, 'BultenFinturk': lambda *a: Yanit(html)})
     with tempfile.TemporaryDirectory() as t:
@@ -211,7 +235,7 @@ def test_bddk():
     g = d['gostergeler'][0]
     kontrol('bddk yalnız Aralık', sorted(d['degerler'][g['kod']]) == ['2024', '2025'])
     kontrol('bddk Afyon', d['degerler'][g['kod']]['2025'][2] == 3000 + 2025)
-    kontrol('bddk Türkiye', d['turkiye'][g['kod']]['2025'] == 999)
+    kontrol('bddk Türkiye', d['turkiye'][g['kod']]['2025'] == sum(pl * 1000 + 2025 for pl in IL))
     kontrol('bddk token gönderildi', any(c[2].get('data', {}).get('__RequestVerificationToken') == 'tok123' for c in s.cagri))
     kontrol('bddk birim', g['birim'] == 'Bin TL' and d['gostergeler'][2]['birim'] == '%')
 
@@ -327,6 +351,7 @@ def test_yok():
 if __name__ == '__main__':
     test_sdmx()
     test_cip()
+    test_tur()
     test_bddk()
     test_yok()
     test_tim()

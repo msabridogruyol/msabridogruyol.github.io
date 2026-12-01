@@ -118,6 +118,7 @@ def birim_ad(ad):
 
 def topla(katalog, oturum, klasor=None):
     p = Paket('tuik_cip', 'TÜİK Coğrafi İstatistik Portalı', TABAN, 'cip_')
+    p.tur_tahmin = True   # kaynak sayı/oran bilgisi vermiyor; addan ve birimden belirlenir
     ayar = katalog.get('tuik_cip', {})
     try:
         menu = getir(oturum, TABAN + '/assets/sideMenu.json').json()
