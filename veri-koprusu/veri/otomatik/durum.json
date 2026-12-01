@@ -348,9 +348,23 @@
   "derbis": {
    "kaynak_id": "derbis",
    "kaynak": "DERBİS Dernek İstatistikleri",
-   "durum": "hata",
-   "son_deneme": "2026-11-30T07:23:55Z",
-   "son_hata": "HTTP 504: https://derbis.dernekler.gov.tr/dernek/api/SisCityInfo/GetAllCache"
+   "url": "https://derbis.dernekler.gov.tr/default/anonymous/illere-gore-faal-kurulus-sayi-anonim",
+   "alindi": "2026-12-01T05:47:41Z",
+   "durum": "tamam",
+   "il_gosterge": 28,
+   "ilce_gosterge": 26,
+   "yillar": [
+    "2005",
+    "2026"
+   ],
+   "mesajlar": [
+    "DERBİS: 81 il, 1003 ilçe kaydı.",
+    "İlçe eşleşmesi: 974 ilçe",
+    "Veri yönetici bilgisayarındaki tarayıcıdan çekildi (2026-12-01); GitHub Actions DERBİS'e erişemiyor."
+   ],
+   "dosya": "derbis.json",
+   "boyut": 519582,
+   "sure_sn": null
   },
   "sege": {
    "kaynak_id": "sege",
@@ -530,5 +544,5 @@
    "sure_sn": 7
   }
  },
- "guncelleme": "2026-11-30T16:36:14Z"
+ "guncelleme": "2026-12-01T05:47:41Z"
 }
