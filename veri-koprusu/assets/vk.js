@@ -2816,6 +2816,8 @@
     { id: 'tobb', ad: 'TOBB Şirket İstatistikleri', kurum: 'Türkiye Odalar ve Borsalar Birliği', url: 'https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/KurulanKapananSirketistatistikleri.php', yontem: 'oto', es: /^tobb$/, kapsam: 'İl bazında yıllık kurulan, kapanan ve tasfiyeye giren şirket; gerçek kişi ticari işletme ve kooperatif.' },
     { id: 'meb', ad: 'MEB Milli Eğitim İstatistikleri', kurum: 'Milli Eğitim Bakanlığı', url: 'https://istatistik.meb.gov.tr', yontem: 'oto', es: /^meb$/, kapsam: 'İl bazında okul, derslik, öğrenci ve öğretmen sayıları.' },
     { id: 'afad', ad: 'AFAD Deprem Kataloğu', kurum: 'Afet ve Acil Durum Yönetimi Başkanlığı', url: 'https://deprem.afad.gov.tr/event-instrumental', yontem: 'oto', es: /^afad$/, kapsam: 'Büyüklüğü 4 ve üzeri depremlerin il ve ilçelere göre yıllık sayısı, yılın en büyük depremi.' },
+    { id: 'derbis', ad: 'DERBİS Dernek İstatistikleri', kurum: 'İçişleri Bakanlığı Sivil Toplumla İlişkiler Genel Müdürlüğü', url: 'https://derbis.dernekler.gov.tr', yontem: 'yerel', es: /derbis/, kapsam: 'İl ve ilçe bazında faal dernek, fesih, üye sayısı, kamu yararına dernekler ve faaliyet alanları. Site yurt dışına kapalı olduğundan yönetici bilgisayarındaki toplayıcıyla çekilir.' },
+    { id: 'sanayi', ad: 'Yatırım Teşvik Belgeleri', kurum: 'Sanayi ve Teknoloji Bakanlığı', url: 'https://www.sanayi.gov.tr/istatistikler/yatirim-istatistikleri', yontem: 'yerel', es: /sanayi ve teknoloji/, kapsam: '2019–2023 düzenlenen, tamamlanan ve iptal edilen teşvik belgeleri; il ve ilçe bazında belge sayısı, yatırım tutarı, öngörülen istihdam. Bilgisayardaki toplayıcıyla çekilir.' },
     { id: 'dunya', ad: 'Dünya Bankası Açık Veri', kurum: 'World Bank', url: 'https://data.worldbank.org', yontem: 'panel', lisans: 'CC BY 4.0', kapsam: 'Türkiye ile diğer ülkelerin karşılaştırması.' },
     { id: 'wiki', ad: 'Wikidata ve Wikipedia', kurum: 'Wikimedia Vakfı', url: 'https://www.wikidata.org', yontem: 'canli', lisans: 'CC0 / CC BY-SA', kapsam: 'İl ve ilçe tanıtım metinleri, kuruluş yılı, fotoğraflar.' },
     { id: 'sinir', ad: 'İdari sınırlar', kurum: 'OCHA HDX (COD-AB), alpers/Turkey-Maps-GeoJSON', url: 'https://data.humdata.org/dataset/cod-ab-tur', yontem: 'sabit', lisans: 'CC BY-IGO / Apache 2.0', kapsam: 'İl ve ilçe harita sınırları, yaklaşık yüzölçümleri.' }
@@ -2826,7 +2828,7 @@
     ['Seçim sonuçları', 'YSK', 'İndirmede doğrulama kodu var; seçim başına elle yüklenir.'],
     ['İl bazında finans serileri', 'TCMB EVDS', 'Kullanıcıya özel API anahtarı gerekir.']
   ];
-  var YONTEM = { oto: ['Otomatik', 'Her ay sistem toplar'], panel: ['Yönetim paneli', 'Panelden çekilip yayınlanır'], canli: ['Canlı', 'Sayfa açılırken okunur'], sabit: ['Sabit dosya', 'Sitede saklanır'] };
+  var YONTEM = { oto: ['Otomatik', 'Her ay sistem toplar'], yerel: ['Bilgisayar toplayıcısı', 'Yönetici bilgisayarından çekilir'], panel: ['Yönetim paneli', 'Panelden çekilip yayınlanır'], canli: ['Canlı', 'Sayfa açılırken okunur'], sabit: ['Sabit dosya', 'Sitede saklanır'] };
   function kNorm(x) { return String(x || '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').trim(); }
   function kaynakId(ad, kod) {
     var oto = (ST.ds && ST.ds.otomatik) || {};

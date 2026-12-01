@@ -1,6 +1,7 @@
 """Veri Köprüsü — bilgisayarda çalışan toplayıcı.
 
-Yurt dışından erişime kapalı kaynakları (şimdilik DERBİS dernek istatistikleri) sizin bilgisayarınızdan çeker.
+Yurt dışından erişime kapalı kaynakları (DERBİS dernek istatistikleri, Sanayi ve Teknoloji Bakanlığı yatırım teşvik
+belgeleri) sizin bilgisayarınızdan çeker. TÜİK taraması isteğe bağlıdır: VeriKoprusuToplayici.exe tuik_sdmx
 Çift tıklayınca çalışır; sonuç İndirilenler\\VeriKoprusu klasörüne paket olarak yazılır ve yönetim paneli açılır.
 Panelde "Otomatik veri kaynakları" kartındaki "Bilgisayardan yükle" ile dosyayı seçip yayına eklersiniz.
 Şifre, oturum ya da anahtar kullanmaz; yalnızca herkese açık istatistik sayfalarının verisini okur.
@@ -19,12 +20,15 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json  # noqa: E402
 
 import derbis  # noqa: E402
+import sanayi  # noqa: E402
 import tuik_sdmx  # noqa: E402
 from ortak import BURADA, CIKTI, oturum  # noqa: E402
 
 PANEL = 'https://msabridogruyol.com/admin.html'
-KAYNAKLAR = [('derbis', 'DERBİS dernek istatistikleri', derbis.topla),
-             ('tuik_sdmx', 'TÜİK Veri Portalı (tüm il/ilçe veri setleri)', tuik_sdmx.topla)]
+# (kimlik, ad, işlev, varsayılan): varsayılanlar çift tıklayınca çalışır; diğerleri yalnızca adı verilince
+KAYNAKLAR = [('derbis', 'DERBİS dernek istatistikleri', derbis.topla, True),
+             ('sanayi', 'Sanayi ve Teknoloji Bakanlığı yatırım teşvik belgeleri', sanayi.topla, True),
+             ('tuik_sdmx', 'TÜİK Veri Portalı (tüm il/ilçe veri setleri; uzun sürer)', tuik_sdmx.topla, False)]
 
 
 def bekle():
@@ -45,8 +49,8 @@ def main():
         katalog = {}
     secili = [a for a in sys.argv[1:] if not a.startswith('-')]
     yazilan = []
-    for kid, ad, f in KAYNAKLAR:
-        if secili and kid not in secili:
+    for kid, ad, f, vars_ in KAYNAKLAR:
+        if (secili and kid not in secili) or (not secili and not vars_):
             continue
         print(f'\n== {ad} (birkaç dakika sürebilir)', flush=True)
         t0 = time.time()
