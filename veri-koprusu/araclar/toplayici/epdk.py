@@ -5,6 +5,8 @@
 Kaynak sayfalar (epdk.gov.tr):
   Elektrik: /Detay/Icerik/3-0-24-3/elektrikyillik-sektor-raporu
   Doğal gaz: /Detay/Icerik/3-0-94-1007/dogal-gazyillik-sektor-raporu
+  Petrol: /Detay/Icerik/3-0-107/yillik-sektor-raporu
+  LPG: /Detay/Icerik/3-0-108-1002/lpgyillik-sektor-raporlari
 Her yıl için rapor Word (.docx) olarak, son yıllarda ayrıca "Ek" Excel olarak yayımlanır (PDF'ler okunmaz).
 Dosyalardaki tablolar başlıklarından tanınır; sütunlar başlık satırlarındaki adlardan bulunur (yıllara göre
 sütun sırası değişiyor). Aynı yıl birden çok raporda varsa en yeni raporun (düzeltilmiş) değeri alınır.
@@ -13,6 +15,8 @@ sütun sırası değişiyor). Aynı yıl birden çok raporda varsa en yeni rapor
   Elektrik: faturalanan tüketim (toplam, mesken, sanayi), tüketici sayısı, lisanslı/lisanssız kurulu güç,
             lisanslı üretim.
   Doğal gaz: abone sayısı (yıl sonu), il bazında tüketim.
+  Petrol: il bazında petrol ürünü teslimleri (benzin, motorin, toplam).
+  LPG: il bazında satış (toplam, otogaz), otogaz ve tüplügaz bayi sayısı.
 İstanbul bazı yıllarda Avrupa ve Anadolu yakası olarak ayrı verilir; "TÜMÜ" satırı yoksa iki yaka toplanır.
 """
 import html as _h
@@ -25,7 +29,9 @@ from ortak import Paket, excel_sayfalar, getir, hucre_metin, il_plaka, norm, say
 
 TABAN = 'https://www.epdk.gov.tr'
 SAYFA = {'elektrik': TABAN + '/Detay/Icerik/3-0-24-3/elektrikyillik-sektor-raporu',
-         'gaz': TABAN + '/Detay/Icerik/3-0-94-1007/dogal-gazyillik-sektor-raporu'}
+         'gaz': TABAN + '/Detay/Icerik/3-0-94-1007/dogal-gazyillik-sektor-raporu',
+         'petrol': TABAN + '/Detay/Icerik/3-0-107/yillik-sektor-raporu',
+         'lpg': TABAN + '/Detay/Icerik/3-0-108-1002/lpgyillik-sektor-raporlari'}
 KAYNAK = 'EPDK'
 W = '{http://schemas.openxmlformats.org/wordprocessingml/2006/main}'
 INGILIZCE = re.compile(r'\b(report|market|annex|electricity|natural gas|development)\b', re.I)
@@ -41,9 +47,19 @@ GOSTERGELER = {
                          'Lisanssız (çoğunluğu güneş) üretim tesislerinin yıl sonu kurulu gücü.'),
     'elk_lisansli_kg': ('Lisanslı elektrik kurulu gücü', 'MW', 1, True, 'Elektrik', 'Lisanslı üretim tesislerinin yıl sonu kurulu gücü.'),
     'elk_uretim': ('Lisanslı elektrik üretimi', 'GWh', 1, True, 'Elektrik', 'Lisanslı üretim tesislerinin yıllık üretimi.'),
+    'elk_hat': ('Elektrik dağıtım hattı uzunluğu', 'km', 0, True, 'Elektrik', 'Yıl sonu itibarıyla dağıtım gerilim seviyesindeki hat uzunluğu.'),
+    'elk_trafo': ('Dağıtım trafosu sayısı', 'Trafo', 0, True, 'Elektrik', 'Yıl sonu itibarıyla dağıtım gerilim seviyesindeki trafo sayısı.'),
+    'elk_trafo_kap': ('Dağıtım trafosu kapasitesi', 'MVA', 0, True, 'Elektrik', 'Yıl sonu itibarıyla dağıtım gerilim seviyesindeki trafoların toplam kapasitesi.'),
     'gaz_abone': ('Doğal gaz abone sayısı', 'Abone', 0, True, 'Doğal gaz', 'Yıl sonu itibarıyla dağıtım şirketlerinin abone sayısı.'),
     'gaz_tuketim': ('Doğal gaz tüketimi', 'milyon Sm³', 2, True, 'Doğal gaz',
                     'İl bazında toplam doğal gaz tüketimi (boru gazı, LNG, CNG).'),
+    'petrol_benzin': ('Benzin teslimleri', 'ton', 0, True, 'Akaryakıt ve LPG', 'Lisans sahiplerinin ildeki benzin türleri teslimleri (bayiye ve diğer).'),
+    'petrol_motorin': ('Motorin teslimleri', 'ton', 0, True, 'Akaryakıt ve LPG', 'Lisans sahiplerinin ildeki motorin türleri teslimleri (bayiye, serbest kullanıcıya ve diğer).'),
+    'petrol_toplam': ('Petrol ürünü teslimleri', 'ton', 0, True, 'Akaryakıt ve LPG', 'Lisans sahiplerinin ildeki tüm petrol ürünü teslimleri.'),
+    'lpg_toplam': ('LPG satışı', 'ton', 0, True, 'Akaryakıt ve LPG', 'Tüplü, dökme ve otogaz LPG satışlarının toplamı.'),
+    'lpg_otogaz': ('Otogaz (LPG) satışı', 'ton', 0, True, 'Akaryakıt ve LPG', 'Araç yakıtı olarak satılan LPG.'),
+    'lpg_otogaz_bayi': ('Otogaz bayi sayısı', 'Bayi', 0, True, 'Akaryakıt ve LPG', 'Aralık ayında LPG satışı yapan otogaz bayi sayısı.'),
+    'lpg_tup_bayi': ('Tüplügaz bayi sayısı', 'Bayi', 0, True, 'Akaryakıt ve LPG', 'Aralık ayında LPG satışı yapan tüplügaz bayi sayısı.'),
 }
 
 
@@ -351,14 +367,119 @@ def elk_iki_blok(t, rows, yil, kod):
                 t.koy(kod, yil, pl, parca, v)
 
 
+def elk_sebeke(t, rows, yil):
+    """'İller Bazında Dağıtım Gerilim Seviyesindeki Hat Uzunlukları, Trafo Sayıları ve Kapasiteleri'."""
+    bas = ilk_il_satiri(rows)
+    if bas is None:
+        return
+    et = etiketler(rows, bas)
+    kols = {}
+    for kod, desen in (('elk_hat', r'hat uzunlugu|line length'), ('elk_trafo_kap', r'trafo kapasitesi|transformer capacity'),
+                       ('elk_trafo', r'trafo sayisi|number of transfo')):
+        c = next((i for i, (e, _) in enumerate(et) if i >= 1 and re.search(desen, e)), None)
+        if c is not None:
+            kols[kod] = c
+    for r in rows[bas:]:
+        pl, parca = il_ad(r[0]) if r else (None, None)
+        if pl:
+            for kod, c in kols.items():
+                if c < len(r):
+                    t.koy(kod, yil, pl, parca, sayi(r[c]))
+
+
 ELK_TABLO = [
     (r'faturalanan tuketimin illere ve tuketici tur|invoiced consumption by province and consumer', lambda t, r, y: elk_tur(t, r, y)),
     (r'faturalanan tuketimin illere gore|invoiced consumption by province', elk_il_toplam),
     (r'tuketici sayisinin il ve tuketici tur', lambda t, r, y: elk_tur(t, r, y, sayi_mi=True)),
+    (r'iller bazinda dagitim gerilim seviyesindeki hat|line lengths at distribution voltage', elk_sebeke),
     (r'lisanssiz kurulu gucun illere|unlicensed installed capacity by province', elk_lisanssiz),
     (r'lisansli kurulu gucun il bazinda|licensed installed capacity by province', lambda t, r, y: elk_iki_blok(t, r, y, 'elk_lisansli_kg')),
     (r'lisansli elektrik uretiminin il bazinda|licensed electricity generation by province', lambda t, r, y: elk_iki_blok(t, r, y, 'elk_uretim')),
 ]
+
+
+# ---------------------------------------------------------------- petrol ve LPG
+def petrol_teslim(t, rows, yil):
+    """'İller Bazında Petrol Ürünü Teslimleri': ürün grupları üst satırda (birleşik), altında teslim türleri;
+    her il bloğunun "İl Toplam" satırından benzin ve motorin grupları toplanır."""
+    h = next((i for i, r in enumerate(rows[:12]) if any(norm(hucre_metin(c) if not isinstance(c, (int, float)) else '') == 'benzin turleri' for c in r)), None)
+    if h is None:
+        return
+    ust = [norm(hucre_metin(c)) if not isinstance(c, (int, float)) else '' for c in rows[h]]
+    alt = [norm(hucre_metin(c)) if not isinstance(c, (int, float)) else '' for c in (rows[h + 1] if h + 1 < len(rows) else [])]
+    grup, g = [], ''
+    for i in range(max(len(ust), len(alt))):
+        u = ust[i] if i < len(ust) else ''
+        if u:
+            g = u
+        grup.append(g)
+    alt_var = any(alt[2:])
+    top = next((i for i, u in enumerate(ust) if i >= 2 and 'toplam' in u), None)
+    pl = None
+    for r in rows[h + 1:]:
+        if not r:
+            continue
+        a = il_ad(r[0])[0]
+        if a:
+            pl = a
+        b = norm(hucre_metin(r[1])) if len(r) > 1 and not isinstance(r[1], (int, float)) else ''
+        if not (pl and b == 'il toplam'):
+            continue
+        def topla(ad):
+            cs = [i for i in range(2, len(r)) if i < len(grup) and grup[i] == ad and (not alt_var or (i < len(alt) and alt[i])) and i != top]
+            vs = [sayi(r[i]) for i in cs]
+            return sum(v for v in vs if v is not None) if cs else None
+        t.koy('petrol_benzin', yil, pl, None, topla('benzin turleri'))
+        t.koy('petrol_motorin', yil, pl, None, topla('motorin turleri'))
+        if top is not None and top < len(r):
+            t.koy('petrol_toplam', yil, pl, None, sayi(r[top]))
+        else:
+            # toplam sütunu adsızsa: alt başlığı boş son sayısal sütun
+            son = next((i for i in range(len(r) - 1, 1, -1) if (i >= len(alt) or not alt[i]) and sayi(r[i]) is not None), None)
+            if son is not None:
+                t.koy('petrol_toplam', yil, pl, None, sayi(r[son]))
+        pl = None
+
+
+def lpg_urun(t, rows, yil):
+    """'LPG Satışlarının İllere ve Ürün Türlerine Göre Dağılımı': Tüplü | Dökme | Otogaz | Toplam (miktar, pay)."""
+    bas = ilk_il_satiri(rows)
+    if bas is None:
+        return
+    et = etiketler(rows, bas)
+    kols = {}
+    for kod, desen in (('lpg_otogaz', r'^otogaz.*miktar|^autogas.*amount'), ('lpg_toplam', r'^toplam.*miktar|^total.*amount')):
+        c = next((i for i, (e, _) in enumerate(et) if i >= 1 and re.search(desen, e)), None)
+        if c is not None:
+            kols[kod] = c
+    for r in rows[bas:]:
+        pl, parca = il_ad(r[0]) if r else (None, None)
+        if pl:
+            for kod, c in kols.items():
+                if c < len(r):
+                    t.koy(kod, yil, pl, parca, sayi(r[c]))
+
+
+def lpg_bayi(t, rows, yil):
+    bas = ilk_il_satiri(rows)
+    if bas is None:
+        return
+    et = etiketler(rows, bas)
+    kols = {}
+    for kod, desen in (('lpg_otogaz_bayi', r'otogaz bayi'), ('lpg_tup_bayi', r'tuplugaz bayi|tuplu gaz bayi')):
+        c = next((i for i, (e, _) in enumerate(et) if i >= 1 and re.search(desen, e)), None)
+        if c is not None:
+            kols[kod] = c
+    for r in rows[bas:]:
+        pl, parca = il_ad(r[0]) if r else (None, None)
+        if pl:
+            for kod, c in kols.items():
+                if c < len(r):
+                    t.koy(kod, yil, pl, parca, sayi(r[c]))
+
+
+PETROL_TABLO = [(r'il.{0,20}petrol urunu teslim|yil 20\d\d .*benzin turleri', petrol_teslim)]
+LPG_TABLO = [(r'lpg satislarinin illere ve urun tur', lpg_urun), (r'otogaz bayi.*sayisi.*illere|bayi sayisi ile dokme kullanici', lpg_bayi)]
 
 
 # ---------------------------------------------------------------- doğal gaz
@@ -420,10 +541,18 @@ GAZ_TABLO = [
 ]
 
 
+def kirp(rows):
+    """Excel eklerinde tablo B sütunundan başlayabiliyor: A sütunu hep boşsa atılır."""
+    if any(len(r) > 1 and il_ad(r[1])[0] for r in rows) and not any(r and il_ad(r[0])[0] for r in rows):
+        return [r[1:] if r and r[0] in (None, '') else r for r in rows]
+    return rows
+
+
 def isle(icerik, rapor_yili, desenler, t):
     """Bir rapor dosyasındaki tanınan tabloları işler; işlenen tablo başlıklarını döndürür."""
     islenen = []
     for baslik, rows in tablolar(icerik):
+        rows = kirp(rows)
         b = norm(baslik)
         for desen, f in desenler:
             if re.search(desen, b):
@@ -451,7 +580,7 @@ def topla(katalog, s, klasor=None):
     ayar = katalog.get('epdk') or {}
     ilk = int(ayar.get('ilk_yil', 2016))
     raporlar = []
-    for alan, desenler in (('elektrik', ELK_TABLO), ('gaz', GAZ_TABLO)):
+    for alan, desenler in (('elektrik', ELK_TABLO), ('gaz', GAZ_TABLO), ('petrol', PETROL_TABLO), ('lpg', LPG_TABLO)):
         r = getir(s, SAYFA[alan], timeout=60)
         if r.status_code != 200:
             p.mesaj(f'{alan}: rapor sayfası alınamadı (HTTP {r.status_code}).', True)

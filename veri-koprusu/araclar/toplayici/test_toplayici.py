@@ -401,18 +401,21 @@ def test_epdk():
         ('p', 'Tablo 1.3 Lisanslı Kurulu Gücün İl Bazında Dağılımı (MW-%)'),
         ('t', [['İL ADI', 'Kurulu Güç (MW', 'Oran (%)', 'İL ADI', 'Kurulu Güç (MW', 'Oran (%)'], ['İzmir', '5.249,61', '5,39', 'Sinop', '612,56', '0,63'],
                ['Adana', '5.244,77', '5,39', 'Genel Toplam', '97.354,09', '100']]),
+        ('p', 'Tablo 5.6:  2024 Yılı Sonu İtibarıyla İller Bazında Dağıtım Gerilim Seviyesindeki Hat Uzunlukları, Trafo Sayıları ve Trafo Kapasiteleri'),
+        ('t', [['İller', 'Hat uzunluğu (Km)', 'Trafo Kapasitesi (MVA)', 'Trafo Sayısı (Adet)'], ['ADANA', '38.910', '6.013', '13.852']]),
         ('p', 'Tablo 1.2: Lisanslı Elektrik Üretiminin İl Bazında Dağılımı (MWh-%)'),
         ('t', [['İL ADI', 'Üretim (MWh)', 'Oran (%)', 'İL ADI', 'Üretim (MWh)', 'Oran (%)'], ['ÇANAKKALE', '26.276.480,43', '8,93', 'ERZURUM', '1.129.280,44', '0,38']]),
     ])
     t = epdk.Toplayici()
     islenen = epdk.isle(d24, 2024, epdk.ELK_TABLO, t)
     v = t.bitir()
-    kontrol('epdk: 2024 tabloları tanındı', len(islenen) == 6, str(islenen))
+    kontrol('epdk: 2024 tabloları tanındı', len(islenen) == 7, str(islenen))
     kontrol('epdk: il toplamı GWh, İstanbul TÜMÜ', v[('elk_tuketim', 2024)].get(34) == 44183.35 and v[('elk_tuketim', 2024)].get(77) == 926.45, str(v.get(('elk_tuketim', 2024))))
     kontrol('epdk: mesken MWh→GWh', abs(v[('elk_mesken', 2024)][1] - 2619.12046) < 1e-6, str(v.get(('elk_mesken', 2024))))
     kontrol('epdk: tüketici sayısı (başlıktaki yıl değil rapor yılı)', v[('elk_tuketici', 2024)] == {1: 1223808.0}, str(v.get(('elk_tuketici', 2024))))
     kontrol('epdk: lisanssız iki yıl', v[('elk_lisanssiz_kg', 2023)][1] == 469.28 and v[('elk_lisanssiz_kg', 2024)][34] == 269.13)
     kontrol('epdk: lisanslı iki blok', v[('elk_lisansli_kg', 2024)] == {35: 5249.61, 57: 612.56, 1: 5244.77}, str(v.get(('elk_lisansli_kg', 2024))))
+    kontrol('epdk: şebeke', v[('elk_hat', 2024)] == {1: 38910.0} and v[('elk_trafo', 2024)] == {1: 13852.0} and v[('elk_trafo_kap', 2024)] == {1: 6013.0})
     kontrol('epdk: üretim MWh→GWh', abs(v[('elk_uretim', 2024)][17] - 26276.48043) < 1e-6)
 
     # 2021 Word: geniş tür tablosu, İstanbul yakaları ayrı → toplanır
@@ -466,6 +469,30 @@ def test_epdk():
     epdk.gaz_satis_bloklari(tb, [['Tablo-13 ...'], ['ADANA', 'Lisans Tipi', 'Sanayi Sektörü', 'Konutlar', 'Genel Toplam'],
                                  ['AKSA', 'Dağıtım Lisansı', 1.0, 2.0, 3.0], [None, 'TOPLAM', 357081621.5, 169310421.7, 639526651.13],
                                  ['BOTAŞ', 'İthalat Lisansı', 5.0, None, 5.0], [None, 'TOPLAM', 1.0, 1.0, 138585781.67]], 2025)
+    # petrol: 2025 eki (adlı Toplam sütunu) ve 2024 il sayfaları (adsız toplam sütunu)
+    tp = epdk.Toplayici()
+    epdk.petrol_teslim(tp, [['Tablo 16: 2025 Yılı İller Bazında Petrol Ürünü Teslimlerinin ...'], [],
+                            ['İl', 'Lisans Sahibinin Ünvanı', 'Benzin Türleri', None, None, 'Motorin Türleri', None, 'Diğer Ürünler', 'Toplam (Ton)'],
+                            [None, None, 'Bayiye Teslim', 'İhrakiye-İhracat', 'Diğer Teslim', 'Bayiye Teslim', 'Diğer Teslim', 'Bayiye Teslim', None],
+                            ['ADANA', 'PETROL OFİSİ', 1.0, 0, 2.0, 3.0, 0, 0, 6.0],
+                            [None, 'İl Toplam', 100.0, 1.0, 10.0, 500.0, 5.0, 2.0, 618.0]], 2025)
+    epdk.petrol_teslim(tp, [['TÜRKİYE'], [None, 'YIL : 2024'], [None, None, 'Benzin Türleri', None, 'Motorin Türleri', None, 'Diğer Ürünler'],
+                            ['İL', 'Lisans Sahibinin Unvanı', 'Bayiye Teslim', 'Diğer Teslim', 'Bayiye Teslim', 'Diğer Teslim', 'Bayiye Teslim', None],
+                            ['ADIYAMAN', 'OPET', 4972.5, 0, 38129.5, 0, 0, 43102.0], [None, 'İl Toplam', 17605.4, 0, 183444.6, 7247.7, 3.0, 208300.7]], 2024)
+    vp = tp.bitir()
+    kontrol('epdk: petrol 2025', vp[('petrol_benzin', 2025)] == {1: 111.0} and vp[('petrol_motorin', 2025)] == {1: 505.0} and vp[('petrol_toplam', 2025)] == {1: 618.0}, str(vp))
+    kontrol('epdk: petrol 2024 il sayfası', abs(vp[('petrol_motorin', 2024)][2] - 190692.3) < 1e-6 and vp[('petrol_toplam', 2024)] == {2: 208300.7}, str(vp))
+    # LPG: tablo B sütunundan başlıyor (A boş), başlık iki satır
+    tl = epdk.Toplayici()
+    epdk.isle(_docx([('p', 'Tablo 3.11: 2024 Yılı LPG Satışlarının İllere ve Ürün Türlerine Göre Dağılımı'),
+                     ('t', [['', 'Tablo 3.11 ...'], ['', 'İl', ('Tüplü', 2), ('Dökme', 2), ('Otogaz', 2), ('Toplam', 2)],
+                            ['', '', 'Miktar (ton)', 'Pay (%)', 'Miktar (ton)', 'Pay (%)', 'Miktar (ton)', 'Pay (%)', 'Miktar (ton)', 'Pay (%)'],
+                            ['', 'ANKARA', '18.328,12', '3,20', '2.438,04', '2,04', '378.987,10', '10,99', '399.753,27', '9,66']]),
+                     ('p', 'Tablo 3.12: 2024 Yılı Aralık Ayında LPG Satışı Yapılan Tüplügaz ve Otogaz Bayi  Sayısı ile Dökme Kullanıcı Sayısının İllere Göre Dağılımı'),
+                     ('t', [['İl', 'Tüplügaz Bayi Sayısı', 'Dökme Kullanıcı Sayısı', 'Otogaz Bayi Sayısı'], ['ADANA', '195', '117', '251']])]), 2024, epdk.LPG_TABLO, tl)
+    vl = tl.bitir()
+    kontrol('epdk: LPG satış ve bayi', vl.get(('lpg_toplam', 2024)) == {6: 399753.27} and vl.get(('lpg_otogaz', 2024)) == {6: 378987.1}
+            and vl.get(('lpg_otogaz_bayi', 2024)) == {1: 251.0} and vl.get(('lpg_tup_bayi', 2024)) == {1: 195.0}, str(vl))
     kontrol('epdk: Excel il blokları (başlıksız blok alınmaz)', tb.bitir() == {('gaz_tuketim', 2025): {1: 639.52665113}}, str(tb.d))
 
 
