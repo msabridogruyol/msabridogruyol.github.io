@@ -117,6 +117,8 @@ def isle(paket, spec, metin):
                 secim[i] = {sorted(secim[i], key=len)[0]}
         elif ad == 'ay' or ad.startswith('ay '):
             secim[i] = 'son_ay'
+        elif all(re.match(r'^\d{4}\s*[-–]\s*\d{4}$', v.strip()) for v in vals):
+            continue  # dönem etiketi (ör. "2006-2015" kohortu) zamanla birebir eşleşir: tek seri olarak birleştirilir
         elif carpim(len(vals)) <= sinir:
             ayirlar.append(i)
         else:
