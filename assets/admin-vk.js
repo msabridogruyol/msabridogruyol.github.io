@@ -906,7 +906,8 @@
   /* Yayındaki göstergenin tanımını paketten günceller. Tür (sayı/oran) ve birim düzeltmeleri de taşınır;
      yön yalnızca yayındaki gösterge yönsüzse alınır (panelde elle verilen yön korunur). */
   function metaGuncelle(mev, g) {
-    ['ad', 'birim', 'kaynak', 'aciklama', 'toplanabilir', 'eksik_sifir', 'pay_dagilim', 'ondalik'].forEach(function (f) { if (g[f] != null) mev[f] = g[f]; });
+    // tema (kategori) da paketten gelir: toplayıcılardaki ortak tema kuralları yayına böyle yansır
+    ['ad', 'kategori', 'alttema', 'birim', 'kaynak', 'aciklama', 'toplanabilir', 'eksik_sifir', 'pay_dagilim', 'ondalik'].forEach(function (f) { if (g[f] != null) mev[f] = g[f]; });
     if (g.yon && g.yon !== 'notr' && (!mev.yon || mev.yon === 'notr')) mev.yon = g.yon;
   }
   function autoMerge(base, det) {

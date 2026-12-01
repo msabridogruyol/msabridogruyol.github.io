@@ -22,8 +22,13 @@
     ['guvenlik', '#0E7C86'], ['egitim', '#1F6FD1'], ['saglik', '#C2334D'], ['nufus', '#6A4FD3'], ['ekonomi', '#D9682F'],
     ['kultur', '#9C4FB8'], ['cevre', '#2E8B57'], ['istihdam', '#A87B00'], ['sosyal', '#C2457A'], ['ulasim', '#4A5D78'],
     ['tarim', '#6B8E23'], ['turizm', '#0A9CC2'], ['finans', '#24508C'], ['konut', '#8A5A3C'], ['sanayi', '#7A5C3E'],
-    ['adalet', '#5B5F75'], ['enerji', '#E07B00'], ['sivil', '#8E3B5E'], ['bilim', '#0B6E4F']
+    ['adalet', '#5B5F75'], ['enerji', '#E07B00'], ['sivil', '#8E3B5E'], ['bilim', '#0B6E4F'], ['kalkinma', '#E0533D'], ['kamu', '#356D8C']
   ];
+  // Panelde açıklama girilmemiş, sonradan eklenen temalar için
+  var TEMA_ACIK = {
+    kamu: 'Vergi tahsilatı, merkezi yönetim ve yerel yönetim bütçeleri; il başına ve kişi başına kamu geliri ve harcaması.',
+    kalkinma: 'Bileşik gelişmişlik ölçüleri: SEGE gelişmişlik endeksi ve alt boyutları, beşeri kalkınma endeksi.'
+  };
   var FALLBACK = ['#2a78d6', '#14967a', '#6250d6', '#d9682f', '#c2457a', '#2f8f2f', '#c98500', '#d94848'];
   var ICONS = {
     nufus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.5"/><path d="M15.5 14.3c.6-.2 1.3-.3 2-.3 2.5 0 4.5 2 4.5 4.5"/></svg>',
@@ -42,6 +47,8 @@
     guvenlik: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>',
     bilim: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg>',
     sivil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="16" r="2.2"/><circle cx="19" cy="16" r="2.2"/><path d="M12 7.2v4.3M10.2 12.8l-3.4 1.9M13.8 12.8l3.4 1.9"/><circle cx="12" cy="12.5" r="1.3"/></svg>',
+    kalkinma: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20v-5h4v5M10 20v-9h4v9M15 20V6h4v14"/></svg>',
+    kamu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
     enerji: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
     genel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
   };
@@ -152,7 +159,7 @@
       var col = meta.renk || (COLORS.filter(function (c) { return c[0] === key; })[0] || [])[1];
       if (!col || used[col]) col = FALLBACK.filter(function (c) { return !used[c]; })[0] || FALLBACK[i % FALLBACK.length];
       used[col] = 1;
-      return { ad: ad, slug: slug(ad), aciklama: meta.aciklama || '', renk: col, ikon: ICONS[key] || ICONS.genel, gs: ds.gostergeler.filter(function (g) { return g.kategori === ad; }) };
+      return { ad: ad, slug: slug(ad), aciklama: meta.aciklama || TEMA_ACIK[key] || '', renk: col, ikon: ICONS[key] || ICONS.genel, gs: ds.gostergeler.filter(function (g) { return g.kategori === ad; }) };
     });
     ST.temaOf = {}; ST.temalar.forEach(function (t) { t.gs.forEach(function (g) { ST.temaOf[g.kod] = t; }); });
   }

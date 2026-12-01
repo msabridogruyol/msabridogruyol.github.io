@@ -26,6 +26,10 @@ def duzelt(yol):
     tahmin = d.get('kaynak_id') in TAHMIN
     rapor = []
     d.setdefault('turkiye', {})
+    for g in d['gostergeler'] + (d.get('ilce_gostergeler') or []):
+        n = ortak.tema_duzelt(g)
+        if n:
+            rapor.append(f"{g['kod']} | {g['ad']}: {n}")
     for g in d['gostergeler']:
         tr = d['turkiye'].get(g['kod'])
         tr_kopya = dict(tr) if tr else {}

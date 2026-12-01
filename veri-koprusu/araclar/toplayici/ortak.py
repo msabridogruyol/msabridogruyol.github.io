@@ -285,6 +285,27 @@ def tur_denetle(g, degerler, turkiye, tahmin=False):
     return notlar
 
 
+# Kaynakların verdiği temalar bazı göstergeleri yanlış ya da çok kalabalık bir temaya koyar.
+# Bu kurallar tüm paketlerde aynı temayı garanti eder (yazarken ve paket_duzelt'te uygulanır).
+KAMU_ALT = {'Vergi gelirleri', 'Merkezi yönetim', 'Yerel yönetim bütçeleri'}
+
+
+def tema_duzelt(g):
+    """Göstergenin temasını ortak kurallara göre düzeltir; değiştiyse açıklama döndürür."""
+    eski, ad, alt = g.get('kategori'), g.get('ad') or '', g.get('alttema') or ''
+    yeni = eski
+    if alt in KAMU_ALT:
+        yeni = 'Kamu maliyesi'
+    elif alt == 'Gelişmişlik (SEGE)' or re.search(r'beşeri kalkınma', ad, re.I):
+        yeni = 'Kalkınma'
+        if not alt or alt == 'Beşeri endeksler':
+            g['alttema'] = 'Beşeri kalkınma endeksi'
+    if yeni != eski:
+        g['kategori'] = yeni
+        return f'tema: {eski} → {yeni}'
+    return None
+
+
 class Paket:
     def __init__(self, kaynak_id, kaynak, url, onek):
         self.d = {'kaynak_id': kaynak_id, 'kaynak': kaynak, 'url': url, 'alindi': None, 'durum': 'tamam',
@@ -323,6 +344,7 @@ class Paket:
             return False
         g['yon'] = YON.get(g.get('yon') or 'notr', g.get('yon') or 'notr')
         g.setdefault('toplanabilir', False)
+        tema_duzelt(g)
         tr = {str(y): yuvarla(v) for y, v in sorted(tr_yil.items()) if v is not None} if tr_yil else {}
         for n in tur_denetle(g, out, tr, self.tur_tahmin):
             self.mesaj(f"{g['ad']}: {n}")
@@ -341,6 +363,7 @@ class Paket:
             return False
         g['yon'] = YON.get(g.get('yon') or 'notr', g.get('yon') or 'notr')
         g.setdefault('toplanabilir', False)
+        tema_duzelt(g)
         if self.tur_tahmin and not g.get('tur_kesin'):
             t = tur_tahmin(g.get('ad'), g.get('birim'))
             if t is not None:
