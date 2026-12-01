@@ -64,6 +64,7 @@ def topla(katalog, oturum, klasor=None):
     for no in secili:
         tad = tablolar.get(no, TABLOLAR.get(no, str(no)))
         seriler = {}
+        hatali = []   # (yıl, hata) — tablonun yayımlanmadığı erken yıllarda sunucu HTTP 500 döndürüyor
         for d in aralik:
             yil = int(d[:4])
             try:
@@ -72,7 +73,7 @@ def topla(katalog, oturum, klasor=None):
                 p.mesaj(str(e), True)
                 return p.yaz(klasor) if klasor else p.yaz()
             except Exception as e:  # noqa: BLE001
-                p.mesaj(f'{tad} {d}: {e}', True)
+                hatali.append((yil, str(e)))
                 continue
             # ilk 5 sütun: kod, yıl, ay, şehir, grup
             for ci in range(5, len(cols)):
@@ -88,6 +89,14 @@ def topla(katalog, oturum, klasor=None):
                         pl = il_plaka(yer)
                         if pl:
                             s['il'].setdefault(yil, {})[pl] = v
+        if hatali:
+            alinan = sorted({int(y) for sr in seriler.values() for y in sr['il']})
+            erken = [y for y, _ in hatali if alinan and y < alinan[0]]
+            if alinan and len(erken) == len(hatali):
+                p.mesaj(f'{tad}: {min(erken)}–{max(erken)} dönemleri için veri yok; tablo {alinan[0]} yılından itibaren yayımlanıyor.')
+            else:
+                for y, e in hatali:
+                    p.mesaj(f'{tad} {y}-12: {e}', True)
         for col, s in seriler.items():
             b = birim(tad)
             # Tablo birimi her sütun için geçerli değil: "Şube Sayısı" adet, "Şubeye Düşen Nüfus" kişi

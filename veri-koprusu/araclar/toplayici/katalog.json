@@ -33,13 +33,14 @@
   },
   {
    "id": "DF_ULUSAL_EGITIM_ISTATISTIK_BED_NUFUS+V1.0",
-   "ad": "Bitirilen eğitim düzeyine göre nüfus",
+   "ad": "Bitirilen eğitim düzeyine göre nüfus (15 yaş ve üstü)",
    "kat": "Eğitim",
    "kod": "ulusal_egitim_istati",
    "ayir": "Eğitim Seviyesi",
    "toplanabilir": true,
    "filtre": {
-    "Düzey Seviye": "IBBS-3 (İller)"
+    "Düzey Seviye": "IBBS-3 (İller)",
+    "Yaş Grubu": "15+"
    }
   },
   {
@@ -63,7 +64,7 @@
    "kat": "Nüfus ve Demografi",
    "kod": "nufus_t4",
    "ayir": "Doğum Yeri Durum",
-   "toplanabilir": true,
+   "toplanabilir": false,
    "filtre": {
     "ADNKS Gösterge": "Nüfus oranı (%)"
    }

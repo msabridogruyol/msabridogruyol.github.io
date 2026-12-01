@@ -74,7 +74,7 @@
    "kaynak": "BDDK FinTürk",
    "url": "https://www.bddk.org.tr/BultenFinturk",
    "alindi": "2026-12-01T08:59:07Z",
-   "durum": "kismi",
+   "durum": "tamam",
    "il_gosterge": 76,
    "ilce_gosterge": 0,
    "yillar": [
@@ -82,14 +82,7 @@
     "2025"
    ],
    "mesajlar": [
-    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2007-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
-    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2008-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
-    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2009-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
-    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2010-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
-    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2011-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
-    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2012-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
-    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2013-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir",
-    "Altın Kredileri ve Altın Mevduatı (Bin TL) 2014-12: HTTP 500: https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir"
+    "Altın Kredileri ve Altın Mevduatı (Bin TL): 2007–2014 dönemleri için veri yok; tablo 2015 yılından itibaren yayımlanıyor."
    ],
    "dosya": "bddk.json",
    "boyut": 755412,
