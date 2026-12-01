@@ -633,14 +633,23 @@
         var olcek = g.formul && /\balan\b/.test(g.formul);
         if (ys.length >= 2 && !olcek) {
           var ch = [];
-          Object.keys(m1).forEach(function (k) { if (m0[k] && m1[k] != null) ch.push([k, (m1[k] - m0[k]) / Math.abs(m0[k]) * 100]); });
+          // Oran, hız ve ortalamalarda (ya da negatif değer alabilen serilerde) yüzde değişim anlamsızdır: fark (puan) kullanılır
+          var farkla = !g.toplanabilir || Object.keys(m0).some(function (k) { return m0[k] < 0; }) || Object.keys(m1).some(function (k) { return m1[k] < 0; });
+          Object.keys(m1).forEach(function (k) {
+            if (m1[k] == null || m0[k] == null) return;
+            if (farkla) ch.push([k, m1[k] - m0[k]]); else if (m0[k]) ch.push([k, (m1[k] - m0[k]) / Math.abs(m0[k]) * 100]);
+          });
           if (ch.length >= 3) {
             ch.sort(function (a, b) { return b[1] - a[1]; });
-            var up = ch[0], dn = ch[ch.length - 1], dusen = ch.filter(function (x) { return x[1] < -0.5; }).length;
-            var sp = function (v) { return Math.abs(v) < 0.05 ? '%0' : (v > 0 ? '+' : '−') + '%' + nfmt(Math.abs(v), 1); };
-            var nn = ch.length, artan = ch.filter(function (x) { return x[1] > 0.5; }).length;
+            var esik = farkla ? 1e-9 : 0.5;
+            var up = ch[0], dn = ch[ch.length - 1], dusen = ch.filter(function (x) { return x[1] < -esik; }).length;
+            var od = g.ondalik != null ? g.ondalik : 1;
+            var sp = farkla
+              ? function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + nfmt(Math.abs(v), od) + (g.birim === '%' ? ' puan' : g.birim ? ' ' + g.birim : ''); }
+              : function (v) { return Math.abs(v) < 0.05 ? '%0' : (v > 0 ? '+' : '−') + '%' + nfmt(Math.abs(v), 1); };
+            var nn = ch.length, artan = ch.filter(function (x) { return x[1] > esik; }).length;
             var bas = dusen === 0 ? g.ad + ': hiçbir ilçede düşüş yok' : dusen === nn ? g.ad + ': tüm ilçelerde düşüş' : g.ad + ': ' + dusen + ' ilçede düşüş, ' + artan + ' ilçede artış';
-            out.push({ tur: 'degisim', baslik: bas, metin: y0 + '–' + y1 + ' döneminde ' + lc(g.ad) + ' en çok ' + ilcede(up[0]) + ' (' + sp(up[1]) + '), en az ' + ilcede(dn[0]) + ' (' + sp(dn[1]) + ') değişti.' + (dusen && dusen < nn ? ' ' + nn + ' ilçenin ' + ek3(dusen) + ' geriledi.' : ''), onem: 40 + Math.min(40, Math.abs(up[1] - dn[1])), kodlar: [g.kod] });
+            out.push({ tur: 'degisim', baslik: bas, metin: y0 + '–' + y1 + ' döneminde ' + lc(g.ad) + ' en çok ' + ilcede(up[0]) + ' (' + sp(up[1]) + '), en az ' + ilcede(dn[0]) + ' (' + sp(dn[1]) + ') değişti.' + (dusen && dusen < nn ? ' ' + nn + ' ilçenin ' + ek3(dusen) + ' geriledi.' : ''), onem: 40 + (farkla ? 20 : Math.min(40, Math.abs(up[1] - dn[1]))), kodlar: [g.kod] });
           }
         }
         var ks = Object.keys(m1).filter(function (k) { return m1[k] != null; });
