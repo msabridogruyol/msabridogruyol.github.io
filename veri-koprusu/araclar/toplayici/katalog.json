@@ -29,7 +29,10 @@
    "id": "DF_SU_ATIKSU_BELEDIYE_CEKILEN_DAGITILAN_V1+V1.0",
    "ad": "Belediyelerce çekilen, dağıtılan su ve deşarj edilen atıksu",
    "kat": "Çevre",
-   "kod": "su_atiksu_belediye_c"
+   "kod": "su_atiksu_belediye_c",
+   "toplanabilir": true,
+   "birim": "Bin m³",
+   "alttema": "Su ve atıksu"
   },
   {
    "id": "DF_ULUSAL_EGITIM_ISTATISTIK_BED_NUFUS+V1.0",
@@ -124,7 +127,10 @@
    "ad": "Motorlu kara taşıtı sayısı",
    "kat": "Ulaştırma ve Haberleşme",
    "kod": "motorlu_kara_tasit_i",
-   "toplanabilir": true
+   "toplanabilir": true,
+   "ayir": "Araç Türü",
+   "birim": "Taşıt",
+   "alttema": "Taşıtlar"
   },
   {
    "id": "DF_ADNKS_T25+V1.1",
@@ -274,10 +280,14 @@
   },
   {
    "id": "DF_BR_BUYUKLUK_GIRISIM_V1+V1.0",
-   "ad": "Büyüklük grubuna göre girişim sayısı",
+   "ad": "Çalışan sayısına göre girişim sayısı",
    "kat": "Yapısal Ekonomik Göstergeler ve İş Demografisi",
    "kod": "br_buyukluk_girisim_",
-   "toplanabilir": true
+   "toplanabilir": true,
+   "ayir": "Büyüklük grubu",
+   "filtre": {"IBBS Düzeyleri": "İBBS-3 (81 İl)"},
+   "birim": "Girişim",
+   "alttema": "Girişimler"
   },
   {
    "id": "DF_BR_FAALIYET_GIRISIM_ONCE_V1+V1.0",

@@ -115,6 +115,8 @@ def isle(paket, spec, metin):
             secim[i] = {v for v in vals if toplam_mi(v)}
             if len(secim[i]) > 1:
                 secim[i] = {sorted(secim[i], key=len)[0]}
+            # "-" (bu satır için uygulanamaz) da kabul edilir: ör. su veri setinde çekilen suyun "alıcı ortam"ı "-"dır
+            secim[i] |= {v for v in vals if v.strip() in ('-', '')}
         elif ad == 'ay' or ad.startswith('ay '):
             secim[i] = 'son_ay'
         elif all(re.match(r'^\d{4}\s*[-–]\s*\d{4}$', v.strip()) for v in vals):
