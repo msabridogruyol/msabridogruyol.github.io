@@ -251,8 +251,62 @@
       });
     }
     pending.forEach(function (g) { ds.hatalar.push(g.kod + ': döngüsel formül'); });
-    if (opt && opt.kopyaGizle) D.kopyalariAyikla(ds);
+    if (opt && opt.kopyaGizle) { D.kopyalariAyikla(ds); D.adlariSadelestir(ds); }
     return ds;
+  };
+
+  /* Görünen adları sadeleştirir (yalnızca sitede; kodlar ve kaynak adı değişmez):
+     "İllere Göre" gibi tablo önekleri, "– İBBS-3 (81 İl)" bölge düzeyi etiketi, "X – X (‰)" tekrarları,
+     parantez öncesi eksik boşluk ve TÜİK CİP'in Başlık Biçimi Yazımı. */
+  var KORU = /^(Türkiye|TÜİK|İBBS|GSYH|SGK|MEB|YÖK|BDDK|AFAD|TOBB|İŞKUR|KOSGEB|Türk.*)$/;
+  function cumleBicimi(seg) {
+    var w = seg.split(' '), buyuk = w.filter(function (x) { return /^[A-ZÇĞİÖŞÜ][a-zçğıöşü]/.test(x); }).length;
+    if (w.length < 2 || buyuk < 2) return seg;
+    return w.map(function (x, i) { if (i === 0 || KORU.test(x) || /[0-9]/.test(x) || x === x.toLocaleUpperCase('tr') || !/^[A-ZÇĞİÖŞÜ][a-zçğıöşü]/.test(x)) return x; return x.toLocaleLowerCase('tr'); }).join(' ');
+  }
+  D.adSade = function (ad) {
+    var x = String(ad || '').replace(/\s+/g, ' ').trim();
+    x = x.replace(/^(İllere|illere) [Gg]öre\s+/, '').replace(/^İl Düzeyinde\s+/, '');
+    x = x.replace(/\s+[–-]\s+[İI]BBS-?3\s*\((81 İl|İller)\)/g, '').replace(/\s*[–-]?\s*[İI]BBS-?3\s*\((81 İl|İller)\)/g, '');
+    var p = x.split(/\s+–\s+/);
+    if (p.length >= 2 && norm(p[1]).indexOf(norm(p[0])) === 0) p.shift();
+    x = p.map(cumleBicimi).join(' – ');
+    x = x.replace(/([0-9A-Za-zÇĞİÖŞÜçğıöşü])\((?!\))/g, '$1 (');
+    return x.charAt(0).toLocaleUpperCase('tr') + x.slice(1);
+  };
+  // TÜİK CİP'te birim alanına kırılım yazılmış göstergeler ("Konut satış sayıları" / "ilk satış"); toplayıcı artık doğru yazar
+  var BIRIM_RE = /^(%|‰|\$|tl|bin tl|milyon tl|kwh|mwh|dekar|hektar|adet|kişi|yıl|gün|metrekare|m2|m²|m³|ton|km|.*\/.*)$/i;
+  function cipDuzelt(g) {
+    if (!/^cip_/.test(g.kod)) return;
+    var ad = g.ad.replace(/\s*->\s*[A-Z]\.?$/, ''), b = String(g.birim || '').trim();
+    if (b && !BIRIM_RE.test(b)) { if (!/^y[ıi]ll[ıi]k$/i.test(b)) ad += ' – ' + cumleBicimi(b.charAt(0) + b.slice(1)); g.birim = ''; }
+    g.ad = ad;
+  }
+  D.adlariSadelestir = function (ds) {
+    var tum = ds.gostergeler.concat(ds.ilce_gostergeler || []);
+    tum.forEach(function (g) {
+      if (!g._adAlindi) cipDuzelt(g);
+      g.ad = D.adSade(g.ad);
+      // adın sonundaki birim ("… hızı (‰)") birim alanına taşınır
+      var m = /\s*\((‰|%)\)$/.exec(g.ad);
+      if (m && !g.pay_dagilim) { g.ad = g.ad.slice(0, m.index); if (!g.birim) g.birim = m[1]; }
+    });
+    // Aynı temada aynı adı taşıyan farklı seriler: kaynak adıyla ayırt edilir
+    var say = {}; ds.gostergeler.forEach(function (g) { var k = g.kategori + '|' + norm(g.ad); (say[k] = say[k] || []).push(g); });
+    Object.keys(say).forEach(function (k) {
+      var l = say[k]; if (l.length < 2) return;
+      // " – kaynak" eki seçicide bu serileri tek başlık altında kırılım gibi toplar
+      var etiket = function (g) { var o = kaynakOnek(g.kod); return o === 'tuik' ? 'TÜİK Veri Portalı' : o === 'tdb' ? 'TÜİK veri tabanı' : o === 'cip' ? 'TÜİK CİP' : String(g.kaynak || o || 'diğer'); };
+      var et = l.map(etiket);
+      l.forEach(function (g, i) {
+        var e = et[i];
+        if (et.filter(function (x) { return x === e; }).length > 1) {
+          var bs = l.map(function (x) { return x.birim || ''; }), ys = D.years(ds, g.kod);
+          e = bs.filter(function (b) { return b === (g.birim || ''); }).length === 1 && g.birim ? g.birim : e + ', ' + (ys.length ? ys[0] + '–' + ys[ys.length - 1] : g.kod);
+        }
+        g.ad += ' – ' + e;
+      });
+    });
   };
 
   /* Aynı verinin farklı kaynaklardan (ya da aynı adla iki tablodan) gelen kopyaları listelerden çıkarılır.
@@ -761,8 +815,9 @@
      Tek göstergeli başlıklar doğrudan gösterge olarak kalır. */
   /* Kalabalık temalarda bir üst kademe: alt tema (göstergenin "alttema" alanı ya da adına göre) */
   var ALT = {
-    'nufus': [['Nüfus yapısı', /doğum yeri/i], ['Doğum ve doğurganlık', /doğ(um|urgan)|anne|bebek/i], ['Evlenme ve boşanma', /evlen|evlil|boşan/i], ['Hanehalkı ve aile', /hanehalk|aile/i],
-      ['Göç', /göç/i], ['Ölüm ve yaşam süresi', /ölüm|yaşam süre/i], ['Nüfus yapısı', /./]],
+    'nufus': [['Göç ve doğum yeri', /göç|doğum yeri|yabancı|doğanlar/i], ['Ölüm ve yaşam süresi', /ölüm|ölü|yaşam süre|intihar/i], ['Doğum ve doğurganlık', /doğ(um|urgan|an)|anne|bebek/i],
+      ['Evlenme ve boşanma', /evlen|evlil|boşan|medeni/i], ['Hanehalkı ve aile', /hanehalk|aile/i], ['Kent, kır ve yerleşim', /kent|kır|belde|köy|merkez/i],
+      ['Yaş ve cinsiyet', /yaş|erkek|kadın|bağımlılık/i], ['Nüfus büyüklüğü ve artış', /./]],
     'istihdam': [['İŞKUR', /işkur|açık iş|işe yerleştirme|işsizlik ödeneği|kayıtlı (iş|işsiz)/i], ['İşgücü', /işgücü|istihdam oranı|işsiz/i], ['İşyerleri', /iş ?yeri|işyer/i], ['Sigortalılar', /./]],
     'egitim': [['Okul eğitimi (MEB)', /okul|derslik|öğretmen|^öğrenci sayısı/i], ['Yükseköğretim', /yükseköğretim|lisans|üniversite|öğretim elemanı|öğretim üyesi|mezun/i], ['Eğitim düzeyi', /./]],
     'ekonomi': [['Gelir (GSYH)', /gsyh|hasıla/i], ['Dış ticaret', /ihracat|ithalat/i], ['Şirketler', /şirket|ticari işletme|kooperatif/i], ['Girişimler', /girişim/i], ['Diğer', /./]],
@@ -771,8 +826,10 @@
     'tarim': [['Hayvancılık', /hayvan|tavu|arıcılık|süt|sığır|koyun|keçi|manda/i], ['Tarım alanı', /alan/i], ['Alet ve makine', /traktör|biçerdöver|makine/i], ['Diğer', /./]],
     'cevre': [['Deprem', /deprem/i], ['Su ve atıksu', /su |suyu|atıksu|kanalizasyon|şebeke/i], ['Atık', /atık/i], ['Diğer', /./]]
   };
+  // Kaynağın verdiği çok genel alt başlıklar (TÜİK tablo kategorileri) yerine ad kuralları kullanılır
+  var GENEL_ALT = /^(hayati istatistikler|nüfus ve demografi|demografi|genel|diğer)$/i;
   D.altTema = function (temaAd, g) {
-    if (g.alttema) return g.alttema;
+    if (g.alttema && !GENEL_ALT.test(g.alttema)) return g.alttema;
     var k = ALT[norm(temaAd).replace(/\s+/g, '_')]; if (!k) return null;
     for (var i = 0; i < k.length; i++) if (k[i][1].test(g.ad)) return k[i][0];
     return null;

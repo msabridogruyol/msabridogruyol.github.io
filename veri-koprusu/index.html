@@ -36,7 +36,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="assets/vk.css?v=202612011800">
+<link rel="stylesheet" href="assets/vk.css?v=202612011900">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -157,9 +157,7 @@
       </div>
 
       <div class="vk-controls panel">
-        <div class="seg vk-seg vk-altema" id="ind-sub" role="group" aria-label="Alt tema" hidden></div>
-        <div class="vk-chips" id="ind-chips" role="group" aria-label="Gösterge başlıkları"></div>
-        <div class="vk-altchips" id="ind-alt" role="group" aria-label="Alt göstergeler" hidden></div>
+        <div id="ind-sec" class="vk-gs"></div>
         <label class="fld-inline vk-grpsel"><span>Grup</span><select id="tema-grp" data-track="Tema: Grup"></select></label>
         <div class="vk-year">
           <button class="tool vk-play" id="play" type="button" aria-label="Yılları oynat" data-track="Yılları oynat"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 5l12 7-12 7z" fill="currentColor"/></svg></button>
@@ -265,7 +263,7 @@
           <p class="vk-sub" id="ilce-sub"></p>
         </div>
         <div class="vk-controls panel" id="ilce-ctrl" hidden>
-          <div class="vk-chips" id="ilce-chips" role="group" aria-label="İlçe göstergesi"></div>
+          <div id="ilce-chips" class="vk-gs"></div>
           <label class="fld-inline vk-yrsel"><span>Yıl</span><select id="ilce-year" data-track="İlçe: Yıl"></select></label>
         </div>
         <div class="vk-grid-map">
@@ -793,9 +791,9 @@
 <noscript><p class="noscript">Veri Köprüsü'nün interaktif grafikleri için JavaScript gereklidir.</p></noscript>
 
 <script src="../assets/config.js"></script>
-<script src="assets/vk-data.js?v=202612011800"></script>
+<script src="assets/vk-data.js?v=202612011900"></script>
 <script src="assets/vk-wiki.js?v=202611301730"></script>
-<script src="assets/vk.js?v=202612011800"></script>
+<script src="assets/vk.js?v=202612011900"></script>
 <script src="../assets/tracker.js?v=202611301730"></script>
 </body>
 </html>

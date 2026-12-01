@@ -496,60 +496,17 @@
     $('h-tema').textContent = t.ad;
     $('tema-desc').textContent = t.aciklama || t.gs.length + ' gösterge';
     $('tema-ico').innerHTML = t.ikon;
-    // Tema → alt başlık → gösterge
-    var gruplar = VK.gGrupla(t.gs), grupOf = function (g) { return gruplar.filter(function (gr) { return gr.gs.some(function (x) { return x.g === g; }); })[0]; };
-    // Kalabalık temada üst kademe: alt temalar (Nüfus → Doğum, Evlenme ve boşanma…)
-    gruplar.forEach(function (gr) { gr.alt = VK.altTema(t.ad, { ad: gr.tek ? gr.gs[0].g.ad : gr.ad, alttema: gr.gs[0].g.alttema }) || ''; });
-    var altlar = []; gruplar.forEach(function (gr) { if (altlar.indexOf(gr.alt) < 0) altlar.push(gr.alt); });
-    var altVar = t.gs.length >= 12 && altlar.length >= 2;
-    var cizSub = function () {
-      var el = $('ind-sub'); if (!altVar) { el.hidden = true; el.innerHTML = ''; return; }
-      var a = (grupOf(ST.g) || {}).alt; el.hidden = false;
-      el.innerHTML = altlar.map(function (x) { var n = gruplar.filter(function (gr) { return gr.alt === x; }).reduce(function (s, gr) { return s + gr.gs.length; }, 0); return '<button type="button" data-alt="' + esc(x) + '" aria-pressed="' + (x === a) + '" data-track="Alt tema: ' + esc(x) + '">' + esc(x || 'Diğer') + ' <small>' + n + '</small></button>'; }).join('');
-    };
+    // Tema → alt başlık → gösterge: ortak açılır seçici
     var var_ = function (g) { return VK.years(ST.ds, g.kod).length > 0; };
-    ST.grupSec = ST.grupSec || {};
-    var cizAlt = function () {
-      var gr = grupOf(ST.g), el = $('ind-alt');
-      if (!gr || gr.tek || gr.gs.length < 2) { el.hidden = true; el.innerHTML = ''; return; }
-      el.hidden = false;
-      el.innerHTML = '<span class="vk-altchips__h">' + esc(gr.ad) + '</span>' + gr.gs.map(function (x) {
-        return '<button type="button" class="vk-chip vk-chip--alt" data-kod="' + x.g.kod + '" aria-pressed="' + (x.g === ST.g) + '"' + (var_(x.g) ? '' : ' disabled') + ' data-track="Gösterge: ' + esc(x.g.ad) + '">' + esc(etiketGuzel(x.etiket)) + (x.g.turetilmis ? '<i>oran</i>' : '') + '</button>';
-      }).join('');
-    };
-    var cizUst = function () {
-      var aktif = grupOf(ST.g);
-      $('ind-chips').innerHTML = gruplar.map(function (gr, k) {
-        if (altVar && gr.alt !== aktif.alt) return '';
-        var ok = gr.gs.some(function (x) { return var_(x.g); }), tek = gr.tek || gr.gs.length < 2;
-        return '<button type="button" class="vk-chip' + (tek ? '' : ' vk-chip--grp') + '" data-gr="' + k + '" aria-pressed="' + (gr === aktif) + '"' + (ok ? '' : ' disabled') + (tek ? ' data-track="Gösterge: ' + esc(gr.gs[0].g.ad) + '"' : ' aria-expanded="' + (gr === aktif) + '"') + '>' +
-          esc(tek ? gr.gs[0].g.ad : gr.ad) + (tek && gr.gs[0].g.turetilmis ? '<i>oran</i>' : '') + (tek ? '' : '<span class="vk-chip__n">' + gr.gs.length + '</span>') + '</button>';
-      }).join('');
-    };
+    var cizSec = function () { secici($('ind-sec'), t.gs, ST.g.kod, function (k) { sec(ST.ds.byKod[k]); }, 'Tema göstergesi'); };
     var sec = function (g) {
-      ST.g = g; ST.grupSec[grupOf(g).ad] = g.kod;
+      if (!g || !var_(g)) return;
+      ST.g = g;
       var ys = curYears(), want = ys.indexOf(curYearPrev());
       ST.yi = want >= 0 ? want : ys.length - 1;
-      cizSub(); cizUst(); cizAlt(); updateTema(false);
+      cizSec(); updateTema(false);
     };
-    cizSub(); cizUst(); cizAlt();
-    $('ind-sub').onclick = function (e) {
-      var b = e.target.closest('button[data-alt]'); if (!b) return;
-      var gr = gruplar.filter(function (x) { return x.alt === b.dataset.alt && x.gs.some(function (y) { return var_(y.g); }); })[0]; if (!gr) return;
-      var hatir = ST.grupSec[gr.ad] && gr.gs.filter(function (x) { return x.g.kod === ST.grupSec[gr.ad]; })[0];
-      sec((hatir || gr.gs.filter(function (x) { return var_(x.g); })[0]).g);
-    };
-    $('ind-chips').onclick = function (e) {
-      var b = e.target.closest('.vk-chip'); if (!b || b.disabled) return;
-      var gr = gruplar[+b.dataset.gr]; if (!gr) return;
-      var hatir = ST.grupSec[gr.ad] && gr.gs.filter(function (x) { return x.g.kod === ST.grupSec[gr.ad]; })[0];
-      var g = (hatir || gr.gs.filter(function (x) { return var_(x.g); })[0] || gr.gs[0]).g;
-      if (g !== ST.g) sec(g);
-    };
-    $('ind-alt').onclick = function (e) {
-      var b = e.target.closest('.vk-chip'); if (!b || b.disabled) return;
-      var g = ST.ds.byKod[b.dataset.kod]; if (g && g !== ST.g) sec(g);
-    };
+    cizSec();
     buildMap();
     updateTema(false);
   }
@@ -1245,53 +1202,128 @@
     }).join('');
   }
   var trK = function (x) { return String(x || '').toLocaleLowerCase('tr').replace(/[ıi̇]/g, 'i').normalize('NFD').replace(/[̀-ͯ]/g, ''); };
-  /* Hiyerarşik gösterge seçici: tema sekmeleri → alt tema → gösterge (çeşitleri olan gösterge açılır) + arama */
-  function secici(el, gs, kod, onSec, iz) {
+  /* Gösterge seçici (bütün sayfalarda aynı): kapalıyken seçili gösterge ve kırılımları; açılınca arama kutulu,
+     solda tema ya da alt başlık, sağda gösterge listesi. opt.yilf(g): göstergenin yılları (ilçe seçicisi için). */
+  function secici(el, gs, kod, onSec, iz, opt) {
+    opt = opt || {};
     var H = hiyerarsi(gs), yer = hYer(H, kod) || hYer(H, gs[0].kod), st = el._sec || (el._sec = { hatir: {} });
+    var yilf = opt.yilf || function (g) { return VK.years(ST.ds, g.kod); };
+    var tekTema = H.length === 1, grKey = function (t, a, gr) { return t.ad + '›' + a.ad + '›' + gr.ad; };
     st.H = H; st.onSec = onSec;
-    st.hatir[yer.t.ad] = kod; st.hatir[yer.t.ad + '›' + yer.a.ad] = kod;
-    var ilk = function (gs2) { return gs2[0].kod; };
-    var yol = '<div class="vk-sec__ust"><p class="vk-sec__yol" aria-live="polite"><span>' + esc(yer.t.ad) + '</span>' + (yer.t.altlar.length > 1 ? '<span>' + esc(yer.a.ad) + '</span>' : '') + (yer.gr.tek ? '' : '<span>' + esc(yer.gr.ad) + '</span>') + '<b>' + esc(yer.gr.tek ? yer.x.g.ad : etiketGuzel(yer.x.etiket)) + '</b></p>' +
-      '<label class="vk-sec__ara"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span class="sr">Gösterge ara</span><input type="search" placeholder="Gösterge ara: koyun, traktör, öğrenci…" value="' + esc(st.q || '') + '" data-track="' + esc(iz) + ': ara"></label></div>';
-    var tema = '<div class="vk-ktemalar vk-sec__tema" role="group" aria-label="Tema">' + H.map(function (t) {
-      return '<button type="button" data-t="' + esc(t.ad) + '" aria-pressed="' + (t === yer.t) + '" style="--c:' + t.renk + '" data-track="' + esc(iz) + ' teması: ' + esc(t.ad) + '"><i aria-hidden="true"></i>' + esc(t.ad) + ' <small>' + t.gs.length + '</small></button>';
-    }).join('') + '</div>';
-    var alt = yer.t.altlar.length > 1 ? '<div class="seg vk-seg vk-altema vk-sec__alt" role="group" aria-label="Alt başlık">' + yer.t.altlar.map(function (a) {
-      return '<button type="button" data-a="' + esc(a.ad) + '" aria-pressed="' + (a === yer.a) + '" data-track="' + esc(iz) + ' alt başlık: ' + esc(a.ad) + '">' + esc(a.ad) + ' <small>' + a.gs.length + '</small></button>';
-    }).join('') + '</div>' : '';
-    var chips = '<div class="vk-chips vk-sec__g" role="group" aria-label="Gösterge">' + yer.a.gruplar.map(function (gr, k) {
-      var tek = gr.tek || gr.gs.length < 2;
-      return '<button type="button" class="vk-chip' + (tek ? '' : ' vk-chip--grp') + '" data-gr="' + k + '" aria-pressed="' + (gr === yer.gr) + '"' + (tek ? '' : ' aria-expanded="' + (gr === yer.gr) + '"') + ' data-track="' + esc(iz) + ': ' + esc(tek ? gr.gs[0].g.ad : gr.ad) + '">' +
-        esc(tek ? gr.gs[0].g.ad : gr.ad) + (tek && gr.gs[0].g.turetilmis ? '<i>oran</i>' : '') + (tek ? '' : '<span class="vk-chip__n">' + gr.gs.length + '</span>') + '</button>';
-    }).join('') + '</div>';
-    var cesit = !yer.gr.tek && yer.gr.gs.length > 1 ? '<div class="vk-altchips">' + '<span class="vk-altchips__h">' + esc(yer.gr.ad) + '</span>' + yer.gr.gs.map(function (x) {
-      return '<button type="button" class="vk-chip vk-chip--alt" data-kod="' + x.g.kod + '" aria-pressed="' + (x === yer.x) + '">' + esc(etiketGuzel(x.etiket)) + (x.g.turetilmis ? '<i>oran</i>' : '') + '</button>';
-    }).join('') + '</div>' : '';
-    el.classList.add('vk-sec'); el.style.setProperty('--acc', yer.t.renk);
-    el.innerHTML = yol + '<div class="vk-sec__gez">' + tema + alt + chips + cesit + '</div><div class="vk-sec__sonuc" hidden></div>';
-    var gez = el.querySelector('.vk-sec__gez'), sonuc = el.querySelector('.vk-sec__sonuc'), inp = el.querySelector('input');
+    st.hatir[grKey(yer.t, yer.a, yer.gr)] = yer.x.g.kod;
+    st.sol = st.sol && st.solKod === yer.x.g.kod ? st.sol : (tekTema ? yer.a.ad : yer.t.ad); st.solKod = yer.x.g.kod;
+    var ok = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    var yol = [];
+    if (!tekTema) yol.push(yer.t.ad);
+    if (yer.t.altlar.length > 1) yol.push(yer.a.ad);
+    var ad = yer.gr.tek ? yer.x.g.ad : yer.gr.ad;
+    var cesit = '';
+    if (!yer.gr.tek && yer.gr.gs.length > 1) {
+      var ces = yer.gr.gs.map(function (x) { return { kod: x.g.kod, et: etiketGuzel(x.etiket), on: x === yer.x, bos: !yilf(x.g).length }; });
+      cesit = ces.length <= 6 && ces.every(function (c) { return c.et.length <= 28; })
+        ? '<div class="seg vk-gs__cesit" role="group" aria-label="' + esc(ad) + ' kırılımı">' + ces.map(function (c) { return '<button type="button" data-kod="' + c.kod + '" aria-pressed="' + c.on + '"' + (c.bos ? ' disabled' : '') + ' data-track="' + esc(iz) + ' kırılımı: ' + esc(c.et) + '">' + esc(c.et) + '</button>'; }).join('') + '</div>'
+        : '<label class="fld-inline vk-gs__cesitsel"><span>Kırılım</span><select data-ces="1" data-track="' + esc(iz) + ': kırılım">' + ces.map(function (c) { return '<option value="' + c.kod + '"' + (c.on ? ' selected' : '') + (c.bos ? ' disabled' : '') + '>' + esc(c.et) + '</option>'; }).join('') + '</select></label>';
+    }
+    el.classList.add('vk-gs'); el.classList.remove('vk-sec'); el.style.setProperty('--acc', yer.t.renk);
+    var pid = (el.id || 'gs') + '-liste';
+    el.innerHTML = '<div class="vk-gs__ust"><button type="button" class="vk-gs__btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="' + pid + '" data-track="' + esc(iz) + ': aç">' +
+      '<span class="vk-gs__metin"><span class="vk-gs__yol">' + esc(yol.join(' › ') || yer.t.ad) + '</span><span class="vk-gs__ad">' + esc(ad) + (yer.x.g.turetilmis ? '<i>hesaplanan</i>' : '') + '</span></span>' + ok + '</button>' + cesit + '</div>' +
+      '<div class="vk-gs__pan" id="' + pid + '" role="dialog" aria-label="' + esc(iz) + ' seç" hidden><div class="vk-gs__ara"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>' +
+      '<input type="search" placeholder="' + (tekTema ? 'Bu temada ara' : 'Gösterge ara') + ': ' + esc(ornekAra(H)) + '" aria-label="Gösterge ara" autocomplete="off" data-track="' + esc(iz) + ': ara"><button type="button" class="vk-gs__kapat" aria-label="Kapat">×</button></div>' +
+      '<div class="vk-gs__gov"><div class="vk-gs__sol" role="tablist" aria-label="' + (tekTema ? 'Alt başlıklar' : 'Temalar') + '"></div><div class="vk-gs__sag" role="listbox" aria-label="Göstergeler"></div></div></div>';
+    var btn = el.querySelector('.vk-gs__btn'), pan = el.querySelector('.vk-gs__pan'), inp = pan.querySelector('input'), sol = pan.querySelector('.vk-gs__sol'), sag = pan.querySelector('.vk-gs__sag');
+    var yilMetin = function (g) { var y = yilf(g); return !y.length ? 'veri yok' : y.length === 1 ? String(y[0]) : y[0] + '–' + y[y.length - 1]; };
+    var grSec = function (t, a, gr) {
+      var h = st.hatir[grKey(t, a, gr)], var_ = gr.gs.filter(function (x) { return yilf(x.g).length; });
+      return (h && gr.gs.some(function (x) { return x.g.kod === h; }) ? h : (var_[0] || gr.gs[0]).g.kod);
+    };
+    var oge = function (t, a, gr, ti, ai, gi) {
+      var tek = gr.tek || gr.gs.length < 2, g0 = gr.gs[0].g, secili = gr === yer.gr, bos = !gr.gs.some(function (x) { return yilf(x.g).length; });
+      return '<button type="button" role="option" class="vk-gs__oge" data-p="' + ti + '.' + ai + '.' + gi + '" aria-selected="' + secili + '"' + (bos ? ' disabled' : '') + ' data-track="' + esc(iz) + ': ' + esc(tek ? g0.ad : gr.ad) + '">' +
+        '<span>' + esc(tek ? g0.ad : gr.ad) + (tek && g0.turetilmis ? '<i>hesaplanan</i>' : '') + '</span><small>' + (tek ? yilMetin(g0) : gr.gs.length + ' kırılım') + '</small></button>';
+    };
+    var solCiz = function () {
+      var t0 = tekTema ? H[0] : null, liste = tekTema ? t0.altlar : H;
+      sol.hidden = liste.length < 2; pan.classList.toggle('is-tek', liste.length < 2);
+      sol.innerHTML = liste.map(function (x) {
+        var n = (x.gs || []).length, on = x.ad === st.sol;
+        return '<button type="button" role="tab" data-sol="' + esc(x.ad) + '" aria-selected="' + on + '"' + (x.renk ? ' style="--c:' + x.renk + '"' : '') + '>' + (x.renk ? '<i aria-hidden="true"></i>' : '') + '<span>' + esc(x.ad) + '</span><small>' + n + '</small></button>';
+      }).join('');
+    };
+    var sagCiz = function () {
+      var h = '';
+      H.forEach(function (t, ti) {
+        if (!tekTema && t.ad !== st.sol) return;
+        t.altlar.forEach(function (a, ai) {
+          if (tekTema && t.altlar.length > 1 && a.ad !== st.sol) return;
+          if (!tekTema && t.altlar.length > 1) h += '<p class="vk-gs__bas">' + esc(a.ad) + '</p>';
+          h += a.gruplar.map(function (gr, gi) { return oge(t, a, gr, ti, ai, gi); }).join('');
+        });
+      });
+      sag.innerHTML = h || '<p class="vk-none">Bu başlıkta gösterge yok.</p>';
+      var s = sag.querySelector('[aria-selected="true"]'); if (s) s.scrollIntoView({ block: 'nearest' });
+    };
     var ara = function () {
-      var q = trK(inp.value.trim()); st.q = inp.value;
-      if (!q) { sonuc.hidden = true; gez.hidden = false; return; }
-      var bul = [];
-      H.forEach(function (t) { t.altlar.forEach(function (a) { a.gs.forEach(function (g) { if (trK(g.ad + ' ' + a.ad + ' ' + t.ad).indexOf(q) >= 0) bul.push({ g: g, t: t, a: a }); }); }); });
-      gez.hidden = true; sonuc.hidden = false;
-      sonuc.innerHTML = bul.length ? '<p class="vk-meta">' + bul.length + ' gösterge bulundu' + (bul.length > 40 ? ', ilk 40 gösteriliyor' : '') + '</p><div class="vk-chips">' + bul.slice(0, 40).map(function (b) {
-        return '<button type="button" class="vk-chip vk-sec__bul" data-kod="' + b.g.kod + '" style="--acc:' + b.t.renk + '">' + esc(b.g.ad) + '<small>' + esc(b.t.ad + (b.t.altlar.length > 1 ? ' › ' + b.a.ad : '')) + '</small></button>';
-      }).join('') + '</div>' : '<p class="vk-none">Bu listede “' + esc(inp.value) + '” geçen gösterge yok.' + (/İlçe/.test(iz) ? ' Bazı veriler (ör. büyükbaş ve küçükbaş hayvan sayıları) yalnızca il düzeyinde yayımlanır; il göstergelerine sayfanın üstünden bakabilirsiniz.' : ' Daha kısa bir kelime deneyin.') + '</p>';
+      var q = trK(inp.value.trim());
+      if (!q) { sol.classList.remove('is-pasif'); sagCiz(); return; }
+      sol.classList.add('is-pasif');
+      var bul = [], parca = q.split(/\s+/);
+      H.forEach(function (t) { t.altlar.forEach(function (a) { a.gruplar.forEach(function (gr) { gr.gs.forEach(function (x) {
+        var metin = trK(x.g.ad + ' ' + (gr.tek ? '' : gr.ad + ' ' + x.etiket) + ' ' + a.ad + ' ' + t.ad);
+        if (parca.every(function (p) { return metin.indexOf(p) >= 0; })) bul.push({ t: t, a: a, gr: gr, x: x, bas: trK(x.g.ad).indexOf(parca[0]) === 0 });
+      }); }); }); });
+      bul.sort(function (p, r) { return r.bas - p.bas; });
+      sag.innerHTML = bul.length ? '<p class="vk-gs__bas">' + bul.length + ' gösterge' + (bul.length > 60 ? ', ilk 60' : '') + '</p>' + bul.slice(0, 60).map(function (b) {
+        var bos = !yilf(b.x.g).length;
+        return '<button type="button" role="option" class="vk-gs__oge" data-kod="' + b.x.g.kod + '" aria-selected="' + (b.x === yer.x) + '"' + (bos ? ' disabled' : '') + '><span>' + esc(b.gr.tek ? b.x.g.ad : b.gr.ad + ' › ' + etiketGuzel(b.x.etiket)) + '</span><small>' + esc((tekTema ? '' : b.t.ad + ' › ') + b.a.ad) + ' · ' + yilMetin(b.x.g) + '</small></button>';
+      }).join('') : '<p class="vk-none">“' + esc(inp.value) + '” geçen gösterge yok.' + (/İlçe/.test(iz) ? ' Bazı veriler (ör. hayvan sayıları) yalnızca il düzeyinde yayımlanır.' : ' Daha kısa bir kelime deneyin.') + '</p>';
     };
-    if (st.q) ara();
+    var ac = function () {
+      if (!pan.hidden) return;
+      pan.hidden = false; btn.setAttribute('aria-expanded', 'true'); el.classList.add('is-acik');
+      solCiz(); inp.value = ''; ara();
+      setTimeout(function () { inp.focus(); }, 0);
+      st.disari = function (e) { if (!el.contains(e.target)) kapat(); };
+      document.addEventListener('mousedown', st.disari);
+    };
+    var kapat = function (odak) {
+      if (pan.hidden) return;
+      pan.hidden = true; btn.setAttribute('aria-expanded', 'false'); el.classList.remove('is-acik');
+      if (st.disari) document.removeEventListener('mousedown', st.disari);
+      if (odak) btn.focus();
+    };
+    var sec = function (k) { kapat(); if (k && k !== yer.x.g.kod) onSec(k); };
+    btn.onclick = function () { if (pan.hidden) ac(); else kapat(); };
     inp.oninput = ara;
-    inp.onkeydown = function (e) { if (e.key === 'Escape') { inp.value = ''; ara(); } if (e.key === 'Enter') { var b = sonuc.querySelector('[data-kod]'); if (b) b.click(); } };
-    el.onclick = function (e) {
-      var b = e.target.closest('button'); if (!b || b.disabled) return;
-      var Y = hYer(st.H, kod) || yer, yeni = null;
-      if (b.dataset.t != null) { var t = st.H.filter(function (x) { return x.ad === b.dataset.t; })[0]; yeni = st.hatir[t.ad] || ilk(t.gs); }
-      else if (b.dataset.a != null) { var a = Y.t.altlar.filter(function (x) { return x.ad === b.dataset.a; })[0]; yeni = st.hatir[Y.t.ad + '›' + a.ad] || ilk(a.gs); }
-      else if (b.dataset.gr != null) { var gr = Y.a.gruplar[+b.dataset.gr]; yeni = gr.gs.some(function (x) { return x.g.kod === kod; }) ? kod : gr.gs[0].g.kod; }
-      else if (b.dataset.kod) { yeni = b.dataset.kod; if (b.classList.contains('vk-sec__bul')) st.q = ''; }
-      if (yeni && (yeni !== kod || b.classList.contains('vk-sec__bul'))) onSec(yeni);
+    pan.onkeydown = function (e) {
+      if (e.key === 'Escape') { e.preventDefault(); kapat(true); return; }
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      var l = [].slice.call(sag.querySelectorAll('.vk-gs__oge:not([disabled])')); if (!l.length) return;
+      e.preventDefault();
+      var i = l.indexOf(document.activeElement);
+      (l[e.key === 'ArrowDown' ? Math.min(l.length - 1, i + 1) : Math.max(0, i - 1)] || l[0]).focus();
+      if (e.key === 'ArrowUp' && i <= 0) inp.focus();
     };
+    inp.onkeydown = function (e) { if (e.key === 'Enter') { e.preventDefault(); var b = sag.querySelector('.vk-gs__oge:not([disabled])'); if (b) b.click(); } };
+    pan.onclick = function (e) {
+      if (e.target.closest('.vk-gs__kapat')) { kapat(true); return; }
+      var s = e.target.closest('[data-sol]');
+      if (s) { st.sol = s.dataset.sol; inp.value = ''; solCiz(); sagCiz(); return; }
+      var b = e.target.closest('.vk-gs__oge'); if (!b || b.disabled) return;
+      if (b.dataset.kod) { sec(b.dataset.kod); return; }
+      var p = b.dataset.p.split('.').map(Number), t = H[p[0]], a = t.altlar[p[1]], gr = a.gruplar[p[2]];
+      sec(grSec(t, a, gr));
+    };
+    el.querySelector('.vk-gs__ust').onclick = function (e) {
+      var b = e.target.closest('.vk-gs__cesit button[data-kod]'); if (b && !b.disabled) sec(b.dataset.kod);
+    };
+    el.querySelector('.vk-gs__ust').onchange = function (e) { if (e.target.dataset.ces) sec(e.target.value); };
+  }
+  /* Arama kutusundaki örnek: seçicideki ilk üç kısa gösterge adı */
+  function ornekAra(H) {
+    var l = [];
+    H.forEach(function (t) { t.altlar.forEach(function (a) { a.gruplar.forEach(function (gr) { var x = gr.tek ? gr.gs[0].g.ad : gr.ad; if (l.length < 3 && x.length < 22) l.push(x.toLocaleLowerCase('tr')); }); }); });
+    return l.join(', ') + '…';
   }
   /* Kart listesini hiyerarşik bölümlere ayırır: tema başlığı → alt başlık (katlanır) → kartlar.
      kart(g, t) bir kartın HTML'ini (ya da boş) döndürür; bas(t) tema başlığına ek bağlantı ekler. */
@@ -1738,7 +1770,7 @@
       g = gs.filter(function (x) { return x.kod === ST.ig; })[0] || gs.filter(function (x) { return x.kod === 'nufus'; })[0] || gs[0]; ST.ig = g.kod;
       ys = VK.ilceYears(det, g.kod); y = ST.iy && ys.indexOf(ST.iy) >= 0 ? ST.iy : ys[ys.length - 1];
       vals = VK.ilceVals(det, g.kod, y) || {}; rk = VK.ilceRanks(vals, g.yon);
-      secici($('ilce-chips'), gs, g.kod, function (k) { ST.ig = k; ST.iy = null; drawIlceSection(); }, 'İlçe göstergesi');
+      secici($('ilce-chips'), gs, g.kod, function (k) { ST.ig = k; ST.iy = null; drawIlceSection(); }, 'İlçe göstergesi', { yilf: function (x) { return VK.ilceYears(det, x.kod); } });
       $('ilce-year').innerHTML = ys.slice().reverse().map(function (v) { return '<option' + (v === y ? ' selected' : '') + '>' + v + '</option>'; }).join('');
     }
     // Harita

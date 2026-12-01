@@ -109,11 +109,25 @@ def coz(j):
     return out
 
 
+BIRIM_RE = r'^(%|‰|\$|tl|bin tl|milyon tl|kwh|mwh|dekar|hektar|adet|kişi|yıl|gün|metrekare|m2|m²|m³|ton|km|.*/.*)$'
+
+
 def birim_ad(ad):
+    """CİP adındaki son parantez bazen birim ("kWh"), bazen kırılımdır ("ilk satış", "Tarım, Ormancılık…").
+    Birimse ayrılır; kırılımsa "Ad – kırılım" yapılır. "Girişim Sayıları->A." gibi kodlar atılır."""
     import re
     ad = re.sub(r'\s+', ' ', str(ad).replace('\xa0', ' ')).strip()
     m = re.search(r'\(([^)]+)\)\s*$', ad)
-    return (ad[:m.start()].strip(), m.group(1)) if m else (ad, '')
+    if not m:
+        return ad, ''
+    gov, ic = ad[:m.start()].strip(), m.group(1).strip()
+    gov = re.sub(r'\s*->\s*[A-Z]\.?$', '', gov)
+    if re.match(BIRIM_RE, ic.lower()):
+        return gov, ic
+    if ic.lower() in ('yıllık', 'yillik'):
+        return gov, ''
+    ic = ic[0].upper() + ic[1:].lower() if ic.istitle() and len(ic.split()) > 1 else ic
+    return f'{gov} – {ic}', ''
 
 
 def topla(katalog, oturum, klasor=None):
