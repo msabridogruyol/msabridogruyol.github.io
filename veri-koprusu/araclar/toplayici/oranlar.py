@@ -51,6 +51,12 @@ ORANLAR = [
     ('tuik_bulten', 'tbl_tiyatro_seyirci', 'oran_tiyatro_seyirci_1000', '1000 kişiye tiyatro seyircisi', 1000, 'Seyirci', 0, 'yuksek', 'Kültür', 'Sinema ve tiyatro', False),
     ('tuik_bulten', 'tbl_kutuphane_uye', 'oran_kutuphane_uye_1000', '1000 kişiye halk kütüphanesi üyesi', 1000, 'Üye', 1, 'yuksek', 'Kültür', 'Kütüphaneler', False),
     ('tuik_bulten', 'tbl_hukumlu_giren', 'oran_hukumlu_100bin', '100 bin kişiye ceza infaz kurumuna giren hükümlü', 1e5, 'Kişi', 1, 'dusuk_iyi', 'Adalet ve güvenlik', 'Ceza infaz', False),
+    ('saglik', 'sb_hemsire', 'oran_hemsire_10bin', '10 bin kişiye hemşire', 1e4, 'Kişi', 1, 'yuksek', 'Sağlık', 'Sağlık personeli', False),
+    ('saglik', 'sb_ebe', 'oran_ebe_10bin', '10 bin kişiye ebe', 1e4, 'Kişi', 1, 'yuksek', 'Sağlık', 'Sağlık personeli', False),
+    ('saglik', 'sb_uzman_hekim', 'oran_uzman_hekim_10bin', '10 bin kişiye uzman hekim', 1e4, 'Kişi', 1, 'yuksek', 'Sağlık', 'Sağlık personeli', False),
+    ('saglik', 'sb_dis_hekimi', 'oran_dis_hekimi_10bin', '10 bin kişiye diş hekimi', 1e4, 'Kişi', 1, 'yuksek', 'Sağlık', 'Sağlık personeli', False),
+    ('saglik', 'sb_eczaci', 'oran_eczaci_10bin', '10 bin kişiye eczacı', 1e4, 'Kişi', 1, 'yuksek', 'Sağlık', 'Sağlık personeli', False),
+    ('saglik', 'sb_ameliyat', 'oran_ameliyat_1000', '1000 kişiye ameliyat', 1000, 'Ameliyat', 1, 'notr', 'Sağlık', 'Hizmet kullanımı', False),
     ('tobb', 'tobb_kurulan_sirket', 'oran_sirket_10bin', '10 bin kişiye kurulan şirket', 1e4, 'Şirket', 2, 'yuksek', 'Ekonomi', None, False),
 ]
 

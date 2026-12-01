@@ -672,6 +672,64 @@ def test_tuik_bulten():
     kontrol('tuik_bulten: müze (sayfa yılı, TR kodlu il)', o2.get('muze') == {2025: {34: 120, 6: 40}} and o2['muze_ziyaretci'][2025][6] == 4642683, str(o2))
 
 
+def test_saglik():
+    import saglik
+    # gerçek yıllık satırları (2024 ve 2017; 2017'de yazı tipi eşlemesi bozuk: 'Elaz', 'stanbul', ameliyat hücresi boş)
+    gercek = ['Adana | 32 | 7.203 | 31,6 | 4.642 | 1.551 | 82,1 | 6,8 | 782 | 2.916',
+              'Adana | 31 | 7.201 | 32,5 | 3.426 | 1.312 | 58,2 | 5,9',
+              'Adana | 693 | 3.198 | 54 | 41.046 | 86 | 25.773',
+              'Adana | 68 | 33.537 | 106 | 21.514 | 14,8',
+              'Adana | 15.368.016 | 16.042.613 | 13,8 | 1.274.198 | 0,56',
+              'Adana | 422.689 | 1.801.913 | 203.643 | 68,5 | 4,3 | 58,7 | 2,0',
+              'Antalya | 451.055 | 1.607.252 | 65,1 | 3,6 | 66,7 | 1,9 | 18,0',
+              'Adana | 2.971 | 1.384 | 1.502 | 5.857 | 1.212 | 1.262 | 6.921 | 1.722 | 7.902',
+              'Türkiye | 3.498 | 24.490 | 5.664 | 15.124 | 11,2']
+    bek = ['kurum', 'kurum', 'ahb_acil', 'acil', 'kullanim', 'yatis', 'yatis', 'personel', 'acil']
+    bulunan = []
+    for s, b in zip(gercek, bek):
+        ad, v = saglik.satir_ayir(s)
+        t = next((t[0] for t in saglik.TABLOLAR if t[1](v)), None)
+        if t is None and saglik._yatis_bosluklu(v) and saglik._yatis(saglik._yatis_bosluklu(v)):
+            t = 'yatis'
+        bulunan.append(t)
+    kontrol('saglik: tablolar sütun ilişkisinden tanınır', bulunan == bek, str(bulunan))
+    kontrol('saglik: bozuk il adları', [saglik.il_bul(a) for a in ('Elaz', 'stanbul', 'anakkale', 'Kahramanmara', 'rnak', 'Tekirda', 'Kars')] == [23, 34, 17, 46, 73, 59, 36])
+    kontrol('saglik: yıl ve PDF bağlantıları',
+            saglik.yil_sayfalari('<a href="/TR-107087/saglik-istatistikleri-yilligi-2023.html">x</a><a href="/TR-93572/saglik-istatistikleri-yilligi-2017.html">') ==
+            {2023: 'https://sbsgm.saglik.gov.tr/TR-107087/saglik-istatistikleri-yilligi-2023.html', 2017: 'https://sbsgm.saglik.gov.tr/TR-93572/saglik-istatistikleri-yilligi-2017.html'}
+            and saglik.pdf_bul('<a href="https://dosyamerkez.saglik.gov.tr/Eklenti/50500/0/siy2023pdf.pdf">') == 'https://dosyamerkez.saglik.gov.tr/Eklenti/50500/0/siy2023pdf.pdf')
+    # pdfium yolu: 81 il, iki sayfaya bölünmüş personel tablosu + başlık satırları
+    import io
+    from reportlab.pdfgen import canvas
+    from reportlab.pdfbase import pdfmetrics
+    from reportlab.pdfbase.ttfonts import TTFont
+    from ortak import iller
+    pdfmetrics.registerFont(TTFont('DV', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
+    by, _ = iller()
+    tr_fmt = lambda x: f'{x:,}'.replace(',', '.')
+    buf = io.BytesIO(); c = canvas.Canvas(buf, pagesize=(595, 842))
+    satir = []
+    for pl in sorted(by):
+        u, p_, a = 100 + pl * 7, 50 + pl, pl % 5
+        satir.append((by[pl]['ad'], [u, p_, a, u + p_ + a, 10 + pl, 20 + pl, 300 + pl * 11, 40 + pl, 1000 + pl]))
+    satir.append(('Türkiye', [9000, 4000, 1000, 14000, 2000, 3000, 50000, 5000, 60000]))
+    for parca in (satir[:41], satir[41:]):
+        c.setFont('DV', 7); c.drawString(40, 800, 'Tablo 10.12. İllere Göre Bazı Sağlık Göstergeleri, 2024')
+        c.drawString(40, 785, 'İl Adı    Uzman Hekim   Pratisyen Hekim   Asistan')
+        y = 760
+        for ad, v in parca:
+            c.drawString(40, y, ad)
+            for i, x in enumerate(v):
+                c.drawRightString(170 + i * 45, y, tr_fmt(x))
+            y -= 16
+        c.showPage()
+    c.save()
+    sayfalar = saglik.pdf_satirlari(buf.getvalue())
+    alan, bilgi = saglik.tablolari_oku(sayfalar)
+    kontrol('saglik: PDF → 81 il personel', bilgi['personel'] == 81 and alan['hemsire'][0][34] == 300 + 34 * 11
+            and alan['uzman'][1] == 9000 and alan['ebe'][0][81] == 121, str(bilgi))
+
+
 if __name__ == '__main__':
     test_sdmx()
     test_cip()
@@ -688,6 +746,7 @@ if __name__ == '__main__':
     test_ticaret()
     test_denetim_duzeltme()
     test_hava()
+    test_saglik()
     test_tuik_bulten_olum()
     test_afad_meb()
     test_medas()

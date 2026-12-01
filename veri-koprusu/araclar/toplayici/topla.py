@@ -56,6 +56,7 @@ import tuik_bulten  # noqa: E402
 import turkpatent  # noqa: E402
 import ticaret  # noqa: E402
 import hava  # noqa: E402
+import saglik  # noqa: E402
 
 KAYNAKLAR = {
     'tuik_sdmx': ('TÜİK Veri Portalı', tuik_sdmx.topla),
@@ -87,6 +88,7 @@ KAYNAKLAR = {
     'turkpatent': ('TÜRKPATENT Sınai Mülkiyet İstatistikleri', turkpatent.topla),
     'ticaret': ('Ticaret Bakanlığı Faaliyet İllerine Göre İhracat', ticaret.topla),
     'hava': ('Hava Kalitesi İzleme (SİM)', hava.topla),
+    'saglik': ('Sağlık Bakanlığı Sağlık İstatistikleri Yıllığı', saglik.topla),
 }
 
 
