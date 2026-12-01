@@ -193,6 +193,7 @@
     var r = parseHash(), p0 = r.p[0] || '';
     if (r.q.il) { var il = VK.bySlug[r.q.il]; if (il) ST.il = il.kod - 1; }
     document.querySelectorAll('.vk-tab').forEach(function (a) { a.removeAttribute('aria-current'); });
+    if (!p0) { var gt = document.querySelector('.vk-tab--genel'); if (gt) gt.setAttribute('aria-current', 'page'); }
     if (p0 === 'tema' && ST.has) {
       var t = ST.temalar.filter(function (x) { return x.slug === r.p[1]; })[0] || ST.temalar[0];
       var tab = document.querySelector('.vk-tab[data-slug="' + t.slug + '"]'); if (tab) tab.setAttribute('aria-current', 'page');
@@ -262,7 +263,7 @@
      ------------------------------------------------------------------ */
   function setup() {
     $('yr').textContent = new Date().getFullYear();
-    $('themes').innerHTML = ST.temalar.map(function (t) {
+    $('themes').innerHTML = '<a class="vk-tab vk-tab--genel" href="#/" style="--c:#7D1D33" data-track="Tema: Genel"><span class="vk-tab__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Genel</a>' + ST.temalar.map(function (t) {
       return '<a class="vk-tab" href="#/tema/' + t.slug + '" data-slug="' + t.slug + '" style="--c:' + t.renk + '" data-track="Tema: ' + esc(t.ad) + '"><span class="vk-tab__ico">' + t.ikon + '</span>' + esc(t.ad) + '</a>';
     }).join('');
     $('themes').parentNode.hidden = !ST.temalar.length;
