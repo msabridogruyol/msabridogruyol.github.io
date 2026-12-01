@@ -295,6 +295,37 @@ def test_ktb():
     kontrol('ktb: yıllık bülten bağlantısı, aylık değil', list(ln['konaklama']) == [2025], str(ln))
 
 
+def test_tuik_bulten_olum():
+    import io
+    import openpyxl
+    import tuik_bulten as t
+
+    def x(rows):
+        wb = openpyxl.Workbook(); ws = wb.active
+        for r in rows:
+            ws.append(r)
+        b = io.BytesIO(); wb.save(b); return b.getvalue()
+    rows = [['T'], [], [], ['Yıl Year', 'İl Province', 'Toplam Total', 'Ölüm nedeni-Cause of death'],
+            [None, None, None, 'Dolaşım sistemi hastalıkları', 'İyi huylu ve kötü huylu tümörler', 'Dışsal yaralanma nedenleri'],
+            [2025, 'Türkiye', 9, 9, 9, 9], [None, 'Adana', 13451, 5179, 1762, 772], [2024, 'Türkiye', 1, 1, 1, 1], [None, 'Adana', 13000, 5000, 1700, 700]]
+    T = [d for d in t.TANIM if 'nedenlerine' in d[1]][0][4]
+    o = t.tablo_oku(x(rows), 2025, T)
+    kontrol('tuik_bulten: uzun biçimde yıl blokları', o.get('olum_dolasim') == {2025: {1: 5179.0}, 2024: {1: 5000.0}}, str(o))
+    rows = [['T'], [], [], ['İl-Province', '2009', '2020(1)', '2022(r)'], ['Türkiye', 17.6, 10.7, 11.2], ['Adana', 17.5, 11.9, 13.1]]
+    T = [d for d in t.TANIM if 'bes yas' in d[1]][0][4]
+    o = t.tablo_oku(x(rows), 2025, T)
+    kontrol('tuik_bulten: dipnotlu yıl başlıkları', o == {'bes_yas_alti_olum_hizi': {2009: {1: 17.5}, 2020: {1: 11.9}, 2022: {1: 13.1}}}, str(o))
+
+
+def test_ticaret():
+    import ticaret
+    rows = [[None, 'Faaliyet İllerine Göre İhracat'], [None, 'Değer: ABD Doları'], [], [None, 'İl Adı', 2024, 2025, 'Değişim %', '2025 OCAK-EKİM', '2026 OCAK-EKİM'],
+            [None, 'İSTANBUL', 56393723121.5, 57278849980.7, 1.5, 1, 2], [None, 'AFYON', 100.0, 200.0, 100, 1, 2], [None, 'TOPLAM', 1, 1, 1, 1, 1]]
+    kontrol('ticaret: yalnızca tam yıl sütunları', ticaret.tablo_oku(rows) == {2024: {34: 56393723121.5, 3: 100.0}, 2025: {34: 57278849980.7, 3: 200.0}}, str(ticaret.tablo_oku(rows)))
+    h = '<a href="https://ticaret.gov.tr/data/x/FAAL&#304;YET &#304;LLER&#304; 81 &#304;L-EK&#304;M.xlsx">t</a>'
+    kontrol('ticaret: dosya bağlantısı', ticaret.dosya_bul(h) == 'https://ticaret.gov.tr/data/x/FAALİYET İLLERİ 81 İL-EKİM.xlsx', str(ticaret.dosya_bul(h)))
+
+
 def test_yok_denetim():
     import yok
     d = yok.il_ilce_oku(open(os.path.join(os.path.dirname(__file__), 'test_veri', 'yok_t102.xls'), 'rb').read())
@@ -615,6 +646,8 @@ if __name__ == '__main__':
     test_iskur_ek()
     test_turkpatent()
     test_yok_denetim()
+    test_ticaret()
+    test_tuik_bulten_olum()
     test_afad_meb()
     test_medas()
     test_epdk()

@@ -54,6 +54,7 @@ import btk  # noqa: E402
 import dhmi  # noqa: E402
 import tuik_bulten  # noqa: E402
 import turkpatent  # noqa: E402
+import ticaret  # noqa: E402
 
 KAYNAKLAR = {
     'tuik_sdmx': ('TÜİK Veri Portalı', tuik_sdmx.topla),
@@ -83,6 +84,7 @@ KAYNAKLAR = {
     'dhmi': ('DHMİ Havalimanı İstatistikleri', dhmi.topla),
     'tuik_bulten': ('TÜİK Haber Bültenleri İl Tabloları', tuik_bulten.topla),
     'turkpatent': ('TÜRKPATENT Sınai Mülkiyet İstatistikleri', turkpatent.topla),
+    'ticaret': ('Ticaret Bakanlığı Faaliyet İllerine Göre İhracat', ticaret.topla),
 }
 
 
