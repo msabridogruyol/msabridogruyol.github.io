@@ -90,37 +90,51 @@
     if (!C.url || !C.key) return Promise.reject();
     var h = { apikey: C.key }; if (/^eyJ/.test(C.key)) h.Authorization = 'Bearer ' + C.key;
     var base = C.url.replace(/\/+$/, '') + '/rest/v1/vk_dataset?select=';
-    var get = function (q) { return fetch(base + q, { headers: h }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    // Anahtar adres satırında gönderilirse istek "basit istek" olur ve tarayıcı her parça için ayrıca CORS ön kontrolü (OPTIONS) yapmaz.
+    // Ağ geçidi kabul etmezse başlıklı yönteme dönülür ve bu oturumda öyle devam edilir.
+    var qs = !/^eyJ/.test(C.key);
+    var al = function (q) {
+      return (qs ? fetch(base + q + '&apikey=' + encodeURIComponent(C.key)) : fetch(base + q, { headers: h })).then(function (r) {
+        if (!r.ok) { if (qs) { qs = false; return al(q); } throw new Error(r.status); }
+        return r.text();
+      }, function (e) { if (qs) { qs = false; return al(q); } throw e; });
+    };
     id = id || 1;
     var tam = function () {
-      return get('data,updated_at&id=eq.' + id).then(function (rows) {
-        var d = rows[0] && rows[0].data, at = rows[0] && rows[0].updated_at;
-        if (!d || !d.parcalar || !d.parcalar.length) { onbellekYaz(id, at, d); return d; }
+      return al('data,updated_at&id=eq.' + id).then(function (anaT) {
+        var rows = JSON.parse(anaT), d = rows[0] && rows[0].data, at = rows[0] && rows[0].updated_at;
+        if (!d || !d.parcalar || !d.parcalar.length) { onbellekYaz(id, at, anaT, []); return d; }
         // Büyük veri birkaç satıra bölünerek saklanır: parçaları paralel oku ve birleştir
-        return Promise.all(d.parcalar.map(function (pid) { return get('id,data&id=eq.' + pid); }))
-          .then(function (rs) { var b = VK.birlestir(d, [].concat.apply([], rs)); onbellekYaz(id, at, b); return b; });
+        return Promise.all(d.parcalar.map(function (pid) { return al('id,data&id=eq.' + pid); }))
+          .then(function (ts) { onbellekYaz(id, at, anaT, ts); return VK.birlestir(d, [].concat.apply([], ts.map(function (t) { return JSON.parse(t); }))); });
       });
     };
     // Tarayıcı önbelleği: yalnızca güncelleme zamanını sor; değişmemişse veriyi yeniden indirme
     return onbellekOku(id).then(function (c) {
       if (!c) return tam();
-      return get('updated_at&id=eq.' + id).then(function (rows) {
-        return rows[0] && rows[0].updated_at === c.at ? c.d : tam();
-      }, function () { return c.d; });
+      return al('updated_at&id=eq.' + id).then(function (t) {
+        var rows = JSON.parse(t);
+        return rows[0] && rows[0].updated_at === c.at ? c.d() : tam();
+      }, function () { return c.d(); });
     });
   }
-  /* Veri önbelleği (Cache Storage). Desteklenmiyorsa ya da hata olursa sessizce ağdan okunur. */
-  var ONB = 'vk-veri-v1';
+  /* Veri önbelleği (Cache Storage). Sunucudan gelen metinler olduğu gibi saklanır (yeniden JSON'a çevirme maliyeti yok).
+     Desteklenmiyorsa ya da hata olursa sessizce ağdan okunur. */
+  var ONB = 'vk-veri-v2';
+  try { if (window.caches) caches.delete('vk-veri-v1'); } catch (e) { /* */ }
   function onbellekAnahtar(id) { return location.pathname.replace(/[^/]*$/, '') + '__veri/' + id; }
   function onbellekOku(id) {
     if (!window.caches || DEMO || PREVIEW) return Promise.resolve(null);
     return caches.open(ONB).then(function (c) { return c.match(onbellekAnahtar(id)); }).then(function (r) { return r ? r.json() : null; })
-      .then(function (o) { return o && o.at && o.d ? o : null; }).catch(function () { return null; });
+      .then(function (o) {
+        if (!o || !o.at || !o.ana) return null;
+        return { at: o.at, d: function () { var d = o.ana[0] && o.ana[0].data; return d && d.parcalar && d.parcalar.length ? VK.birlestir(d, [].concat.apply([], o.parcalar)) : d; } };
+      }).catch(function () { return null; });
   }
-  function onbellekYaz(id, at, d) {
-    if (!window.caches || !at || !d || DEMO || PREVIEW) return;
+  function onbellekYaz(id, at, anaT, ts) {
+    if (!window.caches || !at || !anaT || DEMO || PREVIEW) return;
     try {
-      var govde = JSON.stringify({ at: at, d: d });
+      var govde = '{"at":' + JSON.stringify(at) + ',"ana":' + anaT + ',"parcalar":[' + ts.join(',') + ']}';
       caches.open(ONB).then(function (c) { return c.put(onbellekAnahtar(id), new Response(govde, { headers: { 'Content-Type': 'application/json' } })); }).catch(function () { /* kota ya da gizli mod */ });
     } catch (e) { /* */ }
   }
@@ -137,8 +151,8 @@
     if (!r[0]) return;
     ST.map = r[0]; VK.init(r[0]); VK.initIlce(r[2]);
     var raw = r[1] || {};
-    ST.raw = raw;
-    ST.ds = VK.prepare(raw, { kopyaGizle: true });
+    ST.raw = { detay_veri: raw.detay_veri };
+    ST.ds = VK.prepare(raw, { kopyaGizle: true, yerinde: true }); // ham veri başka yerde kullanılmıyor: kopyalamadan hazırla
     ST.ds.ilce_gostergeler = ST.ds.ilce_gostergeler || []; ST.ds.koy_alanlar = ST.ds.koy_alanlar || []; ST.ds.detay = ST.ds.detay || {};
     delete ST.ds.detay_veri;
     ST.has = ST.ds.gostergeler.length > 0;
@@ -486,7 +500,10 @@
       return '<a class="vk-dcard" href="#/il/' + il.slug + '?ilce=1" data-track="İlçe ayrıntısı: ' + esc(il.ad) + '"><svg viewBox="' + ST.map.viewBox + '" aria-hidden="true">' + ST.map.iller.map(function (x) { return '<path d="' + x.d + '"' + (x.kod === il.kod ? ' class="on"' : '') + '/>'; }).join('') + '</svg>' +
         '<div><h3>' + esc(il.ad) + '</h3><p>' + (d.ilce || 0) + ' ilçe' + (d.koy ? ', ' + nf(d.koy, 0) + ' köy' : '') + (d.yillar ? '. ' + d.yillar[0] + (d.yillar[1] !== d.yillar[0] ? '–' + d.yillar[1] : '') : '') + '</p><span class="link">İlçeleri aç</span></div></a>';
     }).join('');
-    renderInsights($('ins-genel'), VK.insights(ds, null).slice(0, 6), null);
+    // Bulgular tüm göstergeleri tarar: kartlar ekrana geldikten sonra hesapla
+    $('ins-genel').setAttribute('aria-busy', 'true');
+    var bulgu = function () { if (ST.ds !== ds) return; renderInsights($('ins-genel'), VK.insights(ds, null).slice(0, 6), null); $('ins-genel').removeAttribute('aria-busy'); };
+    if (ST._genelBulgu) bulgu(); else { ST._genelBulgu = 1; (window.requestIdleCallback || function (f) { return setTimeout(f, 50); })(bulgu, { timeout: 600 }); }
     $('ins-sub').hidden = !ST.has;
   }
 

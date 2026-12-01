@@ -86,11 +86,16 @@
     },
 
     stats: function (arr) {
-      var v = (arr || []).filter(function (x) { return x != null && isFinite(x); }).slice().sort(function (a, b) { return a - b; });
-      if (!v.length) return null;
-      var n = v.length, sum = v.reduce(function (a, b) { return a + b; }, 0), mean = sum / n;
+      if (!arr || !arr.length) return null;
+      // Float64Array sayısal sıralama: karşılaştırma işlevli sort'tan belirgin biçimde hızlı
+      var v = new Float64Array(arr.length), m = 0;
+      for (var i = 0; i < arr.length; i++) { var x = arr[i]; if (x != null && isFinite(x)) v[m++] = x; }
+      if (!m) return null;
+      v = v.subarray(0, m).sort();
+      var n = m, sum = 0; for (i = 0; i < n; i++) sum += v[i]; var mean = sum / n;
       var q = function (p) { var i = (n - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return v[lo] + (v[hi] - v[lo]) * (i - lo); };
-      var sd = Math.sqrt(v.reduce(function (a, b) { return a + (b - mean) * (b - mean); }, 0) / (n > 1 ? n - 1 : 1));
+      var ss = 0; for (i = 0; i < n; i++) ss += (v[i] - mean) * (v[i] - mean);
+      var sd = Math.sqrt(ss / (n > 1 ? n - 1 : 1));
       return { n: n, sum: sum, mean: mean, median: q(0.5), q1: q(0.25), q3: q(0.75), min: v[0], max: v[n - 1], sd: sd };
     },
 
@@ -221,7 +226,7 @@
   };
 
   D.prepare = function (src, opt) {
-    var ds = JSON.parse(JSON.stringify(src || {}));
+    var ds = opt && opt.yerinde ? (src || {}) : JSON.parse(JSON.stringify(src || {}));
     ds.gostergeler = ds.gostergeler || []; ds.degerler = ds.degerler || {}; ds.turkiye = ds.turkiye || {}; ds.iliskiler = ds.iliskiler || [];
     // Kaynaktan HTML karakter kodlarıyla gelmiş adları çöz (ör. "Se&#231;ilmiş" → "Seçilmiş")
     var cozAd = function (g) { if (g && g.ad && g.ad.indexOf('&#') >= 0) g.ad = g.ad.replace(/&#(\d+);/g, function (m, n) { return String.fromCharCode(+n); }); };
@@ -750,13 +755,13 @@
      sıfır çevresinde dalgalanan seriler (göç hızı gibi) için hesaplanmaz. */
   D.kirilmalar = function (ds, kod) {
     ds._kir = ds._kir || {}; if (ds._kir[kod]) return ds._kir[kod];
-    var ys = D.years(ds, kod).filter(function (y) { return clean(D.values(ds, kod, y)).length >= 40; }), out = [];
+    var ys = D.years(ds, kod).filter(function (y) { var v = D.values(ds, kod, y), n = 0; if (v) for (var i = 0; i < 81; i++) if (v[i] != null && isFinite(v[i])) n++; return n >= 40; }), out = [];
     for (var k = 1; k < ys.length; k++) {
-      var a = D.values(ds, kod, ys[k - 1]), b = D.values(ds, kod, ys[k]), r = [];
-      for (var i = 0; i < 81; i++) if (a[i] > 0 && b[i] > 0) r.push(b[i] / a[i]);
-      if (r.length < 30) continue;
-      r.sort(function (p, q) { return p - q; });
-      var md = r[Math.floor(r.length / 2)], yil = Math.max(1, ys[k] - ys[k - 1]), yillik = Math.pow(md, 1 / yil);
+      var a = D.values(ds, kod, ys[k - 1]), b = D.values(ds, kod, ys[k]), r = new Float64Array(81), n = 0;
+      for (var i = 0; i < 81; i++) if (a[i] > 0 && b[i] > 0) r[n++] = b[i] / a[i];
+      if (n < 30) continue;
+      r = r.subarray(0, n).sort();
+      var md = r[Math.floor(n / 2)], yil = Math.max(1, ys[k] - ys[k - 1]), yillik = Math.pow(md, 1 / yil);
       if (yillik > 4 || yillik < 0.25) out.push({ y0: ys[k - 1], y1: ys[k], kat: md });
     }
     ds._kir[kod] = out; return out;
