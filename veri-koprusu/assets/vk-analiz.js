@@ -48,13 +48,42 @@
     for (i = 0; i < n; i++) { sxy += (rx[i] - m) * (ry[i] - m); sxx += (rx[i] - m) * (rx[i] - m); syy += (ry[i] - m) * (ry[i] - m); }
     return sxx && syy ? { r: sxy / Math.sqrt(sxx * syy), n: n } : null;
   }
+  /* ---------------------------------------------------------------- harita: coğrafi ya da petek */
+  /* Petek (hex) yerleşimi: her il eşit büyüklükte; konumlar il merkezlerinden en küçük toplam kaymayla atanmıştır (13 × 8 ızgara) */
+  var HEX = [[6,6],[8,5],[3,4],[11,3],[6,2],[4,4],[3,6],[10,1],[0,5],[0,3],[2,3],[10,4],[11,4],[4,2],[2,5],[1,2],[0,2],[5,2],[5,1],[1,5],[9,5],[0,0],[9,4],[8,3],[11,2],[3,3],[8,6],[8,2],[9,2],[12,5],[6,7],[3,5],[5,6],[1,1],[0,4],[12,2],[5,0],[7,4],[1,0],[5,3],[2,1],[4,5],[1,3],[8,4],[1,4],[7,5],[10,6],[1,6],[10,3],[6,4],[5,5],[7,1],[9,1],[3,2],[6,1],[11,5],[6,0],[7,3],[0,1],[7,2],[8,1],[9,3],[9,6],[2,4],[12,4],[6,3],[3,0],[5,4],[10,2],[4,6],[4,3],[10,5],[11,6],[4,0],[11,1],[12,3],[2,2],[4,1],[7,6],[6,5],[3,1]];
+  try { X.hgor = localStorage.getItem('vk-harita') === 'hex' ? 'hex' : 'geo'; } catch (e) { X.hgor = 'geo'; }
+  function hexYol(cx, cy, R) { var p = []; for (var k = 0; k < 6; k++) { var a = Math.PI / 180 * (60 * k - 30); p.push((cx + R * Math.cos(a)).toFixed(1) + ',' + (cy + R * Math.sin(a)).toFixed(1)); } return 'M' + p.join('L') + 'Z'; }
+  function koyuMu(c) { var m = /^#([0-9a-f]{6})$/i.exec(c || ''); if (!m) return false; var n = parseInt(m[1], 16); return (0.2126 * (n >> 16) + 0.7152 * (n >> 8 & 255) + 0.0722 * (n & 255)) / 255 < 0.55; }
   function harita(el, renk, tipf, ek) {
-    var m = ST.map;
-    el.innerHTML = '<svg viewBox="' + m.viewBox + '" role="img" aria-label="Türkiye il haritası"><defs><pattern id="vk-hatch-x" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="' + cssv('--soft') + '"/><line x1="0" y1="0" x2="0" y2="5" stroke="' + cssv('--rule') + '" stroke-width="2"/></pattern></defs>' + m.iller.map(function (il, i) {
-      var c = renk(i);
-      return '<path d="' + il.d + '" fill="' + (c || 'url(#vk-hatch-x)') + '"' + (c ? '' : ' class="is-na"') + ' data-tip="' + esc(tipf(i)) + '" data-i="' + i + '"/>';
-    }).join('') + (ek || '') + '</svg>';
+    var defs = '<defs><pattern id="vk-hatch-x" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" fill="' + cssv('--soft') + '"/><line x1="0" y1="0" x2="0" y2="5" stroke="' + cssv('--rule') + '" stroke-width="2"/></pattern></defs>', s;
+    if (X.hgor === 'hex') {
+      var R = 30, w = Math.sqrt(3) * R, W = 13.5 * w, H = 7 * 1.5 * R + 2 * R, yazi = '', ink = cssv('--ink');
+      s = '<svg viewBox="0 0 ' + W.toFixed(0) + ' ' + H.toFixed(0) + '" role="img" aria-label="Türkiye il petek haritası">' + defs;
+      HEX.forEach(function (h, i) {
+        var cx = (h[0] + 0.5 * (h[1] % 2)) * w + w / 2, cy = h[1] * 1.5 * R + R, c = renk(i);
+        s += '<path d="' + hexYol(cx, cy, R - 1.2) + '" fill="' + (c || 'url(#vk-hatch-x)') + '"' + (c ? '' : ' class="is-na"') + ' data-tip="' + esc(tipf(i)) + '" data-i="' + i + '"/>';
+        yazi += '<text x="' + cx.toFixed(1) + '" y="' + (cy + 4).toFixed(1) + '" text-anchor="middle" font-size="11" font-weight="600" fill="' + (koyuMu(c) ? '#fff' : ink) + '">' + parseInt(VK.iller[i].kod, 10) + '</text>';
+      });
+      s += '<g class="vk-hexno" aria-hidden="true">' + yazi + '</g></svg>';
+    } else {
+      var m = ST.map;
+      s = '<svg viewBox="' + m.viewBox + '" role="img" aria-label="Türkiye il haritası">' + defs + m.iller.map(function (il, i) {
+        var c = renk(i);
+        return '<path d="' + il.d + '" fill="' + (c || 'url(#vk-hatch-x)') + '"' + (c ? '' : ' class="is-na"') + ' data-tip="' + esc(tipf(i)) + '" data-i="' + i + '"/>';
+      }).join('') + (ek || '') + '</svg>';
+    }
+    el.innerHTML = s; el.classList.toggle('is-hex', X.hgor === 'hex');
     el.onclick = function (e) { var p = e.target.closest('path[data-i]'); if (p) location.hash = '#/il/' + VK.iller[+p.dataset.i].slug; };
+  }
+  function hgorKur() {
+    var el = $('x-hgor'); if (!el) return;
+    el.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.h === X.hgor ? 'true' : 'false'); });
+    if (el._kur) return; el._kur = true;
+    el.onclick = function (e) {
+      var b = e.target.closest('button[data-h]'); if (!b || b.dataset.h === X.hgor) return;
+      X.hgor = b.dataset.h; try { localStorage.setItem('vk-harita', X.hgor); } catch (er) { /* */ }
+      I.yenidenCiz();
+    };
   }
   function lejant(items) { return '<div class="vk-keys vk-xleg">' + items.map(function (x) { return '<span><i style="background:' + x[0] + '"></i>' + esc(x[1]) + '</span>'; }).join('') + '</div>'; }
   function siniflar(arr) {
@@ -73,20 +102,32 @@
   }
   function temaRenk(kod) { return (ST.temaOf && ST.temaOf[kod] || {}).renk || '#2a78d6'; }
 
-  /* ---------------------------------------------------------------- giriş */
-  function ciz(gs, col) {
+  /* ---------------------------------------------------------------- giriş: yalnızca açık sekme hesaplanır */
+  function dene(f, id) { try { f(); } catch (e) { var el = $(id); if (el) el.innerHTML = '<p class="vk-none">Hesaplanamadı.</p>'; if (window.console) console.warn(e); } }
+  function ciz(gs, col, t) {
     if (!ST.map || !ST.ds) return;
-    X.g = gs; X.col = col || '#2a78d6';
-    try { lisa(); } catch (e) { $('x-lisa-sonuc').textContent = 'Hesaplanamadı.'; }
-    try { lorenz(); } catch (e) { $('x-lorenz').innerHTML = '<p class="vk-none">Hesaplanamadı.</p>'; }
-    try { sok(); } catch (e) { $('x-sok').innerHTML = '<p class="vk-none">Hesaplanamadı.</p>'; }
-    try { projeksiyon(); } catch (e) { $('x-proj').innerHTML = ''; }
-    if (X._cokDs !== ST.ds || X._cokDark !== I.isDark()) { X._cokDs = ST.ds; X._cokDark = I.isDark(); cok(); }
-    try { if (!X._beklDs || X._beklDs !== ST.ds) { X._beklDs = ST.ds; beklKur(); } bekl(); } catch (e) { $('x-bekl-sonuc').textContent = 'Hesaplanamadı.'; }
+    X.g = gs; X.col = col || '#2a78d6'; X.t = t || 'bolge';
+    animDur(); hgorKur();
+    var ok = gs.kod + '|' + I.isDark();
+    if (X._oz !== ok) { X._oz = ok; dene(ozet, 'x-ozet'); }
+    if (X.t === 'bolge') dene(dagilim, 'x-dag');
+    else if (X.t === 'esit') { dene(lorenz, 'x-lorenz'); dene(projeksiyon, 'x-proj'); }
+    else if (X.t === 'mekan') { dene(lisa, 'x-lisa-map'); dene(ikiDegisken, 'x-bi-map'); }
+    else if (X.t === 'zaman') { dene(anim, 'x-anim-map'); dene(bump, 'x-bump'); dene(egimGrafik, 'x-slope'); dene(sok, 'x-sok'); }
+    else if (X.t === 'cok') {
+      dene(korelasyon, 'x-kor-liste');
+      var ck = I.isDark() + '|' + X.hgor;
+      if (X._cokDs !== ST.ds || X._cokK !== ck) { X._cokDs = ST.ds; X._cokK = ck; cok(); }
+      try { if (!X._beklDs || X._beklDs !== ST.ds) { X._beklDs = ST.ds; beklKur(); } bekl(); } catch (e) { $('x-bekl-sonuc').textContent = 'Hesaplanamadı.'; }
+    }
+    disaAktarKur();
+    // vk.js'in sonradan doldurduğu kartlar (ör. ilçe tablosu) için bir kez daha
+    setTimeout(disaAktarKur, 1500);
   }
   function cok() {
     secimKur();
     try { endeks(); } catch (e) { $('x-endeks-sonuc').textContent = 'Hesaplanamadı.'; }
+    dene(ikiz, 'x-ikiz-map');
     try { lq(); } catch (e) { $('x-lq-sonuc').textContent = 'Hesaplanamadı.'; }
   }
 
@@ -314,7 +355,7 @@
   /* ================================================================ 6. Bileşik endeks */
   function endeks() {
     var cols = matris(), el = $('x-endeks-map');
-    if (cols.length < 2) { el.innerHTML = '<p class="vk-none">En az iki gösterge seçin (ağırlığı 0 olanlar sayılmaz).</p>'; $('x-endeks-yan').innerHTML = ''; $('x-endeks-sonuc').innerHTML = ''; tipoloji(); return; }
+    if (cols.length < 2) { el.innerHTML = '<p class="vk-none">En az iki gösterge seçin (ağırlığı 0 olanlar sayılmaz).</p>'; $('x-endeks-yan').innerHTML = ''; $('x-endeks-sonuc').innerHTML = ''; X.cols = cols; X.skor = null; tipoloji(); dene(guvenilirlik, 'x-guv'); if (X.ikizSet !== 'tum') dene(ikiz, 'x-ikiz-map'); return; }
     var top = cols.reduce(function (p, c) { return p + c.w; }, 0), skor = new Array(81).fill(null), kapsam = new Array(81).fill(0);
     for (var i = 0; i < 81; i++) {
       var s = 0, w = 0;
@@ -322,6 +363,8 @@
       kapsam[i] = w / top; if (w / top >= 0.6) skor[i] = s / w;
     }
     X.skor = skor; X.cols = cols;
+    var gAd = cols.map(function (c) { return c.g.ad + (c.w !== 1 ? ' ×' + c.w : ''); }).join(', ');
+    $('x-endeks-card').dataset.alt = 'Göstergeler: ' + gAd; $('x-tip-card').dataset.alt = 'Göstergeler: ' + gAd; $('x-guv-card').dataset.alt = 'Bileşik endeks: ' + gAd;
     var rk = VK.ranks(skor, 'yuksek_iyi'), br = siniflar(skor), rp = I.ramp(X.col);
     harita(el, function (i) { var k = sinif(skor[i], br); return k < 0 ? null : rp[k]; }, function (i) {
       return '<b>' + esc(ilAd(i)) + '</b><span>Endeks: ' + (skor[i] == null ? '—' : nf(skor[i], X.yontem === 'z' ? 2 : 1)) + '</span>' + (rk.r[i] ? '<br><span>' + rk.n + ' il içinde ' + rk.r[i] + '.</span>' : '') + (kapsam[i] < 1 ? '<br><span>Göstergelerin %' + Math.round(kapsam[i] * 100) + '\'i mevcut</span>' : '');
@@ -348,6 +391,9 @@
         VK.iller.map(function (il, i) { return i; }).filter(function (i) { return rk.r[i]; }).sort(function (p, q) { return rk.r[p] - rk.r[q]; }).map(function (i) { return [rk.r[i], ilAd(i), +skor[i].toFixed(3)].concat(cols.map(function (c) { return c.a[i]; })).concat(seg ? [segRk.r[i] || ''] : []); }));
     };
     tipoloji();
+    dene(guvenilirlik, 'x-guv');
+    if (X.ikizSet !== 'tum') dene(ikiz, 'x-ikiz-map');
+    if (X.t === 'cok') disaAktarKur();
   }
 
   /* ================================================================ 7. Tipoloji (k-ortalamalar) */
@@ -430,7 +476,7 @@
   function donustur(a) { var p = a.filter(function (x) { return x != null; }); if (p.length >= 20 && p.every(function (x) { return x > 0; }) && I.shouldLog(p)) return { v: a.map(function (x) { return x == null ? null : Math.log(x); }), log: true }; return { v: a, log: false }; }
   function bekl() {
     var hg = X.g, el = $('x-bekl-map');
-    $('x-bekl-hedef').textContent = hg.ad;
+    $('x-bekl-hedef').textContent = hg.ad; $('x-bekl-card').dataset.alt = 'Hedef: ' + hg.ad;
     var hv = vek(hg.kod, 60);
     var xs = X.bekl.x.filter(function (k, i, s) { return k && k !== hg.kod && s.indexOf(k) === i; }).map(function (k) { var v = vek(k, 60); return v ? { kod: k, g: g(k), y: v.y, ham: v.v } : null; }).filter(Boolean);
     var nk = I.ilNufusKod();
@@ -519,6 +565,7 @@
     if (!isel.options.length) isel.innerHTML = VK.iller.map(function (il, i) { return { i: i, ad: il.ad }; }).sort(function (p, q) { return p.ad.localeCompare(q.ad, 'tr'); }).map(function (x) { return '<option value="' + x.i + '">' + esc(x.ad) + '</option>'; }).join('');
     isel.value = String(X.lqIl); isel.onchange = function () { X.lqIl = +this.value; lq(); };
     var G = gl[gi], y1 = G.ys[G.ys.length - 1], y0 = G.ys[0], uy = G.uy;
+    card.dataset.alt = G.ad + ' · ' + ilAd(X.lqIl) + ', ' + y1;
     var ets = uy.map(function (x) { return String(x.etiket || x.g.ad); }), on = ets[0].lastIndexOf('–') > 0 ? ets[0].slice(0, ets[0].lastIndexOf('–') + 1) : '';
     if (on && ets.every(function (e) { return e.indexOf(on) === 0; })) uy = uy.map(function (x, k) { return { g: x.g, etiket: ets[k].slice(on.length).trim() }; });
     var M = function (y) { return uy.map(function (x) { return VK.values(ST.ds, x.g.kod, y); }); };
@@ -557,5 +604,498 @@
     $('x-lq-sonuc').innerHTML = '<h4>' + esc(ilAd(il)) + (gucl.length ? ' şu kalemlerde uzmanlaşmış: ' + gucl.map(function (r) { return esc(r.ad) + ' (' + nf(r.lq, 2) + ')'; }).join(', ') : ' hiçbir kalemde belirgin uzmanlaşmamış') + '</h4><ul>' + enler.map(function (e) { return '<li><b>' + esc(e.ad) + ':</b> ' + e.l.map(function (x) { return ilLink(x.i) + ' ' + nf(x.q, 1); }).join(', ') + '</li>'; }).join('') + '</ul>';
   }
 
-  window.VKAnaliz = { ciz: ciz, _test: { KOMSU: KOMSU, kmeans: kmeans, cozGauss: cozGauss } };
+
+  /* ================================================================ 10. Özet (yönetici özeti) */
+  function moran(x, perm) {
+    var idx = []; for (var i = 0; i < 81; i++) if (x[i] != null) idx.push(i);
+    if (idx.length < 30) return null;
+    var os = ortSd(x); if (!os || !os.s) return null;
+    var z = new Array(81).fill(null); idx.forEach(function (i) { z[i] = (x[i] - os.m) / os.s; });
+    var nb = KOMSU.map(function (l) { return l.filter(function (j) { return z[j] != null; }); });
+    var hes = function (zz) { var num = 0; idx.forEach(function (i) { var l = nb[i]; if (!l.length) return; var s = 0; for (var k = 0; k < l.length; k++) s += zz[l[k]]; num += zz[i] * s / l.length; }); return num; };
+    var den = 0; idx.forEach(function (i) { den += z[i] * z[i]; });
+    var I0 = hes(z) / den, R = rng(77), zv = idx.map(function (i) { return z[i]; }), ge = 0, zz = new Array(81).fill(null);
+    for (var p = 0; p < perm; p++) {
+      for (var k = zv.length - 1; k > 0; k--) { var r = Math.floor(R() * (k + 1)), t = zv[k]; zv[k] = zv[r]; zv[r] = t; }
+      for (var q = 0; q < idx.length; q++) zz[idx[q]] = zv[q];
+      if (hes(zz) / den >= I0) ge++;
+    }
+    return { I: I0, p: (ge + 1) / (perm + 1) };
+  }
+  function ozet() {
+    var gg = X.g, ds = ST.ds, el = $('x-ozet'), y = sonYil(gg.kod, 40);
+    if (!y) { el.innerHTML = '<p class="vk-none">Bu gösterge için özet çıkaracak kadar il verisi yok.</p>'; return; }
+    var a = VK.values(ds, gg.kod, y), u = I.unit(gg), f = function (v) { return VK.fmt(v, gg) + u; };
+    var idx = []; for (var i = 0; i < 81; i++) if (a[i] != null) idx.push(i);
+    idx.sort(function (p, q) { return a[q] - a[p]; });
+    var mx = idx[0], mn = idx[idx.length - 1], tr = VK.turkiye(ds, gg, y), cumle = [], kart = [];
+    var kat = a[mn] > 0 ? a[mx] / a[mn] : null;
+    cumle.push(y + ' yılında ' + (tr ? 'Türkiye değeri ' + f(tr.v) + '; ' : '') + 'en yüksek değer ' + ilAd(mx) + ' (' + f(a[mx]) + '), en düşük değer ' + ilAd(mn) + ' (' + f(a[mn]) + ')' + (kat && kat >= 1.05 ? '; aradaki fark ' + nf(kat, kat < 10 ? 1 : 0) + ' kat.' : '.'));
+    if (tr) kart.push(['Türkiye, ' + y, f(tr.v)]);
+    if (kat && kat >= 1.05) kart.push(['En yüksek / en düşük il', nf(kat, kat < 10 ? 1 : 0) + ' kat']);
+    var sg = VK.sigma(ds, gg.kod).filter(function (x) { return x.n >= 40; });
+    if (sg.length >= 2) {
+      var c0 = sg[0], c1 = sg[sg.length - 1], rel = (c1.cv - c0.cv) / Math.abs(c0.cv || 1) * 100;
+      var yon = Math.abs(rel) < 3 ? 'belirgin biçimde değişmedi' : rel < 0 ? 'daraldı' : 'açıldı';
+      var t0 = VK.turkiye(ds, gg, c0.y), t1 = VK.turkiye(ds, gg, c1.y), trD = t0 && t1 && t0.v ? (t1.v - t0.v) / Math.abs(t0.v) * 100 : null;
+      var bt = VK.beta(ds, gg.kod), bs = '';
+      if (bt && bt.n >= 30 && Math.abs(bt.r) >= 0.2) bs = bt.b < 0 ? '; başlangıçta geride olan iller daha hızlı ilerledi' : '; başlangıçta önde olan iller daha hızlı ilerledi';
+      var trMetin = trD == null ? '' : trD >= 200 ? 'Türkiye değeri ' + nf(t1.v / t0.v, t1.v / t0.v < 10 ? 1 : 0) + ' katına çıktı' + (/TL|\$|lira|dolar/i.test(gg.birim || '') ? ' (nominal)' : '') + ', ' : 'Türkiye değeri ' + pctf(trD) + ' değişti, ';
+      cumle.push(c0.y + '–' + c1.y + ' arasında ' + trMetin + 'iller arası fark ' + yon + ' (değişim katsayısı %' + nf(c0.cv, 1) + ' → %' + nf(c1.cv, 1) + ')' + bs + '.');
+      kart.push(['İller arası fark, ' + c0.y + '–' + c1.y, Math.abs(rel) < 3 ? 'Yatay' : rel < 0 ? '↓ Daralıyor' : '↑ Açılıyor']);
+    }
+    if (!gg.toplanabilir) {
+      var mo = moran(a, 199);
+      var kb = VK.kategoriler(ds, 'il')[0], gr = VK.kategoriGruplari(kb, idx.slice()).map(function (x) { var s = 0; x.ids.forEach(function (j) { s += a[j]; }); return { ad: x.deger, ort: s / x.ids.length, n: x.ids.length }; }).filter(function (x) { return x.n >= 3; }).sort(function (p, q) { return q.ort - p.ort; });
+      if (mo) {
+        var anl = mo.p < 0.05 && mo.I > 0, bl = gr.length >= 2 ? ' Ortalaması en yüksek bölge ' + gr[0].ad + ', en düşük ' + gr[gr.length - 1].ad + '.' : '';
+        cumle.push((anl ? 'Değerler coğrafi olarak kümeleniyor; komşu iller birbirine benziyor (Moran\'s I = ' + nf(mo.I, 2) + ').' : 'Belirgin bir coğrafi kümelenme yok (Moran\'s I = ' + nf(mo.I, 2) + ').') + bl);
+        kart.push(['Coğrafi kümelenme', anl ? 'Var' : 'Belirgin değil']);
+      }
+    }
+    var mv = VK.rankMoves(ds, gg);
+    if (mv && mv.list.length > 20) {
+      var o = mv.list.slice().sort(function (p, q) { return q.d - p.d; }), up = o[0], dn = o[o.length - 1];
+      if (up.d > 0 && dn.d < 0) cumle.push(mv.y0 + '–' + mv.y1 + ' sıralamasında en çok yükselen ' + ilAd(up.i) + ' (' + up.r0 + '. sıradan ' + up.r1 + '. sıraya), en çok gerileyen ' + ilAd(dn.i) + ' (' + dn.r0 + '. sıradan ' + dn.r1 + '. sıraya).');
+    }
+    el.innerHTML = '<div class="vk-ozet__metin"><h2 class="vk-h3">Özet: ' + esc(gg.ad) + '</h2><p>' + esc(cumle.join(' ')) + '</p></div><dl class="vk-ozet__kart">' + kart.map(function (k) { return '<div><dt>' + esc(k[0]) + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('') + '</dl>';
+  }
+
+  /* ================================================================ 11. Gruplar içinde il dağılımı */
+  function dagilim() {
+    var gg = X.g, ds = ST.ds, el = $('x-dag'), y = sonYil(gg.kod, 40);
+    var kats = VK.kategoriler(ds, 'il'), kat = kats.filter(function (k) { return k.key === ST.bgrp; })[0] || kats[0];
+    if (!y) { el.innerHTML = '<p class="vk-none">Yeterli veri yok.</p>'; $('x-dag-meta').textContent = ''; $('x-dag-sonuc').innerHTML = ''; return; }
+    var a = VK.values(ds, gg.kod, y), ids = []; for (var i = 0; i < 81; i++) if (a[i] != null) ids.push(i);
+    var pos = ids.every(function (j) { return a[j] > 0; }), lg = pos && I.shouldLog(ids.map(function (j) { return a[j]; }));
+    var tx = function (v) { return lg ? Math.log10(v) : v; };
+    var qf = function (v, p) { var t = (v.length - 1) * p, lo = Math.floor(t); return v[lo] + (v[Math.ceil(t)] - v[lo]) * (t - lo); };
+    var gr = VK.kategoriGruplari(kat, ids).map(function (x) {
+      var v = x.ids.map(function (j) { return tx(a[j]); }).sort(function (p, q) { return p - q; });
+      return { ad: String(x.deger).replace(/ Bölgesi$/, ''), ids: x.ids, med: qf(v, 0.5), q1: qf(v, 0.25), q3: qf(v, 0.75), n: v.length };
+    }).sort(function (p, q) { return q.med - p.med; });
+    var vs = ids.map(function (j) { return tx(a[j]); }), x0 = Math.min.apply(null, vs), x1 = Math.max.apply(null, vs), pad = (x1 - x0) * 0.04 || 1; x0 -= pad; x1 += pad;
+    var W = 760, L = 150, Rm = 24, rh = 46, top = 16, H = top + gr.length * rh + 30, r = 5;
+    var PX = function (t) { return L + (t - x0) / (x1 - x0) * (W - L - Rm); };
+    var tk = (lg ? I.logTicks(x0, x1) : I.niceTicks(x0, x1, 6)).filter(function (t) { return t >= x0 && t <= x1; });
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gruplara göre il dağılımı"><g class="vk-grid">' + tk.map(function (t) { return '<line x1="' + PX(t).toFixed(1) + '" x2="' + PX(t).toFixed(1) + '" y1="' + top + '" y2="' + (H - 26) + '"/>'; }).join('') + '</g>';
+    s += tk.map(function (t) { return '<text class="vk-tick" x="' + PX(t).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + VK.fmt(lg ? Math.pow(10, t) : t, gg, true) + '</text>'; }).join('');
+    var tr = VK.turkiye(ds, gg, y);
+    if (tr && !gg.toplanabilir && (!lg || tr.v > 0)) { var tp = PX(tx(tr.v)); s += '<line x1="' + tp.toFixed(1) + '" x2="' + tp.toFixed(1) + '" y1="' + (top - 4) + '" y2="' + (H - 26) + '" stroke="' + cssv('--ink') + '" stroke-dasharray="5 4" opacity=".55"/><text class="vk-tick" x="' + (tp + 4).toFixed(1) + '" y="' + (top + 6) + '">Türkiye</text>'; }
+    var aykiri = [], satir = [], etiket = [];
+    gr.forEach(function (x, k) {
+      var cy = top + k * rh + rh / 2, iqr = x.q3 - x.q1, lo = x.q1 - 1.5 * iqr, hi = x.q3 + 1.5 * iqr;
+      s += '<text class="vk-tick" x="' + (L - 10) + '" y="' + (cy + 4) + '" text-anchor="end">' + esc(x.ad) + ' (' + x.n + ')</text>';
+      s += '<rect x="' + PX(x.q1).toFixed(1) + '" y="' + (cy - 14) + '" width="' + Math.max(1, PX(x.q3) - PX(x.q1)).toFixed(1) + '" height="28" rx="4" fill="' + X.col + '" opacity=".14"/>';
+      s += '<line x1="' + PX(x.med).toFixed(1) + '" x2="' + PX(x.med).toFixed(1) + '" y1="' + (cy - 16) + '" y2="' + (cy + 16) + '" stroke="' + cssv('--ink') + '" stroke-width="2.5"/>';
+      var yer = [];
+      x.ids.slice().sort(function (p, q) { return a[p] - a[q]; }).forEach(function (j) {
+        var px = PX(tx(a[j])), off = 0;
+        for (var tr2 = 0; tr2 < 9; tr2++) { off = (tr2 % 2 ? 1 : -1) * Math.ceil(tr2 / 2) * r * 1.15; var bos = yer.every(function (p) { return Math.abs(p[0] - px) >= 2 * r - 0.5 || Math.abs(p[1] - off) >= 2 * r - 0.5; }); if (bos) break; }
+        off = Math.max(-15, Math.min(15, off)); yer.push([px, off]);
+        var ayk = x.n >= 5 && (tx(a[j]) < lo || tx(a[j]) > hi);
+        if (ayk) aykiri.push({ i: j, gr: x.ad, yuk: tx(a[j]) > hi });
+        satir.push([ilAd(j), x.ad, a[j], lg ? Math.pow(10, x.med) : x.med, ayk ? (tx(a[j]) > hi ? 'yüksek aykırı' : 'düşük aykırı') : '']);
+        s += '<circle cx="' + px.toFixed(1) + '" cy="' + (cy + off).toFixed(1) + '" r="' + r + '" fill="' + (ayk ? X.col : cssv('--ink-2')) + '" fill-opacity="' + (ayk ? 1 : 0.5) + '" stroke="' + cssv('--surface') + '" stroke-width="1" data-i="' + j + '" data-tip="' + esc('<b>' + ilAd(j) + '</b><span>' + x.ad + '</span><br><span>' + VK.fmt(a[j], gg) + esc(u()) + '</span>') + '"/>';
+        if (ayk) {
+          var tw = ilAd(j).length * 6.4 + 6, yer2 = [cy - 19, cy + 27].filter(function (ty) { return etiket.every(function (e) { return Math.abs(e.y - ty) > 11 || Math.abs(e.x - px) > (e.w + tw) / 2; }); })[0];
+          if (yer2 != null) { etiket.push({ x: px, y: yer2, w: tw }); s += '<text class="vk-tick" x="' + px.toFixed(1) + '" y="' + yer2.toFixed(1) + '" text-anchor="middle">' + esc(ilAd(j)) + '</text>'; }
+        }
+      });
+    });
+    function u() { return I.unit(gg); }
+    el.innerHTML = s + '</svg>';
+    el.onclick = function (e) { var c = e.target.closest('[data-i]'); if (c) location.hash = '#/il/' + VK.iller[+c.dataset.i].slug; };
+    $('x-dag-meta').textContent = y + ' yılı, gruplama: ' + kat.ad + ' (Bölgeler sekmesindeki seçim). Her nokta bir il; koyu çizgi grubun ortancası, gölgeli alan illerin ortadaki yarısı. Gruplar ortancaya göre sıralıdır.' + (lg ? ' Yatay eksen logaritmiktir.' : '');
+    var genis = gr.filter(function (x) { return x.n >= 4; }).map(function (x) { return { x: x, w: lg ? Math.pow(10, x.q3 - x.q1) : x.q3 - x.q1 }; }).sort(function (p, q) { return q.w - p.w; });
+    var ad2 = function (l) { return l.map(function (o) { return ilLink(o.i) + ' <small>(' + esc(o.gr) + ')</small>'; }).join(', '); };
+    $('x-dag-sonuc').innerHTML = '<h4>' + (genis.length ? 'İller arasında en dağınık grup: ' + esc(genis[0].x.ad) : 'Dağılım') + '</h4><ul>' +
+      (genis.length > 1 ? '<li>En toplu grup: <b>' + esc(genis[genis.length - 1].x.ad) + '</b>; illerin değerleri birbirine en yakın.</li>' : '') +
+      (aykiri.filter(function (o) { return o.yuk; }).length ? '<li><b>Grubuna göre belirgin yüksek:</b> ' + ad2(aykiri.filter(function (o) { return o.yuk; })) + '</li>' : '') +
+      (aykiri.filter(function (o) { return !o.yuk; }).length ? '<li><b>Grubuna göre belirgin düşük:</b> ' + ad2(aykiri.filter(function (o) { return !o.yuk; })) + '</li>' : '') +
+      (!aykiri.length ? '<li>Grubundan belirgin biçimde ayrışan il yok (ortadaki yarının 1,5 katı dışı).</li>' : '') + '</ul>';
+    $('x-dag-csv').onclick = function () { csv('veri-koprusu-grup-dagilimi-' + gg.kod + '.csv', ['İl', 'Grup (' + kat.ad + ')', gg.ad + ' (' + y + ')', 'Grup ortancası', 'Aykırı'], satir); };
+  }
+
+  /* ================================================================ 12. İki değişkenli harita */
+  var BIP = [['#e8e8e8', '#e4acac', '#c85a5a'], ['#b0d5df', '#ad9ea5', '#985356'], ['#64acbe', '#627f8c', '#574249']];
+  function ikiDegisken() {
+    var gx = X.g, el = $('x-bi-map'), sel = $('x-bi-y'), ad = adaylar().filter(function (x) { return x.kod !== gx.kod; }), vx = vek(gx.kod, 60);
+    var bos = function (m) { el.innerHTML = '<p class="vk-none">' + m + '</p>'; $('x-bi-yan').innerHTML = ''; $('x-bi-sonuc').innerHTML = ''; $('x-bi-meta').textContent = ''; };
+    if (!vx) return bos('Seçili gösterge için en az 60 ilde veri gerekir.');
+    X._biDef = X._biDef || {};
+    var q = X.biY || (ST.aq && ST.aq.y2);
+    if (!q || !g(q) || q === gx.kod) {
+      if (!X._biDef[gx.kod]) {
+        var best = null;
+        ad.forEach(function (x) { if (x.kategori === gx.kategori) return; var v = vek(x.kod, 60); if (!v) return; var p = VK.pearson(vx.v, v.v); if (p && p.n >= 50 && Math.abs(p.r) < 0.98 && (!best || Math.abs(p.r) > Math.abs(best.r))) best = { kod: x.kod, r: p.r }; });
+        X._biDef[gx.kod] = best ? best.kod : (ad[0] && ad[0].kod);
+      }
+      q = X._biDef[gx.kod];
+    }
+    if (!q) return bos('İkinci gösterge için uygun aday yok.');
+    var gruplar = {}, sira = [];
+    ad.forEach(function (x) { if (!gruplar[x.kategori]) { gruplar[x.kategori] = []; sira.push(x.kategori); } gruplar[x.kategori].push(x); });
+    sel.innerHTML = sira.map(function (k) { return '<optgroup label="' + esc(k) + '">' + gruplar[k].map(function (x) { return '<option value="' + x.kod + '"' + (x.kod === q ? ' selected' : '') + '>' + esc(x.ad) + '</option>'; }).join('') + '</optgroup>'; }).join('');
+    sel.onchange = function () { X.biY = this.value; ST.aq = ST.aq || {}; ST.aq.y2 = this.value; I.analizHash(); ikiDegisken(); disaAktarKur(); };
+    var gy = g(q), vy = vek(q, 60);
+    if (!vy) return bos('İkinci gösterge için en az 60 ilde veri gerekir.');
+    var ids = []; for (var i = 0; i < 81; i++) if (vx.v[i] != null && vy.v[i] != null) ids.push(i);
+    if (ids.length < 30) return bos('İki göstergenin ortak verisi olan il sayısı yetersiz (' + ids.length + ').');
+    var kes = function (arr) { var v = ids.map(function (j) { return arr[j]; }).sort(function (p, q2) { return p - q2; }), qq = function (p) { var t = (v.length - 1) * p, lo = Math.floor(t); return v[lo] + (v[Math.ceil(t)] - v[lo]) * (t - lo); }; return [qq(1 / 3), qq(2 / 3)]; };
+    var bx = kes(vx.v), by = kes(vy.v), sx = new Array(81).fill(null), sy = new Array(81).fill(null);
+    ids.forEach(function (j) { sx[j] = vx.v[j] <= bx[0] ? 0 : vx.v[j] <= bx[1] ? 1 : 2; sy[j] = vy.v[j] <= by[0] ? 0 : vy.v[j] <= by[1] ? 1 : 2; });
+    var SN = ['düşük', 'orta', 'yüksek'];
+    harita(el, function (j) { return sx[j] == null ? null : BIP[sy[j]][sx[j]]; }, function (j) {
+      return '<b>' + esc(ilAd(j)) + '</b>' + (sx[j] == null ? '<span>Veri eksik</span>' : '<span>' + esc(gx.ad) + ': ' + VK.fmt(vx.v[j], gx) + esc(I.unit(gx)) + ' (' + SN[sx[j]] + ')</span><br><span>' + esc(gy.ad) + ': ' + VK.fmt(vy.v[j], gy) + esc(I.unit(gy)) + ' (' + SN[sy[j]] + ')</span>');
+    });
+    var pr = VK.pearson(vx.v, vy.v);
+    $('x-bi-card').dataset.alt = '1. ' + gx.ad + ' (' + vx.y + ') · 2. ' + gy.ad + ' (' + vy.y + ')';
+    // 3×3 lejant (SVG: dışa aktarılan görsele de girer)
+    var c = 34, ox = 34, oy = 6, lg = '<svg viewBox="0 0 160 152" class="vk-bileg" role="img" aria-label="Renk anahtarı">';
+    for (var yy = 0; yy < 3; yy++) for (var xx = 0; xx < 3; xx++) lg += '<rect x="' + (ox + xx * c) + '" y="' + (oy + (2 - yy) * c) + '" width="' + (c - 3) + '" height="' + (c - 3) + '" rx="4" fill="' + BIP[yy][xx] + '"/>';
+    lg += '<text class="vk-tick" x="' + (ox + 1.5 * c) + '" y="' + (oy + 3 * c + 16) + '" text-anchor="middle">1. gösterge →</text>';
+    lg += '<text class="vk-tick" transform="translate(' + (ox - 10) + ',' + (oy + 1.5 * c) + ') rotate(-90)" text-anchor="middle">2. gösterge →</text></svg>';
+    var kose = [[2, 2, 'İkisi de yüksek'], [0, 0, 'İkisi de düşük'], [2, 0, '1. yüksek, 2. düşük'], [0, 2, '1. düşük, 2. yüksek']];
+    var liste = kose.map(function (k) { var l = ids.filter(function (j) { return sx[j] === k[0] && sy[j] === k[1]; }); return { k: k, l: l }; });
+    $('x-bi-yan').innerHTML = '<div class="vk-xstat"><div><b>' + (pr ? (pr.r < 0 ? '−' : '') + nf(Math.abs(pr.r), 2) : '—') + '</b><span>Korelasyon (r)</span></div><div><b>' + ids.length + '</b><span>il</span></div></div>' + lg +
+      '<p class="vk-meta vk-bitanim"><b>1.</b> ' + esc(gx.ad) + '<br><b>2.</b> ' + esc(gy.ad) + '</p><ul class="vk-bikose">' + liste.map(function (o) { return '<li><i style="background:' + BIP[o.k[1]][o.k[0]] + '"></i><b>' + o.k[2] + '</b> <small>(' + o.l.length + ' il)</small></li>'; }).join('') + '</ul>';
+    $('x-bi-meta').textContent = gx.ad + ' (' + vx.y + ') ve ' + gy.ad + ' (' + vy.y + '). Her gösterge illerin üçte birlik dilimlerine (düşük, orta, yüksek) ayrılır; renk iki dilimin birleşimidir. Açık gri ikisinde de düşük, koyu mor ikisinde de yüksek; kırmızı tonlar 1. göstergenin, mavi tonlar 2. göstergenin öne çıktığı illerdir.';
+    var bas = !pr || Math.abs(pr.r) < 0.2 ? 'Belirgin bir ilişki yok' : pr.r > 0 ? 'İki gösterge birlikte artma eğiliminde' : 'İki gösterge ters yönde hareket ediyor';
+    var yorum = !pr ? '' : Math.abs(pr.r) < 0.2 ? 'Korelasyon zayıf (r = ' + (pr.r < 0 ? '−' : '') + nf(Math.abs(pr.r), 2) + '); iller dört köşeye dağılıyor.' : pr.r > 0 ? 'Korelasyon ' + nf(pr.r, 2) + '; iller çoğunlukla "ikisi de yüksek" ya da "ikisi de düşük" köşelerinde. Ters köşelerdeki iller genel eğilimden ayrışanlardır.' : 'Korelasyon −' + nf(Math.abs(pr.r), 2) + '; iller çoğunlukla karşıt köşelerde ("1. yüksek, 2. düşük" ya da tersi).';
+    $('x-bi-sonuc').innerHTML = '<h4>' + bas + '</h4><p>' + yorum + ' İlişki nedensellik göstermez.</p><ul>' + liste.filter(function (o) { return o.l.length; }).map(function (o) { return '<li><b>' + o.k[2] + ':</b> ' + o.l.map(ilLink).join(', ') + '</li>'; }).join('') + '</ul>';
+    $('x-bi-csv').onclick = function () { csv('veri-koprusu-iki-degiskenli-' + gx.kod + '-' + gy.kod + '.csv', ['İl', gx.ad + ' (' + vx.y + ')', gy.ad + ' (' + vy.y + ')', gx.ad + ' dilimi', gy.ad + ' dilimi'], ids.map(function (j) { return [ilAd(j), vx.v[j], vy.v[j], SN[sx[j]], SN[sy[j]]]; })); };
+  }
+  function kisalt(s, n) { s = String(s); return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+  /* ================================================================ 13. Yıllar içinde harita */
+  function animDur() { if (X.animT) { clearInterval(X.animT); X.animT = null; } var b = $('x-anim-oynat'); if (b) b.textContent = 'Oynat'; }
+  function anim() {
+    var gg = X.g, el = $('x-anim-map'), rg = $('x-anim-yil'), btn = $('x-anim-oynat');
+    var ys = VK.years(ST.ds, gg.kod).filter(function (y) { var a = VK.values(ST.ds, gg.kod, y); return a && a.filter(function (v) { return v != null; }).length >= 40; });
+    if (ys.length < 2) { el.innerHTML = '<p class="vk-none">Haritayı yıllar içinde izlemek için en az iki yıllık il verisi gerekir.</p>'; $('x-anim-yan').innerHTML = ''; $('x-anim-meta').textContent = ''; rg.disabled = true; btn.disabled = true; $('x-anim-etiket').textContent = ''; return; }
+    rg.disabled = false; btn.disabled = false;
+    var hep = []; ys.forEach(function (y) { VK.values(ST.ds, gg.kod, y).forEach(function (v) { if (v != null) hep.push(v); }); });
+    var br = siniflar(hep), rp = I.ramp(X.col), st = VK.stats(hep), ed = [st.min].concat(br, [st.max]), u = I.unit(gg);
+    rg.max = ys.length - 1;
+    var k0 = X.animKod === gg.kod && X.animK != null ? Math.min(X.animK, ys.length - 1) : ys.length - 1; X.animKod = gg.kod;
+    var bir = function (k) {
+      X.animK = k; rg.value = k; var y = ys[k], a = VK.values(ST.ds, gg.kod, y), tr = VK.turkiye(ST.ds, gg, y);
+      $('x-anim-etiket').textContent = y;
+      harita(el, function (i) { var c = sinif(a[i], br); return c < 0 ? null : rp[c]; }, function (i) { return '<b>' + esc(ilAd(i)) + '</b><span>' + y + ': ' + (a[i] == null ? '—' : VK.fmt(a[i], gg) + esc(u)) + '</span>'; });
+      var o = []; for (var i = 0; i < 81; i++) if (a[i] != null) o.push(i);
+      o.sort(function (p, q) { return a[q] - a[p]; });
+      var li = function (i) { return '<li>' + ilLink(i) + '<b>' + VK.fmt(a[i], gg, true) + '</b></li>'; };
+      $('x-anim-yan').innerHTML = lejant(rp.map(function (c, j) { return [c, VK.fmt(ed[j], gg, true) + ' – ' + VK.fmt(ed[j + 1], gg, true)]; })) +
+        (tr ? '<div class="vk-xstat"><div><b>' + VK.fmt(tr.v, gg, true) + '</b><span>Türkiye, ' + y + '</span></div><div><b>' + o.length + '</b><span>il</span></div></div>' : '') +
+        '<div class="vk-grid2 vk-grid2--ic"><div><h3 class="vk-h4">En yüksek 5</h3><ol class="vk-xlist">' + o.slice(0, 5).map(li).join('') + '</ol></div><div><h3 class="vk-h4">En düşük 5</h3><ol class="vk-xlist">' + o.slice(-5).reverse().map(li).join('') + '</ol></div></div>';
+    };
+    rg.oninput = function () { animDur(); bir(+this.value); };
+    btn.onclick = function () {
+      if (X.animT) { animDur(); return; }
+      var k = +rg.value >= ys.length - 1 ? 0 : +rg.value; bir(k); this.textContent = 'Durdur';
+      I.olay('analiz', 'harita-oynat');
+      X.animT = setInterval(function () {
+        if ($('ap-zaman').hidden || $('vk-analiz').hidden) { animDur(); return; }
+        k++; if (k >= ys.length) { animDur(); return; } bir(k);
+      }, 1000);
+    };
+    bir(k0);
+    $('x-anim-meta').textContent = ys[0] + '–' + ys[ys.length - 1] + ', ' + ys.length + ' yıl. Renk dilimleri bütün yıllardaki değerlerden tek seferde belirlenir; böylece renk değişimi gerçek değişimi gösterir. Kaydırıcıyla yıl seçin ya da Oynat\'a basın.' + (/TL|\$|dolar|lira/i.test(gg.birim || '') ? ' Parasal değerler nominaldir; zamanla koyulaşma enflasyonu da yansıtır.' : '') + (gg.toplanabilir ? ' Ham sayılar il büyüklüğünü de yansıtır.' : '');
+  }
+
+  /* ================================================================ 14. Sıralama grafiği (yıllar boyunca) */
+  function renkYon(yukari) { var dk = I.isDark(); return yukari ? (dk ? '#4cc38a' : '#1d8f5a') : (dk ? '#f0915f' : '#c4561f'); }
+  function bump() {
+    var gg = X.g, el = $('x-bump'), sel = $('x-bump-il');
+    var ys = VK.years(ST.ds, gg.kod).filter(function (y) { var a = VK.values(ST.ds, gg.kod, y); return a && a.filter(function (v) { return v != null; }).length >= 60; }).slice(-12);
+    if (ys.length < 3) { el.innerHTML = '<p class="vk-none">Sıralama grafiği için en az üç yıllık il verisi gerekir.</p>'; $('x-bump-meta').textContent = ''; sel.disabled = true; return; }
+    sel.disabled = false;
+    var RK = ys.map(function (y) { return VK.ranks(VK.values(ST.ds, gg.kod, y), gg.yon); }), N = Math.max.apply(null, RK.map(function (r) { return r.n; })), son = ys.length - 1;
+    var mv = []; for (var i = 0; i < 81; i++) if (RK[0].r[i] && RK[son].r[i]) mv.push({ i: i, d: RK[0].r[i] - RK[son].r[i] });
+    mv.sort(function (p, q) { return q.d - p.d; });
+    var up = mv.slice(0, 3).filter(function (x) { return x.d > 0; }), dn = mv.slice(-3).reverse().filter(function (x) { return x.d < 0; });
+    if (!sel.options.length) sel.innerHTML = '<option value="">Seçilmedi</option>' + VK.iller.map(function (il, k) { return { k: k, ad: il.ad }; }).sort(function (p, q) { return p.ad.localeCompare(q.ad, 'tr'); }).map(function (x) { return '<option value="' + x.k + '">' + esc(x.ad) + '</option>'; }).join('');
+    sel.value = X.bumpIl == null ? '' : String(X.bumpIl);
+    sel.onchange = function () { X.bumpIl = this.value === '' ? null : +this.value; bump(); };
+    var W = 780, H = 600, m = { l: 34, r: 150, t: 14, b: 28 };
+    var PX = function (k) { return m.l + k / son * (W - m.l - m.r); }, PY = function (r) { return m.t + (r - 1) / Math.max(1, N - 1) * (H - m.t - m.b); };
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Yıllara göre il sıralaması" class="vk-bump"><g class="vk-grid">' + ys.map(function (y, k) { return '<line x1="' + PX(k).toFixed(1) + '" x2="' + PX(k).toFixed(1) + '" y1="' + m.t + '" y2="' + (H - m.b) + '"/>'; }).join('') + '</g>';
+    s += ys.map(function (y, k) { return '<text class="vk-tick" x="' + PX(k).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + y + '</text>'; }).join('');
+    s += [1, 10, 20, 30, 40, 50, 60, 70, 80].filter(function (r) { return r <= N; }).map(function (r) { return '<text class="vk-tick" x="' + (m.l - 8) + '" y="' + (PY(r) + 4).toFixed(1) + '" text-anchor="end">' + r + '</text>'; }).join('');
+    var yol = function (i) { var d = '', ac = false; RK.forEach(function (r, k) { if (r.r[i]) { d += (ac ? 'L' : 'M') + PX(k).toFixed(1) + ',' + PY(r.r[i]).toFixed(1); ac = true; } else ac = false; }); return d; };
+    var vurgu = {}; up.forEach(function (x) { vurgu[x.i] = renkYon(true); }); dn.forEach(function (x) { vurgu[x.i] = renkYon(false); });
+    if (X.bumpIl != null) vurgu[X.bumpIl] = cssv('--ink');
+    for (i = 0; i < 81; i++) if (!vurgu[i]) { var d0 = yol(i); if (d0) s += '<path d="' + d0 + '" fill="none" stroke="' + cssv('--ink-2') + '" stroke-opacity=".22" stroke-width="1.4" data-i="' + i + '" data-tip="' + esc('<b>' + ilAd(i) + '</b><span>' + ys[0] + ': ' + (RK[0].r[i] || '—') + '. → ' + ys[son] + ': ' + (RK[son].r[i] || '—') + '.</span>') + '"/>'; }
+    var etik = [];
+    Object.keys(vurgu).forEach(function (k) {
+      var i2 = +k, d1 = yol(i2); if (!d1) return;
+      s += '<path d="' + d1 + '" fill="none" stroke="' + vurgu[k] + '" stroke-width="3" data-i="' + i2 + '" data-tip="' + esc('<b>' + ilAd(i2) + '</b><span>' + ys.map(function (y, j) { return y + ': ' + (RK[j].r[i2] || '—'); }).join(' · ') + '</span>') + '"/>';
+      RK.forEach(function (r, j) { if (r.r[i2]) s += '<circle cx="' + PX(j).toFixed(1) + '" cy="' + PY(r.r[i2]).toFixed(1) + '" r="3.5" fill="' + vurgu[k] + '"/>'; });
+      var sr = RK[son].r[i2]; if (sr) etik.push({ y: PY(sr), t: ilAd(i2) + ' ' + sr + '.', c: vurgu[k] });
+    });
+    etik.sort(function (p, q) { return p.y - q.y; });
+    for (var e = 1; e < etik.length; e++) if (etik[e].y - etik[e - 1].y < 13) etik[e].y = etik[e - 1].y + 13;
+    s += etik.map(function (o) { return '<text x="' + (PX(son) + 8).toFixed(1) + '" y="' + (o.y + 4).toFixed(1) + '" font-size="12" font-weight="600" fill="' + o.c + '">' + esc(o.t) + '</text>'; }).join('');
+    el.innerHTML = s + '</svg>';
+    el.onclick = function (ev) { var p = ev.target.closest('path[data-i]'); if (!p) return; X.bumpIl = +p.dataset.i === X.bumpIl ? null : +p.dataset.i; bump(); };
+    $('x-bump-meta').textContent = ys[0] + '–' + ys[son] + ', her yıl verisi olan iller arasında sıra. ' + (gg.yon === 'dusuk_iyi' ? 'Düşük değer 1. sırada.' : gg.yon === 'yuksek_iyi' ? 'Yüksek değer 1. sırada.' : 'Büyükten küçüğe sıralı.') + ' Yeşil: en çok yükselen 3 il, turuncu: en çok gerileyen 3 il. Bir çizgiye tıklayarak ya da listeden seçerek il vurgulayın.';
+  }
+
+  /* ================================================================ 15. İlk ve son yıl: 81 il ortalamasına göre konum */
+  function egimGrafik() {
+    var gg = X.g, el = $('x-slope');
+    var ys = VK.years(ST.ds, gg.kod).filter(function (y) { var a = VK.values(ST.ds, gg.kod, y); return a && a.filter(function (v) { return v != null; }).length >= 60; });
+    if (ys.length < 2) { el.innerHTML = '<p class="vk-none">En az iki yıllık il verisi gerekir.</p>'; $('x-slope-meta').textContent = ''; return; }
+    var y0 = ys[0], y1 = ys[ys.length - 1], a0 = VK.values(ST.ds, gg.kod, y0), a1 = VK.values(ST.ds, gg.kod, y1), ids = [];
+    for (var i = 0; i < 81; i++) if (a0[i] != null && a1[i] != null) ids.push(i);
+    var poz = ids.filter(function (j) { return a0[j] > 0 && a1[j] > 0; });
+    if (poz.length >= 60) ids = poz;
+    if (!ids.every(function (j) { return a0[j] > 0 && a1[j] > 0; })) { el.innerHTML = '<p class="vk-none">Göstergede sıfır ya da negatif değerler olduğu için ortalamaya göre konum hesaplanamıyor; sıralama değişimi için yukarıdaki grafiğe bakın.</p>'; $('x-slope-meta').textContent = ''; return; }
+    var ort = function (a) { return ids.reduce(function (s, j) { return s + a[j]; }, 0) / ids.length; }, m0 = ort(a0), m1 = ort(a1);
+    var disarida = 0; for (i = 0; i < 81; i++) if (a0[i] != null && a1[i] != null && ids.indexOf(i) < 0) disarida++;
+    var x0 = {}, x1 = {}; ids.forEach(function (j) { x0[j] = a0[j] / m0 * 100; x1[j] = a1[j] / m1 * 100; });
+    var hep = ids.map(function (j) { return x0[j]; }).concat(ids.map(function (j) { return x1[j]; })), lg = I.shouldLog(hep);
+    var t = function (v) { return lg ? Math.log10(v) : v; }, lo = Math.min.apply(null, hep.map(t)), hi = Math.max.apply(null, hep.map(t)), pd = (hi - lo) * 0.04; lo -= pd; hi += pd;
+    var W = 420, H = 440, m = { l: 108, r: 108, t: 22, b: 26 }, XL = m.l, XR = W - m.r;
+    var PY = function (v) { return m.t + (1 - (t(v) - lo) / (hi - lo)) * (H - m.t - m.b); };
+    var ch = ids.map(function (j) { return { j: j, d: Math.log(x1[j] / x0[j]) }; }).sort(function (p, q) { return q.d - p.d; });
+    var vurgu = {}; ch.slice(0, 3).forEach(function (o) { vurgu[o.j] = renkYon(true); }); ch.slice(-3).forEach(function (o) { vurgu[o.j] = renkYon(false); });
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="İlk ve son yılda ortalamaya göre konum">';
+    s += '<line x1="' + XL + '" x2="' + XL + '" y1="' + m.t + '" y2="' + (H - m.b) + '" stroke="' + cssv('--rule') + '"/><line x1="' + XR + '" x2="' + XR + '" y1="' + m.t + '" y2="' + (H - m.b) + '" stroke="' + cssv('--rule') + '"/>';
+    s += '<line x1="' + XL + '" x2="' + XR + '" y1="' + PY(100).toFixed(1) + '" y2="' + PY(100).toFixed(1) + '" stroke="' + cssv('--ink') + '" stroke-dasharray="5 4" opacity=".6"/><text class="vk-tick" x="' + ((XL + XR) / 2) + '" y="' + (PY(100) - 6).toFixed(1) + '" text-anchor="middle">81 il ortalaması = 100</text>';
+    s += '<text class="vk-lab" x="' + XL + '" y="' + (H - 6) + '" text-anchor="middle">' + y0 + '</text><text class="vk-lab" x="' + XR + '" y="' + (H - 6) + '" text-anchor="middle">' + y1 + '</text>';
+    ids.forEach(function (j) { if (!vurgu[j]) s += '<line x1="' + XL + '" x2="' + XR + '" y1="' + PY(x0[j]).toFixed(1) + '" y2="' + PY(x1[j]).toFixed(1) + '" stroke="' + cssv('--ink-2') + '" stroke-opacity=".25" stroke-width="1.3" data-tip="' + esc('<b>' + ilAd(j) + '</b><span>' + y0 + ': ' + nf(x0[j], 0) + ' → ' + y1 + ': ' + nf(x1[j], 0) + '</span>') + '"/>'; });
+    var sol = [], sag = [];
+    Object.keys(vurgu).forEach(function (k) { var j = +k; s += '<line x1="' + XL + '" x2="' + XR + '" y1="' + PY(x0[j]).toFixed(1) + '" y2="' + PY(x1[j]).toFixed(1) + '" stroke="' + vurgu[k] + '" stroke-width="2.6" data-tip="' + esc('<b>' + ilAd(j) + '</b><span>' + y0 + ': ' + nf(x0[j], 0) + ' → ' + y1 + ': ' + nf(x1[j], 0) + '</span>') + '"/>'; sol.push({ y: PY(x0[j]), t: ilAd(j) + ' ' + nf(x0[j], 0), c: vurgu[k] }); sag.push({ y: PY(x1[j]), t: nf(x1[j], 0) + ' ' + ilAd(j), c: vurgu[k] }); });
+    var yay = function (l) { l.sort(function (p, q) { return p.y - q.y; }); for (var e = 1; e < l.length; e++) if (l[e].y - l[e - 1].y < 13) l[e].y = l[e - 1].y + 13; return l; };
+    s += yay(sol).map(function (o) { return '<text x="' + (XL - 6) + '" y="' + (o.y + 4).toFixed(1) + '" text-anchor="end" font-size="11.5" font-weight="600" fill="' + o.c + '">' + esc(o.t) + '</text>'; }).join('');
+    s += yay(sag).map(function (o) { return '<text x="' + (XR + 6) + '" y="' + (o.y + 4).toFixed(1) + '" font-size="11.5" font-weight="600" fill="' + o.c + '">' + esc(o.t) + '</text>'; }).join('');
+    el.innerHTML = s + '</svg>';
+    var sdl = function (o) { var v = ids.map(function (j) { return Math.log(o[j]); }), mu = v.reduce(function (a, b) { return a + b; }, 0) / v.length; return Math.sqrt(v.reduce(function (a, b) { return a + (b - mu) * (b - mu); }, 0) / (v.length - 1)); };
+    var s0 = sdl(x0), s1 = sdl(x1), rl = (s1 - s0) / s0 * 100;
+    $('x-slope-meta').textContent = 'Her çizgi bir il; değerler o yılın 81 il ortalamasına oranlanmıştır (ortalama = 100), böylece genel artış ya da enflasyon karşılaştırmayı bozmaz. Çizgilerin 100\'e doğru toplanması illerin birbirine yaklaştığını gösterir. ' + (Math.abs(rl) < 3 ? 'İllerin ortalama etrafındaki dağınıklığı belirgin biçimde değişmedi.' : 'İllerin ortalama etrafındaki dağınıklığı %' + nf(Math.abs(rl), 0) + (rl < 0 ? ' azaldı: iller yakınlaşıyor.' : ' arttı: iller uzaklaşıyor.')) + (lg ? ' Dikey eksen logaritmik.' : '') + (disarida ? ' Değeri sıfır olan ' + disarida + ' il gösterilmiyor.' : '');
+  }
+
+  /* ================================================================ 16. Korelasyon: seçili göstergenin ilişkileri + tema matrisi */
+  function korelasyon() {
+    var gg = X.g, ad = adaylar(), vx = vek(gg.kod, 50), el = $('x-kor-liste');
+    if (vx) {
+      var rs = [];
+      ad.forEach(function (x) { if (x.kod === gg.kod) return; var v = vek(x.kod, 50); if (!v) return; var p = VK.pearson(vx.v, v.v); if (p && p.n >= 40 && Math.abs(p.r) < 0.97) rs.push({ g: x, r: p.r, n: p.n, y: v.y }); });
+      // aynı göstergenin farklı kaynaklardaki kopyalarını ayıkla (ör. "İllere Göre …")
+      var gor = {}; rs = rs.filter(function (x) { var k = VK.norm(x.g.ad.replace(/^İllere Göre /i, '')) + '|' + x.r.toFixed(3); if (gor[k]) return false; gor[k] = 1; return true; });
+      var poz = rs.filter(function (x) { return x.r > 0; }).sort(function (p, q) { return q.r - p.r; }).slice(0, 8), neg = rs.filter(function (x) { return x.r < 0; }).sort(function (p, q) { return p.r - q.r; }).slice(0, 8);
+      var row = function (x) { return '<li><button type="button" data-y="' + x.g.kod + '" title="Dağılım grafiğinde aç"><span class="vk-kor__ad">' + esc(x.g.ad) + '<small>' + esc(x.g.kategori) + ' · ' + x.y + ' · ' + x.n + ' il</small></span><span class="vk-kor__bar"><i style="width:' + (Math.abs(x.r) * 100).toFixed(0) + '%;background:' + renkYon(x.r > 0) + '"></i></span><b>' + (x.r < 0 ? '−' : '+') + nf(Math.abs(x.r), 2) + '</b></button></li>'; };
+      el.innerHTML = '<h3 class="vk-h4">' + esc(kisalt(gg.ad, 60)) + ' ile birlikte artanlar</h3><ol class="vk-kor__l">' + (poz.map(row).join('') || '<li class="vk-none">Yok</li>') + '</ol><h3 class="vk-h4">Ters yönde hareket edenler</h3><ol class="vk-kor__l">' + (neg.map(row).join('') || '<li class="vk-none">Yok</li>') + '</ol>';
+      el.onclick = function (e) { var b = e.target.closest('button[data-y]'); if (b) location.hash = '#/iliskiler?x=' + encodeURIComponent(gg.kod) + '&y=' + encodeURIComponent(b.dataset.y); };
+    } else el.innerHTML = '<p class="vk-none">Seçili gösterge için en az 50 ilde veri gerekir.</p>';
+    var sel = $('x-kor-tema'), tm = ST.temalar.filter(function (t) { return t.gs.filter(function (x) { return ad.indexOf(x) >= 0; }).length >= 3; });
+    if (!tm.length) { $('a-corr').innerHTML = '<p class="vk-none">Matris için bir temada en az üç oran ya da ortalama göstergesi gerekir.</p>'; return; }
+    var cur = X.korTema && tm.some(function (t) { return t.ad === X.korTema; }) ? X.korTema : (ST.temaOf[gg.kod] && tm.indexOf(ST.temaOf[gg.kod]) >= 0 ? ST.temaOf[gg.kod].ad : tm[0].ad);
+    X.korTema = cur;
+    sel.innerHTML = tm.map(function (t) { return '<option' + (t.ad === cur ? ' selected' : '') + '>' + esc(t.ad) + '</option>'; }).join('');
+    sel.onchange = function () { X.korTema = this.value; matrisCiz(); };
+    $('x-kor-card').dataset.alt = gg.ad + ' · matris: ' + cur;
+    matrisCiz();
+  }
+  function matrisCiz() {
+    var ad = adaylar(), t = ST.temalar.filter(function (x) { return x.ad === X.korTema; })[0];
+    var gs = t.gs.filter(function (x) { return ad.indexOf(x) >= 0; }).map(function (x) { var v = vek(x.kod, 60); return { g: x, n: v ? v.v.filter(function (q) { return q != null; }).length : 0 }; }).filter(function (o) { return o.n; }).sort(function (p, q) { return q.n - p.n; }).slice(0, 16).map(function (o) { return o.g; });
+    if (gs.length < 3) { $('a-corr').innerHTML = '<p class="vk-none">Bu temada yeterli gösterge yok.</p>'; $('a-corr-legend').innerHTML = ''; return; }
+    var M = VK.corrMatrix(ST.ds, gs.map(function (x) { return x.kod; })), colr = iraksak();
+    var h = '<table class="vk-heat__t"><thead><tr><th></th>' + gs.map(function (x, j) { return '<th scope="col" title="' + esc(x.ad) + '">' + (j + 1) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    gs.forEach(function (a, i) {
+      h += '<tr><th scope="row"><span>' + (i + 1) + '</span>' + esc(a.ad) + '</th>';
+      gs.forEach(function (b, j) {
+        var c = M[a.kod][b.kod];
+        if (i === j) { h += '<td class="d"></td>'; return; }
+        if (!c) { h += '<td class="na">·</td>'; return; }
+        h += '<td style="background:' + colr(c.r) + ';color:' + (Math.abs(c.r) > 0.55 ? '#fff' : 'var(--ink)') + '" data-a="' + a.kod + '" data-b="' + b.kod + '" data-tip="' + esc('<b>' + a.ad + ' ve ' + b.ad + '</b><span>r = ' + (c.r < 0 ? '−' : '') + nf(Math.abs(c.r), 2) + ', ' + c.y + ', ' + c.n + ' il</span>') + '">' + (c.r < 0 ? '−' : '') + VK.NF({ minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(c.r)) + '</td>';
+      });
+      h += '</tr>';
+    });
+    $('a-corr').innerHTML = h + '</tbody></table>';
+    $('a-corr').onclick = function (e) { var td = e.target.closest('td[data-a]'); if (td) location.hash = '#/iliskiler?x=' + encodeURIComponent(td.dataset.a) + '&y=' + encodeURIComponent(td.dataset.b); };
+    $('a-corr-legend').innerHTML = '<span>−1</span><i style="background:linear-gradient(90deg,' + [-1, -0.5, 0, 0.5, 1].map(colr).join(',') + ')"></i><span>+1</span><small>' + esc(t.ad) + ' temasından en çok ilde verisi olan ' + gs.length + ' gösterge. Turuncu: biri artarken diğeri azalıyor. Mavi: birlikte artıyor.</small>';
+  }
+
+  /* ================================================================ 17. Endeks sıralamasının ağırlıklara duyarlılığı */
+  function guvenilirlik() {
+    var cols = X.cols || [], el = $('x-guv');
+    if (cols.length < 2 || !X.skor) { el.innerHTML = '<p class="vk-none">Endekse en az iki gösterge ekleyin.</p>'; $('x-guv-sonuc').innerHTML = ''; $('x-guv-meta').textContent = ''; return; }
+    var base = VK.ranks(X.skor, 'yuksek_iyi'), ids = []; for (var i = 0; i < 81; i++) if (base.r[i]) ids.push(i);
+    ids.sort(function (p, q) { return base.r[p] - base.r[q]; });
+    var DN = 400, R = rng(9090), kay = {}; ids.forEach(function (j) { kay[j] = []; });
+    for (var d = 0; d < DN; d++) {
+      var w = cols.map(function (c) { return c.w * (0.5 + R()); }), tw = w.reduce(function (a, b) { return a + b; }, 0), sk = new Array(81).fill(null);
+      ids.forEach(function (j) { var s = 0, ww = 0; cols.forEach(function (c, k) { var v = X.yontem === 'z' ? c.z[j] : c.mm[j]; if (v != null) { s += v * w[k]; ww += w[k]; } }); if (ww / tw >= 0.6) sk[j] = s / ww; });
+      var rk = VK.ranks(sk, 'yuksek_iyi'); ids.forEach(function (j) { if (rk.r[j]) kay[j].push(rk.r[j]); });
+    }
+    var qf = function (a, p) { var t = (a.length - 1) * p, lo = Math.floor(t); return a[lo] + (a[Math.ceil(t)] - a[lo]) * (t - lo); };
+    var rows = ids.map(function (j) { var a = kay[j].slice().sort(function (p, q) { return p - q; }); return { i: j, r: base.r[j], lo: Math.round(qf(a, 0.05)), hi: Math.round(qf(a, 0.95)), med: Math.round(qf(a, 0.5)) }; });
+    var n = ids.length, W = 780, H = 320, m = { l: 40, r: 12, t: 12, b: 34 };
+    var PX = function (k) { return m.l + (k + 0.5) / n * (W - m.l - m.r); }, PY = function (r) { return m.t + (r - 1) / Math.max(1, n - 1) * (H - m.t - m.b); }, bw = (W - m.l - m.r) / n;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Sıra aralıkları"><g class="vk-grid">' + [1, 10, 20, 30, 40, 50, 60, 70, 80].filter(function (r) { return r <= n; }).map(function (r) { return '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + PY(r).toFixed(1) + '" y2="' + PY(r).toFixed(1) + '"/>'; }).join('') + '</g>';
+    s += [1, 10, 20, 30, 40, 50, 60, 70, 80].filter(function (r) { return r <= n; }).map(function (r) { return '<text class="vk-tick" x="' + (m.l - 6) + '" y="' + (PY(r) + 4).toFixed(1) + '" text-anchor="end">' + r + '</text>'; }).join('');
+    s += '<text class="vk-tick" x="' + (W - m.r) + '" y="' + (H - 8) + '" text-anchor="end">İller, mevcut endeks sırasına göre (soldan sağa) →</text>';
+    rows.forEach(function (o, k) {
+      var x = PX(k);
+      s += '<g data-tip="' + esc('<b>' + ilAd(o.i) + '</b><span>Mevcut sıra: ' + o.r + '.</span><br><span>Ağırlıklar değişince: ' + o.lo + '.–' + o.hi + '. (%90)</span>') + '"><rect x="' + (x - bw / 2).toFixed(1) + '" y="' + m.t + '" width="' + bw.toFixed(1) + '" height="' + (H - m.t - m.b) + '" fill="transparent"/>';
+      s += '<line x1="' + x.toFixed(1) + '" x2="' + x.toFixed(1) + '" y1="' + PY(o.lo).toFixed(1) + '" y2="' + PY(Math.max(o.hi, o.lo + 0.3)).toFixed(1) + '" stroke="' + X.col + '" stroke-opacity=".55" stroke-width="' + Math.max(2, bw * 0.55).toFixed(1) + '" stroke-linecap="round"/>';
+      s += '<circle cx="' + x.toFixed(1) + '" cy="' + PY(o.r).toFixed(1) + '" r="2.6" fill="' + cssv('--ink') + '"/></g>';
+    });
+    el.innerHTML = s + '</svg>';
+    var ust = rows.filter(function (o) { return o.r <= 10; }), sabit = ust.filter(function (o) { return o.hi <= 10; }).length;
+    var gen = rows.reduce(function (a, o) { return a + (o.hi - o.lo); }, 0) / rows.length, oyn = rows.slice().sort(function (p, q) { return (q.hi - q.lo) - (p.hi - p.lo); }).slice(0, 5);
+    var karar = gen < 6 ? 'Sıralama ağırlık seçimine karşı sağlam' : gen < 14 ? 'Sıralama ağırlık seçimine orta düzeyde duyarlı' : 'Sıralama ağırlık seçimine belirgin biçimde duyarlı';
+    $('x-guv-meta').textContent = 'Her sütun bir il. Nokta mevcut ağırlıklarla sıra; çubuk, her göstergenin ağırlığı rastgele %50 artırılıp azaltıldığında (' + DN + ' deneme) sıranın %90 olasılıkla düştüğü aralık. Kısa çubuk, ilin sırasının ağırlık seçimine bağlı olmadığını gösterir.';
+    $('x-guv-sonuc').innerHTML = '<h4>' + karar + '</h4><p>İller ortalama ' + nf(gen, 1) + ' basamaklık bir aralıkta oynuyor. İlk 10\'daki illerin ' + sabit + '\'i denemelerin en az %95\'inde ilk 10\'da kalıyor. Sırası ağırlıklara en duyarlı iller: ' + oyn.map(function (o) { return ilLink(o.i) + ' <small>(' + o.lo + '.–' + o.hi + '.)</small>'; }).join(', ') + '.</p>';
+    $('x-guv-csv').onclick = function () { csv('veri-koprusu-endeks-guvenilirlik.csv', ['İl', 'Mevcut sıra', 'Ortanca sıra', 'Alt sınır (%5)', 'Üst sınır (%95)'], rows.map(function (o) { return [ilAd(o.i), o.r, o.med, o.lo, o.hi]; })); };
+  }
+
+  /* ================================================================ 18. İkiz il */
+  function ikizBoyut(set) {
+    if (set === 'endeks') return (X.cols || []).map(function (c) { return { g: c.g, kat: c.g.kategori, a: c.a, z: c.z.map(function (v) { return v == null ? null : Math.max(-3.5, Math.min(3.5, v)); }) }; });
+    if (X._ikizTum && X._ikizDs === ST.ds) return X._ikizTum;
+    var out = adaylar().map(function (x) { var v = vek(x.kod, 70), os = ortSd(v.v); return { g: x, kat: x.kategori, a: v.v, z: v.v.map(function (q) { return q == null ? null : Math.max(-3.5, Math.min(3.5, (q - os.m) / (os.s || 1))); }) }; });
+    X._ikizTum = out; X._ikizDs = ST.ds; return out;
+  }
+  function ikiz() {
+    var el = $('x-ikiz-map'), sel = $('x-ikiz-il'), ssel = $('x-ikiz-set');
+    X.ikizSet = X.ikizSet || 'endeks';
+    if (X.ikizIl == null) X.ikizIl = ST.il != null ? ST.il : 5;
+    if (!sel.options.length) sel.innerHTML = VK.iller.map(function (il, k) { return { k: k, ad: il.ad }; }).sort(function (p, q) { return p.ad.localeCompare(q.ad, 'tr'); }).map(function (x) { return '<option value="' + x.k + '">' + esc(x.ad) + '</option>'; }).join('');
+    sel.value = String(X.ikizIl); ssel.value = X.ikizSet;
+    sel.onchange = function () { X.ikizIl = +this.value; ikiz(); };
+    ssel.onchange = function () { X.ikizSet = this.value; ikiz(); };
+    var D = ikizBoyut(X.ikizSet), dengeli = X.ikizSet === 'tum', o = X.ikizIl;
+    $('x-ikiz-card').dataset.alt = 'Seçili il: ' + ilAd(o) + ' · ' + (dengeli ? 'bütün temalar' : 'endeks göstergeleri');
+    if (D.length < 2) { el.innerHTML = '<p class="vk-none">Endekse en az iki gösterge ekleyin ya da "Bütün temalar"ı seçin.</p>'; $('x-ikiz-yan').innerHTML = ''; $('x-ikiz-sonuc').innerHTML = ''; return; }
+    var katlar = []; D.forEach(function (d) { if (katlar.indexOf(d.kat) < 0) katlar.push(d.kat); });
+    var uzak = function (i, j) {
+      if (!dengeli) { var s = 0, n = 0; D.forEach(function (d) { if (d.z[i] != null && d.z[j] != null) { var t = d.z[i] - d.z[j]; s += t * t; n++; } }); return n / D.length >= 0.6 ? Math.sqrt(s / n) : null; }
+      var top = 0, nk = 0;
+      katlar.forEach(function (k) { var s = 0, n = 0; D.forEach(function (d) { if (d.kat === k && d.z[i] != null && d.z[j] != null) { var t = d.z[i] - d.z[j]; s += t * t; n++; } }); if (n) { top += s / n; nk++; } });
+      return nk / katlar.length >= 0.5 ? Math.sqrt(top / nk) : null;
+    };
+    var dist = new Array(81).fill(null); for (var i = 0; i < 81; i++) if (i !== o) dist[i] = uzak(o, i);
+    var gecerli = []; for (i = 0; i < 81; i++) if (dist[i] != null) gecerli.push(i);
+    if (gecerli.length < 5) { el.innerHTML = '<p class="vk-none">' + esc(ilAd(o)) + ' için yeterli veri yok.</p>'; $('x-ikiz-yan').innerHTML = ''; $('x-ikiz-sonuc').innerHTML = ''; return; }
+    gecerli.sort(function (p, q) { return dist[p] - dist[q]; });
+    var dmax = dist[gecerli[gecerli.length - 1]], ben = function (j) { return Math.max(0, 100 * (1 - dist[j] / dmax)); };
+    var rp = I.ramp(X.col), br = siniflar(gecerli.map(function (j) { return dist[j]; })), ink = cssv('--ink');
+    harita(el, function (j) { if (j === o) return ink; if (dist[j] == null) return null; var c = sinif(dist[j], br); return rp[4 - c]; }, function (j) {
+      return '<b>' + esc(ilAd(j)) + '</b>' + (j === o ? '<span>Seçili il</span>' : dist[j] == null ? '<span>Yeterli veri yok</span>' : '<span>Benzerlik: %' + nf(ben(j), 0) + ' · ' + (gecerli.indexOf(j) + 1) + '. en benzer</span>');
+    });
+    var fark = function (j) {
+      if (!dengeli) { var l = D.filter(function (d) { return d.z[o] != null && d.z[j] != null; }).map(function (d) { return { ad: d.g.ad, f: Math.abs(d.z[o] - d.z[j]), d: d }; }).sort(function (p, q) { return p.f - q.f; }); return { yakin: l.slice(0, 2), uzak: l.slice(-2).reverse() }; }
+      var kl = katlar.map(function (k) { var s = 0, n = 0; D.forEach(function (d) { if (d.kat === k && d.z[o] != null && d.z[j] != null) { s += Math.abs(d.z[o] - d.z[j]); n++; } }); return n ? { ad: k, f: s / n } : null; }).filter(Boolean).sort(function (p, q) { return p.f - q.f; });
+      return { yakin: kl.slice(0, 2), uzak: kl.slice(-2).reverse() };
+    };
+    var ilk = gecerli.slice(0, 6);
+    $('x-ikiz-yan').innerHTML = lejant([[ink, ilAd(o) + ' (seçili)'], [rp[4], 'En benzer beşte bir'], [rp[0], 'En az benzer beşte bir']]) +
+      '<ol class="vk-xlist vk-ikiz">' + ilk.map(function (j, k) { var f = fark(j); return '<li><span class="vk-xlist__n">' + (k + 1) + '</span><span>' + ilLink(j) + '<small>Yakın: ' + f.yakin.map(function (x) { return esc(kisalt(x.ad, 34)); }).join(', ') + '<br>Farklı: ' + f.uzak.map(function (x) { return esc(kisalt(x.ad, 34)); }).join(', ') + '</small></span><b>%' + nf(ben(j), 0) + '</b></li>'; }).join('') + '</ol>';
+    var en = gecerli[0], sn = gecerli[gecerli.length - 1];
+    $('x-ikiz-meta').textContent = (dengeli ? 'Bütün temalardaki ' + D.length + ' oran ve ortalama göstergesi; her tema eşit ağırlıklı (çok göstergeli temalar sonucu domine etmez).' : 'Endeks kartındaki ' + D.length + ' gösterge, ağırlıksız.') + ' Benzerlik, standartlaştırılmış değerler arasındaki uzaklıktan hesaplanır: %100 aynı profil, %0 bu ile en uzak il.';
+    $('x-ikiz-sonuc').innerHTML = '<h4>Seçili il ' + esc(ilAd(o)) + '; en çok benzeyen il ' + esc(ilAd(en)) + ' (%' + nf(ben(en), 0) + ')</h4><p>En az benzeyen il: ' + ilLink(sn) + '. Benzerlik seçilen göstergelere bağlıdır; farklı bir gösterge setiyle ikiz değişebilir.</p>';
+    $('x-ikiz-csv').onclick = function () { csv('veri-koprusu-ikiz-' + VK.iller[o].slug + '.csv', ['Sıra', 'İl', 'Benzerlik (%)', 'Uzaklık (z)'], gecerli.map(function (j, k) { return [k + 1, ilAd(j), +ben(j).toFixed(1), +dist[j].toFixed(4)]; })); };
+  }
+
+  /* ================================================================ 19. Grafik dışa aktarma (PNG/SVG, imzalı) */
+  var STIL = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-opacity', 'stroke-linecap', 'opacity', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'letter-spacing'];
+  function disaAktarKur() {
+    var pan = $('ap-' + X.t); if (!pan) return;
+    pan.querySelectorAll('.vk-card').forEach(function (card) {
+      if (card._dis || card.hidden || !card.querySelector('svg:not(.vk-bileg)')) return;
+      card._dis = true;
+      var b = document.createElement('span'); b.className = 'vk-dis';
+      b.innerHTML = '<button type="button" class="btn btn--sm" data-dis="png" title="Grafiği PNG olarak indir">PNG</button><button type="button" class="btn btn--sm" data-dis="svg" title="Grafiği SVG olarak indir">SVG</button>';
+      var head = card.querySelector('.vk-card__head');
+      if (!head) { var h = card.querySelector('h2,h3'); if (!h) return; head = document.createElement('div'); head.className = 'vk-card__head'; h.parentNode.insertBefore(head, h); head.appendChild(h); }
+      // başlık dışındaki kontroller ve indirme düğmeleri sağda tek grupta
+      var arac = document.createElement('span'); arac.className = 'vk-card__arac';
+      [].slice.call(head.children).forEach(function (ch) { if (!/^H[23]$/.test(ch.tagName)) arac.appendChild(ch); });
+      arac.appendChild(b); head.appendChild(arac);
+      b.onclick = function (e) { var t = e.target.closest('[data-dis]'); if (t) disaAktar(card, t.dataset.dis); };
+    });
+  }
+  function satirla(svg) {
+    var r = svg.getBoundingClientRect(); if (r.width < 60 || r.height < 40) return null;
+    var c = svg.cloneNode(true), src = svg.querySelectorAll('*'), dst = c.querySelectorAll('*');
+    for (var k = 0; k < src.length; k++) {
+      var cs = getComputedStyle(src[k]), st = '';
+      STIL.forEach(function (p) { var v = cs.getPropertyValue(p); if (v && v !== 'normal' && v !== 'none' || p === 'fill' || p === 'stroke') st += p + ':' + v + ';'; });
+      dst[k].setAttribute('style', st); dst[k].removeAttribute('data-tip'); dst[k].removeAttribute('class');
+    }
+    return { el: c, w: r.width, h: r.height, vb: svg.getAttribute('viewBox') || ('0 0 ' + r.width + ' ' + r.height) };
+  }
+  function xmlEsc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function disaAktar(card, tur) {
+    var parca = [].map.call(card.querySelectorAll('svg'), satirla).filter(Boolean);
+    if (!parca.length) return;
+    var IM = I.IMZA || { site: 'Veri Köprüsü – msabridogruyol.com/veri-koprusu', sahip: 'Mustafa Sabri Doğruyol' }, yil = new Date().getFullYear();
+    var ink = cssv('--ink') || '#111', ink2 = cssv('--ink-2') || '#555', bg = cssv('--surface') || '#fff', rule = cssv('--rule') || '#ddd';
+    var font = 'font-family="Public Sans, Segoe UI, Helvetica, Arial, sans-serif"';
+    var pad = 28, Wt = Math.max(640, Math.ceil(Math.max.apply(null, parca.map(function (p) { return p.w; }))) + pad * 2);
+    var h = card.querySelector('.vk-card__head h2, .vk-card__head h3, h2, h3'), bas = h ? h.textContent.trim() : 'Veri Köprüsü';
+    var alt = card.dataset.alt != null ? card.dataset.alt : (card.closest('#ap-cok') ? '' : (X.g ? X.g.ad : ''));
+    var y = pad, govde = '';
+    govde += '<text x="' + pad + '" y="' + (y + 18) + '" ' + font + ' font-size="19" font-weight="700" fill="' + ink + '">' + xmlEsc(bas) + '</text>'; y += 30;
+    if (alt.length > 140) alt = alt.slice(0, 139) + '…';
+    if (alt) { govde += '<text x="' + pad + '" y="' + (y + 12) + '" ' + font + ' font-size="13" fill="' + ink2 + '">' + xmlEsc(alt) + '</text>'; y += 26; }
+    parca.forEach(function (p) { govde += '<svg x="' + pad + '" y="' + y + '" width="' + p.w.toFixed(0) + '" height="' + p.h.toFixed(0) + '" viewBox="' + p.vb + '">' + p.el.innerHTML + '</svg>'; y += p.h + 14; });
+    // HTML lejantları
+    var lj = [].map.call(card.querySelectorAll('.vk-keys > span, .vk-xleg > span'), function (sp) { var i = sp.querySelector('i'); return { c: i ? getComputedStyle(i).backgroundColor : null, t: sp.textContent.trim() }; }).filter(function (o) { return o.t; });
+    if (lj.length) {
+      var lx = pad, ly = y + 4;
+      lj.forEach(function (o) { var w = 18 + o.t.length * 6.6 + 16; if (lx + w > Wt - pad) { lx = pad; ly += 20; } if (o.c && o.c !== 'rgba(0, 0, 0, 0)') govde += '<rect x="' + lx + '" y="' + (ly - 9) + '" width="11" height="11" rx="2" fill="' + o.c + '"/>'; govde += '<text x="' + (lx + 16) + '" y="' + ly + '" ' + font + ' font-size="11.5" fill="' + ink2 + '">' + xmlEsc(o.t) + '</text>'; lx += w; });
+      y = ly + 16;
+    }
+    y += 8;
+    govde += '<line x1="' + pad + '" x2="' + (Wt - pad) + '" y1="' + y + '" y2="' + y + '" stroke="' + rule + '"/>';
+    govde += '<text x="' + pad + '" y="' + (y + 20) + '" ' + font + ' font-size="12.5" font-weight="700" fill="' + ink + '">' + xmlEsc(IM.site) + '</text>';
+    govde += '<text x="' + (Wt - pad) + '" y="' + (y + 20) + '" ' + font + ' font-size="12.5" font-weight="600" fill="' + ink + '" text-anchor="end">© ' + yil + ' ' + xmlEsc(IM.sahip) + '</text>';
+    govde += '<text x="' + pad + '" y="' + (y + 38) + '" ' + font + ' font-size="11" fill="' + ink2 + '">Ham veriler ilgili kamu kurumlarına aittir; hesaplama ve görselleştirme: Veri Köprüsü. İzinsiz çoğaltılamaz.</text>';
+    var H = Math.ceil(y + 52);
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + Wt + '" height="' + H + '" viewBox="0 0 ' + Wt + ' ' + H + '"><title>' + xmlEsc(bas + (alt ? ' – ' + alt : '')) + '</title><desc>© ' + yil + ' ' + xmlEsc(IM.sahip) + '. ' + xmlEsc(IM.site) + '. Tüm hakları saklıdır.</desc><metadata><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:dc="http://purl.org/dc/elements/1.1/"><rdf:Description dc:creator="' + xmlEsc(IM.sahip) + '" dc:rights="© ' + yil + ' ' + xmlEsc(IM.sahip) + '. Tüm hakları saklıdır." dc:source="https://msabridogruyol.com/veri-koprusu/" dc:title="' + xmlEsc(bas) + '"/></rdf:RDF></metadata><rect width="100%" height="100%" fill="' + bg + '"/>' + govde + '</svg>';
+    var ad = 'veri-koprusu-' + (card.id || 'grafik').replace(/-card$/, '').replace(/^x-|^a-/, '') + (X.g ? '-' + X.g.kod : '');
+    if (tur === 'svg') { indirBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), ad + '.svg'); return; }
+    var img = new Image(), url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }));
+    img.onload = function () {
+      var cv = document.createElement('canvas'), k = 2; cv.width = Wt * k; cv.height = H * k;
+      var cx = cv.getContext('2d'); cx.scale(k, k); cx.drawImage(img, 0, 0); URL.revokeObjectURL(url);
+      cv.toBlob(function (b) {
+        if (!b) return;
+        b.arrayBuffer().then(function (buf) {
+          var meta = [['Title', bas + (alt ? ' – ' + alt : '')], ['Author', IM.sahip], ['Copyright', '© ' + yil + ' ' + IM.sahip + '. Tüm hakları saklıdır.'], ['Source', 'https://msabridogruyol.com/veri-koprusu/'], ['Description', IM.site]];
+          indirBlob(new Blob([pngMeta(new Uint8Array(buf), meta)], { type: 'image/png' }), ad + '.png');
+        }, function () { indirBlob(b, ad + '.png'); });
+      }, 'image/png');
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); indirBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), ad + '.svg'); };
+    img.src = url;
+  }
+  /* PNG dosyasına iTXt (UTF-8) üst veri parçaları ekler: yazar, telif, kaynak */
+  var CRCT = null;
+  function crc32(u8) { if (!CRCT) { CRCT = []; for (var n = 0; n < 256; n++) { var c = n; for (var k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; CRCT[n] = c >>> 0; } } var crc = 0xFFFFFFFF; for (var i = 0; i < u8.length; i++) crc = CRCT[(crc ^ u8[i]) & 255] ^ (crc >>> 8); return (crc ^ 0xFFFFFFFF) >>> 0; }
+  function pngMeta(png, meta) {
+    try {
+      var enc = new TextEncoder(), parts = [];
+      meta.forEach(function (m) {
+        var kw = enc.encode(m[0]), tx = enc.encode(m[1]), data = new Uint8Array(kw.length + 5 + tx.length);
+        data.set(kw, 0); data.set([0, 0, 0, 0, 0], kw.length); data.set(tx, kw.length + 5);
+        var tip = enc.encode('iTXt'), ch = new Uint8Array(12 + data.length), dv = new DataView(ch.buffer);
+        dv.setUint32(0, data.length); ch.set(tip, 4); ch.set(data, 8);
+        var crcIn = new Uint8Array(4 + data.length); crcIn.set(tip, 0); crcIn.set(data, 4); dv.setUint32(8 + data.length, crc32(crcIn));
+        parts.push(ch);
+      });
+      var ihdrSon = 8 + 4 + 4 + 13 + 4, ek = parts.reduce(function (a, p) { return a + p.length; }, 0), out = new Uint8Array(png.length + ek), o = ihdrSon;
+      out.set(png.subarray(0, ihdrSon), 0); parts.forEach(function (p) { out.set(p, o); o += p.length; }); out.set(png.subarray(ihdrSon), o);
+      return out;
+    } catch (e) { return png; }
+  }
+  function indirBlob(blob, ad) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = ad; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500); I.olay('indirme', ad); }
+
+  window.VKAnaliz = { ciz: ciz, _test: { KOMSU: KOMSU, HEX: HEX, kmeans: kmeans, cozGauss: cozGauss, moran: moran, pngMeta: pngMeta, crc32: crc32 } };
 })();

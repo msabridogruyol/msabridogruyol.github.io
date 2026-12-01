@@ -9,7 +9,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function slug(s) { return VK.norm(s).replace(/ /g, '-'); }
   function cssv(n) { return getComputedStyle(document.body).getPropertyValue(n).trim(); }
-  function nf(v, d) { return new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d == null ? 1 : d }).format(v); }
+  function nf(v, d) { return VK.NF({ maximumFractionDigits: d == null ? 1 : d }).format(v); }
   function pctf(p) { if (Math.abs(p) < 0.05) return '%0'; return (p > 0 ? '+' : p < 0 ? '−' : '') + '%' + nf(Math.abs(p), Math.abs(p) < 10 ? 1 : 0); }
 
   var ST = { ds: null, map: null, temalar: [], tema: null, g: null, yi: null, il: 2, cmp: '', mode: '2d', dir: 'top', sort: { k: 'sira', asc: true } };
@@ -84,13 +84,38 @@
     var h = { apikey: C.key }; if (/^eyJ/.test(C.key)) h.Authorization = 'Bearer ' + C.key;
     var base = C.url.replace(/\/+$/, '') + '/rest/v1/vk_dataset?select=';
     var get = function (q) { return fetch(base + q, { headers: h }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
-    return get('data,updated_at&id=eq.' + (id || 1)).then(function (rows) {
-      var d = rows[0] && rows[0].data;
-      if (!d || !d.parcalar || !d.parcalar.length) return d;
-      // Büyük veri birkaç satıra bölünerek saklanır: parçaları paralel oku ve birleştir
-      return Promise.all(d.parcalar.map(function (pid) { return get('id,data&id=eq.' + pid); }))
-        .then(function (rs) { return VK.birlestir(d, [].concat.apply([], rs)); });
+    id = id || 1;
+    var tam = function () {
+      return get('data,updated_at&id=eq.' + id).then(function (rows) {
+        var d = rows[0] && rows[0].data, at = rows[0] && rows[0].updated_at;
+        if (!d || !d.parcalar || !d.parcalar.length) { onbellekYaz(id, at, d); return d; }
+        // Büyük veri birkaç satıra bölünerek saklanır: parçaları paralel oku ve birleştir
+        return Promise.all(d.parcalar.map(function (pid) { return get('id,data&id=eq.' + pid); }))
+          .then(function (rs) { var b = VK.birlestir(d, [].concat.apply([], rs)); onbellekYaz(id, at, b); return b; });
+      });
+    };
+    // Tarayıcı önbelleği: yalnızca güncelleme zamanını sor; değişmemişse veriyi yeniden indirme
+    return onbellekOku(id).then(function (c) {
+      if (!c) return tam();
+      return get('updated_at&id=eq.' + id).then(function (rows) {
+        return rows[0] && rows[0].updated_at === c.at ? c.d : tam();
+      }, function () { return c.d; });
     });
+  }
+  /* Veri önbelleği (Cache Storage). Desteklenmiyorsa ya da hata olursa sessizce ağdan okunur. */
+  var ONB = 'vk-veri-v1';
+  function onbellekAnahtar(id) { return location.pathname.replace(/[^/]*$/, '') + '__veri/' + id; }
+  function onbellekOku(id) {
+    if (!window.caches || DEMO || PREVIEW) return Promise.resolve(null);
+    return caches.open(ONB).then(function (c) { return c.match(onbellekAnahtar(id)); }).then(function (r) { return r ? r.json() : null; })
+      .then(function (o) { return o && o.at && o.d ? o : null; }).catch(function () { return null; });
+  }
+  function onbellekYaz(id, at, d) {
+    if (!window.caches || !at || !d || DEMO || PREVIEW) return;
+    try {
+      var govde = JSON.stringify({ at: at, d: d });
+      caches.open(ONB).then(function (c) { return c.put(onbellekAnahtar(id), new Response(govde, { headers: { 'Content-Type': 'application/json' } })); }).catch(function () { /* kota ya da gizli mod */ });
+    } catch (e) { /* */ }
   }
   function fileJson(p) { return fetch(p).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   function loadData() {
@@ -190,6 +215,9 @@
       show('kars'); setAccent('#2a78d6'); renderKars();
       setMeta((ST.K.items.length ? ST.K.items.map(function (x) { return kName(ST.K.lvl, x.id); }).join(', ') + ' karşılaştırması' : (ST.K.lvl === 'il' ? 'İl' : 'İlçe') + ' karşılaştırma') + ' | Veri Köprüsü', 'İl ve ilçeleri yan yana karşılaştırın: göstergeler, sıralar, zaman serileri ve en benzer il/ilçe önerileri.');
     } else if (p0 === 'analizler' && ST.has) {
+      if (r.q.g && ST.ds.byKod[r.q.g]) ST.ag = r.q.g;
+      if (r.q.t && ATABS.indexOf(r.q.t) >= 0) ST.at = r.q.t;
+      ST.aq = r.q;
       show('analiz'); setAccent('#2a78d6'); renderAnaliz();
       setMeta('Analizler: iller arası fark, yakınsama ve bölgesel ayrışma | Veri Köprüsü', 'Türkiye\'nin 81 ili için iller arası farkın zaman içindeki değişimi, yetişme eğilimi, bölgesel ayrışma, sıralama hareketleri ve korelasyonlar.');
     } else if (p0 === 'il' && ST.has) {
@@ -927,7 +955,14 @@
     return { tur: tur, ad: ad, alt: alt, dosya: dosyaAd(dosya), yatay: kolonlar.length > 6, notlar: not ? [not] : [], tablolar: [{ baslik: 'Tablo', kolonlar: kolonlar, satirlar: satirlar }] };
   }
   function csvCell(v) { var s = v == null ? '' : String(v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+  /* İndirilen her CSV'nin sonuna kaynak ve hak sahibi satırları eklenir */
+  var IMZA = { site: 'Veri Köprüsü – msabridogruyol.com/veri-koprusu', sahip: 'Mustafa Sabri Doğruyol' };
+  function csvImza() {
+    var t = new Date(), gun = ('0' + t.getDate()).slice(-2) + '.' + ('0' + (t.getMonth() + 1)).slice(-2) + '.' + t.getFullYear();
+    return '\n\n' + [['Kaynak', IMZA.site], ['Hazırlayan', '© ' + t.getFullYear() + ' ' + IMZA.sahip + '. Tüm hakları saklıdır.'], ['Atıf', 'Doğruyol, M. S. (' + t.getFullYear() + '). Veri Köprüsü: Türkiye\'nin 81 ili için açık veri paneli. https://msabridogruyol.com/veri-koprusu/'], ['Not', 'Ham veriler ilgili kamu kurumlarına aittir; hesaplanan göstergeler Veri Köprüsü tarafından üretilmiştir.'], ['İndirme tarihi', gun]].map(function (r) { return r.map(csvCell).join(';'); }).join('\n');
+  }
   function download(name, text) {
+    if (/\.csv$/i.test(name)) text += csvImza();
     var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + text], { type: 'text/csv;charset=utf-8' }));
     a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
   }
@@ -2489,16 +2524,57 @@
       return '<li><b>' + esc(kisa(gr.deger)) + ':</b> ' + (o.length ? o.map(function (r) { return esc(VK.lc ? r.g.ad : r.g.ad) + ' (' + nf(r.lq[k], 1) + ' kat)'; }).join(', ') : 'nüfusuna göre belirgin biçimde öne çıktığı alan yok') + '</li>';
     }).join('') + '</ul>';
   }
-  function renderAnaliz() {
+  /* Analizler sayfası sekmeleri: yalnızca açık sekme hesaplanır; diğerleri açıldığında çizilir */
+  var ATABS = ['bolge', 'esit', 'mekan', 'zaman', 'cok'];
+  function analizHash() { var q = { g: ST.ag, t: ST.at }; if (ST.aq && ST.aq.y2) q.y2 = ST.aq.y2; setHash('analizler', q, true); }
+  function sekmeGoster(t) {
+    ATABS.forEach(function (k) {
+      var b = $('at-' + k), p = $('ap-' + k), on = k === t;
+      b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; p.hidden = !on;
+    });
+  }
+  function sekmeKur() {
+    if (ST.atKur) return; ST.atKur = true;
+    var liste = document.querySelector('.vk-atabs__list');
+    var sec = function (t, odak) {
+      ST.at = t; analizHash(); sekmeGoster(t);
+      if (odak) $('at-' + t).focus();
+      if ((ST.atKey || {})[t] !== analizAnahtar()) renderAnaliz(true);
+    };
+    liste.addEventListener('click', function (e) { var b = e.target.closest('[data-at]'); if (b) sec(b.dataset.at); });
+    liste.addEventListener('keydown', function (e) {
+      var i = ATABS.indexOf(ST.at), k = e.key;
+      if (k === 'ArrowRight' || k === 'ArrowLeft') { e.preventDefault(); sec(ATABS[(i + (k === 'ArrowRight' ? 1 : ATABS.length - 1)) % ATABS.length], true); }
+      else if (k === 'Home') { e.preventDefault(); sec(ATABS[0], true); } else if (k === 'End') { e.preventDefault(); sec(ATABS[ATABS.length - 1], true); }
+    });
+    $('x-paylas').onclick = function () {
+      analizHash();
+      var b = this, ok = function () { b.textContent = 'Kopyalandı'; setTimeout(function () { b.textContent = 'Bağlantıyı kopyala'; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(ok, function () { prompt('Bağlantı:', location.href); });
+      else prompt('Bağlantı:', location.href);
+      olay('paylas', 'analiz-' + ST.at);
+    };
+  }
+  function analizAnahtar() { return ST.ag + '|' + isDark() + '|' + (ST.bgrp || '') + '|' + (ST.agrp || ''); }
+  function renderAnaliz(sekmeDegisti) {
     var ds = ST.ds, gs = ds.gostergeler.filter(function (g) { return VK.years(ds, g.kod).length >= 2; });
-    if (!gs.length) { $('ins-analiz').innerHTML = '<p class="vk-none">Analizler için en az iki yıllık veri gerekir.</p>'; return; }
+    if (!gs.length) { $('x-ozet').innerHTML = '<p class="vk-none">Analizler için en az iki yıllık veri gerekir.</p>'; return; }
     var g = ds.byKod[ST.ag] || gs.filter(function (x) { return !x.toplanabilir && x.yon && x.yon !== 'notr'; })[0] || gs[0];
     if (gs.indexOf(g) < 0) g = gs[0];
     ST.ag = g.kod;
-    secici($('ag-sec'), gs, g.kod, function (k) { ST.ag = k; renderAnaliz(); }, 'Analiz göstergesi');
-    renderBolge(g);
+    if (ATABS.indexOf(ST.at) < 0) ST.at = 'bolge';
+    sekmeKur(); sekmeGoster(ST.at);
+    if (!sekmeDegisti) secici($('ag-sec'), gs, g.kod, function (k) { ST.ag = k; analizHash(); renderAnaliz(); }, 'Analiz göstergesi');
     var col = (ST.temaOf[g.kod] || {}).renk || '#2a78d6'; setAccent(col);
-    var ins = [];
+    ST.atKey = ST.atKey || {}; ST.atKey[ST.at] = analizAnahtar();
+    var t = ST.at;
+    if (t === 'bolge') renderBolge(g);
+    else if (t === 'esit') renderEsit(g, col);
+    else if (t === 'zaman') renderSira(g);
+    analiz2Yukle().then(function () { if (window.VKAnaliz) window.VKAnaliz.ciz(g, col, t); }).catch(function () { /* ek analizler yüklenemedi */ });
+  }
+  function renderEsit(g, col) {
+    var ds = ST.ds, ins = [];
 
     // σ
     var sg = VK.sigma(ds, g.kod), ys = sg.map(function (x) { return x.y; });
@@ -2571,17 +2647,6 @@
       ins.push({ baslik: pay >= 50 ? 'Fark daha çok ' + (bolgeMi ? 'bölgeler' : 'gruplar') + ' arasından geliyor' : 'Fark daha çok ' + (bolgeMi ? 'bölgelerin' : 'grupların') + ' içinden geliyor', metin: yL + ' yılında ' + D(g.ad) + ' bakımından iller arası eşitsizliğin %' + VK.ek3(pay) + ' ' + VK.lc(ak.ad) + ' gruplarının ortalamaları arasındaki farktan kaynaklanıyor; geri kalanı aynı gruptaki iller arasındaki fark. En yüksek ortalama: ' + gr[0].ad + '; en düşük: ' + gr[gr.length - 1].ad + '.', tag: bolgeMi ? 'Bölgesel ayrışma' : 'Grup ayrışması' });
     }
 
-    // Sıralama hareketleri
-    var mv = VK.rankMoves(ds, g);
-    if (mv) {
-      var up = mv.list.slice().sort(function (p, q) { return q.d - p.d; }).filter(function (x) { return x.d > 0; }).slice(0, 6);
-      var dn = mv.list.slice().sort(function (p, q) { return p.d - q.d; }).filter(function (x) { return x.d < 0; }).slice(0, 6);
-      var li = function (x) { return '<li><a href="#/il/' + VK.iller[x.i].slug + '">' + esc(VK.iller[x.i].ad) + '</a><span>' + x.r0 + ' → ' + x.r1 + '</span><b class="' + (x.d > 0 ? 'vk-pos' : 'vk-neg') + '">' + (x.d > 0 ? '+' : '−') + Math.abs(x.d) + '</b></li>'; };
-      $('a-rank').innerHTML = '<div><h3>Yükselenler</h3><ol>' + (up.map(li).join('') || '<li class="vk-none">Yok</li>') + '</ol></div><div><h3>Gerileyenler</h3><ol>' + (dn.map(li).join('') || '<li class="vk-none">Yok</li>') + '</ol></div>';
-      $('a-rank-meta').textContent = mv.y0 + ' ve ' + mv.y1 + ' sıralamaları. ' + (g.yon === 'dusuk_iyi' ? 'Düşük değer 1. sıradadır.' : g.yon === 'yuksek_iyi' ? 'Yüksek değer 1. sıradadır.' : 'Büyükten küçüğe sıralanmıştır.');
-      if (up[0]) ins.push({ baslik: VK.iller[up[0].i].ad + ' ' + up[0].d + ' basamak yükseldi', metin: mv.y0 + '–' + mv.y1 + ' arasında ' + D(g.ad) + ' sıralamasında en çok yükselen ' + VK.iller[up[0].i].ad + ' (' + up[0].r0 + '. sıradan ' + up[0].r1 + '. sıraya)' + (dn[0] ? ', en çok gerileyen ' + VK.iller[dn[0].i].ad + ' (' + dn[0].r0 + '. sıradan ' + dn[0].r1 + '. sıraya).' : '.'), tag: 'Sıralama' });
-    }
-
     // En büyük illerin payı
     $('a-top-card').hidden = !g.toplanabilir;
     if (g.toplanabilir) {
@@ -2609,39 +2674,24 @@
       });
     }
 
-    // Korelasyon matrisi
-    renderCorr();
-    analiz2Yukle().then(function () { if (window.VKAnaliz) window.VKAnaliz.ciz(g, col); }).catch(function () { /* çok göstergeli analizler yüklenemedi */ });
     $('ins-analiz').innerHTML = ins.map(function (x) { return '<article class="vk-ins" style="--c:' + col + '"><span class="vk-ins__tag">' + esc(x.tag) + '</span><h3>' + esc(x.baslik) + '</h3><p>' + esc(x.metin) + '</p></article>'; }).join('');
+  }
+  function renderSira(g) {
+    var ds = ST.ds;
+    // Sıralama hareketleri
+    var mv = VK.rankMoves(ds, g);
+    if (mv) {
+      var up = mv.list.slice().sort(function (p, q) { return q.d - p.d; }).filter(function (x) { return x.d > 0; }).slice(0, 6);
+      var dn = mv.list.slice().sort(function (p, q) { return p.d - q.d; }).filter(function (x) { return x.d < 0; }).slice(0, 6);
+      var li = function (x) { return '<li><a href="#/il/' + VK.iller[x.i].slug + '">' + esc(VK.iller[x.i].ad) + '</a><span>' + x.r0 + ' → ' + x.r1 + '</span><b class="' + (x.d > 0 ? 'vk-pos' : 'vk-neg') + '">' + (x.d > 0 ? '+' : '−') + Math.abs(x.d) + '</b></li>'; };
+      $('a-rank').innerHTML = '<div><h3>Yükselenler</h3><ol>' + (up.map(li).join('') || '<li class="vk-none">Yok</li>') + '</ol></div><div><h3>Gerileyenler</h3><ol>' + (dn.map(li).join('') || '<li class="vk-none">Yok</li>') + '</ol></div>';
+      $('a-rank-meta').textContent = mv.y0 + ' ve ' + mv.y1 + ' sıralamaları. ' + (g.yon === 'dusuk_iyi' ? 'Düşük değer 1. sıradadır.' : g.yon === 'yuksek_iyi' ? 'Yüksek değer 1. sıradadır.' : 'Büyükten küçüğe sıralanmıştır.');
+    }
+
   }
   var analiz2P = null;
   function analiz2Yukle() { if (!analiz2P) analiz2P = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-analiz.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { analiz2P = null; no(new Error('analiz')); }; document.head.appendChild(sc); }); return analiz2P; }
   function mixHex(a, b, t) { var A = toOklab(a), B = toOklab(b); return fromOklab(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t); }
-  function renderCorr() {
-    if (ST.corrDone === isDark()) return;
-    var ds = ST.ds, gs = ds.gostergeler.filter(function (g) { return !g.toplanabilir && VK.years(ds, g.kod).length; });
-    if (gs.length < 3) { $('a-corr').innerHTML = '<p class="vk-none">Korelasyon matrisi için en az üç oran ya da ortalama göstergesi gerekir.</p>'; return; }
-    var M = VK.corrMatrix(ds, gs.map(function (g) { return g.kod; }));
-    var mid = isDark() ? '#3a3f4f' : '#eceef3', neg = isDark() ? '#f0915f' : '#c4561f', pos = isDark() ? '#7fb2f0' : '#1d5fb3';
-    var colr = function (r) { return r >= 0 ? mixHex(mid, pos, Math.min(1, r)) : mixHex(mid, neg, Math.min(1, -r)); };
-    var h = '<table class="vk-heat__t"><thead><tr><th></th>' + gs.map(function (g, j) { return '<th scope="col" title="' + esc(g.ad) + '">' + (j + 1) + '</th>'; }).join('') + '</tr></thead><tbody>';
-    gs.forEach(function (a, i) {
-      h += '<tr><th scope="row"><span>' + (i + 1) + '</span>' + esc(a.ad) + '</th>';
-      gs.forEach(function (b, j) {
-        var c = M[a.kod][b.kod];
-        if (i === j) { h += '<td class="d"></td>'; return; }
-        if (!c) { h += '<td class="na">·</td>'; return; }
-        var dark = Math.abs(c.r) > 0.55;
-        h += '<td style="background:' + colr(c.r) + ';color:' + (dark ? '#fff' : 'var(--ink)') + '" data-a="' + a.kod + '" data-b="' + b.kod + '" data-tip="' + esc('<b>' + a.ad + ' ve ' + b.ad + '</b><span>r = ' + (c.r < 0 ? '−' : '') + nf(Math.abs(c.r), 2) + ', ' + c.y + ', ' + c.n + ' il</span>') + '">' + (c.r < 0 ? '−' : '') + new Intl.NumberFormat('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Math.abs(c.r)) + '</td>';
-      });
-      h += '</tr>';
-    });
-    $('a-corr').innerHTML = h + '</tbody></table>';
-    $('a-corr').onclick = function (e) { var td = e.target.closest('td[data-a]'); if (td) setHash('iliskiler', { x: td.dataset.a, y: td.dataset.b }); };
-    $('a-corr-legend').innerHTML = '<span>−1</span><i style="background:linear-gradient(90deg,' + [-1, -0.5, 0, 0.5, 1].map(colr).join(',') + ')"></i><span>+1</span><small>Turuncu: biri artarken diğeri azalıyor. Mavi: birlikte artıyor.</small>';
-    ST.corrDone = isDark();
-  }
-
   /* ------------------------------------------------------------------
      İLİŞKİLER
      ------------------------------------------------------------------ */
@@ -2917,6 +2967,6 @@
     $('csv-all').hidden = !ds.gostergeler.length;
   }
   // Çok göstergeli analiz modülü (vk-analiz.js) için iç yardımcılar
-  window.VKI = { ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
+  window.VKI = { IMZA: IMZA, analizHash: analizHash, yenidenCiz: function () { ST.atKey = {}; renderAnaliz(true); }, logTicks: logTicks, niceTicksF: niceTicks, ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
     niceTicks: niceTicks, download: download, csvCell: csvCell, ilNufusKod: ilNufusKod, bPal: bPal, setHash: setHash, shouldLog: shouldLog, olay: olay };
 })();

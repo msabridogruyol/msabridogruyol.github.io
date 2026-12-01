@@ -13,6 +13,9 @@
 (function (root) {
   'use strict';
 
+  /* Sayı biçimleyiciler önbelleği: Intl.NumberFormat kurmak pahalı, her çağrıda yeniden kurulmasın */
+  var NFC = {};
+  function NF(o) { var k = (o.minimumFractionDigits == null ? '' : o.minimumFractionDigits) + '|' + o.maximumFractionDigits; return NFC[k] || (NFC[k] = new Intl.NumberFormat('tr-TR', o)); }
   var TRMAP = { 'ç': 'c', 'ğ': 'g', 'ı': 'i', 'i̇': 'i', 'ö': 'o', 'ş': 's', 'ü': 'u', 'â': 'a', 'î': 'i', 'û': 'u' };
   function norm(s) {
     return String(s == null ? '' : s)
@@ -125,9 +128,9 @@
     fmt: function (v, g, compact) {
       if (v == null || !isFinite(v)) return '—';
       var d = g && g.ondalik != null ? +g.ondalik : (Math.abs(v) < 10 ? 2 : Math.abs(v) < 1000 ? 1 : 0);
-      if (compact && Math.abs(v) >= 1e6) return new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(v / 1e6) + ' mn';
-      if (compact && Math.abs(v) >= 1e4) return new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(v / 1e3) + ' bin';
-      return new Intl.NumberFormat('tr-TR', { minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+      if (compact && Math.abs(v) >= 1e6) return NF({ maximumFractionDigits: 1 }).format(v / 1e6) + ' mn';
+      if (compact && Math.abs(v) >= 1e4) return NF({ maximumFractionDigits: 1 }).format(v / 1e3) + ' bin';
+      return NF({ minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
     }
   };
 
@@ -268,7 +271,7 @@
   D.lc = lc; D.de = de;
   function pct(a, b) { return a ? (b - a) / Math.abs(a) * 100 : null; }
   function yonKelime(p) { return p > 0 ? 'arttı' : p < 0 ? 'azaldı' : 'değişmedi'; }
-  function pf(p) { return '%' + new Intl.NumberFormat('tr-TR', { maximumFractionDigits: Math.abs(p) < 10 ? 1 : 0 }).format(Math.abs(p)); }
+  function pf(p) { return '%' + NF({ maximumFractionDigits: Math.abs(p) < 10 ? 1 : 0 }).format(Math.abs(p)); }
   function valAt(ds, kod, y, idx) {
     if (idx == null) { var t = D.turkiye(ds, ds.byKod[kod], y); return t ? t.v : null; }
     var a = D.values(ds, kod, y); return a ? a[idx] : null;
@@ -345,7 +348,7 @@
         var y = ys[ys.length - 1], arr = D.values(ds, g.kod, y), st = D.stats(arr); if (!st || st.min <= 0) return;
         var kat = st.max / st.min; if (kat < 3) return;
         var iMax = arr.indexOf(st.max), iMin = arr.indexOf(st.min);
-        out.push({ tur: 'fark', baslik: g.ad + ': iller arasında ' + new Intl.NumberFormat('tr-TR', { maximumFractionDigits: 1 }).format(kat) + ' kat fark', metin: y + ' yılında en yüksek değer ' + D.iller[iMax].ad + ' (' + D.fmt(st.max, g) + '), en düşük değer ' + D.iller[iMin].ad + ' (' + D.fmt(st.min, g) + ').', onem: 30 + Math.min(30, kat), kodlar: [g.kod] });
+        out.push({ tur: 'fark', baslik: g.ad + ': iller arasında ' + NF({ maximumFractionDigits: 1 }).format(kat) + ' kat fark', metin: y + ' yılında en yüksek değer ' + D.iller[iMax].ad + ' (' + D.fmt(st.max, g) + '), en düşük değer ' + D.iller[iMin].ad + ' (' + D.fmt(st.min, g) + ').', onem: 30 + Math.min(30, kat), kodlar: [g.kod] });
       });
     }
     return out.sort(function (a, b) { return b.onem - a.onem; });
@@ -491,7 +494,7 @@
     return ys.length ? o[ys[ys.length - 1]] : null;
   };
 
-  function nfmt(v, d) { return new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d == null ? 0 : d }).format(v); }
+  function nfmt(v, d) { return NF({ maximumFractionDigits: d == null ? 0 : d }).format(v); }
   // Sayıya iyelik eki: 3'ü, 40'ı, 72'si, %58'i
   function ek3(n) {
     n = Math.abs(Math.round(n));
@@ -503,7 +506,7 @@
   D.ek3 = ek3;
   /* Yüzde ve iyelik eki: pctEk(6.73, 1) → "%6,7'si" */
   D.pctEk = function (v, d) {
-    var t = new Intl.NumberFormat('tr-TR', { maximumFractionDigits: d == null ? 1 : d }).format(Math.abs(v));
+    var t = NF({ maximumFractionDigits: d == null ? 1 : d }).format(Math.abs(v));
     var bir = { 0: 'ı', 1: 'i', 2: 'si', 3: 'ü', 4: 'ü', 5: 'i', 6: 'sı', 7: 'si', 8: 'i', 9: 'u' };
     var m = /,(\d+)$/.exec(t), e;
     if (m) { var last = m[1].replace(/0+$/, ''); e = last ? bir[last.slice(-1)] : bir[0]; if (m[1].length === 2 && m[1][1] === '0') e = { 1: 'u', 2: 'si', 3: 'u', 4: 'ı', 5: 'si', 6: 'ı', 7: 'i', 8: 'i', 9: 'ı' }[m[1][0]]; }
@@ -614,7 +617,9 @@
   };
   /* β-yakınsama: başlangıç düzeyi (log) ile yıllık ortalama büyüme arasındaki eğim */
   D.beta = function (ds, kod) {
-    var ys = D.years(ds, kod); if (ys.length < 2) return null;
+    // başlangıç yılı: en az 60 ilde pozitif değeri olan ilk yıl (boş ya da sıfırlarla dolu ilk yıllar atlanır)
+    var ys = D.years(ds, kod).filter(function (y) { return (D.values(ds, kod, y) || []).filter(function (v) { return v > 0; }).length >= 60; });
+    if (ys.length < 2) return null;
     var y0 = ys[0], y1 = ys[ys.length - 1], a0 = D.values(ds, kod, y0), a1 = D.values(ds, kod, y1), T = y1 - y0;
     var X = new Array(81).fill(null), Y = new Array(81).fill(null), pts = [];
     for (var i = 0; i < 81; i++) if (a0[i] > 0 && a1[i] > 0) { X[i] = Math.log(a0[i]); Y[i] = (Math.pow(a1[i] / a0[i], 1 / T) - 1) * 100; pts.push({ i: i, x: a0[i], y: Y[i] }); }
@@ -629,7 +634,9 @@
   };
   /* Sıralama değişimi: ilk ve son yıl */
   D.rankMoves = function (ds, g) {
-    var ys = D.years(ds, g.kod); if (ys.length < 2) return null;
+    // yalnızca en az 60 ilde ve en az 10 farklı değeri olan yıllar (hepsi aynı/boş yıllar sıralamayı bozar)
+    var ys = D.years(ds, g.kod).filter(function (y) { var a = clean(D.values(ds, g.kod, y)), u = {}; a.forEach(function (v) { u[v] = 1; }); return a.length >= 60 && Object.keys(u).length >= 10; });
+    if (ys.length < 2) return null;
     var r0 = D.ranks(D.values(ds, g.kod, ys[0]), g.yon).r, r1 = D.ranks(D.values(ds, g.kod, ys[ys.length - 1]), g.yon).r, out = [];
     for (var i = 0; i < 81; i++) if (r0[i] != null && r1[i] != null) out.push({ i: i, r0: r0[i], r1: r1[i], d: r0[i] - r1[i] });
     return { y0: ys[0], y1: ys[ys.length - 1], list: out };
@@ -774,6 +781,7 @@
     return d[m][n];
   }
 
+  D.NF = NF;
   root.VK = D;
   if (typeof module !== 'undefined') module.exports = D;
 })(typeof window !== 'undefined' ? window : globalThis);
