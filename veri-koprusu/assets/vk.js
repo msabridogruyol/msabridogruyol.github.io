@@ -2984,6 +2984,9 @@
   var PLAN = [
     ['Mahalle ve köy nüfusu', 'TÜİK MEDAS (ADNKS)', 'Köy ve mahalle düzeyinde nüfus.'],
     ['Sağlık istatistikleri yıllığı', 'Sağlık Bakanlığı', 'Hastane yatağı, hekim sayısı; il. Yalnızca PDF yayımlanıyor.'],
+    ['Hava kalitesi (PM10, PM2,5)', 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı SİM', 'İstasyon bazında ölçüm; il ortalaması istasyon verilerinden hesaplanacak.'],
+    ['Lisanslı sporcu ve spor tesisi', 'Gençlik ve Spor Bakanlığı', 'İl kırılımı düzenli ve makine okunur biçimde yayımlanmıyor.'],
+    ['İl bazında ithalat', 'Ticaret Bakanlığı / TÜİK', 'İl kırılımında yalnızca ihracat yayımlanıyor.'],
     ['Seçim sonuçları', 'YSK', 'İndirmede doğrulama kodu var; seçim başına elle yüklenir.'],
     ['İl bazında finans serileri', 'TCMB EVDS', 'Kullanıcıya özel API anahtarı gerekir.']
   ];
