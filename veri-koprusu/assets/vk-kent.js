@@ -16,7 +16,10 @@
     { ad: 'İstihdam ve sosyal güvenlik', tema: /istihdam|sosyal guvenlik/ },
     { ad: 'Toplumsal özellikler', tema: /saglik|sivil|sosyal/ },
     { ad: 'Bina, altyapı ve çevre', tema: /konut|ulasim|cevre/ },
-    { ad: 'Enerji ve yakıt', tema: /enerji/ }
+    { ad: 'Enerji ve yakıt', tema: /enerji/ },
+    { ad: 'Bilim, teknoloji ve iletişim', tema: /bilim|teknoloji|iletisim/ },
+    { ad: 'Adalet ve güvenlik', tema: /adalet|guvenlik/ },
+    { ad: 'Spor ve gençlik', tema: /spor|genclik/ }
   ];
   var TEMA_BASINA = 6, YIL = 6;
 

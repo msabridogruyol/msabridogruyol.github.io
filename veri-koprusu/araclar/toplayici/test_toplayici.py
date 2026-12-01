@@ -21,6 +21,8 @@ import tuik_medas  # noqa: E402
 import tobb  # noqa: E402
 import yok  # noqa: E402
 import epdk  # noqa: E402
+import btk  # noqa: E402
+import dhmi  # noqa: E402
 from ortak import Paket, iller, ilceler  # noqa: E402
 
 OK = 0
@@ -496,6 +498,55 @@ def test_epdk():
     kontrol('epdk: Excel il blokları (başlıksız blok alınmaz)', tb.bitir() == {('gaz_tuketim', 2025): {1: 639.52665113}}, str(tb.d))
 
 
+def test_btk():
+    html = ('<div class="matrix-block"><a href="https://www.btk.gov.tr/s3/x/2026/05/aa.pdf" target="_blank"><span>Bülten</span><span>2020-2025</span></a>'
+            '<a href="https://www.btk.gov.tr/s3/x/2026/03/bb.pdf"><span>2019 - 2024</span></a></div>')
+    kontrol('btk: bülten bağlantıları', [b[:2] for b in btk.bultenler(html)] == [(2025, 2020), (2024, 2019)], str(btk.bultenler(html)))
+    sayfa = """                                   ADANA
+                                                          2020        2021        2022        2023        2024        2025
+  Nüfus (Population)                                  2.258.718   2.263.373   2.274.106   2.270.298   2.280.484   2.283.609
+  Sabit Telefon Erişim Hat Sayısı (Number of Fixed Telephony Access Lines)  223.405  223.688  201.059  177.643  162.293  155.713
+  Mobil Telefon Abone Sayısı - Toplam (Number of Mobile Telephony Subscriptions - Total)  2.154.007  2.264.528  2.353.513  2.465.346  2.532.790  2.661.252
+  Mobil Telefon Abone Sayısı - 2N (2G)                 31.353      34.118      55.641      32.072      28.585      25.792
+  Mobil Telefon Abone Sayısı 3N+4.5N (3G+4.5G)      2.122.654   2.230.410   2.297.872   2.433.274   2.504.205   2.635.460
+  Fiber                                                114.239     132.074     144.191     150.694     168.761     188.447
+  Kablo (Cable)
+  Kablo TV Abone Sayısı (Number of Cable TV Subscriptions)                              53.551      56.782      61.330
+  Fiber-Optik Kablo Uzunluğu-km (The Length of Fiber-km)   9.734  10.459  10.980  11.655  12.278  13.280
+  4.5 Mobil Kapsama Oranları (4.5 Mobile Coverage Rates)  99,95
+                                                    1
+"""
+    d = btk.oku('TOPLAM\n2020 2021\n\f' + sayfa + '\f')
+    a = d.get(1, {})
+    kontrol('btk: il sayfası', a.get('mobil_abone', {}).get(2025) == 2661252 and a.get('sabit_hat', {}).get(2020) == 223405 and a.get('fiber_km', {}).get(2023) == 11655, str(a))
+    kontrol('btk: 2N/3N satırları toplam sayılmadı, fiber abone', a.get('fiber_abone', {}).get(2021) == 132074 and len(a.get('mobil_abone', {})) == 6, str(a.get('fiber_abone')))
+    kontrol('btk: eksik yıllar en yeni yıllara hizalanır', a.get('kablo_tv') == {2023: 53551, 2024: 56782, 2025: 61330}, str(a.get('kablo_tv')))
+
+
+def test_dhmi():
+    e = {a: dhmi.havalimani_il(a) for a in ['İstanbul Sabiha Gökçen (*)', 'Tekirdağ Çorlu Atatürk', 'Muğla Milas-Bodrum', 'Gazipaşa Alanya (*)', 'Çukurova (*)',
+                                             'Ordu-Giresun', 'Kapadokya', 'Zafer(*)', 'Şanlıurfa GAP', 'Kocaeli Cengiz Topel', 'TÜRKİYE GENELİ', 'DHMİ TOPLAMI']}
+    kontrol('dhmi: havalimanı → il', e == {'İstanbul Sabiha Gökçen (*)': 34, 'Tekirdağ Çorlu Atatürk': 59, 'Muğla Milas-Bodrum': 48, 'Gazipaşa Alanya (*)': 7,
+                                          'Çukurova (*)': 33, 'Ordu-Giresun': 52, 'Kapadokya': 50, 'Zafer(*)': 43, 'Şanlıurfa GAP': 63,
+                                          'Kocaeli Cengiz Topel': 41, 'TÜRKİYE GENELİ': None, 'DHMİ TOPLAMI': None}, str(e))
+    import io as _io
+    import openpyxl
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = 'YOLCU'
+    for r in [['YOLCU TRAFİĞİ (Gelen-Giden)'], ['Havalimanları', '2024 ARALIK SONU', None, None, '2025 ARALIK SONU', None, None, '2025/2024 (%)'],
+              [None, 'İç Hat', 'Dış Hat', 'Toplam', 'İç Hat', 'Dış Hat', 'Toplam', 'İç Hat'],
+              ['İstanbul (*)', 1, 2, 3, 10, 20, 30, 0], ['İstanbul Sabiha Gökçen (*)', 1, 1, 2, 5, 5, 10, 0], ['Antalya', 4, 4, 8, 6, 6, 12, 0],
+              ['Gazipaşa Alanya (*)', 1, 0, 1, 2, 0, 2, 0], ['TÜRKİYE GENELİ', 9, 9, 18, 9, 9, 18, 0]]:
+        ws.append(r)
+    b = _io.BytesIO()
+    wb.save(b)
+    o, es = dhmi.oku(b.getvalue())
+    kontrol('dhmi: il toplamları (iki havalimanı toplanır)', o['yolcu'][2025] == {34: 40, 7: 14} and o['yolcu'][2024] == {34: 5, 7: 9} and o['yolcu_dis'][2025][34] == 25 and not es, str(o))
+    h = '<td>KASIM SONU</td><a href="/Lists/Istatislikler/Attachments/428/YOLCU.pdf"></a><td>ARALIK SONU</td><td><a href="/Lists/Istatislikler/Attachments/429/T%C3%9CM%20U%C3%87AK.pdf">'
+    kontrol('dhmi: yıl sonu eki', dhmi.aralik_eki(h) == 'https://www.dhmi.gov.tr/Lists/Istatislikler/Attachments/429/T%C3%9CM%C3%9C.xlsx', str(dhmi.aralik_eki(h)))
+
+
 if __name__ == '__main__':
     test_sdmx()
     test_cip()
@@ -509,6 +560,8 @@ if __name__ == '__main__':
     test_afad_meb()
     test_medas()
     test_epdk()
+    test_btk()
+    test_dhmi()
     test_sgk(sys.argv[1] if len(sys.argv) > 1 else None)
     print(f'{OK} PASS, {len(HATA)} FAIL')
     sys.exit(1 if HATA else 0)
