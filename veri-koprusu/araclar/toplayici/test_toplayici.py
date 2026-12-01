@@ -295,6 +295,16 @@ def test_ktb():
     kontrol('ktb: yıllık bülten bağlantısı, aylık değil', list(ln['konaklama']) == [2025], str(ln))
 
 
+def test_yok_denetim():
+    import yok
+    d = yok.il_ilce_oku(open(os.path.join(os.path.dirname(__file__), 'test_veri', 'yok_t102.xls'), 'rb').read())
+    sorun = yok.denetle(d)
+    kontrol('yok denetim: sütun sırası ve genel toplam tutarlı', not [x for x in sorun if 'sırası' in x or 'genel toplam' in x or 'lisansüstü' in x], str(sorun))
+    kontrol('yok denetim: kırpılmış örnekte il toplamı uyarısı', any('il toplamı' in x for x in sorun))
+    d['tr']['lisansustu'], d['tr']['lisans'] = d['tr']['lisans'], d['tr']['lisansustu']
+    kontrol('yok denetim: lisans/lisansüstü karışması yakalanır', any('lisansüstü' in x for x in yok.denetle(d)))
+
+
 def test_turkpatent():
     import turkpatent
     rows = [['TASARIM'], [], [None, None, 2023.0, None, 2024.0, None], ['İl kodu', 'İller', 'Dosya Sayısı', 'Tasarım Sayısı', 'Dosya Sayısı', 'Tasarım Sayısı'],
@@ -604,6 +614,7 @@ if __name__ == '__main__':
     test_tobb()
     test_iskur_ek()
     test_turkpatent()
+    test_yok_denetim()
     test_afad_meb()
     test_medas()
     test_epdk()

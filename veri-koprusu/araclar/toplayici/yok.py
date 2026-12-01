@@ -133,6 +133,8 @@ def il_ilce_oku(icerik):
         c2 = str(sh.cell_value(r, 2)).strip()
         if norm(c0).startswith('toplam'):
             out['tr'] = _olcu(sh, r, cols)
+            out['tr_genel'] = sum(_v(sh, r, c) or 0 for c, (d, _, z) in cols.items() if d == 'toplam' and z == 'T')
+            out['sutunlar'] = cols
             continue
         if norm(c0).startswith('resmi istatistik') or not c2:
             continue
@@ -238,6 +240,36 @@ def tr_baslik(t):
         elif w:
             out.append(('İ' if w[0] == 'i' else 'I' if w[0] == 'ı' else w[0].upper()) + w[1:])
     return ' '.join(out)
+
+
+def denetle(d):
+    """Okunan tablonun tutarlılık denetimi; sorun listesi döner (boşsa tablo güvenilir).
+    Sütun kayması, düzeylerin karışması ya da il toplamlarının Türkiye satırını tutmaması burada yakalanır."""
+    sorun = []
+    cols = d.get('sutunlar') or {}
+    ilk = {}
+    for c, (duz, tur, z) in cols.items():
+        if z == 'T':
+            ilk[duz] = min(ilk.get(duz, c), c)
+    sira = [k for k in ('onlisans', 'lisans', 'yl', 'dr', 'toplam') if k in ilk]
+    if [k for k in sorted(ilk, key=ilk.get) if k in sira] != sira:
+        sorun.append('düzey başlıklarının sırası beklenenden farklı: ' + ', '.join(sorted(ilk, key=ilk.get)))
+    for k in ('onlisans', 'lisans', 'yl', 'toplam'):
+        if k not in ilk:
+            sorun.append(f'"{k}" sütunu bulunamadı')
+    tr = d.get('tr')
+    if not tr:
+        return sorun + ['Türkiye toplam satırı okunamadı']
+    hepsi = tr['toplam'] + tr['acik']
+    if d.get('tr_genel') and abs(hepsi - d['tr_genel']) > 1:
+        sorun.append(f'düzeylerin toplamı ({hepsi:.0f}) tablonun genel toplamını ({d["tr_genel"]:.0f}) tutmuyor')
+    if tr['lisansustu'] and tr['lisans'] and tr['lisansustu'] > tr['lisans']:
+        sorun.append('lisansüstü lisanstan büyük görünüyor (sütunlar karışmış olabilir)')
+    for k in ('toplam', 'onlisans', 'lisans', 'lisansustu'):
+        il = sum(o.get(k, 0) for o in d['il'].values())
+        if tr.get(k) and not (0.95 * tr[k] <= il <= 1.001 * tr[k]):
+            sorun.append(f'{k}: il toplamı {il:.0f}, Türkiye satırı {tr[k]:.0f}')
+    return sorun
 
 
 def ilce_universiteleri(d):
@@ -356,6 +388,11 @@ def topla(katalog, oturum=None, klasor=None):
                 for k in ('ogrenci', 'yeni', 'mezun'):
                     if k in t:
                         okunan[k] = il_ilce_oku(t[k])
+                        sorun = denetle(okunan[k])
+                        if sorun:
+                            p.mesaj(f'{ogr} {k}: tablo denetimi başarısız, yıl atlandı: ' + '; '.join(sorun), hata=True)
+                            del okunan[k]
+                            continue
                         if okunan[k]['eslesmeyen']:
                             p.mesaj(f'{ogr} {k}: eşleşmeyen yer adları: ' + ', '.join(sorted(set(okunan[k]['eslesmeyen']))[:8]))
                 if 'eleman' in t:
