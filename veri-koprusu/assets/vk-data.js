@@ -418,6 +418,10 @@
     ds.gostergeler.forEach(function (g) {
       var sp = span(ds, [g.kod], idx); if (!sp) return;
       var p = pct(valAt(ds, g.kod, sp[0], idx), valAt(ds, g.kod, sp[1], idx)); if (p == null || !isFinite(p)) return;
+      // seri kırılması olan dönemdeki "değişim" tanım/birim değişikliğinden gelebilir: öne çıkarılmaz
+      // nominal TL serilerde uzun dönemli yüzde artış enflasyonu yansıtır; %1000 üstü bilgi taşımaz
+      if (Math.abs(p) > 1000) return;
+      if (D.kirilmalar(ds, g.kod).some(function (k) { return k.y0 >= sp[0] && k.y1 <= sp[1]; })) return;
       moves.push({ g: g, p: p, sp: sp });
     });
     moves.sort(function (a, b) { return Math.abs(b.p) - Math.abs(a.p); });
@@ -434,8 +438,10 @@
         var y1 = ys[ys.length - 1], arr = D.values(ds, g.kod, y1); if (!arr || arr[idx] == null) return;
         var rk = D.ranks(arr, g.yon), r1 = rk.r[idx];
         if (ys.length >= 2) {
-          var y0 = ys[0], r0 = D.ranks(D.values(ds, g.kod, y0), g.yon).r[idx];
-          if (r0 != null && Math.abs(r0 - r1) >= 10) {
+          var y0 = ys[0], a0 = D.values(ds, g.kod, y0), r0 = D.ranks(a0, g.yon).r[idx];
+          // çok ilin aynı değeri paylaştığı yıllarda (ör. %100) sıra anlamsızdır
+          var es = function (a) { var v = a[idx]; return v == null ? 0 : a.filter(function (x) { return x === v; }).length; };
+          if (r0 != null && Math.abs(r0 - r1) >= 10 && es(a0) < 4 && es(arr) < 4 && !D.kirilmalar(ds, g.kod).length) {
             out.push({ tur: 'sira', baslik: g.ad + ' sıralamasında ' + Math.abs(r0 - r1) + ' basamak ' + (r1 < r0 ? 'yükseliş' : 'düşüş'), metin: D.iller[idx].ad + ', ' + lc(g.ad) + ' bakımından ' + de(y0) + ' ' + r0 + '. sıradayken ' + de(y1) + ' ' + r1 + '. sıraya ' + (r1 < r0 ? 'yükseldi' : 'geriledi') + '.', onem: 35 + Math.abs(r0 - r1) / 2, kodlar: [g.kod] });
           }
         }
