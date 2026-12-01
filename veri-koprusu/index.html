@@ -37,7 +37,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="assets/vk.css?v=202612011550">
+<link rel="stylesheet" href="assets/vk.css?v=202612012030">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -237,6 +237,7 @@
             <label class="fld-inline"><span>İl</span><select id="il-sel" data-track="İl seçimi"></select></label>
             <label class="fld-inline"><span>Karşılaştır</span><select id="il-cmp" data-track="İl karşılaştırma"><option value="">Türkiye</option></select></label>
             <a class="btn btn--sm vk-cmpbtn" id="il-kars" href="#/karsilastir" data-track="İl: yan yana karşılaştır">Yan yana karşılaştır</a>
+            <a class="btn btn--sm vk-kentbtn" id="il-kent" href="#/" data-track="İl: kent raporu">Kent raporu</a>
             <button class="btn btn--sm vk-pdfbtn" type="button" id="il-pdf" data-track="İl: PDF rapor"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>İl raporunu indir (PDF)</button>
           </div>
           <p class="vk-resmi" id="il-resmi" hidden></p>
@@ -490,6 +491,10 @@
   </section>
 
   <!-- ANALİZLER -->
+  <section class="vk-view" id="vk-kent" data-view="kent" aria-label="Kent raporu" hidden>
+    <div class="wrap"><div class="vk-kent" id="kent"></div></div>
+  </section>
+
   <section class="vk-view" id="vk-analiz" data-view="analiz" aria-labelledby="h-analiz" hidden>
     <div class="wrap">
       <h1 class="vk-h1 vk-h1--sm" id="h-analiz">Analizler</h1>
@@ -794,7 +799,7 @@
 <script src="../assets/config.js"></script>
 <script src="assets/vk-data.js?v=202612011900"></script>
 <script src="assets/vk-wiki.js?v=202611301730"></script>
-<script src="assets/vk.js?v=202612011700"></script>
+<script src="assets/vk.js?v=202612012030"></script>
 <script src="../assets/tracker.js?v=202611301730"></script>
 </body>
 </html>

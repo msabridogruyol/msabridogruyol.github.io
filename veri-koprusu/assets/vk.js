@@ -182,6 +182,7 @@
   addEventListener('hashchange', route);
 
   function show(view) {
+    document.body.classList.toggle('vk-kent-baski', view === 'kent');
     document.querySelectorAll('.vk-view').forEach(function (s) { s.hidden = s.dataset.view !== view; });
     document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('is-active', a.dataset.route === view); });
     ST.view = view;
@@ -224,6 +225,13 @@
       kFromRoute(r.q);
       show('kars'); setAccent('#2a78d6'); renderKars();
       setMeta((ST.K.items.length ? ST.K.items.map(function (x) { return kName(ST.K.lvl, x.id); }).join(', ') + ' karşılaştırması' : (ST.K.lvl === 'il' ? 'İl' : 'İlçe') + ' karşılaştırma') + ' | Veri Köprüsü', 'İl ve ilçeleri yan yana karşılaştırın: göstergeler, sıralar, zaman serileri ve en benzer il/ilçe önerileri.');
+    } else if (p0 === 'rapor' && ST.has && r.p[1] && VK.bySlug[r.p[1]]) {
+      ST.il = VK.bySlug[r.p[1]].kod - 1;
+      var kil = VK.iller[ST.il];
+      show('kent'); setAccent('#7D1D33');
+      $('kent').innerHTML = '<p class="vk-meta">Rapor hazırlanıyor…</p>';
+      kentYukle().then(function () { window.VKKent.ciz(ST.il); }).catch(function () { $('kent').innerHTML = '<p class="vk-none">Rapor yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>'; });
+      setMeta(kil.ad + ' Kent Raporu | Veri Köprüsü', kil.ad + ' için nüfus, eğitim, ekonomi, istihdam, konut, ulaşım ve enerji göstergelerinden otomatik hazırlanan yorumlu kent raporu.');
     } else if (p0 === 'analizler' && ST.has) {
       if (r.q.g && ST.ds.byKod[r.q.g]) ST.ag = r.q.g;
       if (r.q.t && ATABS.indexOf(r.q.t) >= 0) ST.at = r.q.t;
@@ -1131,6 +1139,7 @@
 
     renderInsights($('ins-il'), VK.insights(ST.ds, idx).slice(0, 5), idx);
     $('il-kat').innerHTML = VK.kategoriler(ST.ds, 'il').map(function (k) { var v = k.deger(idx); return v == null ? '' : '<a href="#/karsilastir?' + new URLSearchParams({ d: 'il', s: il.slug + ',g:' + k.key + ':' + v }) + '" title="' + esc(k.ad) + ': ' + esc(v) + ' ortalamasıyla karşılaştır" data-track="İl kategorisi">' + esc(v) + '</a>'; }).join('');
+    if ($('il-kent')) $('il-kent').href = '#/rapor/' + il.slug;
     $('il-kars').href = '#/karsilastir?' + new URLSearchParams(ST.cmp !== '' ? { d: 'il', s: il.slug + ',' + VK.iller[+ST.cmp].slug } : { d: 'il', s: il.slug, oto: '1' });
     renderIlIlce();
 
@@ -1378,12 +1387,26 @@
      Sayılar sitenin kendi verisinden; fotoğraf ve kısa tanıtım Wikidata / Vikipedi'den (vk-wiki.js).
      ------------------------------------------------------------------ */
   var NUF_AD = ['nufus', 'toplam nufus', 'il nufusu', 'ilce nufusu', 'nufus toplam', 'yillara gore il nufuslari'];
+  // Adı belli bir toplam nüfus göstergesi yoksa: adında "nüfus" geçen sayı göstergelerinden son yıl toplamı en büyük olanı
+  // (yaş grubu, cinsiyet ya da kent-kır kırılımları toplamdan küçüktür; eşitlikte adında "toplam" geçen tercih edilir)
+  function enBuyukNufus(c) {
+    var ds = ST.ds, enY = 0, best = null, bestT = -1;
+    var ad = c.filter(function (g) { return g.toplanabilir && /nüfus/i.test(g.ad) && !/tahmin|oranı|yoğunluğu|belediye/i.test(g.ad); });
+    ad.forEach(function (g) { var ys = VK.years(ds, g.kod); if (ys.length) enY = Math.max(enY, ys[ys.length - 1]); });
+    ad.forEach(function (g) {
+      var ys = VK.years(ds, g.kod), y = ys[ys.length - 1]; if (!y || y < enY - 1) return;
+      var a = VK.values(ds, g.kod, y) || [], t = 0, n = 0; a.forEach(function (v) { if (v != null) { t += v; n++; } }); if (n < 75) return;
+      t = t * (/toplam/i.test(g.ad) ? 1.0000001 : 1);
+      if (t > bestT) { bestT = t; best = g; }
+    });
+    return best;
+  }
   function nufusG(gs) {
     var n = function (s) { return VK.norm ? VK.norm(s) : String(s).toLowerCase(); };
     var c = (gs || []).filter(function (g) { return !g.formul; });
     return c.filter(function (g) { return g.kod === 'nufus'; })[0] ||
       c.filter(function (g) { return NUF_AD.indexOf(n(g.ad)) >= 0; })[0] ||
-      c.filter(function (g) { return /(^|_)nufus($|_)/.test(g.kod) && g.toplanabilir; })[0] || null;
+      enBuyukNufus(c) || null;
   }
   function ilAlan(plaka) { var s = 0; (VK.ilceByPlaka[plaka] || []).forEach(function (z) { s += z.alan || 0; }); return s || null; }
   function ilSayilar(idx) {
@@ -2735,6 +2758,8 @@
 
   }
   var analiz2P = null;
+  var kentP = null;
+  function kentYukle() { if (!kentP) kentP = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-kent.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { kentP = null; no(new Error('kent')); }; document.head.appendChild(sc); }); return kentP; }
   function analiz2Yukle() { if (!analiz2P) analiz2P = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-analiz.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { analiz2P = null; no(new Error('analiz')); }; document.head.appendChild(sc); }); return analiz2P; }
   function mixHex(a, b, t) { var A = toOklab(a), B = toOklab(b); return fromOklab(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t); }
   /* ------------------------------------------------------------------
@@ -3013,5 +3038,6 @@
   }
   // Çok göstergeli analiz modülü (vk-analiz.js) için iç yardımcılar
   window.VKI = { kirilmaNotu: kirilmaNotu, IMZA: IMZA, analizHash: analizHash, yenidenCiz: function () { ST.atKey = {}; renderAnaliz(true); }, logTicks: logTicks, niceTicksF: niceTicks, ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
-    niceTicks: niceTicks, download: download, csvCell: csvCell, ilNufusKod: ilNufusKod, bPal: bPal, setHash: setHash, shouldLog: shouldLog, olay: olay };
+    niceTicks: niceTicks, download: download, csvCell: csvCell, ilNufusKod: ilNufusKod, bPal: bPal, setHash: setHash, shouldLog: shouldLog, olay: olay,
+    hiyerarsi: hiyerarsi, ilSayilar: ilSayilar, loadDetay: loadDetay, loadTarimKat: loadTarimKat, loadTarim: loadTarim, ilceAdi: ilceAdi };
 })();
