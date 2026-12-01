@@ -2608,8 +2608,11 @@
 
     // Korelasyon matrisi
     renderCorr();
+    analiz2Yukle().then(function () { if (window.VKAnaliz) window.VKAnaliz.ciz(g, col); }).catch(function () { /* çok göstergeli analizler yüklenemedi */ });
     $('ins-analiz').innerHTML = ins.map(function (x) { return '<article class="vk-ins" style="--c:' + col + '"><span class="vk-ins__tag">' + esc(x.tag) + '</span><h3>' + esc(x.baslik) + '</h3><p>' + esc(x.metin) + '</p></article>'; }).join('');
   }
+  var analiz2P = null;
+  function analiz2Yukle() { if (!analiz2P) analiz2P = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-analiz.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { analiz2P = null; no(new Error('analiz')); }; document.head.appendChild(sc); }); return analiz2P; }
   function mixHex(a, b, t) { var A = toOklab(a), B = toOklab(b); return fromOklab(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t); }
   function renderCorr() {
     if (ST.corrDone === isDark()) return;
@@ -2908,4 +2911,7 @@
       }).join('') + '</tbody>' : '<tbody><tr><td>Henüz gösterge yüklenmedi.</td></tr></tbody>';
     $('csv-all').hidden = !ds.gostergeler.length;
   }
+  // Çok göstergeli analiz modülü (vk-analiz.js) için iç yardımcılar
+  window.VKI = { ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
+    niceTicks: niceTicks, download: download, csvCell: csvCell, ilNufusKod: ilNufusKod, bPal: bPal, setHash: setHash, shouldLog: shouldLog, olay: olay };
 })();

@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="assets/vk.css?v=202612010935">
+<link rel="stylesheet" href="assets/vk.css?v=202612011100">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -548,9 +548,65 @@
           <div id="a-ilce"></div>
         </article>
       </div>
+      <h2 class="vk-h2">Seçili göstergede coğrafya, eşitsizlik ve eğilim</h2>
+      <div class="vk-grid2">
+        <article class="panel vk-card vk-card--wide" id="x-lisa-card">
+          <div class="vk-card__head"><h2 class="vk-h3">Sıcak ve soğuk noktalar</h2><button class="btn btn--sm" type="button" id="x-lisa-csv" data-track="Analiz: LISA CSV">CSV</button></div>
+          <p class="vk-meta" id="x-lisa-meta">Yüksek (ya da düşük) değerli illerin komşularıyla birlikte kümelenip kümelenmediği: Moran's I ve yerel (LISA) kümeler, komşu iller ağırlık matrisiyle.</p>
+          <div class="vk-xgrid"><div class="vk-xmap" id="x-lisa-map"></div><div id="x-lisa-yan"></div></div>
+          <div class="vk-sonuc" id="x-lisa-sonuc"></div>
+        </article>
+        <article class="panel vk-card" id="x-lorenz-card">
+          <h2 class="vk-h3">Eşitsizlik: Lorenz eğrisi ve Gini</h2>
+          <p class="vk-meta" id="x-lorenz-meta"></p>
+          <div class="vk-scatter" id="x-lorenz"></div>
+          <div class="vk-line vk-line--kisa" id="x-gini"></div><div class="vk-keys" id="x-gini-keys"></div>
+        </article>
+        <article class="panel vk-card" id="x-sok-card">
+          <div class="vk-card__head"><h2 class="vk-h3">Şok analizi: olay öncesi ve sonrası</h2><label class="fld-inline vk-inline-sel"><span class="sr">Olay</span><select id="x-sok-sec" data-track="Analiz: Şok olayı"></select></label></div>
+          <p class="vk-meta" id="x-sok-meta"></p>
+          <div class="vk-line" id="x-sok"></div><div class="vk-keys" id="x-sok-keys"></div>
+          <div class="vk-sonuc" id="x-sok-sonuc"></div>
+        </article>
+        <article class="panel vk-card vk-card--wide" id="x-proj-card">
+          <div class="vk-card__head"><h2 class="vk-h3">Bu hızla Türkiye ortalamasına ne zaman ulaşılır?</h2><button class="btn btn--sm" type="button" id="x-proj-csv" data-track="Analiz: Projeksiyon CSV">CSV</button></div>
+          <p class="vk-meta" id="x-proj-meta"></p>
+          <div class="vk-tablewrap" style="max-height:440px;overflow:auto"><table class="vk-table" id="x-proj"></table></div>
+        </article>
+      </div>
+
       <h2 class="vk-h2">Göstergeler arası korelasyon</h2>
       <p class="vk-sub">Oran ve ortalama göstergeler arasında, her çiftin ortak son yılında 81 il üzerinden Pearson korelasyonu. Bir hücreye tıklayınca iki gösterge dağılım grafiğinde açılır.</p>
       <article class="panel vk-card"><div class="vk-heat" id="a-corr"></div><div class="vk-heat-legend" id="a-corr-legend"></div></article>
+
+      <h2 class="vk-h2" id="h-cok">Çok göstergeli analizler</h2>
+      <p class="vk-sub">Aşağıdaki analizler üstteki gösterge seçiminden bağımsızdır. Endeks ve tipoloji aynı gösterge setini kullanır; listeyi değiştirdiğinizde ikisi birlikte yeniden hesaplanır. Yalnızca oran ve ortalama göstergeleri (kişi başı, yüzde, ortalama) kullanılır; ham sayılar büyük illeri öne çıkardığı için listeye alınmaz.</p>
+      <article class="panel vk-card" id="x-endeks-card">
+        <div class="vk-card__head"><h2 class="vk-h3">Kendi bileşik endeksinizi oluşturun</h2><span><label class="fld-inline vk-inline-sel"><span>Ölçekleme</span><select id="x-yontem" data-track="Analiz: Endeks yöntemi"><option value="mm">En düşük–en yüksek (0–100)</option><option value="z">Standart sapma (z-skor)</option></select></label> <button class="btn btn--sm" type="button" id="x-endeks-csv" data-track="Analiz: Endeks CSV">CSV</button></span></div>
+        <p class="vk-meta">Göstergeleri ekleyin ve ağırlık verin. "Düşük iyi" göstergeler (ör. işsizlik) ters çevrilir; kaynakta yönü tanımlı olmayan göstergelerde yönü düğmeyle siz seçin. Her gösterge kendi en son yılıyla kullanılır; bir ilde göstergelerin ağırlıkça %60'ından azı varsa o il hesaplanmaz.</p>
+        <div id="x-secim"></div>
+        <div class="vk-xgrid"><div class="vk-xmap" id="x-endeks-map"></div><div id="x-endeks-yan"></div></div>
+        <div class="vk-sonuc" id="x-endeks-sonuc"></div>
+      </article>
+      <article class="panel vk-card" id="x-tip-card">
+        <div class="vk-card__head"><h2 class="vk-h3">İl tipolojisi: benzer profilli il grupları</h2><span><label class="fld-inline vk-inline-sel"><span>Grup sayısı</span><select id="x-k" data-track="Analiz: Tipoloji k"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label> <button class="btn btn--sm" type="button" id="x-tip-csv" data-track="Analiz: Tipoloji CSV">CSV</button></span></div>
+        <p class="vk-meta">Endeksteki göstergelerle k-ortalamalar kümelemesi (standartlaştırılmış değerler, ağırlıklı). Grup adları, grubu Türkiye ortalamasından en çok ayıran göstergelerden üretilir.</p>
+        <div class="vk-xgrid"><div class="vk-xmap" id="x-tip-map"></div><div id="x-tip-yan"></div></div>
+        <div class="vk-sonuc" id="x-tip-sonuc"></div>
+      </article>
+      <article class="panel vk-card" id="x-bekl-card">
+        <div class="vk-card__head"><h2 class="vk-h3">Beklenen ve gerçekleşen: hangi iller koşullarına göre iyi ya da kötü?</h2><button class="btn btn--sm" type="button" id="x-bekl-csv" data-track="Analiz: Beklenen CSV">CSV</button></div>
+        <p class="vk-meta">Hedef gösterge, seçtiğiniz açıklayıcı göstergelerle doğrusal regresyonla tahmin edilir. Gerçek değeri tahminden belirgin yüksek ya da düşük iller, benzer koşullardaki illere göre ayrışanlardır. İlişki nedensellik göstermez.</p>
+        <div class="vk-controls vk-controls--grid" id="x-bekl-ctrl"></div>
+        <div class="vk-xgrid"><div class="vk-xmap" id="x-bekl-map"></div><div id="x-bekl-yan"></div></div>
+        <div class="vk-sonuc" id="x-bekl-sonuc"></div>
+      </article>
+      <article class="panel vk-card" id="x-lq-card">
+        <div class="vk-card__head"><h2 class="vk-h3">Uzmanlaşma ve büyümenin kaynağı</h2><span><label class="fld-inline vk-inline-sel"><span>Dağılım</span><select id="x-lq-grup" data-track="Analiz: LQ grubu"></select></label> <label class="fld-inline vk-inline-sel"><span>İl</span><select id="x-lq-il" data-track="Analiz: LQ il"></select></label></span></div>
+        <p class="vk-meta" id="x-lq-meta">Bir bütünün parçalarından oluşan gösterge gruplarında (ör. faaliyet alanına göre dernekler, mesleklere göre sanayi çalışanları) uzmanlaşma katsayısı ve değişim-pay (shift-share) ayrıştırması.</p>
+        <div class="vk-grid2 vk-grid2--ic"><div id="x-lq"></div><div id="x-ss"></div></div>
+        <div class="vk-sonuc" id="x-lq-sonuc"></div>
+      </article>
     </div>
   </section>
 
@@ -611,7 +667,7 @@
         <li><strong>Sıralama:</strong> Yüksek değerin iyi olduğu göstergelerde en yüksek değer, düşük değerin iyi olduğu göstergelerde en düşük değer 1. sıradadır.</li>
         <li><strong>Harita renkleri:</strong> İller değerlerine göre beş eşit büyüklükte gruba (beşte birlik dilimler) ayrılır.</li>
         <li><strong>İlçe ve köy katmanı:</strong> İlçe göstergeleri il içindeki ilçelerle karşılaştırılır; il değeri, toplanabilir göstergelerde ilçe toplamı, diğerlerinde ilçe ortalamasıdır. Köy bilgileri ilçe sayfalarında listelenir.</li>
-        <li><strong>Analizler:</strong> İller arası fark değişim katsayısıyla (standart sapma / ortalama), yetişme eğilimi başlangıç düzeyi ile yıllık büyüme arasındaki eğimle, bölgesel ayrışma Theil endeksiyle ölçülür.</li>
+        <li><strong>Analizler:</strong> İller arası fark değişim katsayısıyla (standart sapma / ortalama), yetişme eğilimi başlangıç düzeyi ile yıllık büyüme arasındaki eğimle, bölgesel ayrışma Theil endeksiyle ölçülür. Coğrafi kümelenme Moran's I ve yerel LISA ile (ortak sınırı olan iller, satır standartlaştırılmış ağırlık, permütasyon testi); eşitsizlik Lorenz eğrisi ve Gini ile (toplanabilir göstergelerde nüfus ağırlıklı); şok analizi olay öncesi yıl = 100 alınarak fark-içinde-fark ile; yetişme süresi son on yılın doğrusal eğilimiyle hesaplanır. Bileşik endeks kırpılmış en düşük–en yüksek (%2,5–%97,5) ya da z-skor ölçeklemesiyle, tipoloji ağırlıklı k-ortalamalarla (30 başlangıç), beklenen değer standartlaştırılmış açıklayıcılarla en küçük kareler regresyonuyla, uzmanlaşma konum katsayısıyla, büyüme ayrıştırması klasik değişim-pay yöntemiyle yapılır.</li>
         <li><strong>Otomatik yorumlar:</strong> Göstergelerin ilk ve son yıl arasındaki değişiminden, tanımlı gösterge çiftlerinin birlikte hareketinden ve sıralama değişimlerinden üretilir. Yorumlar nedensellik iddiası taşımaz.</li>
       </ul>
       <h2 class="vk-h2" id="gostergeler">Göstergeler</h2>
@@ -650,9 +706,9 @@
 <noscript><p class="noscript">Veri Köprüsü'nün interaktif grafikleri için JavaScript gereklidir.</p></noscript>
 
 <script src="../assets/config.js"></script>
-<script src="assets/vk-data.js?v=202611301730"></script>
+<script src="assets/vk-data.js?v=202612011100"></script>
 <script src="assets/vk-wiki.js?v=202611301730"></script>
-<script src="assets/vk.js?v=202611301730"></script>
+<script src="assets/vk.js?v=202612011100"></script>
 <script src="../assets/tracker.js?v=202611301730"></script>
 </body>
 </html>
