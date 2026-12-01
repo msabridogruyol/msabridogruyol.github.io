@@ -36,12 +36,7 @@ TANIM = [
     (r'^kulturel miras', r'illere gore muze eser ve ziyaretci', 'Kültür', 'Müzeler ve kültürel miras', [
         (r'muze sayisi|^muze$', 'muze', 'Müze sayısı', 'Müze', True, 'notr'),
         (r'ziyaretci', 'muze_ziyaretci', 'Müze ziyaretçi sayısı', 'Kişi', True, 'notr')]),
-    (r'^olum ve olum nedeni', r'illere gore kaba olum hizi', 'Sağlık', 'Ölüm ve ölüm nedenleri', [
-        (r'^(19|20)\d\d', 'kaba_olum_hizi', 'Kaba ölüm hızı', '‰', False, 'dusuk_iyi')]),
-    (r'^olum ve olum nedeni', r'illere gore bebek olum hizi', 'Sağlık', 'Ölüm ve ölüm nedenleri', [
-        (r'^(19|20)\d\d', 'bebek_olum_hizi', 'Bebek ölüm hızı', '‰', False, 'dusuk_iyi')]),
-    (r'^olum ve olum nedeni', r'illere gore bes yas alti olum hizi', 'Sağlık', 'Ölüm ve ölüm nedenleri', [
-        (r'^(19|20)\d\d', 'bes_yas_alti_olum_hizi', 'Beş yaş altı ölüm hızı', '‰', False, 'dusuk_iyi')]),
+    # kaba, bebek ve beş yaş altı ölüm hızları TÜİK veri tabanından (tuik_db) zaten alınıyor: burada yalnızca ölüm nedenleri
     (r'^olum ve olum nedeni', r'il ve secilmis olum nedenlerine gore olumler', 'Sağlık', 'Ölüm ve ölüm nedenleri', [
         (r'dolasim sistemi', 'olum_dolasim', 'Dolaşım sistemi hastalıklarından ölüm', 'Kişi', True, 'dusuk_iyi'),
         (r'tumor', 'olum_tumor', 'Tümörlerden (kanser dahil) ölüm', 'Kişi', True, 'dusuk_iyi'),

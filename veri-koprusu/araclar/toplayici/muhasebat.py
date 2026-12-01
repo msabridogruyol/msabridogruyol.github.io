@@ -60,6 +60,9 @@ def il_tablo(icerik, sayfa_desen):
     """İl satırlı tablo: {sütun_adı(norm): {plaka: değer}}. sayfa_desen: yıl sonu sayfası (ör. 'aralik', 'iv donem')."""
     sayfalar = excel_sayfalar(icerik)
     rows = next((r for n, r in sayfalar if re.search(sayfa_desen, norm(n))), None)
+    if rows is None and re.search(r'iv', sayfa_desen):
+        # 2011 dosyasında yıl sonu sayfası "VI.DÖNEM" diye yazılmış (IV yerine)
+        rows = next((r for n, r in sayfalar if re.search(r'^vi\W*donem', norm(n))), None)
     if rows is None:
         return None
     ilk = None
@@ -79,7 +82,8 @@ def il_tablo(icerik, sayfa_desen):
     for r in rows[max(0, ilk - 4):ilk]:
         for j, x in enumerate(r):
             m = norm(hucre_metin(x))
-            if m and j > ad_sut and not re.fullmatch(r'[\d ]+|bin tl', m):
+            # dönem etiketleri ("ocak-eylül" vb.) bazı yıllarda başlığın üstüne denk gelir: sütun adına katılmaz
+            if m and j > ad_sut and not re.fullmatch(r'[\d ]+|bin tl|ocak (mart|haziran|eylul|aralik)( donemi?)?|\d{4} yili.*', m):
                 baslik[j] = (baslik.get(j, '') + ' ' + m).strip()
     out = {}
     for r in rows[ilk:]:

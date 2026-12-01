@@ -312,9 +312,33 @@ def test_tuik_bulten_olum():
     o = t.tablo_oku(x(rows), 2025, T)
     kontrol('tuik_bulten: uzun biçimde yıl blokları', o.get('olum_dolasim') == {2025: {1: 5179.0}, 2024: {1: 5000.0}}, str(o))
     rows = [['T'], [], [], ['İl-Province', '2009', '2020(1)', '2022(r)'], ['Türkiye', 17.6, 10.7, 11.2], ['Adana', 17.5, 11.9, 13.1]]
-    T = [d for d in t.TANIM if 'bes yas' in d[1]][0][4]
-    o = t.tablo_oku(x(rows), 2025, T)
-    kontrol('tuik_bulten: dipnotlu yıl başlıkları', o == {'bes_yas_alti_olum_hizi': {2009: {1: 17.5}, 2020: {1: 11.9}, 2022: {1: 13.1}}}, str(o))
+    o = t.tablo_oku(x(rows), 2025, [(r'^(19|20)\d\d', 'hiz', 'Hız', '‰', False, 'dusuk_iyi')])
+    kontrol('tuik_bulten: dipnotlu yıl başlıkları', o == {'hiz': {2009: {1: 17.5}, 2020: {1: 11.9}, 2022: {1: 13.1}}}, str(o))
+
+
+def test_denetim_duzeltme():
+    import io
+    import openpyxl
+    import muhasebat
+    from ortak import Paket
+    p = Paket('meb', 'MEB', 'https://x', 'meb_')
+    veri = {2013: {pl: 100.0 + pl for pl in range(1, 82)}, 2014: {pl: 100.0 + pl for pl in range(1, 82)}}
+    veri[2014][8] = 17257.0
+    p.il_gosterge({'kod': 'meb_meb_ogrenci_okul_oncesi', 'ad': 'Öğrenci sayısı – Okul öncesi', 'birim': 'Kişi', 'toplanabilir': True}, veri)
+    kontrol('denetim: doğrulanmış hatalı değer çıkarılır', p.d['degerler']['meb_meb_ogrenci_okul_oncesi']['2014'][7] is None and 'hatalı' in p.d['gostergeler'][0]['aciklama'])
+    p = Paket('sgk', 'SGK', 'https://x', 'sgk_')
+    p.il_gosterge({'kod': 'sgk_x', 'ad': 'X (Tarım)', 'birim': 'Kişi', 'toplanabilir': True}, {2024: {pl: float(pl) for pl in range(1, 82)}, 2025: {pl: 0.0 for pl in range(1, 82)}})
+    kontrol('denetim: bütün illerin 0 olduğu yıl alınmaz', list(p.d['degerler']['sgk_x']) == ['2024'])
+    p.il_gosterge({'kod': 'sgk_y', 'ad': 'Pay', 'birim': '%', 'toplanabilir': False}, {2024: {pl: 100.0 for pl in range(1, 82)}})
+    kontrol('denetim: sabit gösterge alınmaz', 'sgk_y' not in p.d['degerler'])
+    p.il_gosterge({'kod': 'sgk_z', 'ad': 'Nüfus yoğunluğu', 'birim': '', 'toplanabilir': False}, {2024: {pl: float(pl) for pl in range(1, 82)}})
+    kontrol('denetim: birim addan tamamlanır', p.d['gostergeler'][-1]['birim'] == 'Kişi/km²')
+    wb = openpyxl.Workbook(); ws = wb.active; ws.title = 'VI.DÖNEM'
+    for r in [[], [None, None, 'OCAK-HAZİRAN', 'OCAK-EYLÜL'], [], [None, 'Bütçe Gelirleri', 'Vergi Gelirleri'], [' Adana', 100, 20]]:
+        ws.append(r)
+    b = io.BytesIO(); wb.save(b)
+    t = muhasebat.il_tablo(b.getvalue(), r'^iv\W*donem')
+    kontrol('muhasebat: VI.DÖNEM yazım hatası ve dönem etiketi', muhasebat.sutun(t, r'^vergi gelirleri') == {1: 20.0}, str(t))
 
 
 def test_ticaret():
@@ -402,7 +426,7 @@ def test_yok():
     yok.paketle(p, {'2025': {'ogrenci': d}})
     kontrol('yok: il düzeyi az ilde yayınlanmaz', not p.d['gostergeler'])
     p = Paket('yok', 'YÖK', 'u', 'yok_')
-    tam = {'tr': d['tr'], 'il': {pl: dict(d['il'][3]) for pl in range(1, 82)}, 'ilce': {k: v for k, v in d['ilce'].items()} | {k: d['ilce'][3004] for k in range(1001, 1160)}, 'uni': {}, 'uni_ilce': {}}
+    tam = {'tr': d['tr'], 'il': {pl: {k: (v * (1 + pl / 100) if isinstance(v, (int, float)) and k != 'kadin' else v) for k, v in d['il'][3].items()} for pl in range(1, 82)}, 'ilce': {k: v for k, v in d['ilce'].items()} | {k: d['ilce'][3004] for k in range(1001, 1160)}, 'uni': {}, 'uni_ilce': {}}
     yok.paketle(p, {'2025': {'ogrenci': tam}})
     kodlar = [g['kod'] for g in p.d['gostergeler']]
     kontrol('yok: il göstergeleri', 'yok_ogrenci' in kodlar and 'yok_ogrenci_kadin' in kodlar, str(kodlar))
@@ -647,6 +671,7 @@ if __name__ == '__main__':
     test_turkpatent()
     test_yok_denetim()
     test_ticaret()
+    test_denetim_duzeltme()
     test_tuik_bulten_olum()
     test_afad_meb()
     test_medas()

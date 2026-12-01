@@ -225,6 +225,55 @@
     return out;
   };
 
+  /* Veri denetiminde doğrulanan düzeltmeler (toplayıcıdaki VERI_DUZELT ile aynı): yeni toplama yayınlanana kadar yayındaki veriye de uygulanır */
+  var DUZELT = [
+    ['meb_meb_ogrenci_okul_oncesi', 2014, 8, 'Artvin 2014 değeri (17.257) önceki ve sonraki yılın 8 katı'],
+    ['meb_meb_ogrenci_okul_oncesi', 2014, 40, 'Kırşehir 2014 değeri (69.983) önceki ve sonraki yılın 20 katı'],
+    ['ogm_orman_koy_nufus', 2015, 17, 'Çanakkale 2015 değeri (15.479) komşu yılların onda biri: bir basamak eksik'],
+    ['ogm_orman_koy_nufus', 2019, 34, 'İstanbul 2019 değeri (10.608) komşu yılların onda biri: bir basamak eksik'],
+    ['trm_uretim_patates', 2015, 36, 'Kars 2015 değeri (152.010 ton) komşu yılların 80 katı']
+  ];
+  var BIRIM_KURAL = [
+    [/nüfus yoğunluğu/, 'Kişi/km²'], [/hanehalkı büyüklüğü/, 'Kişi'], [/toplam doğurganlık hızı/, 'Çocuk'], [/intihar hızı/, 'Yüz binde'],
+    [/doğurganlık hızı|ölüm hızı|evlenme hızı|boşanma hızı|nüfus artış hızı|göç hızı/, '‰'],
+    [/bağımlılık oranı|beyin göçü oranı|evlilik oranı|payı/, '%'],
+    [/endeks/, 'Endeks'], [/ortanca yaş|yaşı(\s|$|\b)|evlenme yaşı/, 'Yaş'], [/süre/, 'Yıl'],
+    [/öğretmen başına|derslik başına/, 'Öğrenci'], [/kişi başına otomobil/, 'Otomobil'], [/kişi başına .*yatak/, 'Yatak'], [/kişi başına .*hekim/, 'Hekim'],
+    [/araç başına (ölü|yaralı)/, 'Kişi'], [/kişi başına .*hasıla/, 'TL'], [/zincirlenmiş/, 'Bin TL (zincirlenmiş hacim)'], [/hasıla/, 'Bin TL'],
+    [/hanehalkı sayısı|hanehalkı$/, 'Hanehalkı'], [/girişim sayı/, 'Girişim'], [/satış sayı/, 'Adet'], [/salon sayısı/, 'Salon'], [/film sayısı/, 'Film'],
+    [/hastane sayısı/, 'Hastane'], [/yatak sayısı/, 'Yatak'], [/otomobil sayısı|taşıt/, 'Araç'], [/bina sayısı/, 'Bina'], [/daire sayısı/, 'Daire'],
+    [/kaza sayısı/, 'Kaza'], [/yayın/, 'Yayın'],
+    [/nüfus|evlen|evlilik sayısı|boşanma|doğum sayısı|ölüm|intihar|okuma yazma|ölü sayısı|yaralı sayısı|kişi/, 'Kişi']
+  ];
+  D.birimTahmin = function (ad) { var a = String(ad || '').toLocaleLowerCase('tr-TR'); for (var i = 0; i < BIRIM_KURAL.length; i++) if (BIRIM_KURAL[i][0].test(a)) return BIRIM_KURAL[i][1]; return ''; };
+  D.denetle = function (ds) {
+    DUZELT.forEach(function (d) {
+      var a = (ds.degerler[d[0]] || {})[d[1]], g = (ds.gostergeler.filter(function (x) { return x.kod === d[0]; }))[0];
+      if (!a || a[d[2] - 1] == null || !g) return;
+      a[d[2] - 1] = null;
+      if ((g.aciklama || '').indexOf(d[3]) < 0) g.aciklama = (g.aciklama || '') + ' Kaynakta hatalı görünen değer çıkarıldı: ' + d[3] + '.';
+    });
+    ds.gostergeler.forEach(function (g) {
+      var dv = ds.degerler[g.kod]; if (!dv) return;
+      // BDDK 2007: il dağılımı tutarsız (kalemler genel müdürlük iline yazılmış); il karşılaştırması 2008'den başlar
+      if (/^bddk_/.test(g.kod) && dv['2007']) { delete dv['2007']; if (ds.turkiye[g.kod]) delete ds.turkiye[g.kod]['2007']; }
+      // bütün illerin 0 olduğu yıllar yayımlanmamış sayılır
+      Object.keys(dv).forEach(function (y) { var a = dv[y] || [], n = 0, z = 0; a.forEach(function (v) { if (v != null) { n++; if (v === 0) z++; } }); if (n >= 60 && n === z) delete dv[y]; });
+      if (!(g.birim || '').trim()) { var b = D.birimTahmin(g.ad); if (b) g.birim = b; }
+    });
+    // her il ve yılda aynı değeri taşıyan (ör. her ilde %100) göstergeler bilgi taşımaz
+    ds.gostergeler = ds.gostergeler.filter(function (g) {
+      var dv = ds.degerler[g.kod] || {}, set = {}, n = 0;
+      Object.keys(dv).forEach(function (y) { (dv[y] || []).forEach(function (v) { if (v != null) { set[v] = 1; n++; } }); });
+      return !(n >= 60 && Object.keys(set).length <= 1);
+    });
+    // sona ermiş seriler: son yılı 2015'ten eski
+    ds.gostergeler.forEach(function (g) {
+      var ys = Object.keys(ds.degerler[g.kod] || {}).map(Number).filter(function (y) { return y > 0; }).sort(), son = ys[ys.length - 1];
+      if (son && son < 2015) { g.eski = son; if (!/sona erdi/.test(g.aciklama || '')) g.aciklama = (g.aciklama || '') + ' Bu seri ' + son + ' yılında sona erdi; güncel değildir.'; }
+    });
+  };
+
   D.prepare = function (src, opt) {
     var ds = opt && opt.yerinde ? (src || {}) : JSON.parse(JSON.stringify(src || {}));
     ds.gostergeler = ds.gostergeler || []; ds.degerler = ds.degerler || {}; ds.turkiye = ds.turkiye || {}; ds.iliskiler = ds.iliskiler || [];
@@ -256,7 +305,10 @@
       });
     }
     pending.forEach(function (g) { ds.hatalar.push(g.kod + ': döngüsel formül'); });
-    if (opt && opt.kopyaGizle) { D.kopyalariAyikla(ds); D.adlariSadelestir(ds); }
+    if (opt && opt.kopyaGizle) {
+      D.denetle(ds); D.kopyalariAyikla(ds); D.adlariSadelestir(ds);
+      ds.gostergeler.forEach(function (g) { if (!(g.birim || '').trim()) { var b = D.birimTahmin(g.ad); if (b) g.birim = b; } });
+    }
     return ds;
   };
 
@@ -284,6 +336,8 @@
   function cipDuzelt(g) {
     if (!/^cip_/.test(g.kod)) return;
     var ad = g.ad.replace(/\s*->\s*[A-Z]\.?$/, ''), b = String(g.birim || '').trim();
+    // birim alanında gerçekten birim varsa (Salon, Öğrenci, Girişim…) korunur
+    if (b && D.birimTahmin(ad) && D.birimTahmin(ad).toLocaleLowerCase('tr-TR') === b.toLocaleLowerCase('tr-TR')) { g.birim = D.birimTahmin(ad); g.ad = ad; return; }
     if (b && !BIRIM_RE.test(b)) { if (!/^y[ıi]ll[ıi]k$/i.test(b)) ad += ' – ' + cumleBicimi(b.charAt(0) + b.slice(1)); g.birim = ''; }
     g.ad = ad;
   }
@@ -355,6 +409,38 @@
         var son = t.ad.split(/\bgöre\b/i).pop().replace(/^[\s–-]+/, '').trim();
         if (son.length > 3 && !/ – /.test(son)) { t.ad = son.charAt(0).toLocaleUpperCase('tr-TR') + son.slice(1); t._adAlindi = true; }
       });
+    });
+    // Yakın kopyalar: iki kaynak aynı veriyi farklı yuvarlamayla yayımlar (ör. 3,25 ile 3,2512). Farklı kaynaktan gelen ya da adı aynı
+    // olan göstergelerde ortak yılların her birinde iller ±%2 (ya da ±0,06) içinde ve en çok 2 ilde fark varsa kopya sayılır.
+    var adKok = function (g) { return norm(String(g.ad || '').split(' – ')[0].replace(/\s*\(.*?\)\s*/g, ' ')); };
+    var kalan = ds.gostergeler.filter(function (g) { return !ds.kopyalar[g.kod] && !g.formul && D.years(ds, g.kod).length; });
+    var yakin = function (p, q) {
+      var yp = D.years(ds, p.kod), ortak = D.years(ds, q.kod).filter(function (y) { return yp.indexOf(y) >= 0; });
+      if (!ortak.length) return false;
+      return ortak.every(function (y) {
+        var a = ds.degerler[p.kod][y], b = ds.degerler[q.kod][y], fark = 0, n = 0;
+        for (var i = 0; i < 81; i++) {
+          if (a[i] == null || b[i] == null) { if ((a[i] == null) !== (b[i] == null)) fark++; continue; }
+          n++; if (Math.abs(a[i] - b[i]) > Math.max(0.02 * Math.max(Math.abs(a[i]), Math.abs(b[i])), 0.06)) fark++;
+        }
+        return n >= 60 && fark <= 2;
+      });
+    };
+    var son = {}; kalan.forEach(function (g) { var ys = D.years(ds, g.kod); (son[ys[ys.length - 1]] = son[ys[ys.length - 1]] || []).push(g); });
+    Object.keys(son).forEach(function (y) {
+      var l = son[y].slice().sort(function (p, q) { return puan(q) - puan(p); });
+      for (var i = 0; i < l.length; i++) {
+        if (ds.kopyalar[l[i].kod]) continue;
+        var a = ds.degerler[l[i].kod][y], ort = 0, n = 0; a.forEach(function (v) { if (v != null) { ort += Math.abs(v); n++; } }); if (n < 60) continue;
+        for (var j = i + 1; j < l.length; j++) {
+          var q = l[j]; if (ds.kopyalar[q.kod] || formulde[q.kod]) continue;
+          var kaynakFarkli = kaynakOnek(l[i].kod) !== kaynakOnek(q.kod), adAyni = adKok(l[i]) === adKok(q);
+          if (!(kaynakFarkli || adAyni)) continue;
+          var b = ds.degerler[q.kod][y], ob = 0; b.forEach(function (v) { if (v != null) ob += Math.abs(v); });
+          if (!ort || Math.abs(ob / ort - 1) > 0.03) continue;
+          if (yakin(l[i], q)) ds.kopyalar[q.kod] = l[i].kod;
+        }
+      }
     });
     var gizli = ds.kopyalar;
     ds.gostergeler = ds.gostergeler.filter(function (g) { return !gizli[g.kod]; });

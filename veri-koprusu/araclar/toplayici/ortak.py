@@ -188,7 +188,47 @@ TUR_KESIN = {
     'tuik_nufus_t38': (None, 'Yıllık nüfus artış hızı (‰), ilçe tablosundan'),
     'bddk_6_yurtici_sube_sayisi': (True, None),   # tablo birimi TL yazıyor; sütun adet
 }
+TUR_KESIN.update({
+    'tdb_uh_bh_katki': (True, None),            # illerin büyümeye katkısı (puan): toplamı Türkiye büyümesine eşittir
+    'tdb_uh_bh_gsyh_hacim_23': (True, None),    # zincirlenmiş hacim: düzey verisi, il payı yaklaşık toplamla hesaplanır
+})
+
+# Kaynakta hatalı olduğu doğrulanan tekil değerler: (gösterge kodu, yıl, plaka, gerekçe). Değer çıkarılır, açıklamaya not düşülür.
+VERI_DUZELT = [
+    ('meb_meb_ogrenci_okul_oncesi', 2014, 8, 'Artvin 2014 değeri (17.257) önceki ve sonraki yılın (2.143 ve 2.169) 8 katı'),
+    ('meb_meb_ogrenci_okul_oncesi', 2014, 40, 'Kırşehir 2014 değeri (69.983) önceki ve sonraki yılın (3.060 ve 3.339) 20 katı'),
+    ('ogm_orman_koy_nufus', 2015, 17, 'Çanakkale 2015 değeri (15.479) önceki ve sonraki yılın (155.118 ve 142.955) onda biri: bir basamak eksik'),
+    ('ogm_orman_koy_nufus', 2019, 34, 'İstanbul 2019 değeri (10.608) önceki ve sonraki yılın (100.720 ve 100.969) onda biri: bir basamak eksik'),
+    ('trm_uretim_patates', 2015, 36, 'Kars 2015 değeri (152.010 ton) önceki ve sonraki yılın (1.918 ve 1.629 ton) 80 katı'),
+]
+
 BIRIM_KESIN = {'bddk_6_yurtici_sube_sayisi': 'Adet', 'bddk_6_subeye_dusen_nufus': 'Kişi'}
+
+
+# Birimi kaynakta verilmeyen göstergeler için addan birim (sıra önemli: ilk eşleşen kural)
+BIRIM_KURAL = [
+    (r'nüfus yoğunluğu', 'Kişi/km²'), (r'hanehalkı büyüklüğü', 'Kişi'), (r'toplam doğurganlık hızı', 'Çocuk'),
+    (r'intihar hızı', 'Yüz binde'),
+    (r'doğurganlık hızı|ölüm hızı|evlenme hızı|boşanma hızı|nüfus artış hızı|göç hızı', '‰'),
+    (r'bağımlılık oranı|beyin göçü oranı|evlilik oranı|payı|oranı \(%\)', '%'),
+    (r'endeks', 'Endeks'), (r'ortanca yaş|yaşı\b|evlenme yaşı', 'Yaş'), (r'süre', 'Yıl'),
+    (r'öğretmen başına|derslik başına', 'Öğrenci'), (r'kişi başına otomobil', 'Otomobil'), (r'kişi başına .*yatak', 'Yatak'),
+    (r'kişi başına .*hekim', 'Hekim'), (r'araç başına (ölü|yaralı)', 'Kişi'),
+    (r'kişi başına .*hasıla', 'TL'), (r'zincirlenmiş', 'Bin TL (zincirlenmiş hacim)'), (r'hasıla', 'Bin TL'),
+    (r'hanehalkı sayısı|hanehalkı$', 'Hanehalkı'), (r'girişim sayı', 'Girişim'), (r'satış sayı', 'Adet'),
+    (r'salon sayısı', 'Salon'), (r'film sayısı', 'Film'), (r'hastane sayısı', 'Hastane'), (r'yatak sayısı', 'Yatak'),
+    (r'otomobil sayısı|taşıt', 'Araç'), (r'bina sayısı', 'Bina'), (r'daire sayısı', 'Daire'), (r'kaza sayısı', 'Kaza'),
+    (r'yayın', 'Yayın'),
+    (r'nüfus|evlen|evlilik sayısı|boşanma|doğum sayısı|ölüm|intihar|okuma yazma|ölü sayısı|yaralı sayısı|kişi', 'Kişi'),
+]
+
+
+def birim_tahmin(ad):
+    a = (ad or '').lower().replace('İ', 'i')
+    for desen, b in BIRIM_KURAL:
+        if re.search(desen, a):
+            return b
+    return None
 
 
 def _kucuk(s):
@@ -320,6 +360,16 @@ def veri_denetle(g, out, tr):
             md = r[len(r) // 2]
             if md > 10 or md < 0.1:
                 notlar.append((f'{a}→{b} arasında değerler topluca {md:.3g} katına değişiyor; birim ya da sütun kayması olabilir', True))
+    # 3b) Tek ilde tek yıllık sıçrama: değer önceki ve sonraki yılın 5 katından fazla (ya da beşte birinden az), komşu yıllar birbirine yakın
+    sicra = []
+    for a, b, c in zip(ys, ys[1:], ys[2:]):
+        for i in range(81):
+            p, v, n = D[a][i], D[b][i], D[c][i]
+            if p and v and n and p > 0 and v > 0 and n > 0 and 0.67 <= p / n <= 1.5 and max(p, v) >= 50:
+                if (v / p > 5 and v / n > 5) or (v / p < 0.2 and v / n < 0.2):
+                    sicra.append(f'{i + 1}. il {b}: {p:g} → {v:g} → {n:g}')
+    if sicra:
+        notlar.append(('tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): ' + '; '.join(sicra[:5]), False))
     # 4) Yüzde birimli oranlarda 100'ü aşan değer (değişim/artış hızı değilse) şüphelidir
     if birim == '%' and not g.get('toplanabilir') and not re.search(r'değişim|artış|büyüme|hız|fark|endeks|reel|nominal|mevduat|kredi', _kucuk(g.get('ad', ''))):
         ust = sorted({y for y in ys for v in D[y] if v is not None and v > 100.5})
@@ -395,20 +445,44 @@ class Paket:
 
     def il_gosterge(self, g, il_yil, tr_yil=None, en_az_il=60):
         """g: gösterge tanımı (kod dahil). il_yil: {yil: {plaka: değer}}. Yetersiz kapsamlı göstergeyi almaz."""
+        # doğrulanmış kaynak hataları
+        notlar = []
+        for kod, y, pl, neden in VERI_DUZELT:
+            if kod == g.get('kod'):
+                for yy in (y, str(y)):
+                    if yy in il_yil and il_yil[yy].get(pl) is not None:
+                        il_yil[yy] = dict(il_yil[yy]); il_yil[yy].pop(pl)
+                        notlar.append(neden)
+        if notlar:
+            g['aciklama'] = (g.get('aciklama') or '') + ' Kaynakta hatalı görünen değer çıkarıldı: ' + '; '.join(notlar) + '.'
+            self.mesaj(f"{g.get('ad')}: {len(notlar)} hatalı değer çıkarıldı.")
         out = {}
         for y, pv in il_yil.items():
             arr = [None] * 81
             for pl, v in pv.items():
                 if 1 <= pl <= 81 and v is not None:
                     arr[pl - 1] = yuvarla(v)
-            if sum(1 for v in arr if v is not None) >= en_az_il:
+            dolu = [v for v in arr if v is not None]
+            if len(dolu) >= en_az_il and g.get('toplanabilir') and not any(dolu):
+                self.mesaj(f'{g["ad"]}: {y} yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.')
+                continue
+            if len(dolu) >= en_az_il:
                 out[str(y)] = arr
         if not out:
             self.mesaj(f'{g["ad"]}: il düzeyinde yeterli veri yok, alınmadı.')
             self.kodlar.discard(g['kod'])
             return False
+        sabit = {v for a in out.values() for v in a if v is not None}
+        if len(sabit) <= 1 and max(sum(1 for v in a if v is not None) for a in out.values()) >= 20:
+            self.mesaj(f'{g["ad"]}: bütün il ve yıllarda aynı değer ({next(iter(sabit), "—")}); bilgi taşımadığı için alınmadı.')
+            self.kodlar.discard(g['kod'])
+            return False
         g['yon'] = YON.get(g.get('yon') or 'notr', g.get('yon') or 'notr')
         g.setdefault('toplanabilir', False)
+        if not (g.get('birim') or '').strip():
+            b = birim_tahmin(g.get('ad'))
+            if b:
+                g['birim'] = b
         if self.d.get('url', '').startswith('http'):
             g.setdefault('kaynak_url', self.d['url'])   # her göstergenin altında bağlantılı kaynak gösterilir
         tema_duzelt(g)

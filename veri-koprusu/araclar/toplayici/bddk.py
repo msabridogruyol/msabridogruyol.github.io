@@ -57,7 +57,11 @@ def topla(katalog, oturum, klasor=None):
     if not tablolar:
         tablolar = {k: v for k, v in TABLOLAR.items()}
     secili = ayar.get('tablolar') or list(tablolar)
-    aralik = [d for d in donemler if d.endswith('-12')]
+    # 2007 Aralık verisinde il dağılımı tutarsız (ör. kredi kartları neredeyse tümüyle İstanbul'da: 26,8 milyar TL,
+    # Ankara 42 milyon TL; 2008'de İstanbul 14,8, Ankara 2,9 milyar TL). Bankalar o yıl birçok kalemi genel müdürlük
+    # iline yazmış görünüyor; il karşılaştırması 2008'den başlatılır.
+    ilk = int((katalog.get('bddk') or {}).get('ilk_yil', 2008))
+    aralik = [d for d in donemler if d.endswith('-12') and int(d[:4]) >= ilk]
     if not aralik:
         p.mesaj('Dönem listesi okunamadı.', True)
         return p.yaz(klasor) if klasor else p.yaz()
