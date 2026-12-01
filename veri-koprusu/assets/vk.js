@@ -3039,5 +3039,6 @@
   // Çok göstergeli analiz modülü (vk-analiz.js) için iç yardımcılar
   window.VKI = { kirilmaNotu: kirilmaNotu, IMZA: IMZA, analizHash: analizHash, yenidenCiz: function () { ST.atKey = {}; renderAnaliz(true); }, logTicks: logTicks, niceTicksF: niceTicks, ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
     niceTicks: niceTicks, download: download, csvCell: csvCell, ilNufusKod: ilNufusKod, bPal: bPal, setHash: setHash, shouldLog: shouldLog, olay: olay,
-    hiyerarsi: hiyerarsi, ilSayilar: ilSayilar, loadDetay: loadDetay, loadTarimKat: loadTarimKat, loadTarim: loadTarim, ilceAdi: ilceAdi };
+    hiyerarsi: hiyerarsi, ilSayilar: ilSayilar, loadDetay: loadDetay, loadTarimKat: loadTarimKat, loadTarim: loadTarim, ilceAdi: ilceAdi,
+    ilceGeo: ilceGeo, loadPiramit: loadPiramit, piramitSvg: piramitSvg, piramitOzet: piramitOzet };
 })();
