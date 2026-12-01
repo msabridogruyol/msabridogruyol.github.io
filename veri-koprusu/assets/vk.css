@@ -950,3 +950,9 @@ body.vk::before{content:"";position:fixed;inset:0 0 auto 0;height:6px;background
   .vk-gs__sol button{white-space:nowrap}
 }
 .vk-gs__ara input::-webkit-search-cancel-button{display:none}
+
+/* Tablolar: sayı sütunları ve başlıkları ortalı; uzun başlıklar satır kırar */
+.vk-table td.num,.vk-table th.num{text-align:center}
+.vk-table th{white-space:normal;vertical-align:bottom;line-height:1.3;min-width:5.5rem;max-width:13rem}
+.vk-table th:first-child{min-width:0}
+.vk-table--wide th{white-space:normal}
