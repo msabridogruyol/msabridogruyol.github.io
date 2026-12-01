@@ -316,6 +316,21 @@ def test_tuik_bulten_olum():
     kontrol('tuik_bulten: dipnotlu yıl başlıkları', o == {'hiz': {2009: {1: 17.5}, 2020: {1: 11.9}, 2022: {1: 13.1}}}, str(o))
 
 
+def test_hava():
+    import hava
+    kontrol('hava: form anahtarı', hava.anahtar('<input name="__RequestVerificationToken" type="hidden" value="abc123" />') == 'abc123')
+    d = {'Object': {'CityId': [{'Id': 'c1', 'Name': 'Adana'}, {'Id': 'c2', 'Name': 'Ankara'}],
+                    'StationIds': [{'id': 's1', 'Name': 'Adana - A', 'CityId': 'c1'}, {'id': 's2', 'Name': 'X', 'CityId': 'yok'}]}}
+    kontrol('hava: istasyon ili', hava.istasyonlar(d) == [('s1', 'Adana - A', 1)])
+    import datetime as dt
+    gunler = [{'ReadTime': (dt.date(2024, 1, 1) + dt.timedelta(days=i)).isoformat() + 'T00:00:00', 'PM10': 60.0 if i < 40 else 30.0, 'PM25': None} for i in range(300)]
+    gunler += [{'ReadTime': '2023-05-01T00:00:00', 'PM10': 99.0}]   # 2023: tek gün, kapsam yetersiz
+    y = hava.yillik(gunler)
+    kontrol('hava: %75 kapsam ve aşım günü', set(y['PM10']) == {2024} and y['PM10'][2024][2] == 40 and abs(y['PM10'][2024][0] - 34.0) < 1e-9, str(dict(y)))
+    v = hava.il_degerleri({(1, 's1'): {'PM10': {2024: (30.0, 300, 10)}}, (1, 's2'): {'PM10': {2024: (50.0, 300, 30)}}})
+    kontrol('hava: il ortalaması', v['hava_pm10'][2024][1] == 40.0 and v['hava_pm10_asim'][2024][1] == 20.0, str(v))
+
+
 def test_denetim_duzeltme():
     import io
     import openpyxl
@@ -672,6 +687,7 @@ if __name__ == '__main__':
     test_yok_denetim()
     test_ticaret()
     test_denetim_duzeltme()
+    test_hava()
     test_tuik_bulten_olum()
     test_afad_meb()
     test_medas()

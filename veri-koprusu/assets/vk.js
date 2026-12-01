@@ -2976,6 +2976,7 @@
     { id: 'dhmi', ad: 'DHMİ Havalimanı İstatistikleri', kurum: 'Devlet Hava Meydanları İşletmesi', url: 'https://www.dhmi.gov.tr/Sayfalar/Istatistikler.aspx', yontem: 'oto', es: /dhmi/, kapsam: 'Havalimanı yolcu ve yük trafiği.' },
     { id: 'turkpatent', ad: 'TÜRKPATENT İstatistikleri', kurum: 'Türk Patent ve Marka Kurumu', url: 'https://www.turkpatent.gov.tr/istatistikler', yontem: 'oto', es: /turkpatent/, kapsam: 'İllere göre patent, faydalı model, marka ve tasarım başvuru ve tescilleri.' },
     { id: 'ticaret', ad: 'Ticaret Bakanlığı Faaliyet İllerine Göre İhracat', kurum: 'Ticaret Bakanlığı', url: 'https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/dis-ticaret-istatistikleri/faaliyet-illerine-gore-istatistikler', yontem: 'oto', es: /ticaret bakanligi/, kapsam: 'Üretimin yapıldığı (faaliyet) iline göre yıllık ihracat.' },
+    { id: 'hava', ad: 'Hava Kalitesi İzleme (SİM)', kurum: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı', url: 'https://sim.csb.gov.tr/STN/STN_Report/StationDataDownloadNew', yontem: 'oto', es: /hava kalitesi|sim\)/, kapsam: 'İstasyon ölçümlerinden il bazında PM10, PM2,5, NO2, SO2 yıllık ortalamaları ve PM10 aşım günleri.' },
     { id: 'oranlar', ad: 'Nüfusa oranlanmış göstergeler', kurum: 'Veri Köprüsü hesaplaması (TÜİK nüfusu ile)', url: 'https://veriportali.tuik.gov.tr', yontem: 'oto', es: /^turetilmis/, kapsam: 'Kaynak göstergenin il nüfusuna bölünmesiyle elde edilen oranlar.' },
     { id: 'dunya', ad: 'Dünya Bankası Açık Veri', kurum: 'World Bank', url: 'https://data.worldbank.org', yontem: 'panel', lisans: 'CC BY 4.0', kapsam: 'Türkiye ile diğer ülkelerin karşılaştırması.' },
     { id: 'wiki', ad: 'Wikidata ve Wikipedia', kurum: 'Wikimedia Vakfı', url: 'https://www.wikidata.org', yontem: 'canli', lisans: 'CC0 / CC BY-SA', kapsam: 'İl ve ilçe tanıtım metinleri, kuruluş yılı, fotoğraflar.' },
@@ -2984,7 +2985,6 @@
   var PLAN = [
     ['Mahalle ve köy nüfusu', 'TÜİK MEDAS (ADNKS)', 'Köy ve mahalle düzeyinde nüfus.'],
     ['Sağlık istatistikleri yıllığı', 'Sağlık Bakanlığı', 'Hastane yatağı, hekim sayısı; il. Yalnızca PDF yayımlanıyor.'],
-    ['Hava kalitesi (PM10, PM2,5)', 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı SİM', 'İstasyon bazında ölçüm; il ortalaması istasyon verilerinden hesaplanacak.'],
     ['Lisanslı sporcu ve spor tesisi', 'Gençlik ve Spor Bakanlığı', 'İl kırılımı düzenli ve makine okunur biçimde yayımlanmıyor.'],
     ['İl bazında ithalat', 'Ticaret Bakanlığı / TÜİK', 'İl kırılımında yalnızca ihracat yayımlanıyor.'],
     ['Seçim sonuçları', 'YSK', 'İndirmede doğrulama kodu var; seçim başına elle yüklenir.'],
