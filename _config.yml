@@ -1,0 +1,3 @@
+# GitHub Pages: .well-known klasörü (TDM çekincesi) yayına dahil edilsin
+include:
+  - .well-known

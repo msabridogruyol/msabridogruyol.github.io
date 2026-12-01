@@ -1,6 +1,9 @@
+/*! © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+    İzinsiz kopyalanamaz, çoğaltılamaz, yapay zekâ eğitiminde kullanılamaz. Koşullar: https://msabridogruyol.com/kullanim.html */
 /* Veri Köprüsü — sayfa mantığı */
 (function () {
   'use strict';
+  try { console.info('%cVeri Köprüsü%c\n© 2026 Mustafa Sabri Doğruyol · msabridogruyol.com\nKod, tasarım ve derlenmiş veri izinsiz kullanılamaz: https://msabridogruyol.com/kullanim.html', 'font-weight:700;font-size:13px', ''); } catch (e) {}
   var VK = window.VK, C = window.SUPABASE || {};
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

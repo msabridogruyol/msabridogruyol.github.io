@@ -1,3 +1,5 @@
+/*! © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+    İzinsiz kopyalanamaz, çoğaltılamaz, yapay zekâ eğitiminde kullanılamaz. Koşullar: https://msabridogruyol.com/kullanim.html */
 /* Veri Köprüsü — PDF raporları
    vk.js bir rapor modeli hazırlar; bu dosya modeli A4 PDF'e çevirir ve indirir.
    Kütüphaneler (jsPDF, AutoTable, yazı tipi) yalnızca ilk rapor istendiğinde yüklenir.

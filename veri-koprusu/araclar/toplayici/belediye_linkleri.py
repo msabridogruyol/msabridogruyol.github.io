@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """İl ve ilçe resmî bağlantıları: belediye, kaymakamlık, valilik web siteleri.
 
 Türkiye'de alan adları büyük ölçüde düzenlidir (konya.bel.tr, meram.bel.tr, konya.gov.tr, meram.gov.tr),

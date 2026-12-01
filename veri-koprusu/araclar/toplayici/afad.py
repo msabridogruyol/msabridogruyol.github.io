@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """AFAD deprem kataloğu — il ve ilçe bazında yıllık deprem sayısı ve en büyük deprem (M ≥ 4).
 
 Uç nokta (sayfanın kendi kullandığı): POST https://deprem.afad.gov.tr/EventData/GetEventsByFilterForInstrumental

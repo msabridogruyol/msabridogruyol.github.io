@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """MEB Milli Eğitim İstatistikleri — il bazında okul, derslik, öğrenci ve öğretmen sayıları.
 
 Kaynak: https://istatistik.meb.gov.tr (Strateji Geliştirme Başkanlığı)

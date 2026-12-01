@@ -1,3 +1,5 @@
+-- © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+-- İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 -- Veri Köprüsü istatistikleri: sayfa görüntüleme ve PDF indirme olayları
 -- Supabase > SQL Editor'de bir kez çalıştırın. Mevcut kayıtlar etkilenmez.
 alter table public.events drop constraint if exists events_type_check;

@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """TİM — il bazında ihracat (Türkiye İhracatçılar Meclisi).
 
 Kaynak sayfa: https://tim.org.tr/tr/ihracat-rakamlari  (aylık "İller Bazında Rakamlar" Excel dosyaları)

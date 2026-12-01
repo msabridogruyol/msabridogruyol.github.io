@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """Nüfusa oranlanmış göstergeler (kişi başı, 10 bin kişiye …) — diğer paketlerden türetilir.
 
 Sayı olarak toplanan göstergeler (dernek, vergi, harcama, sanayi çalışanı …) büyük illerde doğal olarak yüksek çıkar;

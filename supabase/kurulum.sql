@@ -1,3 +1,5 @@
+-- © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+-- İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 -- =====================================================================
 -- msabridogruyol.com — Supabase kurulumu
 -- Supabase panelinde: SQL Editor > New query > bu dosyanın tamamını

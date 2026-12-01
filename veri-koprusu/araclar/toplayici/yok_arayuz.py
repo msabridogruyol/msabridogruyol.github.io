@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """YÖK Yükseköğretim Bilgi Yönetim Sistemi (istatistik.yok.gov.tr) arayüz işlemleri.
 
 Site ZK çatısıyla çalışır; Excel dosyaları sabit bir adreste durmaz, tabloda Excel simgesine

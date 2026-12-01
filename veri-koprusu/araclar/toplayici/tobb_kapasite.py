@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """TOBB Sanayi Kapasite Raporu istatistikleri — il bazında kapasite raporlu sanayi tesisleri ve çalışanları (yıllık).
 
 Kapasite raporlarını il ticaret ve sanayi odaları / sanayi odaları düzenler; TOBB her yıl il il derler.

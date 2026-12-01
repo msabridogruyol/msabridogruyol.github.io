@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """TÜİK Dağıtım Yönetim Sistemi (databrowser2.tuik.gov.tr) — Veri Portalı'nda "indirilemez" görünen tablolar.
 
 Veri Portalı'ndaki tabloların bir kısmı (il bazında ölüm, intihar, bölgesel GSYH vb.) toplu indirmeye kapalıdır;

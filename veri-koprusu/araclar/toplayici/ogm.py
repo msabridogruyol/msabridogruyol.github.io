@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """Tarım ve Orman Bakanlığı — Ormancılık İstatistikleri (Orman Genel Müdürlüğü verileri), il düzeyi tablolar.
 
 Kaynak: https://istatistik.tarimorman.gov.tr bülten sayfası "Ormancılık İstatistikleri, <yıl>" → "Tablo-1" sayfası → Excel dosyaları

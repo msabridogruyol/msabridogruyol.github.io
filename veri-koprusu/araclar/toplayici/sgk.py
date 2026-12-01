@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """SGK Veri Uygulaması — il bazında sigortalı, işyeri ve aylık/gelir alan sayıları.
 
 Site veri servisini doğrudan açmaz; tarayıcıyı (Playwright, Chromium) bir kullanıcı gibi kullanır:

@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """Vakıflar Genel Müdürlüğü — yeni vakıf sayıları (il ve ilçe, 2001'den bugüne yıllık).
 
 Kaynak: vgm.gov.tr › Vakıf İşlemleri › Vakıf İstatistikleri › Yeni Vakıflar sayfasındaki PDF tablolar

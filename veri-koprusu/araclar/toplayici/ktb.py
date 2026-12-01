@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """Kültür ve Turizm Bakanlığı — konaklama istatistikleri (il ve ilçe) ve belgeli tesis kapasitesi (il).
 
 Kaynak sayfalar (yigm.ktb.gov.tr):

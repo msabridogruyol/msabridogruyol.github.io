@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """Kaynak keşfi: her kaynağın sitesinde veri sayfalarını ve indirilebilir dosya bağlantılarını bulur.
 Toplayıcı yazmadan önce sitenin yapısını görmek için kullanılır; veri işlemez.
 Kullanım: python3 kesif.py <çıktı_klasörü> [kaynak ...]"""

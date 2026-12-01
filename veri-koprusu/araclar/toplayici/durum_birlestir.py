@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """Paralel çalışan toplayıcı işlerinin çıktılarını veri/otomatik/ klasörüne birleştirir.
 
 Kullanım: python3 durum_birlestir.py <işler_klasörü> [hedef_klasör]

@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """Toplayıcı birim testleri (ağ gerektirmez; sahte yanıtlarla).  python3 test_toplayici.py [sgk_ham.json]"""
 import json
 import os

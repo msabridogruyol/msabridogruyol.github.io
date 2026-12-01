@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """YÖK Yükseköğretim İstatistikleri — il ve ilçe düzeyinde öğrenci, yeni kayıt, mezun, öğretim elemanı;
 ilçe başına o ilçede birimi olan üniversiteler ve öğrencileri (meslek yüksekokulları dahil).
 

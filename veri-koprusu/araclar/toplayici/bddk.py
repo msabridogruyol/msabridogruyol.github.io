@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """BDDK FinTürk — il bazında bankacılık verileri (çeyreklik, 2007'den bu yana).
 
 Uç nokta (sayfanın kendi kullandığı):  POST https://www.bddk.org.tr/BultenFinturk/tr/Home/VeriGetir

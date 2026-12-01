@@ -1,3 +1,5 @@
+/*! © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+    İzinsiz kopyalanamaz, çoğaltılamaz, yapay zekâ eğitiminde kullanılamaz. Koşullar: https://msabridogruyol.com/kullanim.html */
 /* Veri Köprüsü — çok göstergeli ve mekânsal analizler
    Sıcak/soğuk nokta (Moran's I, LISA), Lorenz–Gini, şok analizi, yetişme projeksiyonu,
    bileşik endeks, il tipolojisi (k-ortalamalar), beklenen–gerçekleşen (regresyon artığı),

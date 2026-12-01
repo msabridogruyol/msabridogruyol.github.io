@@ -1,5 +1,54 @@
+# msabridogruyol.com
+# © 2026 Mustafa Sabri Doğruyol. Tüm hakları saklıdır.
+# Bu sitenin içeriği, kodu, tasarımı ve derlenmiş veri tabanı yapay zekâ
+# eğitimi, metin ve veri madenciliği ya da toplu kopyalama amacıyla
+# kullanılamaz. Ayrıntı: https://msabridogruyol.com/kullanim.html
+
+# Yapay zekâ eğitim ve toplu veri toplama botları: tüm site kapalı
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: Claude-Web
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Meta-ExternalAgent
+User-agent: Meta-ExternalFetcher
+User-agent: FacebookBot
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+User-agent: Omgilibot
+User-agent: omgili
+User-agent: ImagesiftBot
+User-agent: Timpibot
+User-agent: YouBot
+User-agent: AI2Bot
+User-agent: Ai2Bot-Dolma
+User-agent: PetalBot
+User-agent: DataForSeoBot
+User-agent: AhrefsBot
+User-agent: SemrushBot
+User-agent: MJ12bot
+User-agent: DotBot
+User-agent: magpie-crawler
+User-agent: Scrapy
+Disallow: /
+
+# Arama motorları: sayfalar açık, ham veri ve araç klasörleri kapalı
 User-agent: *
 Allow: /
 Disallow: /admin.html
+Disallow: /supabase/
+Disallow: /veri-koprusu/araclar/
+Disallow: /veri-koprusu/src/
+Disallow: /veri-koprusu/veri/
+Disallow: /veri-koprusu/ornek-veri.json
 
 Sitemap: https://msabridogruyol.com/sitemap.xml

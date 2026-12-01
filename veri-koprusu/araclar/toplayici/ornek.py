@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """Örnek dosya indirme: keşifte bulunan dosyaları toplayıcı yazmadan önce incelemek için indirir.
 Kullanım: python3 ornek.py <klasör> <url> [url ...]"""
 import os

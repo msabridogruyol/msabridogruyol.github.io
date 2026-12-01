@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """SGK Veri Uygulaması çıktısını Veri Köprüsü yönetici Excel biçimine çevirir.
 
 Girdi: tarayıcıda SGK veri uygulamasından toplanan ham tablo dosyası (sgk_ham.json)

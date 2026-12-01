@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """Hazine ve Maliye Bakanlığı Muhasebat Genel Müdürlüğü — mahalli idarelerin il bazında bütçe giderleri.
 
 Kaynak: muhasebat.hmb.gov.tr › Mahalli İdareler Alt Sektörü Mali İstatistikleri › <yıl> Genel Yönetim Bütçe İstatistikleri

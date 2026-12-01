@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """Toplayıcı modüllerinin ortak yardımcıları.
 
 Paket biçimi (veri/otomatik/<kaynak>.json) Veri Köprüsü veri setiyle aynı alan adlarını kullanır;

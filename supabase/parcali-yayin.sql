@@ -1,3 +1,5 @@
+-- © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+-- İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 -- Veri Köprüsü: parçalı yayın (bir kez çalıştırın)
 -- Büyük veri tek satıra yazılınca "canceling statement due to statement timeout" hatası alınıyordu.
 -- Yönetim paneli artık değerleri birkaç satıra bölerek yazıyor (id 2–97). Bu komut bu satırlara izin verir.

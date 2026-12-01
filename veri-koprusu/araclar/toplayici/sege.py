@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """SEGE — Sosyo-Ekonomik Gelişmişlik Sıralaması (Sanayi ve Teknoloji Bakanlığı / kalkınma ajansları).
 
   İl SEGE-2025:   il skoru, sırası, kademesi ve 8 alt boyuttaki sıraları (Tablo 12 ve Tablo 20)

@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """TÜİK MEDAS tarım verileri — hayvancılık, tarımsal alet ve makine, bitkisel üretim (il ve ilçe).
 
 Gösterge kodları TÜİK Merkezi Dağıtım Sistemi'nden (biruni.tuik.gov.tr/medas) bir kez çıkarılıp

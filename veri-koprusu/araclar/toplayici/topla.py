@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """Veri Köprüsü otomatik veri toplayıcı.
 
 Kaynakları çeker ve her biri için veri-koprusu/veri/otomatik/<kaynak>.json paketi ile

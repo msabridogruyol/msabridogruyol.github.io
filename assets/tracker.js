@@ -1,3 +1,5 @@
+/*! © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+    İzinsiz kopyalanamaz, çoğaltılamaz, yapay zekâ eğitiminde kullanılamaz. Koşullar: https://msabridogruyol.com/kullanim.html */
 /* Ziyaret istatistikleri ve KVKK rıza bandı
    - Herkesten (rızasız, kişiyi tanımlamayan): tarih, sayfa, geldiği site, dil, cihaz türü,
      işletim sistemi, tarayıcı, saat dilimi, tıklamalar, sayfada ve bölümlerde geçen süre.

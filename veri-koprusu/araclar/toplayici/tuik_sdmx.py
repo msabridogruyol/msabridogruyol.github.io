@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """TÜİK Veri Portalı — il ve ilçe düzeyli SDMX veri setleri (CSV).
 
 Uç nokta: GET https://veriportali.tuik.gov.tr/api/tr/dataflows/{kimlik}/file/csv

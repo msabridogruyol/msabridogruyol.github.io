@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """ÖRNEK (SENTETİK) VERİ ÜRETİCİ — gerçek istatistik değildir.
 Yalnızca Veri Köprüsü tasarımını gerçek veri yüklenmeden önizlemek için kullanılır.
 Çıktı: ../ornek-veri.json  (sayfa ?ornek=1 ile açıldığında yüklenir)"""

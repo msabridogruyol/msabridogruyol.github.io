@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """İŞKUR — il bazında açık iş, işe yerleştirme, kayıtlı iş arayan ve işsizlik ödeneği (yıllık).
 
 Kaynak sayfa: https://www.iskur.gov.tr/kurumsal/istatistikler/istatistik-yilliklari/

@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """Sanayi ve Teknoloji Bakanlığı — yatırım teşvik belgeleri (il ve ilçe).
 
 Bakanlık 2019–2023 döneminde düzenlenen, tamamlama vizesi yapılan ve iptal edilen yatırım teşvik belgelerinin

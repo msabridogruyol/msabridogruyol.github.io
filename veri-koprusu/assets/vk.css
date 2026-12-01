@@ -1,3 +1,5 @@
+/*! © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+    İzinsiz kopyalanamaz, çoğaltılamaz, yapay zekâ eğitiminde kullanılamaz. Koşullar: https://msabridogruyol.com/kullanim.html */
 /* ===== Veri Köprüsü ===== */
 .vk{--acc:#2a78d6;--acc-ink:#1c5cab;--acc-soft:#e7f0fb}
 :root[data-theme="dark"] .vk{--acc-ink:#86b6ef;--acc-soft:#16264a}
@@ -832,3 +834,8 @@ body.vk::before{content:"";position:fixed;inset:0 0 auto 0;height:6px;background
 .vk-line--kisa svg{max-height:170px}
 #x-bekl-ctrl{margin-top:.6rem;padding:0;box-shadow:none;background:none}
 @media (max-width:900px){.vk-xgrid{grid-template-columns:minmax(0,1fr)}.vk-xss{grid-template-columns:130px auto 1fr}}
+
+/* İmza: logonun altında ince yazar satırı */
+.vk .mark__name{display:flex;flex-direction:column;gap:3px}
+.vk .mark__by{font:500 .66rem/1 var(--sans);letter-spacing:.01em;color:var(--ink-2);opacity:.85}
+@media (max-width:640px){.vk .mark__by{display:none}}

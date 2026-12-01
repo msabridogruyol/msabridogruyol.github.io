@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """Veri Köprüsü — bilgisayarda çalışan toplayıcı.
 
 Yurt dışından erişime kapalı kaynakları (DERBİS dernek istatistikleri, Sanayi ve Teknoloji Bakanlığı yatırım teşvik
@@ -40,7 +42,7 @@ def bekle():
 
 
 def main():
-    print('Veri Köprüsü — bilgisayardan veri toplama\n' + '=' * 44)
+    print('Veri Köprüsü — bilgisayardan veri toplama\n© 2026 Mustafa Sabri Doğruyol · msabridogruyol.com\n' + '=' * 44)
     os.makedirs(CIKTI, exist_ok=True)
     s = oturum()
     try:

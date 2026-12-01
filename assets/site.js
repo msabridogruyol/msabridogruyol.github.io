@@ -1,3 +1,5 @@
+/*! © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+    İzinsiz kopyalanamaz, çoğaltılamaz, yapay zekâ eğitiminde kullanılamaz. Koşullar: https://msabridogruyol.com/kullanim.html */
 (function () {
   'use strict';
   // İçerik: önce tarayıcı önbelleği ya da data.js, ardından Supabase'deki güncel sürüm
@@ -36,7 +38,7 @@
       h_projects: 'Projeler',
       h_research: 'Araştırma projeleri',
       h_contact: 'İletişim', sub_contact: 'Veri analizi, ekonometrik modelleme ya da İK analitiği üzerine iş birliği için yazabilirsiniz.',
-      c_mail: 'E-posta', c_scholar: 'Akademik profil', back_top: 'Başa dön', privacy: 'Gizlilik', admin: 'Yönetici',
+      c_mail: 'E-posta', c_scholar: 'Akademik profil', back_top: 'Başa dön', privacy: 'Gizlilik', terms: 'Kullanım ve telif', rights: 'Tüm hakları saklıdır.', admin: 'Yönetici',
       f_all: 'Tümü', f_article: 'Makale', f_paper: 'Çalışma makalesi', f_thesis: 'Tez',
       pub_count: function (n, y) { return n + ' yayın, ' + y + ' yılları arasında.'; },
       lang_btn: 'EN', lang_aria: 'Switch to English', theme_aria: 'Temayı değiştir', menu: 'Menü',
@@ -55,7 +57,7 @@
       h_projects: 'Projects',
       h_research: 'Research projects',
       h_contact: 'Contact', sub_contact: 'Write to me about data analysis, econometric modelling or HR analytics collaborations.',
-      c_mail: 'Email', c_scholar: 'Academic profile', back_top: 'Back to top', privacy: 'Privacy', admin: 'Admin',
+      c_mail: 'Email', c_scholar: 'Academic profile', back_top: 'Back to top', privacy: 'Privacy', terms: 'Terms & copyright', rights: 'All rights reserved.', admin: 'Admin',
       f_all: 'All', f_article: 'Article', f_paper: 'Working paper', f_thesis: 'Thesis',
       pub_count: function (n, y) { return n + ' publications, ' + y + '.'; },
       lang_btn: 'TR', lang_aria: 'Türkçeye geç', theme_aria: 'Toggle theme', menu: 'Menu',

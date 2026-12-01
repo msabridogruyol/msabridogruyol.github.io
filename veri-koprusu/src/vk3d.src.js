@@ -1,3 +1,5 @@
+/*! © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+    İzinsiz kopyalanamaz, çoğaltılamaz, yapay zekâ eğitiminde kullanılamaz. Koşullar: https://msabridogruyol.com/kullanim.html */
 /* Veri Köprüsü — 3B il haritası (three.js)
    Derleme: npx esbuild src/vk3d.src.js --bundle --format=esm --minify --outfile=assets/vk3d.js
    Her il, SVG sınırından katı bir prizmaya dönüştürülür; yükseklik ve renk değeri gösterir. */

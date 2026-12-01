@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """İlçe haritalarını ve 973 ilçelik indeksi üretir.
 
 Kaynak: OCHA / HDX, Türkiye idari sınırları (COD-AB, ADM2). Sınırlar mapshaper ile

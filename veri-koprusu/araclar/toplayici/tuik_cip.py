@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """TÜİK Coğrafi İstatistik Portalı (CİP) — il ve ilçe düzeyinde göstergeler.
 
 Uç noktalar:

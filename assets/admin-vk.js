@@ -1,3 +1,5 @@
+/*! © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+    İzinsiz kopyalanamaz, çoğaltılamaz, yapay zekâ eğitiminde kullanılamaz. Koşullar: https://msabridogruyol.com/kullanim.html */
 /* Yönetim paneli — Veri Köprüsü sekmesi
    Excel yükleme ve doğrulama, şablon/dışa aktarma, Dünya Bankası verisi, yayınlama. */
 (function () {

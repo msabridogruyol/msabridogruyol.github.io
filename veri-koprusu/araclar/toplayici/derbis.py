@@ -1,3 +1,5 @@
+# © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+# İzinsiz kopyalanamaz, çoğaltılamaz. Koşullar: https://msabridogruyol.com/kullanim.html
 """İçişleri Bakanlığı Sivil Toplumla İlişkiler Genel Müdürlüğü — DERBİS dernek istatistikleri (il ve ilçe).
 
 Kaynak: https://derbis.dernekler.gov.tr/default/anonymous/... sayfalarının kullandığı herkese açık uç nokta

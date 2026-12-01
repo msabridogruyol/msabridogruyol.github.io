@@ -14,6 +14,7 @@ on:
       - 'veri-koprusu/araclar/toplayici/tuik_sdmx.py'
       - 'veri-koprusu/araclar/toplayici/sanayi.py'
       - 'veri-koprusu/araclar/toplayici/katalog.json'
+      - 'veri-koprusu/araclar/toplayici/surum_bilgisi.txt'
       - '.github/workflows/yerel-program.yml'
 
 permissions:
@@ -41,6 +42,7 @@ jobs:
           --add-data "../../assets/tr-iller.json;assets"
           --add-data "../../assets/ilceler.json;assets"
           --add-data "katalog.json;."
+          --version-file surum_bilgisi.txt
           --hidden-import derbis --hidden-import ortak --hidden-import tuik_sdmx --hidden-import sanayi --hidden-import openpyxl --hidden-import xlrd
           yerel.py
       - name: Programı dene

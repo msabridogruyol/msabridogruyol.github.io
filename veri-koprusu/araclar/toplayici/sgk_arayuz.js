@@ -1,3 +1,5 @@
+/*! © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+    İzinsiz kopyalanamaz, çoğaltılamaz, yapay zekâ eğitiminde kullanılamaz. Koşullar: https://msabridogruyol.com/kullanim.html */
 /* SGK Veri Uygulaması (net.sgk.gov.tr/SgkVeriV2) arayüzünü bir kullanıcı gibi kullanan yardımcılar.
    Toplayıcı (sgk.py) bu dosyayı sayfaya ekler ve S.* işlevlerini sırayla çağırır.
    Sitenin sınırları: bir seferde en çok 5 gösterge ve 5 yıl. "Yurtdışı" satırı seçilirse tablo başlıkları
