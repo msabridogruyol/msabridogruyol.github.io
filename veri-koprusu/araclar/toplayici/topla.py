@@ -49,6 +49,7 @@ import ogm  # noqa: E402
 import tobb  # noqa: E402
 import tuik_cip  # noqa: E402
 import tuik_sdmx  # noqa: E402
+import epdk  # noqa: E402
 
 KAYNAKLAR = {
     'tuik_sdmx': ('TÜİK Veri Portalı', tuik_sdmx.topla),
@@ -73,6 +74,7 @@ KAYNAKLAR = {
     'ogm': ('Ormancılık İstatistikleri', ogm.topla),
     'oranlar': ('Nüfusa oranlanmış göstergeler', oranlar.topla),
     'sege': ('SEGE Sosyo-Ekonomik Gelişmişlik Sıralaması', sege.topla),
+    'epdk': ('EPDK Elektrik ve Doğal Gaz Piyasası Gelişim Raporları', epdk.topla),
 }
 
 

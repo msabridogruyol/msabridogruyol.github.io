@@ -28,6 +28,10 @@ ORANLAR = [
     ('tobb_kapasite', 'tobbk_calisan', 'oran_sanayi_calisan_1000', '1000 kişiye kapasite raporlu sanayi çalışanı', 1000, 'Kişi', 1, 'yuksek', 'Ekonomi', 'Sanayi', False),
     ('tobb_kapasite', 'tobbk_rapor', 'oran_sanayi_tesis_10bin', '10 bin kişiye sanayi tesisi', 1e4, 'Tesis', 1, 'yuksek', 'Ekonomi', 'Sanayi', False),
     ('tobb_kapasite', 'tobbk_muhendis', 'oran_sanayi_muhendis_10bin', '10 bin kişiye sanayide çalışan mühendis', 1e4, 'Kişi', 1, 'yuksek', 'Ekonomi', 'Sanayi', False),
+    ('epdk', 'epdk_elk_mesken', 'oran_elk_mesken_kisi', 'Kişi başı mesken elektrik tüketimi', 1e6, 'kWh', 0, 'notr', 'Enerji', 'Elektrik', False),
+    ('epdk', 'epdk_elk_lisanssiz_kg', 'oran_lisanssiz_kg_kisi', 'Kişi başı lisanssız elektrik kurulu gücü', 1e6, 'W', 0, 'yuksek', 'Enerji', 'Elektrik', False),
+    ('epdk', 'epdk_gaz_abone', 'oran_gaz_abone_100', '100 kişiye doğal gaz abonesi', 100, 'Abone', 1, 'yuksek', 'Enerji', 'Doğal gaz', False),
+    ('epdk', 'epdk_gaz_tuketim', 'oran_gaz_kisi', 'Kişi başı doğal gaz tüketimi', 1e6, 'Sm³', 0, 'notr', 'Enerji', 'Doğal gaz', False),
     ('tobb', 'tobb_kurulan_sirket', 'oran_sirket_10bin', '10 bin kişiye kurulan şirket', 1e4, 'Şirket', 2, 'yuksek', 'Ekonomi', None, False),
 ]
 

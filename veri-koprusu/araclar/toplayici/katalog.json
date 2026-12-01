@@ -549,5 +549,9 @@
  "yok": {
   "en_eski_yil": 2014,
   "not": "istatistik.yok.gov.tr; tarayıcıyla. Tablolar: T102 öğrenci, T101 yeni kayıt, M102 mezun (il ve ilçe), T028 öğretim elemanı (il)."
+ },
+ "epdk": {
+  "ilk_yil": 2016,
+  "not": "epdk.gov.tr yıllık elektrik ve doğal gaz piyasası gelişim raporları (Word ve Excel ek); PDF okunmaz."
  }
 }

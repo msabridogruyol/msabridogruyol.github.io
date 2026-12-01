@@ -20,6 +20,7 @@ import tim  # noqa: E402
 import tuik_medas  # noqa: E402
 import tobb  # noqa: E402
 import yok  # noqa: E402
+import epdk  # noqa: E402
 from ortak import Paket, iller, ilceler  # noqa: E402
 
 OK = 0
@@ -348,6 +349,126 @@ def test_yok():
     kontrol('yok: kadın oranı yüzde', 0 < kadin < 100, str(kadin))
 
 
+def _docx(govde):
+    """Asgari Word dosyası: govde = [('p', metin) | ('t', [[hücre | (hücre, gridSpan)]])]."""
+    import io as _io
+    import zipfile as _zf
+    from xml.sax.saxutils import escape as _e
+    W = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"'
+    p = lambda t: f'<w:p><w:r><w:t>{_e(t)}</w:t></w:r></w:p>'  # noqa: E731
+    x = ''
+    for tur, v in govde:
+        if tur == 'p':
+            x += p(v)
+        else:
+            x += '<w:tbl>' + ''.join('<w:tr>' + ''.join(
+                (f'<w:tc><w:tcPr><w:gridSpan w:val="{c[1]}"/></w:tcPr>{p(c[0])}</w:tc>' if isinstance(c, tuple) else f'<w:tc>{p(c)}</w:tc>')
+                for c in r) + '</w:tr>' for r in v) + '</w:tbl>'
+    b = _io.BytesIO()
+    with _zf.ZipFile(b, 'w') as z:
+        z.writestr('[Content_Types].xml', '<Types/>')
+        z.writestr('word/document.xml', f'<w:document {W}><w:body>{x}</w:body></w:document>')
+    return b.getvalue()
+
+
+def test_epdk():
+    # bağlantılar: Türkçe Excel ek > Türkçe Word > İngilizce; PDF okunmaz
+    html = ('<li class="accordion-pop"><a data-id="1">2025 Yılı Elektrik Piyasası Gelişim Raporu</a><br>'
+            '<a style="float: right;" href="/Detay/DownloadDocument?id=P1=" title="2025_Yılı Rapor"><img src="/Content/img/pdf.png"></a>'
+            '<a style="float: right;" href="/Detay/DownloadDocument?id=X1=" title="2025 Yılı Elektrik Piyasası Gelişim Raporu Eki"><img src="/Content/img/excel.png"></a>'
+            '<a style="float: right;" href="/Detay/DownloadDocument?id=X2=" title="Electricity Market Development Report 2025 - Annex"><img src="/Content/img/excel.png"></a></li>'
+            '<li class="accordion-pop"><a data-id="2">2024 Yılı Elektrik Piyasası Gelişim Raporu</a><br>'
+            '<a href="/Detay/DownloadDocument?id=E4=" title="Electricity Market Report 2024"><img src="/Content/img/word.png"></a>'
+            '<a href="/Detay/DownloadDocument?id=W4=" title="2024 Yılı_Elektrik Piyasası Gelişim Raporu "><img src="/Content/img/word.png"></a></li>')
+    sc = epdk.sec(epdk.baglantilar(html))
+    kontrol('epdk: bağlantılar ve öncelik', sc == {2025: ['https://www.epdk.gov.tr/Detay/DownloadDocument?id=X1=', 'https://www.epdk.gov.tr/Detay/DownloadDocument?id=X2='],
+                                                    2024: ['https://www.epdk.gov.tr/Detay/DownloadDocument?id=W4=', 'https://www.epdk.gov.tr/Detay/DownloadDocument?id=E4=']}, str(sc))
+
+    # 2024 Word raporu: il toplamı (GWh, İstanbul TÜMÜ), uzun tür tablosu, tüketici sayısı, lisanssız (iki yıl), iki bloklu lisanslı
+    d24 = _docx([
+        ('p', 'Tablo 1.14: Faturalanan Tüketimin İllere Göre Dağılımı (MWh - %)'),
+        ('t', [['İLLER', 'Dağıtım ... (GWh)', 'İletim ... (GWh)', 'Toplam (GWh)', 'Oran (%)'],
+               ['İSTANBUL (TÜMÜ)', '40.725,37', '3.457,98', '44.183,35', '15,83'], ['İSTANBUL (AVRUPA)', '27.327,62', '1.947,27', '29.274,89', '10,49'],
+               ['ADANA', '5.645,67', '2.783,75', '8.429,42', '3,02'], ['YALOVA', '926,45', '', '926,45', '0,33'], ['Genel Toplam', '1', '1', '279.044,49', '100']]),
+        ('p', 'Tablo 1.15: Faturalanan Tüketimin İllere ve Tüketici Türüne Göre Dağılımı (MWh)'),
+        ('t', [['İl Adı', 'Tüketici Türü', 'Miktar (MWh)', 'Pay'], ['İSTANBUL', 'Aydınlatma', '520.237,81', '0,19%'], ['', 'Mesken', '13.812.679,39', '4,95%'],
+               ['', 'Sanayi', '11.671.492,75', '4,18%'], ['', 'İl Toplam', '44.183.350,75', '15,83%'], ['ADANA', 'Mesken', '2.619.120,46', '0,94%'], ['', 'İl Toplam', '8.429.419,72', '3,02%']]),
+        ('p', 'Tablo 1.17 2023 Yılı Tüketici Sayısının İl ve Tüketici Türü Bazında Dağılımı (Adet-%)'),
+        ('t', [['İl Adı', 'Tüketici Türü', 'Tüketici Sayısı', 'Pay'], ['ADANA', 'Mesken', '1.044.644', '2,06%'], ['', 'İl Toplam', '1.223.808', '2,41%']]),
+        ('p', 'Tablo 1.6: Lisanssız Kurulu Gücün İllere Göre Dağılımı (MW-%)'),
+        ('t', [['İLLER', ('2023', 2), ('2024', 2)], ['', 'Kurulu Güç (MW)', 'Toplam İçindeki Payı (%)', 'Kurulu Güç (MW)', 'Toplam İçindeki Payı (%)'],
+               ['Adana', '469,28', '3,27', '547,30', '2,94'], ['İstanbul', '220,81', '1,54', '269,13', '1,45']]),
+        ('p', 'Tablo 1.3 Lisanslı Kurulu Gücün İl Bazında Dağılımı (MW-%)'),
+        ('t', [['İL ADI', 'Kurulu Güç (MW', 'Oran (%)', 'İL ADI', 'Kurulu Güç (MW', 'Oran (%)'], ['İzmir', '5.249,61', '5,39', 'Sinop', '612,56', '0,63'],
+               ['Adana', '5.244,77', '5,39', 'Genel Toplam', '97.354,09', '100']]),
+        ('p', 'Tablo 1.2: Lisanslı Elektrik Üretiminin İl Bazında Dağılımı (MWh-%)'),
+        ('t', [['İL ADI', 'Üretim (MWh)', 'Oran (%)', 'İL ADI', 'Üretim (MWh)', 'Oran (%)'], ['ÇANAKKALE', '26.276.480,43', '8,93', 'ERZURUM', '1.129.280,44', '0,38']]),
+    ])
+    t = epdk.Toplayici()
+    islenen = epdk.isle(d24, 2024, epdk.ELK_TABLO, t)
+    v = t.bitir()
+    kontrol('epdk: 2024 tabloları tanındı', len(islenen) == 6, str(islenen))
+    kontrol('epdk: il toplamı GWh, İstanbul TÜMÜ', v[('elk_tuketim', 2024)].get(34) == 44183.35 and v[('elk_tuketim', 2024)].get(77) == 926.45, str(v.get(('elk_tuketim', 2024))))
+    kontrol('epdk: mesken MWh→GWh', abs(v[('elk_mesken', 2024)][1] - 2619.12046) < 1e-6, str(v.get(('elk_mesken', 2024))))
+    kontrol('epdk: tüketici sayısı (başlıktaki yıl değil rapor yılı)', v[('elk_tuketici', 2024)] == {1: 1223808.0}, str(v.get(('elk_tuketici', 2024))))
+    kontrol('epdk: lisanssız iki yıl', v[('elk_lisanssiz_kg', 2023)][1] == 469.28 and v[('elk_lisanssiz_kg', 2024)][34] == 269.13)
+    kontrol('epdk: lisanslı iki blok', v[('elk_lisansli_kg', 2024)] == {35: 5249.61, 57: 612.56, 1: 5244.77}, str(v.get(('elk_lisansli_kg', 2024))))
+    kontrol('epdk: üretim MWh→GWh', abs(v[('elk_uretim', 2024)][17] - 26276.48043) < 1e-6)
+
+    # 2021 Word: geniş tür tablosu, İstanbul yakaları ayrı → toplanır
+    d21 = _docx([
+        ('p', 'Tablo 1.15: Faturalanan Tüketimin İllere ve Tüketici Türüne Göre Dağılımı (MWh)'),
+        ('t', [['İller', 'Aydınlatma', 'Mesken', 'Sanayi', 'Tarımsal Sulama', 'Ticarethane', 'Genel Toplam', 'Payı (%)'],
+               ['ADANA', '128.882', '1.905.074', '4.047.205', '202.339', '1.482.163', '7.765.662', '3,07'],
+               ['İSTANBUL (ANADOLU)', '209.010', '4.683.517', '3.646.147', '3.987', '4.839.333', '13.381.994', '5,29'],
+               ['İSTANBUL (AVRUPA)', '344.532', '7.907.430', '8.770.506', '6.236', '10.404.061', '27.432.764', '10,84']]),
+    ])
+    t21 = epdk.Toplayici()
+    epdk.isle(d21, 2021, epdk.ELK_TABLO, t21)
+    v21 = t21.bitir()
+    kontrol('epdk: geniş tablo mesken', v21[('elk_mesken', 2021)][1] == 1905.074, str(v21.get(('elk_mesken', 2021))))
+    kontrol('epdk: İstanbul yakaları toplandı', abs(v21[('elk_tuketim', 2021)][34] - 40814.758) < 1e-6, str(v21.get(('elk_tuketim', 2021))))
+
+    # 2025 Excel ek: başlık İçindekiler'den; uzun tablo iki yıl; 2024 değeri bu rapordan (düzeltilmiş) alınır
+    import io as _io
+    import openpyxl
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = 'Tablo 3'
+    for r in [[None, None, 2024, None, 2025, None, None], ['İl Adı', 'Tüketici Türü', 'Miktar (MWh)', 'Pay(%)', 'Miktar (MWh)', 'Pay(%)', 'Değişim (%)'],
+              ['YALOVA', 'Mesken', 275766.154, 0.001, 283915.05, 0.001, 0.03], [None, 'İl Toplam', 927902.84592, 0.003, 943484.93, 0.003, 0.02]]:
+        ws.append(r)
+    ic = wb.create_sheet('İçindekiler')
+    ic.append(['Tablo 3: Faturalanan Tüketimin İllere ve Tüketici Türüne Göre Dağılımı '])
+    b = _io.BytesIO()
+    wb.save(b)
+    t25 = epdk.Toplayici()
+    kontrol('epdk: Excel ek tanındı', len(epdk.isle(b.getvalue(), 2025, epdk.ELK_TABLO, t25)) == 1)
+    v = epdk.birlestir([(2024, t), (2025, t25)])
+    kontrol('epdk: Excel iki yıl', abs(v[('elk_tuketim', 2025)][77] - 943.48493) < 1e-6)
+    kontrol('epdk: yeni rapordaki düzeltilmiş değer öncelikli', abs(v[('elk_tuketim', 2024)][77] - 927.90284592) < 1e-6 and v[('elk_tuketim', 2024)][34] == 44183.35,
+            str(v[('elk_tuketim', 2024)]))
+
+    # doğal gaz: il ve şirket satırları karışık abone tablosu ("İZMİR DOĞALGAZ ..." şirketi il sayılmamalı), tüketim, Excel blokları
+    g = _docx([
+        ('p', 'Tablo 7.4: 2024 Yılı Sonu İtibarıyla İl ve Dağıtım Şirketi bazında Abone ve Serbest Tüketici Sayısının Dağılımı'),
+        ('t', [['İl/Şirket', 'Abone Sayısı*', 'Serbest Tüketici Sayısı*'], ['ADANA', '249.571', '2.609'], ['AKSA ÇUKUROVA DOĞAL GAZ DAĞITIM ANONİM ŞİRKETİ', '249.571', '2.609'],
+               ['İZMİR', '1.013.888', '14.686'], ['İZMİR DOĞALGAZ DAĞITIM TİCARET VE TAAHHÜT ANONİM ŞİRKETİ', '1', '1'], ['Genel Toplam', '21.035.070', '808.654']]),
+        ('p', 'Tablo 8.3: 2024 yılı İl Bazında Tüketim Miktarları(Milyon Sm3)'),
+        ('t', [['İl Adı', 'CNG', 'Boru Gazı', 'LNG', 'Oto CNG', 'Genel Toplam'], ['ADANA', '1,831', '546,944', '5,452', '', '554,227'], ['DAHİLİ KULLANIM GAZI', '', '177,080', '', '', '177,080']]),
+    ])
+    tg = epdk.Toplayici()
+    epdk.isle(g, 2024, epdk.GAZ_TABLO, tg)
+    vg = tg.bitir()
+    kontrol('epdk: gaz abone (şirket satırı il sayılmadı)', vg[('gaz_abone', 2024)] == {1: 249571.0, 35: 1013888.0}, str(vg.get(('gaz_abone', 2024))))
+    kontrol('epdk: gaz tüketim', vg[('gaz_tuketim', 2024)] == {1: 554.227}, str(vg.get(('gaz_tuketim', 2024))))
+    tb = epdk.Toplayici()
+    epdk.gaz_satis_bloklari(tb, [['Tablo-13 ...'], ['ADANA', 'Lisans Tipi', 'Sanayi Sektörü', 'Konutlar', 'Genel Toplam'],
+                                 ['AKSA', 'Dağıtım Lisansı', 1.0, 2.0, 3.0], [None, 'TOPLAM', 357081621.5, 169310421.7, 639526651.13],
+                                 ['BOTAŞ', 'İthalat Lisansı', 5.0, None, 5.0], [None, 'TOPLAM', 1.0, 1.0, 138585781.67]], 2025)
+    kontrol('epdk: Excel il blokları (başlıksız blok alınmaz)', tb.bitir() == {('gaz_tuketim', 2025): {1: 639.52665113}}, str(tb.d))
+
+
 if __name__ == '__main__':
     test_sdmx()
     test_cip()
@@ -360,6 +481,7 @@ if __name__ == '__main__':
     test_tobb()
     test_afad_meb()
     test_medas()
+    test_epdk()
     test_sgk(sys.argv[1] if len(sys.argv) > 1 else None)
     print(f'{OK} PASS, {len(HATA)} FAIL')
     sys.exit(1 if HATA else 0)

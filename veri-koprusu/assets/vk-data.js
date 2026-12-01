@@ -839,6 +839,7 @@
     'konut': [['Satışlar', /satış/i], ['Yapı izinleri', /ruhsat|yapı|bina|daire/i], ['Diğer', /./]],
     'ulasim': [['Taşıtlar', /taşıt|otomobil|araç/i], ['Trafik kazaları', /kaza|ölü|yaralı/i], ['Diğer', /./]],
     'tarim': [['Hayvancılık', /hayvan|tavu|arıcılık|süt|sığır|koyun|keçi|manda/i], ['Tarım alanı', /alan/i], ['Alet ve makine', /traktör|biçerdöver|makine/i], ['Diğer', /./]],
+    'enerji': [['Elektrik', /elektrik/i], ['Doğal gaz', /doğal ?gaz/i], ['Diğer', /./]],
     'cevre': [['Deprem', /deprem/i], ['Su ve atıksu', /su |suyu|atıksu|kanalizasyon|şebeke/i], ['Atık', /atık/i], ['Diğer', /./]]
   };
   // Kaynağın verdiği çok genel alt başlıklar (TÜİK tablo kategorileri) yerine ad kuralları kullanılır
