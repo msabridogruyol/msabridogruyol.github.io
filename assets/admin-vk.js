@@ -824,7 +824,35 @@
     }).join('') + '</tbody>';
     renderAutoDetail();
     var any = ids.some(function (id) { return AUTO.sec[id] && AUTO.sec[id].on; });
+    var yb = $('auto-yeni');
+    if (yb) { var yn = autoYeniler().length; yb.disabled = !yn; yb.textContent = 'Yayında olmayanları seç' + (yn ? ' (' + yn + ')' : ''); }
     $('auto-publish').disabled = !any || !S.live && !ids.length; $('auto-preview').disabled = !any;
+  }
+  // Yayına hiç alınmamış ya da yayındaki çekimden daha yeni verisi olan, henüz seçilmemiş kaynaklar
+  function autoYeniler() {
+    var ks = (AUTO.durum && AUTO.durum.kaynaklar) || {}, oto = (S.live && S.live.otomatik) || {};
+    return Object.keys(ks).filter(function (id) {
+      var k = ks[id], y = oto[id];
+      if (k.durum === 'hata' && !k.il_gosterge) return false;
+      if (AUTO.sec[id] && AUTO.sec[id].on) return false;
+      return !y || (k.alindi && y.alindi && k.alindi > y.alindi) || k.yerel;
+    });
+  }
+  function autoYeniSec() {
+    var ids = autoYeniler(); if (!ids.length) return;
+    var b = $('auto-yeni'); b.disabled = true;
+    var bitti = 0, hata = [];
+    $('auto-progress').textContent = ids.length + ' kaynak okunuyor…';
+    // sırayla oku: paketler büyük olabilir
+    return ids.reduce(function (pr, id) {
+      return pr.then(function () {
+        return autoPaket(id).then(function () { AUTO.sec[id].on = true; bitti++; $('auto-progress').textContent = bitti + '/' + ids.length + ' kaynak okundu…'; })
+          .catch(function (er) { hata.push(((AUTO.durum.kaynaklar[id] || {}).kaynak || id) + ': ' + er.message); });
+      });
+    }, Promise.resolve()).then(function () {
+      renderAuto();
+      $('auto-progress').textContent = bitti + ' kaynak seçildi. Göstergeleri kontrol edip "Seçilenleri yayına ekle" ile yayına alın.' + (hata.length ? ' Okunamayan: ' + hata.join('; ') : '');
+    });
   }
   function renderAutoDetail() {
     var id = AUTO.acik, el = $('auto-detail'); if (!id || !AUTO.paket[id]) { el.innerHTML = ''; return; }
@@ -860,6 +888,7 @@
       autoPaket(id).then(function () { AUTO.acik = id; renderAuto(); $('auto-detail').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); })
         .catch(function (er) { $('auto-progress').textContent = 'Paket okunamadı: ' + er.message; });
     });
+    if ($('auto-yeni')) $('auto-yeni').addEventListener('click', autoYeniSec);
     var yf = $('auto-yerel-dosya');
     if (yf) yf.addEventListener('change', function () {
       if (!yf.files.length) return;
