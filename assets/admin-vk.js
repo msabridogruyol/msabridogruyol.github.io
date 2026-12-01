@@ -907,7 +907,7 @@
      yön yalnızca yayındaki gösterge yönsüzse alınır (panelde elle verilen yön korunur). */
   function metaGuncelle(mev, g) {
     // tema (kategori) da paketten gelir: toplayıcılardaki ortak tema kuralları yayına böyle yansır
-    ['ad', 'kategori', 'alttema', 'birim', 'kaynak', 'aciklama', 'toplanabilir', 'eksik_sifir', 'pay_dagilim', 'ondalik'].forEach(function (f) { if (g[f] != null) mev[f] = g[f]; });
+    ['ad', 'kategori', 'alttema', 'birim', 'kaynak', 'kaynak_url', 'aciklama', 'toplanabilir', 'eksik_sifir', 'pay_dagilim', 'ondalik'].forEach(function (f) { if (g[f] != null) mev[f] = g[f]; });
     if (g.yon && g.yon !== 'notr' && (!mev.yon || mev.yon === 'notr')) mev.yon = g.yon;
   }
   function autoMerge(base, det) {

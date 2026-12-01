@@ -285,6 +285,71 @@ def tur_denetle(g, degerler, turkiye, tahmin=False):
     return notlar
 
 
+SAYI_BIRIM = re.compile(r'^(kişi|adet|abone|hat|başvuru|seyirci|öğrenci|hasta|yatak|araç|konut|daire|bina|işyeri|firma|şirket|ton|kg|m2|m²|ha|hektar|dekar|km|mwh|kwh|gwh|tl|bin tl|milyon tl|\$|bin \$|abd doları)$', re.I)
+
+
+def veri_denetle(g, out, tr):
+    """Kaynaktan bağımsız tutarlılık denetimi. [(not, ağır mı)] döner; ağır notlar paketi "kısmen alındı" yapar.
+    Amaç sütun kayması, birim karışması, yanlış tabloyu okuma gibi hataları veri yayına girmeden yakalamak."""
+    notlar = []
+    D = _yillar_dizi(out or {})
+    ys = sorted(D)
+    birim = (g.get('birim') or '').strip()
+    sayi_mi = bool(g.get('toplanabilir')) and (not birim or SAYI_BIRIM.match(birim))
+    # 1) Sayılarda negatif değer olmaz (net göç gibi farklar hariç)
+    if sayi_mi and not re.search(r'net|fark|değişim|bakiye|denge|artış', _kucuk(g.get('ad', ''))):
+        neg = sorted({y for y in ys for v in D[y] if v is not None and v < 0})
+        if neg:
+            notlar.append((f'negatif değer var ({", ".join(map(str, neg[:5]))}); sayı göstergesinde beklenmez, kaynak tablosu kontrol edilmeli', True))
+    # 2) Toplanabilir göstergede her yıl il toplamı kaynağın Türkiye değerini tutmalı
+    if g.get('toplanabilir') and tr:
+        sapan = []
+        for y in ys:
+            dolu = [v for v in D[y] if v is not None]
+            t = tr.get(y) if isinstance(tr, dict) else None
+            if t and len(dolu) >= 78 and not g.get('pay_dagilim'):
+                o = sum(dolu) / t
+                if not 0.97 <= o <= 1.03:
+                    sapan.append(f'{y} ({o:.2f})')
+        if sapan:
+            notlar.append(('il toplamı Türkiye değerini tutmuyor: ' + ', '.join(sapan[:6]) + ' (yanlış sütun ya da eksik il olabilir)', True))
+    # 3) Ardışık yıllarda illerin değerleri topluca 10 kattan fazla değişiyorsa kayma/birim değişikliği şüphesi
+    for a, b in zip(ys, ys[1:]):
+        r = sorted(D[b][i] / D[a][i] for i in range(81) if D[a][i] and D[b][i] and D[a][i] > 0 and D[b][i] > 0)
+        if len(r) >= 40:
+            md = r[len(r) // 2]
+            if md > 10 or md < 0.1:
+                notlar.append((f'{a}→{b} arasında değerler topluca {md:.3g} katına değişiyor; birim ya da sütun kayması olabilir', True))
+    # 4) Yüzde birimli oranlarda 100'ü aşan değer (değişim/artış hızı değilse) şüphelidir
+    if birim == '%' and not g.get('toplanabilir') and not re.search(r'değişim|artış|büyüme|hız|fark|endeks|reel|nominal|mevduat|kredi', _kucuk(g.get('ad', ''))):
+        ust = sorted({y for y in ys for v in D[y] if v is not None and v > 100.5})
+        if ust:
+            notlar.append((f'%100\'ü aşan oran var ({", ".join(map(str, ust[:5]))})', False))
+    return notlar
+
+
+def kopya_denetle(d):
+    """Aynı paketteki iki farklı göstergenin son yıl değerleri birebir aynıysa (en az 60 dolu il, hepsi sıfır değil)
+    sütunlar karışmış olabilir: uyarı notları döner."""
+    imza = {}
+    notlar = []
+    for g in d.get('gostergeler', []):
+        dv = d.get('degerler', {}).get(g['kod']) or {}
+        if not dv:
+            continue
+        y = max(dv)
+        a = dv[y]
+        dolu = [v for v in a if v is not None]
+        if len(dolu) < 60 or not any(dolu) or len(set(dolu)) < 10:
+            continue
+        k = (y, tuple(a))
+        if k in imza:
+            notlar.append(f'"{imza[k]}" ile "{g["ad"]}" {y} yılında il il aynı değerlere sahip; kaynakta sütunlar karışmış olabilir')
+        else:
+            imza[k] = g['ad']
+    return notlar
+
+
 # Kaynakların verdiği temalar bazı göstergeleri yanlış ya da çok kalabalık bir temaya koyar.
 # Bu kurallar tüm paketlerde aynı temayı garanti eder (yazarken ve paket_duzelt'te uygulanır).
 KAMU_ALT = {'Vergi gelirleri', 'Merkezi yönetim', 'Yerel yönetim bütçeleri'}
@@ -344,10 +409,14 @@ class Paket:
             return False
         g['yon'] = YON.get(g.get('yon') or 'notr', g.get('yon') or 'notr')
         g.setdefault('toplanabilir', False)
+        if self.d.get('url', '').startswith('http'):
+            g.setdefault('kaynak_url', self.d['url'])   # her göstergenin altında bağlantılı kaynak gösterilir
         tema_duzelt(g)
         tr = {str(y): yuvarla(v) for y, v in sorted(tr_yil.items()) if v is not None} if tr_yil else {}
         for n in tur_denetle(g, out, tr, self.tur_tahmin):
             self.mesaj(f"{g['ad']}: {n}")
+        for n, agir in veri_denetle(g, out, tr):
+            self.mesaj(f"{g['ad']}: {n}", hata=agir)
         self.d['gostergeler'].append(g)
         self.d['degerler'][g['kod']] = dict(sorted(out.items()))
         if tr:
@@ -363,6 +432,8 @@ class Paket:
             return False
         g['yon'] = YON.get(g.get('yon') or 'notr', g.get('yon') or 'notr')
         g.setdefault('toplanabilir', False)
+        if self.d.get('url', '').startswith('http'):
+            g.setdefault('kaynak_url', self.d['url'])
         tema_duzelt(g)
         if self.tur_tahmin and not g.get('tur_kesin'):
             t = tur_tahmin(g.get('ad'), g.get('birim'))
@@ -373,6 +444,8 @@ class Paket:
         return True
 
     def yaz(self, klasor=CIKTI):
+        for n in kopya_denetle(self.d):
+            self.mesaj(n)
         os.makedirs(klasor, exist_ok=True)
         self.d['alindi'] = _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
         if not self.d['gostergeler'] and not self.d['ilce_gostergeler']:

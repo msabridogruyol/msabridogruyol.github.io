@@ -39,7 +39,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="assets/vk.css?v=202612012130">
+<link rel="stylesheet" href="assets/vk.css?v=202612012100">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -200,6 +200,7 @@
               </div>
             </div>
             <ol class="vk-rank" id="rank"></ol>
+            <p class="vk-kaynak" data-kaynak="tema"></p>
           </article>
         </aside>
       </div>
@@ -209,6 +210,7 @@
           <div class="vk-card__head"><h2 class="vk-h3" id="trend-title">Zaman içinde</h2></div>
           <div class="vk-line" id="trend"></div>
           <div class="vk-keys" id="trend-keys"></div>
+          <p class="vk-kaynak" data-kaynak="tema"></p>
         </article>
         <article class="panel vk-card">
           <h2 class="vk-h3">Bu temada öne çıkanlar</h2>
@@ -221,7 +223,7 @@
           <h2 class="vk-h3">Tablo</h2>
           <button class="btn btn--sm" type="button" id="csv" data-track="Tablo: PDF indir"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>PDF indir</button>
         </div>
-        <div class="vk-tablewrap"><table class="vk-table" id="table"></table></div>
+        <div class="vk-tablewrap"><table class="vk-table" id="table"></table></div><p class="vk-kaynak" data-kaynak="tema"></p>
       </article>
     </div>
   </section>
@@ -287,7 +289,7 @@
         <div class="vk-grid2 vk-grid2--tema" id="ilce-more" hidden>
           <article class="panel vk-card">
             <div class="vk-card__head"><div><h3 class="vk-h3">İlçelerin mevcut durumu</h3><p class="vk-meta" id="ilce-table-meta"></p></div><button class="btn btn--sm" type="button" id="ilce-csv" data-track="İlçe tablosu: PDF indir"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>PDF indir</button></div>
-            <div class="vk-tablewrap"><table class="vk-table vk-table--wide" id="ilce-table"></table></div>
+            <div class="vk-tablewrap"><table class="vk-table vk-table--wide" id="ilce-table"></table></div><p class="vk-kaynak" data-kaynak="ilce"></p>
           </article>
           <article class="panel vk-card">
             <h3 class="vk-h3">İlçelerde öne çıkanlar</h3>
@@ -314,7 +316,7 @@
       <section class="vk-uni" id="il-uni" aria-labelledby="h-il-uni" hidden>
         <h2 class="vk-h2" id="h-il-uni">Yükseköğretim</h2>
         <p class="vk-sub" id="il-uni-sub"></p>
-        <article class="panel vk-card"><div class="vk-tablewrap"><table class="vk-table" id="il-uni-table"></table></div></article>
+        <article class="panel vk-card"><div class="vk-tablewrap"><table class="vk-table" id="il-uni-table"></table></div><p class="vk-kaynak" data-kaynak="yok"></p></article>
       </section>
 
       <section class="vk-egilim" id="il-egilim" aria-labelledby="h-il-egilim" hidden>
@@ -501,7 +503,7 @@
     <div class="wrap">
       <h1 class="vk-h1 vk-h1--sm" id="h-analiz">Analizler</h1>
       <p class="vk-sub">Bir gösterge seçin; üstteki özet o göstergenin ana bulgularını tek paragrafta verir. Ayrıntılar beş sekmede: bölgeler, eşitsizlik ve yakınsama, coğrafi örüntü, zaman içindeki değişim ve birden çok göstergeyi birlikte kullanan analizler. Grafikler PNG/SVG, veriler CSV olarak indirilebilir.</p>
-      <div class="vk-controls panel"><div id="ag-sec"></div></div>
+      <div class="vk-controls panel"><div id="ag-sec"></div><p class="vk-kaynak" id="ag-kaynak"></p></div>
       <section class="panel vk-ozet" id="x-ozet" aria-label="Özet" aria-live="polite"></section>
 
       <div class="vk-atabs">
@@ -801,7 +803,7 @@
 <script src="../assets/config.js"></script>
 <script src="assets/vk-data.js?v=202612012010"></script>
 <script src="assets/vk-wiki.js?v=202611301730"></script>
-<script src="assets/vk.js?v=202612012010"></script>
+<script src="assets/vk.js?v=202612012100"></script>
 <script src="../assets/tracker.js?v=202611301730"></script>
 </body>
 </html>

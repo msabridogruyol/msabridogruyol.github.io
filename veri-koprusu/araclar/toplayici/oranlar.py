@@ -90,6 +90,8 @@ def topla(katalog, s=None, klasor=None):
              'kaynak': 'Türetilmiş (' + str(pk.get('kaynak', pad)) + ' / TÜİK nüfus)', 'aciklama': ac}
         if alt:
             g['alttema'] = alt
+        if str(pk.get('url', '')).startswith('http'):
+            g['kaynak_url'] = pk['url']   # kaynak göstergenin bağlantısı (nüfus TÜİK ADNKS)
         seri = il_seri(pk, kk)
         d = {y: {pl: v / nuf_il[y][pl] * carp for pl, v in m.items() if nuf_il.get(y, {}).get(pl)} for y, m in seri.items() if y in nuf_il}
         trv = {}

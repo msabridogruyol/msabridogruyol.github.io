@@ -40,6 +40,19 @@
   function f(v, g) { return VK.fmt(v, gF(g)); }
   function fb(v, g) { return v == null ? '—' : g.birim === '%' ? '%' + f(v, g) : f(v, g) + (g.birim ? ' ' + g.birim : ''); }
   // ekranda gösterilen ad: kaynak ayırt etme eki (" – TÜİK Veri Portalı" vb.) atılır, ad sadeleştirilir
+  // Raporda kullanılan kaynaklar: sonda bağlantılarıyla listelenir
+  var KUL = {};
+  function kaynakYaz(g) {
+    var b = I.kaynakBilgi ? I.kaynakBilgi(g) : { ad: g.kaynak || 'TÜİK', url: '' };
+    if (b && b.ad) KUL[b.ad] = b.url || KUL[b.ad] || '';
+    return I.kaynakLink ? I.kaynakLink(g) : 'Kaynak: ' + esc(b.ad);
+  }
+  function kaynaklarYaz(gs) {
+    var gor = {}, out = [];
+    gs.forEach(function (g) { var b = I.kaynakBilgi ? I.kaynakBilgi(g) : null; if (!b || gor[b.ad]) return; gor[b.ad] = 1; KUL[b.ad] = b.url || KUL[b.ad] || ''; out.push(b.url ? '<a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + esc(b.ad) + '</a>' : esc(b.ad)); });
+    return out.length ? 'Kaynak: ' + out.join(', ') : '';
+  }
+  function sabitYaz(ad, url) { KUL[ad] = url; return 'Kaynak: <a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(ad) + '</a>'; }
   function gAd(g) { var a = VK.adSade ? VK.adSade(g.ad) : g.ad; return a.replace(/\s+–\s+(TÜİK[^–]*|SGK|BDDK|YÖK|MEB|EPDK|İŞKUR|TİM|TOBB)$/, ''); }
   function degisim(a, b, g) {
     if (a == null || b == null) return null;
@@ -66,8 +79,8 @@
     return '<div class="kent-lejant">' + cols.map(function (c, k) { return '<span><i style="background:' + c + '"></i>' + VK.fmt(ed[k], gF(g), true) + '–' + VK.fmt(ed[k + 1], gF(g), true) + '</span>'; }).join('') +
       (a.some(function (x) { return x == null; }) ? '<span><i class="yok"></i>Veri yok</span>' : '') + '</div>';
   }
-  function sekil(tur, baslik, ic, not) {
-    return '<figure class="kent-sekil" data-tur="' + tur + '">' + ic + '<figcaption><b>' + tur + ' 0:</b> ' + esc(baslik) + (not ? '<span>' + esc(not) + '</span>' : '') + '</figcaption></figure>';
+  function sekil(tur, baslik, ic, not, kay) {
+    return '<figure class="kent-sekil" data-tur="' + tur + '">' + ic + '<figcaption><b>' + tur + ' 0:</b> ' + esc(baslik) + (not ? '<span>' + esc(not) + '</span>' : '') + (kay ? '<span class="kent-kaynak">' + kay + '</span>' : '') + '</figcaption></figure>';
   }
   // Türkiye haritası: ilin konumu ya da bir göstergenin 81 il dağılımı (seçili il kalın çerçeveli)
   function turkiyeHarita(idx, g, y, renk) {
@@ -281,7 +294,7 @@
       '<div class="kent-g__ic"><table class="kent-tablo"><thead><tr>' + kol.map(function (k) { return '<th>' + esc(k) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>' +
       sekil('Grafik', gAd(g) + ', ' + s[0].y + '–' + s[s.length - 1].y, cizgi(g, idx, renk || BORDO)) + '</div>' +
       '<p class="kent-yorum">' + esc(yorum(g, il, s)) + '</p>' +
-      '<p class="kent-kaynak">Kaynak: ' + esc(g.kaynak || 'TÜİK') + (g.aciklama ? ' · ' + esc(g.aciklama.length > 220 ? g.aciklama.slice(0, 217) + '…' : g.aciklama) : '') + '</p>' +
+      '<p class="kent-kaynak">' + kaynakYaz(g) + (g.aciklama ? ' · ' + esc(g.aciklama.length > 220 ? g.aciklama.slice(0, 217) + '…' : g.aciklama) : '') + '</p>' +
       '</article>';
   }
   function ilceTablosu(il) {
@@ -306,13 +319,13 @@
       if (!list.length) return '';
       var top = list.reduce(function (a, r) { return a + r.v; }, 0), n = ++sayac.t, ng = { ondalik: 0, toplanabilir: true };
       var gorsel = I.ilceGeo(il.kod).then(function (geo) {
-        return (geo ? sekil('Harita', il.ad + ' ilçelerinin nüfusu (' + y + ')', ilceHarita(geo, m, ng, BORDO)) : '') +
+        return (geo ? sekil('Harita', il.ad + ' ilçelerinin nüfusu (' + y + ')', ilceHarita(geo, m, ng, BORDO), '', sabitYaz('TÜİK, Adrese Dayalı Nüfus Kayıt Sistemi', 'https://veriportali.tuik.gov.tr')) : '') +
           sekil('Grafik', il.ad + ' ilçelerinin nüfusu (' + y + ')', cubuk(list.map(function (r) { return { ad: I.ilceAdi(r.x), v: r.v }; }), ng, BORDO));
       }, function () { return ''; });
       return gorsel.then(function (gh) { return '<div class="kent-iki kent-iki--ilce">' + gh + '</div>' + '<article class="kent-g"><h4><span>Tablo ' + n + ':</span> ' + esc(il.ad) + ' ilçelerinin nüfusu</h4><table class="kent-tablo kent-tablo--genis"><thead><tr><th>İlçe</th><th>Nüfus (' + y + ')</th><th>İl içindeki pay</th>' + (y0 !== y ? '<th>' + y0 + '–' + y + ' değişim</th>' : '') + '</tr></thead><tbody>' +
         list.map(function (r) { return '<tr><td>' + esc(I.ilceAdi(r.x)) + '</td><td><b>' + nf(r.v, 0) + '</b></td><td>%' + nf(r.v / top * 100, 1) + '</td>' + (y0 !== y ? '<td>' + (r.v0 ? (r.v >= r.v0 ? '+' : '') + nf((r.v - r.v0) / r.v0 * 100, 1) + '%' : '—') + '</td>' : '') + '</tr>'; }).join('') +
         '</tbody></table><p class="kent-yorum">' + esc(il.ad + ' ilinin en kalabalık ilçesi ' + I.ilceAdi(list[0].x) + ' (' + nf(list[0].v, 0) + ' kişi, il nüfusunun %' + nf(list[0].v / top * 100, 1) + '\'i), en az nüfuslu ilçesi ' + I.ilceAdi(list[list.length - 1].x) + '\'dir (' + nf(list[list.length - 1].v, 0) + ' kişi).' +
-          (y0 !== y ? ' ' + y0 + '–' + y + ' döneminde nüfusu artan ilçe sayısı ' + list.filter(function (r) { return r.v0 && r.v > r.v0; }).length + ', azalan ilçe sayısı ' + list.filter(function (r) { return r.v0 && r.v < r.v0; }).length + '\'dir.' : '')) + '</p><p class="kent-kaynak">Kaynak: TÜİK, Adrese Dayalı Nüfus Kayıt Sistemi</p></article>'; });
+          (y0 !== y ? ' ' + y0 + '–' + y + ' döneminde nüfusu artan ilçe sayısı ' + list.filter(function (r) { return r.v0 && r.v > r.v0; }).length + ', azalan ilçe sayısı ' + list.filter(function (r) { return r.v0 && r.v < r.v0; }).length + '\'dir.' : '')) + '</p><p class="kent-kaynak">' + sabitYaz('TÜİK, Adrese Dayalı Nüfus Kayıt Sistemi', 'https://veriportali.tuik.gov.tr') + '</p></article>'; });
     }, function () { return ''; });
   }
   function tarimTablosu(il) {
@@ -328,7 +341,7 @@
       if (!bolum) return '';
       var n = ++sayac.t;
       return '<article class="kent-g"><h4><span>Tablo ' + n + ':</span> ' + esc(il.ad) + ' ilinde öne çıkan tarım ve hayvancılık ürünleri (' + esc(String(d.yil || '')) + ')</h4><div class="kent-iki">' + bolum + '</div>' +
-        '<p class="kent-kaynak">Kaynak: TÜİK Tarım İstatistikleri (MEDAS). Ürünler üretim miktarına ya da hayvan sayısına göre sıralıdır; ilçe ayrıntısı Veri Köprüsü\'ndeki ilçe sayfalarındadır.</p></article>';
+        '<p class="kent-kaynak">' + sabitYaz('TÜİK Tarım İstatistikleri (MEDAS)', 'https://biruni.tuik.gov.tr/medas/') + '. Ürünler üretim miktarına ya da hayvan sayısına göre sıralıdır; ilçe ayrıntısı Veri Köprüsü\'ndeki ilçe sayfalarındadır.</p></article>';
     }, function () { return ''; });
   }
 
@@ -338,7 +351,7 @@
       var dz = d.il[String(il.kod)];
       return '<section class="kent-alt"><h3>Yaş ve cinsiyet yapısı</h3>' + sekil('Grafik', il.ad + ' nüfus piramidi (' + d.yil + ')',
         '<div class="kent-piramit">' + I.piramitSvg(dz, d.tr, d.yaslar) + '</div><div class="kent-anahtar"><span><i style="background:#3E63B8"></i>Erkek</span><span><i style="background:#C24A7A"></i>Kadın</span><span><i class="kesik"></i>Türkiye (aynı yaş grubunun payı)</span></div>',
-        'Her yaş grubunun il nüfusu içindeki payı. Kaynak: TÜİK ADNKS.') + '<div class="kent-kutular">' + I.piramitOzet(dz, d.yaslar) + '</div></section>';
+        'Her yaş grubunun il nüfusu içindeki payı.', sabitYaz('TÜİK, Adrese Dayalı Nüfus Kayıt Sistemi', 'https://veriportali.tuik.gov.tr')) + '<div class="kent-kutular">' + I.piramitOzet(dz, d.yaslar) + '</div></section>';
     }, function () { return ''; });
   }
   function genelGorunum(il, idx) {
@@ -352,10 +365,10 @@
   }
   function temaGorsel(t, gs, idx) {
     var h = '', kr = karne(gs, idx, t.renk);
-    if (kr) h += sekil('Grafik', VK.iller[idx].ad + ', ' + t.ad + ' göstergelerinde Türkiye ile karşılaştırma (Türkiye = 100)', kr, 'Son yıl değerleri. Yeşil: Türkiye\'den iyi, kırmızı: Türkiye\'den kötü (yönü tanımlı göstergelerde).');
+    if (kr) h += sekil('Grafik', VK.iller[idx].ad + ', ' + t.ad + ' göstergelerinde Türkiye ile karşılaştırma (Türkiye = 100)', kr, 'Son yıl değerleri. Yeşil: Türkiye\'den iyi, kırmızı: Türkiye\'den kötü (yönü tanımlı göstergelerde).', kaynaklarYaz(gs.filter(function (g) { return !g.toplanabilir; })));
     var g = gs.filter(function (x) { return x.yon && x.yon !== 'notr'; })[0] || gs.filter(function (x) { return !x.toplanabilir; })[0] || gs[0];
     var s = g && seri(g, idx), o = s && s[s.length - 1];
-    if (o) h += sekil('Harita', 'Türkiye\'de ' + kucuk(gAd(g)) + ' (' + o.y + ')', turkiyeHarita(idx, g, o.y, t.renk), VK.iller[idx].ad + ' kalın çerçeveyle gösterilmiştir; renkler 81 ilin beşte birlik dilimleridir.');
+    if (o) h += sekil('Harita', 'Türkiye\'de ' + kucuk(gAd(g)) + ' (' + o.y + ')', turkiyeHarita(idx, g, o.y, t.renk), VK.iller[idx].ad + ' kalın çerçeveyle gösterilmiştir; renkler 81 ilin beşte birlik dilimleridir.', kaynakYaz(g));
     return h ? '<div class="kent-tema__gorsel' + (kr ? '' : ' kent-tema__gorsel--tek') + '">' + h + '</div>' : '';
   }
 
@@ -364,6 +377,8 @@
     var kok = document.getElementById('kent'); if (!kok) return;
     var il = VK.iller[idx], tarih = new Date().toLocaleDateString('tr-TR');
     sayac = { t: 0, g: 0 };
+    // ekler (piramit, ilçeler, tarım) sonradan çizilir: kaynakları baştan listeye alınır
+    KUL = { 'TÜİK, Adrese Dayalı Nüfus Kayıt Sistemi': 'https://veriportali.tuik.gov.tr', 'TÜİK Tarım İstatistikleri (MEDAS)': 'https://biruni.tuik.gov.tr/medas/' };
     var temalar = I.ST.temalar.slice(), atanan = {}, bol = BOLUMLER.map(function (b) {
       var ts = temalar.filter(function (t) { if (atanan[t.ad] || !b.tema.test(VK.norm(t.ad))) return false; atanan[t.ad] = 1; return true; });
       return { ad: b.ad, ts: ts };
@@ -394,7 +409,8 @@
       });
       return h + '</section>';
     }).join('');
-    var kaynak = '<section class="kent-bolum" id="kb-kaynak"><h2>Kaynaklar ve notlar</h2><p>Veriler TÜİK, SGK, BDDK, YÖK, MEB, İŞKUR, TİM, TOBB, EPDK, Kültür ve Turizm Bakanlığı, AFAD, Hazine ve Maliye Bakanlığı ile diğer kamu kurumlarının yayımladığı istatistiklerden derlenmiştir. Her tablonun altında ilgili göstergenin kaynağı yer alır.</p>' +
+    var kaynak = '<section class="kent-bolum" id="kb-kaynak"><h2>Kaynaklar ve notlar</h2><p>Veriler TÜİK, SGK, BDDK, YÖK, MEB, İŞKUR, TİM, TOBB, EPDK, Kültür ve Turizm Bakanlığı, AFAD, Hazine ve Maliye Bakanlığı ile diğer kamu kurumlarının yayımladığı istatistiklerden derlenmiştir. Her tablonun ve şeklin altında ilgili göstergenin kaynağı yer alır.</p>' +
+      (Object.keys(KUL).length ? '<h3>Bu raporda kullanılan kaynaklar</h3><ul class="kent-kaynaklar">' + Object.keys(KUL).sort(function (a, b) { return a.localeCompare(b, 'tr'); }).map(function (k) { return '<li>' + esc(k) + (KUL[k] ? ': <a href="' + esc(KUL[k]) + '" target="_blank" rel="noopener">' + esc(KUL[k]) + '</a>' : '') + '</li>'; }).join('') + '</ul>' : '') +
       '<p>"Sıra", göstergenin 81 il içindeki sırasıdır; yönü tanımlı göstergelerde en iyi değer 1. sıradadır, diğerlerinde en yüksek değer 1. sıradadır. "TR = 100" sütunu il değerinin Türkiye değerine oranıdır (Türkiye = 100). Sayı türündeki göstergelerde il değerinin Türkiye toplamındaki payı verilir. Oran ve yüzde göstergelerinde değişim puan farkı olarak, diğerlerinde yüzde değişim olarak gösterilir.</p>' +
       '<p>Bu rapor Veri Köprüsü tarafından ' + tarih + ' tarihinde, yayımlanan son verilerle otomatik olarak üretilmiştir. Çevrim içi ve güncel sürüm: msabridogruyol.com/veri-koprusu/#/rapor/' + esc(il.slug) + '</p>' +
       '<p class="kent-imza">© ' + new Date().getFullYear() + ' Mustafa Sabri Doğruyol. Tüm hakları saklıdır. Atıf: Doğruyol, M. S. (' + new Date().getFullYear() + '). ' + esc(il.ad) + ' Kent Raporu. Veri Köprüsü.</p></section>';

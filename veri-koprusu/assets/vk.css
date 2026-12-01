@@ -1089,3 +1089,16 @@ body.vk::before{content:"";position:fixed;inset:0 0 auto 0;height:6px;background
   .kent-lejant i,.kent-anahtar i,.kent-harita svg,.kent-cubuk rect{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   a{color:inherit;text-decoration:none}
 }
+
+/* Kaynak bağlantıları: her göstergenin altında */
+.vk-kaynak{margin:.6rem 0 0;font-size:.78rem;color:var(--ink-3,#6b6f7b);line-height:1.4}
+.vk-kaynak:empty{display:none}
+.vk-kaynak-a,.vk-kaynak a,.kent-kaynak a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:2px}
+.vk-kaynak-a:hover,.vk-kaynak a:hover{color:var(--ink,#111)}
+.vk-k__kay{display:block;margin-top:.35rem;font-size:.7rem;color:var(--ink-3,#6b6f7b);line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vk-kt__kay{display:block;font-size:.7rem;color:var(--ink-3,#6b6f7b);margin-top:.15rem}
+.vk-controls #ag-kaynak{margin:.5rem 0 0}
+.kent-sekil figcaption .kent-kaynak{display:block;margin-top:.2rem}
+.kent-kaynaklar{margin:.4rem 0 1rem;padding-left:1.1rem;font-size:.85rem;line-height:1.5}
+.kent-kaynaklar a{word-break:break-all}
+@media print{.vk-k__kay{white-space:normal}}

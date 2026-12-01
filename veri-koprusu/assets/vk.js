@@ -631,7 +631,8 @@
     });
     var sel = $('map').querySelector('path.is-sel'); if (sel) sel.parentNode.appendChild(sel);
     $('map-title').textContent = g.ad;
-    $('map-meta').textContent = curYear() + (g.birim ? ', ' + g.birim : '') + (g.kaynak ? '. Kaynak: ' + g.kaynak : '') + (g.formul ? '. Formül: ' + g.formul : '');
+    $('map-meta').innerHTML = esc(curYear() + (g.birim ? ', ' + g.birim : '')) + '. ' + kaynakLink(g);
+    document.querySelectorAll('[data-kaynak="tema"]').forEach(function (p) { p.innerHTML = kaynakLink(g); });
     var st = VK.stats(ST.arr), edges = st ? [st.min].concat(br, [st.max]) : [];
     $('legend').innerHTML = st ? cols.map(function (c, k) { return '<span><i style="background:' + c + '"></i>' + VK.fmt(edges[k], g, true) + '–' + VK.fmt(edges[k + 1], g, true) + '</span>'; }).join('') +
       (ST.arr.some(function (x) { return x == null; }) ? '<span><i class="na"></i>Veri yok</span>' : '') : '<span>Bu yıl için veri yok</span>';
@@ -1169,9 +1170,9 @@
       if (g.toplanabilir && tr && tr.v && v != null) extra = 'Türkiye\'nin ' + VK.pctEk(v / tr.v * 100, 2);
       else if (tr && v != null && tr.v) { var d = (v - tr.v) / Math.abs(tr.v) * 100; extra = 'Türkiye\'ye göre ' + pctf(d); }
       return '<article class="vk-k" data-tema="' + t.slug + '" data-g="' + g.kod + '" data-track="İl kartı: ' + esc(g.ad) + '" tabindex="0"><span class="vk-k__l">' + esc(g.ad) + ' <small>' + y + '</small></span><span class="vk-k__v">' + VK.fmt(v, g, true) + '<small>' + esc(g.birim || '') + '</small></span>' +
-        '<div class="vk-k__sira"><span>Türkiye\'de ' + (r ? siraRozet(r, rk.n, tierOf(g, r, rk.n), rk.n + ' il içinde sıra (' + y + ')') : '—') + '</span>' + (extra ? '<span>' + esc(extra) + '</span>' : '') + '</div>' + spark(ilSeries(g, idx).vals, t.renk, 200, 34) + '</article>';
+        '<div class="vk-k__sira"><span>Türkiye\'de ' + (r ? siraRozet(r, rk.n, tierOf(g, r, rk.n), rk.n + ' il içinde sıra (' + y + ')') : '—') + '</span>' + (extra ? '<span>' + esc(extra) + '</span>' : '') + '</div>' + spark(ilSeries(g, idx).vals, t.renk, 200, 34) + '<span class="vk-k__kay">' + kaynakLink(g) + '</span></article>';
     }, 'il', function (t) { return '<a href="#/tema/' + t.slug + '?il=' + il.slug + '" data-track="İl: temayı haritada aç">Haritada gör</a>'; });
-    $('il-themes').onclick = function (e) { var k = e.target.closest('.vk-k'); if (k) setHash('tema/' + k.dataset.tema, { g: k.dataset.g, il: il.slug }); };
+    $('il-themes').onclick = function (e) { if (e.target.closest('a')) return; var k = e.target.closest('.vk-k'); if (k) setHash('tema/' + k.dataset.tema, { g: k.dataset.g, il: il.slug }); };
     $('il-themes').onkeydown = function (e) { if (e.key === 'Enter' && e.target.matches('.vk-k')) e.target.click(); };
   }
 
@@ -1646,7 +1647,7 @@
       h += '<details class="vk-tdetay"><summary>Bütün ürünler, tarım alanları ve alet-makine dökümü (' + (urun.length + alet.length + alan.length) + ' kalem)</summary><div class="vk-tablewrap"><table class="vk-table"><thead><tr><th>Grup</th><th>Kalem</th><th class="num">Değer</th><th>Birim</th></tr></thead><tbody>' +
         alan.concat(urun, alet).map(function (r) { return '<tr><td>' + esc(kat.gruplar[r.x.g]) + '</td><td>' + esc(r.x.a) + '</td><td class="num">' + nf(r.v, 0) + '</td><td>' + esc(r.x.b) + '</td></tr>'; }).join('') + '</tbody></table></div></details>';
     }
-    $(pre + '-tarim-sub').textContent = ad + ', ' + yil + ' yılı. Kaynak: TÜİK hayvancılık, bitkisel üretim ve tarımsal alet-makine istatistikleri (MEDAS).';
+    $(pre + '-tarim-sub').innerHTML = esc(ad + ', ' + yil + ' yılı. ') + sabitKaynak('tuik_medas', 'TÜİK hayvancılık, bitkisel üretim ve tarımsal alet-makine istatistikleri (MEDAS)') + '.';
     $(pre + '-tarim-icerik').innerHTML = h;
     el.hidden = false;
   }
@@ -1715,7 +1716,7 @@
       var dz = d.il[String(il.kod)];
       $('il-piramit-svg').innerHTML = piramitSvg(dz, d.tr, d.yaslar) + '<p class="vk-pir-not"><span class="vk-pir-lej vk-pir-lej--e"></span>Erkek <span class="vk-pir-lej vk-pir-lej--k"></span>Kadın <span class="vk-pir-lej vk-pir-lej--tr"></span>Türkiye (aynı yaş grubunun payı)</p>';
       $('il-piramit-ozet').innerHTML = piramitOzet(dz, d.yaslar);
-      $('il-piramit-sub').textContent = il.ad + ', ' + d.yil + '. Her yaş grubunun il nüfusu içindeki payı. Kaynak: TÜİK Adrese Dayalı Nüfus Kayıt Sistemi.';
+      $('il-piramit-sub').innerHTML = esc(il.ad + ', ' + d.yil + '. Her yaş grubunun il nüfusu içindeki payı. ') + sabitKaynak('tuik_sdmx', 'TÜİK Adrese Dayalı Nüfus Kayıt Sistemi') + '.';
       el.hidden = false;
     });
   }
@@ -1744,6 +1745,7 @@
       $('il-uni-sub').textContent = Object.keys(unis).length + ' üniversitenin ' + Object.keys(ilc).length + ' ilçedeki birimlerinde ' + nf(top, 0) + ' öğrenci (açık öğretim hariç), ' + d.ogretim_yili + ' öğretim yılı. Kaynak: YÖK.';
       $('il-uni-table').innerHTML = '<thead><tr><th>İlçe</th><th>Üniversite</th><th>Tür</th><th class="num">Öğrenci</th><th class="num">Önlisans</th><th class="num">Lisans</th><th class="num">Lisansüstü</th></tr></thead><tbody>' +
         rows.map(function (r) { var x = VK.ilceByKod[r.k]; return '<tr><td>' + (x ? '<a href="#/il/' + VK.iller[idx].slug + '/' + x.slug + '">' + esc(x.ad) + '</a>' : '—') + '</td><td>' + esc(r.u.universite) + '</td><td>' + esc(r.u.tur) + '</td><td class="num">' + nf(r.u.ogrenci - (r.u.acik || 0), 0) + '</td><td class="num">' + (r.u.onlisans ? nf(r.u.onlisans, 0) : '—') + '</td><td class="num">' + (r.u.lisans ? nf(r.u.lisans, 0) : '—') + '</td><td class="num">' + (r.u.lisansustu ? nf(r.u.lisansustu, 0) : '—') + '</td></tr>'; }).join('') + '</tbody>';
+      document.querySelectorAll('[data-kaynak="yok"]').forEach(function (p) { p.innerHTML = sabitKaynak('yok') + ', Tablo 102 (öğrenim görülen il ve ilçelere göre öğrenci sayıları).'; });
       el.hidden = false;
     });
   }
@@ -1842,7 +1844,8 @@
     svg.addEventListener('mouseleave', function () { ST.tipLock = false; hideTip(); });
     svg.addEventListener('click', function (e) { var p = e.target.closest('path[data-k]'); if (p) { hideTip(); popIlce(VK.ilceByKod[+p.dataset.k], e); } });
     $('ilce-map-title').textContent = has ? g.ad + ', ' + il.ad + ' ilçeleri' : il.ad + ' ilçeleri';
-    $('ilce-map-meta').textContent = has ? y + (g.birim ? ', ' + g.birim : '') + (g.kaynak ? '. Kaynak: ' + g.kaynak : '') + (g.formul ? '. Formül: ' + g.formul.replace(/\balan\b/, 'yüzölçümü') : '') : 'Sınırlar: OCHA / HDX';
+    $('ilce-map-meta').innerHTML = has ? esc(y + (g.birim ? ', ' + g.birim : '')) + '. ' + kaynakLink(g) : 'Sınırlar: OCHA / HDX';
+    document.querySelectorAll('[data-kaynak="ilce"]').forEach(function (p) { p.innerHTML = has ? kaynakLink(g) : ''; });
     var st = has ? VK.stats(arr) : null, edges = st ? [st.min].concat(br, [st.max]) : [];
     $('ilce-legend').innerHTML = st ? cols.map(function (c, k) { return '<span><i style="background:' + c + '"></i>' + VK.fmt(edges[k], g, true) + '–' + VK.fmt(edges[k + 1], g, true) + '</span>'; }).join('') + (arr.some(function (x) { return x == null; }) ? '<span><i class="na"></i>Veri yok</span>' : '') : '';
 
@@ -2029,14 +2032,14 @@
         '<div class="vk-k__sira"><span>' + esc(il.ad) + ' içinde ' + siraRozet(r, rk.n, tierOf(g, r, rk.n), il.ad + '\'ın ' + rk.n + ' ilçesi içinde sıra (' + y + ')') + '</span>' +
         (tr ? '<span>Türkiye\'de ' + siraRozet(tr.r, tr.n, tierOf(g, tr.r, tr.n), 'Türkiye\'deki ' + tr.n + ' ilçe içinde sıra (' + tr.y + ')') + (tr.y !== +y ? ' <small>' + tr.y + '</small>' : '') + '</span>' : '') + '</div>' +
         (ch != null ? '<div class="vk-k__row"><span class="vk-chg' + tone + '">' + pctf(ch) + ' ' + ys[0] + '\'den beri</span></div>' : '') +
-        spark(ys.map(function (yy) { return (VK.ilceVals(det, g.kod, yy) || {})[x.kod]; }), katRenk(g.kategori), 200, 34) + '</article>';
+        spark(ys.map(function (yy) { return (VK.ilceVals(det, g.kod, yy) || {})[x.kod]; }), katRenk(g.kategori), 200, 34) + '<span class="vk-k__kay">' + kaynakLink(g) + '</span></article>';
     };
     $('ilcep-durum').innerHTML = (cards.length ? '<div class="vk-kgrid vk-kgrid--durum">' + cards.join('') + '</div>' : '') + (has ? kartBolumleri(gs, kart, 'ilcep') : '');
     if (has) egilimIlce(x, det); else $('ilcep-egilim').hidden = true;
     benzerIlce(x, det, ST.benzerKapsam || 'il');
     guncelNot('ilcep-guncel', gs, function (g) { var ys = VK.ilceYears(det, g.kod); for (var i = ys.length - 1; i >= 0; i--) if ((VK.ilceVals(det, g.kod, ys[i]) || {})[x.kod] != null) return +ys[i]; return null; });
     $('durum-sub').textContent = has ? 'Göstergeler tema ve alt başlıklara göre gruplu; her kart son yılı gösterir. Rozetler ilçenin ' + il.ad + ' ilçeleri içindeki ve Türkiye\'deki bütün ilçeler içindeki sırasıdır; yeşil üst üçte bir, kırmızı alt üçte bir. Yönü olmayan göstergelerde (ör. hayvan sayısı) sıra büyükten küçüğe verilir.' : '';
-    $('ilcep-durum').onclick = function (e) { var k = e.target.closest('.vk-k[data-g]'); if (k) { ST.ipg = k.dataset.g; $('ilcep-g').value = ST.ipg; drawIlceTrend(); $('ilcep-grid').scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
+    $('ilcep-durum').onclick = function (e) { if (e.target.closest('a')) return; var k = e.target.closest('.vk-k[data-g]'); if (k) { ST.ipg = k.dataset.g; $('ilcep-g').value = ST.ipg; drawIlceTrend(); $('ilcep-grid').scrollIntoView({ behavior: 'smooth', block: 'center' }); } };
     $('ilcep-durum').onkeydown = function (e) { if (e.key === 'Enter' && e.target.matches('.vk-k[data-g]')) e.target.click(); };
     if (has) {
       $('ilcep-g').innerHTML = gOpts(gs);
@@ -2364,7 +2367,7 @@
           if (!nn.length) { bos++; return; } // seçilenlerin hiçbirinde verisi olmayan gösterge gösterilmez
           var dir = g.yon === 'dusuk_iyi' ? -1 : g.yon === 'yuksek_iyi' ? 1 : 0;
           var best = dir && nn.length > 1 ? (dir > 0 ? Math.max : Math.min).apply(null, nn) : null;
-          aHtml += '<tr><td class="vk-kt__g">' + esc(g.ad) + ' <small>' + y + (g.birim ? ' · ' + esc(g.birim) : '') + '</small></td>' + items.map(function (x, i) {
+          aHtml += '<tr><td class="vk-kt__g">' + esc(g.ad) + ' <small>' + y + (g.birim ? ' · ' + esc(g.birim) : '') + '</small><span class="vk-kt__kay">' + kaynakLink(g, false) + '</span></td>' + items.map(function (x, i) {
             var v = vals[i], rk = v != null ? kRank(x.id, g, y) : null, tr = null;
             if (v != null && lvl === 'ilce' && !isGrp(x.id)) { var t2 = VK.ilceTrSira(ST.kdets[VK.ilceByKod[x.id].plaka], g.kod, x.id); if (t2 && t2.y === +y) tr = t2; }
             var sira = (rk ? '<span title="' + esc(rk.of) + ' içinde sıra">' + (lvl === 'ilce' ? 'İl ' : '') + rk.r + '/' + rk.n + '</span>' : '') + (tr ? '<span title="Türkiye\'deki ' + tr.n + ' ilçe içinde sıra">TR ' + tr.r + '/' + tr.n + '</span>' : '');
@@ -2651,6 +2654,7 @@
     sekmeKur(); sekmeGoster(ST.at);
     if (!sekmeDegisti) secici($('ag-sec'), gs, g.kod, function (k) { ST.ag = k; analizHash(); renderAnaliz(); }, 'Analiz göstergesi');
     var col = (ST.temaOf[g.kod] || {}).renk || '#2a78d6'; setAccent(col);
+    $('ag-kaynak').innerHTML = kaynakLink(g);
     ST.atKey = ST.atKey || {}; ST.atKey[ST.at] = analizAnahtar();
     var t = ST.at;
     if (t === 'bolge') renderBolge(g);
@@ -2958,6 +2962,20 @@
     { id: 'afad', ad: 'AFAD Deprem Kataloğu', kurum: 'Afet ve Acil Durum Yönetimi Başkanlığı', url: 'https://deprem.afad.gov.tr/event-instrumental', yontem: 'oto', es: /^afad$/, kapsam: 'Büyüklüğü 4 ve üzeri depremlerin il ve ilçelere göre yıllık sayısı, yılın en büyük depremi.' },
     { id: 'derbis', ad: 'DERBİS Dernek İstatistikleri', kurum: 'İçişleri Bakanlığı Sivil Toplumla İlişkiler Genel Müdürlüğü', url: 'https://derbis.dernekler.gov.tr', yontem: 'yerel', es: /derbis/, kapsam: 'İl ve ilçe bazında faal dernek, fesih, üye sayısı, kamu yararına dernekler ve faaliyet alanları. Site yurt dışına kapalı olduğundan yönetici bilgisayarındaki toplayıcıyla çekilir.' },
     { id: 'sanayi', ad: 'Yatırım Teşvik Belgeleri', kurum: 'Sanayi ve Teknoloji Bakanlığı', url: 'https://www.sanayi.gov.tr/istatistikler/yatirim-istatistikleri', yontem: 'yerel', es: /sanayi ve teknoloji/, kapsam: '2019–2023 düzenlenen, tamamlanan ve iptal edilen teşvik belgeleri; il ve ilçe bazında belge sayısı, yatırım tutarı, öngörülen istihdam. Bilgisayardaki toplayıcıyla çekilir.' },
+    { id: 'tuik_db', ad: 'TÜİK Veri Portalı tabloları', kurum: 'Türkiye İstatistik Kurumu', url: 'https://veriportali.tuik.gov.tr', yontem: 'oto', es: /dagitim yonetim/, kapsam: 'Veri portalındaki il tabloları: eğitim durumu, sağlık, adalet, kültür.' },
+    { id: 'tuik_medas', ad: 'TÜİK Tarım İstatistikleri (MEDAS)', kurum: 'Türkiye İstatistik Kurumu', url: 'https://biruni.tuik.gov.tr/medas/', yontem: 'oto', es: /medas|tarim istatistik/, kapsam: 'Bitkisel üretim, hayvancılık, tarımsal alet ve makine; il ve ilçe.' },
+    { id: 'tuik_bulten', ad: 'TÜİK Haber Bültenleri', kurum: 'Türkiye İstatistik Kurumu', url: 'https://veriportali.tuik.gov.tr', yontem: 'oto', es: /haber bulten/, kapsam: 'Bültenlerin il tabloları: iç göç, sinema, tiyatro, kütüphane, müze, ceza infaz.' },
+    { id: 'vgm', ad: 'Vakıflar Genel Müdürlüğü', kurum: 'Vakıflar Genel Müdürlüğü', url: 'https://www.vgm.gov.tr/vakif-islemleri/vakif-istatistikleri/yeni-vakiflar', yontem: 'oto', es: /vakif/, kapsam: 'Yeni vakıf istatistikleri, il düzeyi.' },
+    { id: 'muhasebat', ad: 'Mahalli İdareler Mali İstatistikleri', kurum: 'Hazine ve Maliye Bakanlığı Muhasebat Genel Müdürlüğü', url: 'https://muhasebat.hmb.gov.tr/mahalli-idareler-alt-sektoru-mali-istatistikleri', yontem: 'oto', es: /muhasebat|mahalli idare/, kapsam: 'Belediye ve il özel idaresi bütçe gelir ve giderleri.' },
+    { id: 'mgm', ad: 'MGM İl İklim İstatistikleri', kurum: 'Meteoroloji Genel Müdürlüğü', url: 'https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx', yontem: 'oto', es: /^mgm|meteoroloji/, kapsam: 'Uzun dönem sıcaklık, yağış, güneşlenme.' },
+    { id: 'tobb_kapasite', ad: 'TOBB Sanayi Kapasite Raporu İstatistikleri', kurum: 'Türkiye Odalar ve Borsalar Birliği', url: 'https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/sanayi-kapasite-raporu-istatistikleri.php', yontem: 'oto', es: /kapasite/, kapsam: 'Kapasite raporlu sanayi işletmeleri ve çalışanları.' },
+    { id: 'ogm', ad: 'Ormancılık İstatistikleri', kurum: 'Tarım ve Orman Bakanlığı', url: 'https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2363', yontem: 'oto', es: /orman/, kapsam: 'Orman alanı, serveti, yangınlar, ağaçlandırma, orman köyleri.' },
+    { id: 'sege', ad: 'SEGE', kurum: 'Sanayi ve Teknoloji Bakanlığı', url: 'https://www.sanayi.gov.tr/merkez-birimi/b94224510b7b/sege', yontem: 'oto', es: /sege|gelismislik/, kapsam: 'İl ve ilçelerin sosyo-ekonomik gelişmişlik sıralaması.' },
+    { id: 'epdk', ad: 'EPDK Piyasa Gelişim Raporları', kurum: 'Enerji Piyasası Düzenleme Kurumu', url: 'https://www.epdk.gov.tr/Detay/Icerik/3-0-24-3/elektrikyillik-sektor-raporu', yontem: 'oto', es: /^epdk/, kapsam: 'Elektrik, doğal gaz, akaryakıt ve LPG; il düzeyi.' },
+    { id: 'btk', ad: 'BTK İl Bazında İstatistikler', kurum: 'Bilgi Teknolojileri ve İletişim Kurumu', url: 'https://www.btk.gov.tr/yillik-il-istatistikleri', yontem: 'oto', es: /^btk/, kapsam: 'Sabit ve mobil telefon, genişbant, fiber; il düzeyi.' },
+    { id: 'dhmi', ad: 'DHMİ Havalimanı İstatistikleri', kurum: 'Devlet Hava Meydanları İşletmesi', url: 'https://www.dhmi.gov.tr/Sayfalar/Istatistikler.aspx', yontem: 'oto', es: /dhmi/, kapsam: 'Havalimanı yolcu ve yük trafiği.' },
+    { id: 'turkpatent', ad: 'TÜRKPATENT İstatistikleri', kurum: 'Türk Patent ve Marka Kurumu', url: 'https://www.turkpatent.gov.tr/istatistikler', yontem: 'oto', es: /turkpatent/, kapsam: 'İllere göre patent, faydalı model, marka ve tasarım başvuru ve tescilleri.' },
+    { id: 'oranlar', ad: 'Nüfusa oranlanmış göstergeler', kurum: 'Veri Köprüsü hesaplaması (TÜİK nüfusu ile)', url: 'https://veriportali.tuik.gov.tr', yontem: 'oto', es: /^turetilmis/, kapsam: 'Kaynak göstergenin il nüfusuna bölünmesiyle elde edilen oranlar.' },
     { id: 'dunya', ad: 'Dünya Bankası Açık Veri', kurum: 'World Bank', url: 'https://data.worldbank.org', yontem: 'panel', lisans: 'CC BY 4.0', kapsam: 'Türkiye ile diğer ülkelerin karşılaştırması.' },
     { id: 'wiki', ad: 'Wikidata ve Wikipedia', kurum: 'Wikimedia Vakfı', url: 'https://www.wikidata.org', yontem: 'canli', lisans: 'CC0 / CC BY-SA', kapsam: 'İl ve ilçe tanıtım metinleri, kuruluş yılı, fotoğraflar.' },
     { id: 'sinir', ad: 'İdari sınırlar', kurum: 'OCHA HDX (COD-AB), alpers/Turkey-Maps-GeoJSON', url: 'https://data.humdata.org/dataset/cod-ab-tur', yontem: 'sabit', lisans: 'CC BY-IGO / Apache 2.0', kapsam: 'İl ve ilçe harita sınırları, yaklaşık yüzölçümleri.' }
@@ -2976,6 +2994,19 @@
     var a = kNorm(ad);
     for (var i = 0; i < KAYIT.length; i++) if (KAYIT[i].es && KAYIT[i].es.test(a)) return KAYIT[i].id;
     return 'elle';
+  }
+  /* Her göstergenin kaynağı ve bağlantısı: göstergede kayıtlı adres, yoksa kaynak kaydındaki adres */
+  function kaynakBilgi(g) {
+    if (!g) return null;
+    if (g.formul) return { ad: 'Veri Köprüsü hesaplaması: ' + g.formul, url: '' };
+    var id = kaynakId(g.kaynak, g.kod), k = KAYIT.filter(function (x) { return x.id === id; })[0];
+    var url = /^https?:\/\//.test(g.kaynak_url || '') ? g.kaynak_url : (k && k.url) || '';
+    return { ad: g.kaynak || (k && k.ad) || 'Belirtilmemiş', url: url };
+  }
+  function sabitKaynak(id, ad) { var k = KAYIT.filter(function (x) { return x.id === id; })[0]; return 'Kaynak: ' + (k ? '<a class="vk-kaynak-a" href="' + esc(k.url) + '" target="_blank" rel="noopener">' + esc(ad || k.ad) + '</a>' : esc(ad || id)); }
+  function kaynakLink(g, onEk) {
+    var b = kaynakBilgi(g); if (!b) return '';
+    return (onEk === false ? '' : 'Kaynak: ') + (b.url ? '<a class="vk-kaynak-a" href="' + esc(b.url) + '" target="_blank" rel="noopener" data-track="Kaynak bağlantısı">' + esc(b.ad) + '</a>' : esc(b.ad));
   }
   function tarihTR(s) { if (!s) return '—'; var d = new Date(s); return isNaN(d) ? String(s) : d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); }
   function fmtN(n) { return Number(n || 0).toLocaleString('tr-TR'); }
@@ -3049,12 +3080,12 @@
     $('meta-table').innerHTML = ds.gostergeler.length ? '<thead><tr><th>Tema</th><th>Gösterge</th><th>Birim</th><th>Yıllar</th><th>Yorum</th><th>Kaynak / formül</th></tr></thead><tbody>' +
       liste.map(function (g) {
         var ys = VK.years(ds, g.kod);
-        return '<tr><td>' + esc(g.kategori) + '</td><td><a href="#/tema/' + slug(g.kategori) + '?g=' + g.kod + '">' + esc(g.ad) + '</a>' + (g.aciklama ? '<div class="vk-meta">' + esc(g.aciklama) + '</div>' : '') + '</td><td>' + esc(g.birim || '') + '</td><td>' + (ys.length ? ys[0] + (ys.length > 1 ? '–' + ys[ys.length - 1] : '') : '—') + '</td><td>' + (yon[g.yon] || '—') + '</td><td>' + esc(g.formul ? 'Formül: ' + g.formul : (g.kaynak || '')) + '</td></tr>';
+        return '<tr><td>' + esc(g.kategori) + '</td><td><a href="#/tema/' + slug(g.kategori) + '?g=' + g.kod + '">' + esc(g.ad) + '</a>' + (g.aciklama ? '<div class="vk-meta">' + esc(g.aciklama) + '</div>' : '') + '</td><td>' + esc(g.birim || '') + '</td><td>' + (ys.length ? ys[0] + (ys.length > 1 ? '–' + ys[ys.length - 1] : '') : '—') + '</td><td>' + (yon[g.yon] || '—') + '</td><td>' + kaynakLink(g, false) + '</td></tr>';
       }).join('') + '</tbody>' : '<tbody><tr><td>Henüz gösterge yüklenmedi.</td></tr></tbody>';
     $('csv-all').hidden = !ds.gostergeler.length;
   }
   // Çok göstergeli analiz modülü (vk-analiz.js) için iç yardımcılar
-  window.VKI = { kirilmaNotu: kirilmaNotu, IMZA: IMZA, analizHash: analizHash, yenidenCiz: function () { ST.atKey = {}; renderAnaliz(true); }, logTicks: logTicks, niceTicksF: niceTicks, ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
+  window.VKI = { kaynakBilgi: kaynakBilgi, kaynakLink: kaynakLink, kirilmaNotu: kirilmaNotu, IMZA: IMZA, analizHash: analizHash, yenidenCiz: function () { ST.atKey = {}; renderAnaliz(true); }, logTicks: logTicks, niceTicksF: niceTicks, ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
     niceTicks: niceTicks, download: download, csvCell: csvCell, ilNufusKod: ilNufusKod, bPal: bPal, setHash: setHash, shouldLog: shouldLog, olay: olay,
     hiyerarsi: hiyerarsi, ilSayilar: ilSayilar, loadDetay: loadDetay, loadTarimKat: loadTarimKat, loadTarim: loadTarim, ilceAdi: ilceAdi,
     ilceGeo: ilceGeo, loadPiramit: loadPiramit, piramitSvg: piramitSvg, piramitOzet: piramitOzet };
