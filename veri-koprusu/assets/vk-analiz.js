@@ -273,7 +273,7 @@
     var fark = sA[son] - sB[son];
     // olay öncesi eğilim farkı (paralel eğilim kontrolü)
     var on = yy.indexOf(o.yil - 3) >= 0 ? yy.indexOf(o.yil - 3) : 0, onFark = (sA[yy.indexOf(b0)] - sA[on]) - (sB[yy.indexOf(b0)] - sB[on]);
-    $('x-sok-sonuc').innerHTML = '<h4>' + (Math.abs(fark) < 2 ? 'Belirgin bir ayrışma yok' : fark < 0 ? o.kisa.charAt(0).toUpperCase() + o.kisa.slice(1) + ' diğer illerin gerisinde kaldı' : o.kisa.charAt(0).toUpperCase() + o.kisa.slice(1) + ' diğer illerden daha iyi seyretti') + '</h4><p>' + b0 + '–' + yy[son] + ' arasında ' + o.kisa + ' ' + pctf(sA[son] - 100) + ', diğer iller ' + pctf(sB[son] - 100) + ' değişti; fark ' + (fark >= 0 ? '+' : '−') + nf(Math.abs(fark), 1) + ' puan (fark-içinde-fark).' +
+    $('x-sok-sonuc').innerHTML = '<h4>' + (Math.abs(fark) < 2 ? 'Belirgin bir ayrışma yok' : fark < 0 ? o.kisa.charAt(0).toUpperCase() + o.kisa.slice(1) + ' diğer illerden daha düşük bir değişim gösterdi' : o.kisa.charAt(0).toUpperCase() + o.kisa.slice(1) + ' diğer illerden daha yüksek bir değişim gösterdi') + '</h4><p>' + b0 + '–' + yy[son] + ' arasında ' + o.kisa + ' ' + pctf(sA[son] - 100) + ', diğer iller ' + pctf(sB[son] - 100) + ' değişti; fark ' + (fark >= 0 ? '+' : '−') + nf(Math.abs(fark), 1) + ' puan (fark-içinde-fark).' +
       (yy[on] < b0 ? ' Olay öncesinde (' + yy[on] + '–' + b0 + ') iki grubun eğilim farkı ' + (onFark >= 0 ? '+' : '−') + nf(Math.abs(onFark), 1) + ' puandı' + (Math.abs(onFark) > Math.abs(fark) / 2 ? '; olay öncesinde de ayrışma olduğundan farkın tamamı olaya bağlanamaz.' : '; olay öncesinde gruplar benzer seyrettiği için fark büyük ölçüde olay sonrasına ait.') : '') + '</p>';
   }
 
@@ -284,7 +284,7 @@
     var yonlu = gg.yon === 'yuksek_iyi' || gg.yon === 'dusuk_iyi';
     if (!yonlu || ys.length < 4 || gg.toplanabilir) {
       card.hidden = false; el.innerHTML = '';
-      $('x-proj-meta').textContent = !yonlu ? 'Bu gösterge için "iyi" yönü tanımlı değil (yüksek ya da düşük olmasının daha iyi olduğu belli değil); yetişme hesaplanmaz.' : gg.toplanabilir ? 'Ham sayılarda Türkiye ortalamasına yetişme anlamlı değil; kişi başı ya da oran göstergesi seçin.' : 'En az dört yıllık veri gerekir.';
+      $('x-proj-meta').textContent = !yonlu ? 'Bu göstergede olumlu kabul edilen yön tanımlı değil; yetişme hesaplanmaz.' : gg.toplanabilir ? 'Ham sayılarda Türkiye ortalamasına yetişme anlamlı değil; kişi başı ya da oran göstergesi seçin.' : 'En az dört yıllık veri gerekir.';
       $('x-proj-csv').hidden = true; return;
     }
     $('x-proj-csv').hidden = false;
@@ -305,7 +305,7 @@
     }
     rows.sort(function (p, q) { return (p.yil == null ? 1e9 : p.yil) - (q.yil == null ? 1e9 : q.yil); });
     var yet = rows.filter(function (r) { return r.yil != null; }), yetmez = rows.length - yet.length;
-    $('x-proj-meta').textContent = son[0] + '–' + yL + ' arasındaki doğrusal eğilim sürerse, Türkiye değerinin gerisindeki ' + rows.length + ' ilin Türkiye\'ye kaç yılda yetişeceği. Türkiye yılda ' + (bTR >= 0 ? '+' : '−') + VK.fmt(Math.abs(bTR), gg) + I.unit(gg) + ' değişiyor. ' + yet.length + ' il aradaki farkı kapatıyor, ' + yetmez + ' ilde fark açılıyor ya da sabit. Bu bir öngörü değil, mevcut hızın sürmesi varsayımıdır.';
+    $('x-proj-meta').textContent = son[0] + '–' + yL + ' arasındaki doğrusal eğilim sürerse, Türkiye değerine henüz ulaşmamış ' + rows.length + ' ilin bu değere kaç yılda ulaşacağı. Türkiye yılda ' + (bTR >= 0 ? '+' : '−') + VK.fmt(Math.abs(bTR), gg) + I.unit(gg) + ' değişiyor. ' + yet.length + ' il aradaki farkı kapatıyor, ' + yetmez + ' ilde fark açılıyor ya da sabit. Bu bir öngörü değil, mevcut hızın sürmesi varsayımıdır.';
     var fy = function (r) { if (r.yil == null) return '<span class="vk-neg">Yetişmiyor</span>'; if (r.yil > 50) return '50 yıldan fazla'; return '≈ ' + Math.max(yL + 1, Math.ceil(yL + r.yil)) + ' <small>(' + nf(r.yil, r.yil < 10 ? 1 : 0) + ' yıl)</small>'; };
     el.innerHTML = '<thead><tr><th>İl</th><th class="num">' + yL + '</th><th class="num">Türkiye</th><th class="num">İlin yıllık değişimi</th><th class="num">Türkiye\'ye yetişme</th></tr></thead><tbody>' + rows.map(function (r) {
       return '<tr><td>' + ilLink(r.i) + '</td><td class="num">' + VK.fmt(r.v, gg) + '</td><td class="num">' + VK.fmt(tL, gg) + '</td><td class="num">' + (r.b >= 0 ? '+' : '−') + VK.fmt(Math.abs(r.b), gg) + '</td><td class="num">' + fy(r) + '</td></tr>';
@@ -518,7 +518,8 @@
     ids.forEach(function (i, r) { tah[i] = yh[r]; res[i] = Y[r] - yh[r]; sr[i] = res[i] / (se || 1); });
     // yön: hedef "düşük iyi" ise beklenenden düşük olmak olumlu
     var iyiYon = hg.yon === 'dusuk_iyi' ? -1 : 1, div = iraksak(), yonlu = hg.yon === 'dusuk_iyi' || hg.yon === 'yuksek_iyi';
-    var E = yonlu ? ['Beklenenden iyi', 'Beklenenden kötü', 'Beklenenden en iyi 8 il', 'Beklenenden en kötü 8 il'] : ['Beklenenden yüksek', 'Beklenenden düşük', 'Beklenenden en yüksek 8 il', 'Beklenenden en düşük 8 il'];
+    // etiketler yönü değerle anlatır (beklenenden yüksek/düşük); iyi/kötü yargısı kullanılmaz
+    var E = hg.yon === 'dusuk_iyi' ? ['Beklenenden düşük', 'Beklenenden yüksek', 'Beklenenin en çok altında kalan 8 il', 'Beklenenin en çok üzerinde kalan 8 il'] : ['Beklenenden yüksek', 'Beklenenden düşük', 'Beklenenin en çok üzerinde kalan 8 il', 'Beklenenin en çok altında kalan 8 il'];
     harita(el, function (i) { return sr[i] == null ? null : div(iyiYon * sr[i] / 2.5); }, function (i) {
       return '<b>' + esc(ilAd(i)) + '</b>' + (sr[i] == null ? '<span>Veri eksik</span>' : '<span>Gerçek: ' + VK.fmt(hv.v[i], hg) + esc(I.unit(hg)) + '</span><br><span>Beklenen: ' + VK.fmt(tah[i], hg) + esc(I.unit(hg)) + '</span><br><span>Fark: ' + (res[i] >= 0 ? '+' : '−') + VK.fmt(Math.abs(res[i]), hg) + ' (' + (sr[i] >= 0 ? '+' : '−') + nf(Math.abs(sr[i]), 1) + ' standart hata)</span>');
     });
@@ -613,7 +614,7 @@
       var ref = Math.max(Math.abs(dI.ns), Math.abs(dI.im), Math.abs(dI.rs), Math.abs(dI.d), 1);
       ss = '<h3 class="vk-h4">' + esc(ilAd(il)) + ': değişimin kaynağı (' + y0 + '–' + y1 + ')</h3>' + bar('Toplam değişim', dI.d, ref) + bar('Türkiye geneli büyüme', dI.ns, ref) + bar('Kalem yapısı (karma)', dI.im, ref) + bar('İle özgü (rekabet)', dI.rs, ref) +
         '<p class="vk-meta">Türkiye geneli büyüme: il, Türkiye\'nin toplam hızıyla büyüseydi. Karma: il, hızlı büyüyen kalemlerde yoğunsa pozitif. İle özgü: ilin her kalemde Türkiye\'den hızlı ya da yavaş büyümesi.</p>' +
-        '<p class="vk-meta"><b>İle özgü etkisi en güçlü iller</b> (başlangıç düzeyine oranla): ' + all.slice(0, 5).map(function (x) { return esc(ilAd(x.i)) + ' (%' + nf(x.q.rs / x.q.e0 * 100, 0) + ')'; }).join(', ') + '. <b>En zayıf:</b> ' + all.slice(-5).reverse().map(function (x) { return esc(ilAd(x.i)) + ' (%' + nf(x.q.rs / x.q.e0 * 100, 0) + ')'; }).join(', ') + '.</p>';
+        '<p class="vk-meta"><b>İle özgü etkisi en yüksek iller</b> (başlangıç düzeyine oranla): ' + all.slice(0, 5).map(function (x) { return esc(ilAd(x.i)) + ' (%' + nf(x.q.rs / x.q.e0 * 100, 0) + ')'; }).join(', ') + '. <b>En düşük:</b> ' + all.slice(-5).reverse().map(function (x) { return esc(ilAd(x.i)) + ' (%' + nf(x.q.rs / x.q.e0 * 100, 0) + ')'; }).join(', ') + '.</p>';
     } else ss = '<p class="vk-none">Değişim-pay için grubun en az iki ortak yılı gerekir; bu grupta yalnızca ' + y1 + ' var.</p>';
     $('x-ss').innerHTML = ss;
     $('x-lq-meta').textContent = G.ad + ': ' + uy.length + ' kalem, yıllar ' + (y0 < y1 ? y0 + '–' + y1 : y1) + '. Uzmanlaşma katsayısı = kalemin ildeki payı / Türkiye\'deki payı; 1,25 üstü belirgin uzmanlaşma sayılır.';
@@ -656,7 +657,7 @@
       var yon = Math.abs(rel) < 3 ? 'belirgin biçimde değişmedi' : rel < 0 ? 'daraldı' : 'açıldı';
       var t0 = VK.turkiye(ds, gg, c0.y), t1 = VK.turkiye(ds, gg, c1.y), trD = t0 && t1 && t0.v ? (t1.v - t0.v) / Math.abs(t0.v) * 100 : null;
       var bt = VK.beta(ds, gg.kod), bs = '';
-      if (bt && bt.n >= 30 && Math.abs(bt.r) >= 0.2) bs = bt.b < 0 ? '; başlangıçta geride olan iller daha hızlı ilerledi' : '; başlangıçta önde olan iller daha hızlı ilerledi';
+      if (bt && bt.n >= 30 && Math.abs(bt.r) >= 0.2) bs = bt.b < 0 ? '; başlangıç değeri düşük olan illerde değişim daha hızlı oldu' : '; başlangıç değeri yüksek olan illerde değişim daha hızlı oldu';
       var trMetin = trD == null ? '' : trD >= 200 ? 'Türkiye değeri ' + nf(t1.v / t0.v, t1.v / t0.v < 10 ? 1 : 0) + ' katına çıktı' + (/TL|\$|lira|dolar/i.test(gg.birim || '') ? ' (nominal)' : '') + ', ' : 'Türkiye değeri ' + pctf(trD) + ' değişti, ';
       cumle.push(c0.y + '–' + c1.y + ' arasında ' + trMetin + 'iller arası fark ' + yon + ' (değişim katsayısı %' + nf(c0.cv, 1) + ' → %' + nf(c1.cv, 1) + ')' + bs + '.');
       kart.push(['İller arası fark, ' + c0.y + '–' + c1.y, Math.abs(rel) < 3 ? 'Yatay' : rel < 0 ? '↓ Daralıyor' : '↑ Açılıyor']);
@@ -673,7 +674,7 @@
     var mv = VK.rankMoves(ds, gg);
     if (mv && mv.list.length > 20) {
       var o = mv.list.slice().sort(function (p, q) { return q.d - p.d; }), up = o[0], dn = o[o.length - 1];
-      if (up.d > 0 && dn.d < 0) cumle.push(mv.y0 + '–' + mv.y1 + ' sıralamasında en çok yükselen ' + ilAd(up.i) + ' (' + up.r0 + '. sıradan ' + up.r1 + '. sıraya), en çok gerileyen ' + ilAd(dn.i) + ' (' + dn.r0 + '. sıradan ' + dn.r1 + '. sıraya).');
+      if (up.d > 0 && dn.d < 0) cumle.push(mv.y0 + '–' + mv.y1 + ' sıralamasında en çok yükselen ' + ilAd(up.i) + ' (' + up.r0 + '. sıradan ' + up.r1 + '. sıraya), sırası en çok düşen ' + ilAd(dn.i) + ' (' + dn.r0 + '. sıradan ' + dn.r1 + '. sıraya).');
     }
     var kir = VK.kirilmalar(ST.ds, gg.kod); if (kir.length) kart.push(['Seri kırılması', kir.map(function (x) { return x.y0 + '→' + x.y1; }).join(', ')]);
     el.innerHTML = '<div class="vk-ozet__metin"><h2 class="vk-h3">Özet: ' + esc(gg.ad) + '</h2><p>' + esc(cumle.join(' ')) + '</p>' + I.kirilmaNotu(gg) + '</div><dl class="vk-ozet__kart">' + kart.map(function (k) { return '<div><dt>' + esc(k[0]) + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('') + '</dl>';

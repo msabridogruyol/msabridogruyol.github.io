@@ -512,7 +512,7 @@
       var oran = (b1 / a1) / (b0 / a0) * 100 - 100;
       var metin = sp[0] + '–' + sp[1] + ' döneminde ' + yer + ' ' + lc(A.ad) + ' ' + pf(pa) + ' ' + yonKelime(pa) + ', ' +
         lc(B.ad) + ' ' + pf(pb) + ' ' + yonKelime(pb) + '.';
-      if (isFinite(oran) && Math.abs(oran) >= 1) metin += ' ' + B.ad + ' / ' + lc(A.ad) + ' oranı ' + pf(oran) + ' ' + (oran > 0 ? 'yükseldi' : 'geriledi') + '.';
+      if (isFinite(oran) && Math.abs(oran) >= 1) metin += ' ' + B.ad + ' / ' + lc(A.ad) + ' oranı ' + pf(oran) + ' ' + (oran > 0 ? 'yükseldi' : 'azaldı') + '.';
       if (rel.not) metin += ' ' + rel.not;
       out.push({ tur: ters ? 'ayrisma' : 'iliski', baslik: ters ? A.ad + ' ile ' + B.ad + ' ters yönde' : A.ad + ' ve ' + B.ad, metin: metin, onem: (ters ? 100 : 40) + Math.min(50, Math.abs(oran || 0)), kodlar: [A.kod, B.kod] });
     });
@@ -546,7 +546,7 @@
           // çok ilin aynı değeri paylaştığı yıllarda (ör. %100) sıra anlamsızdır
           var es = function (a) { var v = a[idx]; return v == null ? 0 : a.filter(function (x) { return x === v; }).length; };
           if (r0 != null && Math.abs(r0 - r1) >= 10 && es(a0) < 4 && es(arr) < 4 && !D.kirilmalar(ds, g.kod).length) {
-            out.push({ tur: 'sira', baslik: g.ad + ' sıralamasında ' + Math.abs(r0 - r1) + ' basamak ' + (r1 < r0 ? 'yükseliş' : 'düşüş'), metin: D.iller[idx].ad + ', ' + lc(g.ad) + ' bakımından ' + de(y0) + ' ' + r0 + '. sıradayken ' + de(y1) + ' ' + r1 + '. sıraya ' + (r1 < r0 ? 'yükseldi' : 'geriledi') + '.', onem: 35 + Math.abs(r0 - r1) / 2, kodlar: [g.kod] });
+            out.push({ tur: 'sira', baslik: g.ad + ' sıralamasında ' + Math.abs(r0 - r1) + ' basamak ' + (r1 < r0 ? 'yükseliş' : 'düşüş'), metin: D.iller[idx].ad + ', ' + lc(g.ad) + ' bakımından ' + de(y0) + ' ' + r0 + '. sıradayken ' + de(y1) + ' ' + r1 + '. sıraya ' + (r1 < r0 ? 'yükseldi' : 'düştü') + '.', onem: 35 + Math.abs(r0 - r1) / 2, kodlar: [g.kod] });
           }
         }
         if (!g.toplanabilir && (r1 <= 5 || r1 > rk.n - 5)) {
@@ -759,7 +759,7 @@
               : function (v) { return Math.abs(v) < 0.05 ? '%0' : (v > 0 ? '+' : '−') + '%' + nfmt(Math.abs(v), 1); };
             var nn = ch.length, artan = ch.filter(function (x) { return x[1] > esik; }).length;
             var bas = dusen === 0 ? g.ad + ': hiçbir ilçede düşüş yok' : dusen === nn ? g.ad + ': tüm ilçelerde düşüş' : g.ad + ': ' + dusen + ' ilçede düşüş, ' + artan + ' ilçede artış';
-            out.push({ tur: 'degisim', baslik: bas, metin: y0 + '–' + y1 + ' döneminde ' + lc(g.ad) + ' en çok ' + ilcede(up[0]) + ' (' + sp(up[1]) + '), en az ' + ilcede(dn[0]) + ' (' + sp(dn[1]) + ') değişti.' + (dusen && dusen < nn ? ' ' + nn + ' ilçenin ' + ek3(dusen) + ' geriledi.' : ''), onem: 40 + (farkla ? 20 : Math.min(40, Math.abs(up[1] - dn[1]))), kodlar: [g.kod] });
+            out.push({ tur: 'degisim', baslik: bas, metin: y0 + '–' + y1 + ' döneminde ' + lc(g.ad) + ' en çok ' + ilcede(up[0]) + ' (' + sp(up[1]) + '), en az ' + ilcede(dn[0]) + ' (' + sp(dn[1]) + ') değişti.' + (dusen && dusen < nn ? ' ' + nn + ' ilçenin ' + ek3(dusen) + ' azaldı.' : ''), onem: 40 + (farkla ? 20 : Math.min(40, Math.abs(up[1] - dn[1]))), kodlar: [g.kod] });
           }
         }
         var ks = Object.keys(m1).filter(function (k) { return m1[k] != null; });
@@ -787,7 +787,7 @@
           }
         }
         if (rk.n >= 4 && r && (r === 1 || r === rk.n)) {
-          out.push({ tur: 'uc', baslik: g.ad + ': ' + rk.n + ' ilçe içinde ' + r + '.', metin: y1 + ' verisine göre ' + ilcesi(ik) + ', ' + il.ad + ' ilçeleri arasında ' + lc(g.ad) + ' bakımından ' + (r === 1 ? (g.yon === 'dusuk_iyi' ? 'en düşük (en iyi)' : 'en yüksek') : (g.yon === 'dusuk_iyi' ? 'en yüksek' : 'en düşük')) + ' değere sahip.', onem: 45, kodlar: [g.kod] });
+          out.push({ tur: 'uc', baslik: g.ad + ': ' + rk.n + ' ilçe içinde ' + r + '.', metin: y1 + ' verisine göre ' + ilcesi(ik) + ', ' + il.ad + ' ilçeleri arasında ' + lc(g.ad) + ' bakımından ' + (r === 1 ? (g.yon === 'dusuk_iyi' ? 'en düşük' : 'en yüksek') : (g.yon === 'dusuk_iyi' ? 'en yüksek' : 'en düşük')) + ' değere sahip.', onem: 45, kodlar: [g.kod] });
         }
       }
     });

@@ -39,7 +39,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="assets/vk.css?v=202612021740">
+<link rel="stylesheet" href="assets/vk.css?v=202612021725">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -256,7 +256,7 @@
       <div class="vk-grid2 vk-grid2--il">
         <article class="panel vk-card">
           <h2 class="vk-h3">Tema karnesi</h2>
-          <p class="vk-meta">Her tema için ilin 81 il içindeki ortalama yüzdelik konumu (100 = en iyi). Yalnızca iyi/kötü yönü tanımlı göstergeler hesaba katılır.</p>
+          <p class="vk-meta">Her tema için ilin 81 il içindeki ortalama yüzdelik konumu (100 = sıralamanın en üstü). Yalnızca olumlu kabul edilen yönü tanımlı göstergeler hesaba katılır.</p>
           <div class="vk-radar" id="radar"></div>
           <div class="vk-keys" id="radar-keys"></div>
         </article>
@@ -486,7 +486,7 @@
         </article>
         <article class="panel vk-card" id="k-tema-card">
           <h2 class="vk-h3">Tema karnesi</h2>
-          <p class="vk-meta">Her temada 81 il içindeki ortalama yüzdelik konum (100 = en iyi).</p>
+          <p class="vk-meta">Her temada 81 il içindeki ortalama yüzdelik konum (100 = sıralamanın en üstü).</p>
           <div class="vk-tdots" id="k-tema"></div>
         </article>
       </div>
@@ -766,7 +766,7 @@
       <ul>
         <li><strong>Türkiye değeri:</strong> Kaynakta Türkiye toplamı verilmişse o kullanılır. Verilmemişse toplanabilir göstergelerde (nüfus, öğrenci sayısı gibi) 81 ilin toplamı, oran göstergelerinde il ortalaması gösterilir ve bu durum belirtilir.</li>
         <li><strong>Oranlar:</strong> Kişi ya da öğrenci başına düşen değerler, ham göstergelerden formülle hesaplanır.</li>
-        <li><strong>Sıralama:</strong> Yüksek değerin iyi olduğu göstergelerde en yüksek değer, düşük değerin iyi olduğu göstergelerde en düşük değer 1. sıradadır.</li>
+        <li><strong>Sıralama:</strong> Yüksek değerin olumlu kabul edildiği göstergelerde en yüksek değer, düşük değerin olumlu kabul edildiği göstergelerde en düşük değer 1. sıradadır. Sıralama bir değerlendirme değil, göstergenin yönüne göre bir dizilimdir.</li>
         <li><strong>Harita renkleri:</strong> İller değerlerine göre beş eşit büyüklükte gruba (beşte birlik dilimler) ayrılır.</li>
         <li><strong>İlçe ve köy katmanı:</strong> İlçe göstergeleri il içindeki ilçelerle karşılaştırılır; il değeri, toplanabilir göstergelerde ilçe toplamı, diğerlerinde ilçe ortalamasıdır. Köy bilgileri ilçe sayfalarında listelenir.</li>
         <li><strong>Analizler:</strong> İller arası fark değişim katsayısıyla (standart sapma / ortalama), yetişme eğilimi başlangıç düzeyi ile yıllık büyüme arasındaki eğimle, bölgesel ayrışma Theil endeksiyle ölçülür. Coğrafi kümelenme Moran's I ve yerel LISA ile (ortak sınırı olan iller, satır standartlaştırılmış ağırlık, permütasyon testi); eşitsizlik Lorenz eğrisi ve Gini ile (toplanabilir göstergelerde nüfus ağırlıklı); şok analizi olay öncesi yıl = 100 alınarak fark-içinde-fark ile; yetişme süresi son on yılın doğrusal eğilimiyle hesaplanır. Bileşik endeks kırpılmış en düşük–en yüksek (%2,5–%97,5) ya da z-skor ölçeklemesiyle, tipoloji ağırlıklı k-ortalamalarla (30 başlangıç), beklenen değer standartlaştırılmış açıklayıcılarla en küçük kareler regresyonuyla, uzmanlaşma konum katsayısıyla, büyüme ayrıştırması klasik değişim-pay yöntemiyle yapılır.</li>
@@ -811,7 +811,7 @@
 <script src="../assets/config.js"></script>
 <script src="assets/vk-data.js?v=202612021000"></script>
 <script src="assets/vk-wiki.js?v=202612021300"></script>
-<script src="assets/vk.js?v=202612021740"></script>
+<script src="assets/vk.js?v=202612021725"></script>
 <script src="../assets/tracker.js?v=202611301730"></script>
 </body>
 </html>

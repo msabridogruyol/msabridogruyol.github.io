@@ -321,11 +321,13 @@
     if (son.r && son.n >= esik) {
       // sayı türündeki göstergelerde (kayıtlı işsiz, hemşire sayısı) sıra büyüklükten gelir: "iyi/kötü" yargısı yapılmaz
       var yonlu = g.yon && g.yon !== 'notr' && !g.toplanabilir;
-      c = son.n + ' ' + L.es + ' içinde ' + (yonlu ? 'en iyi değerden başlayarak ' : g.yon === 'dusuk_iyi' ? 'en düşük değerden başlayarak ' : 'en yüksek değerden başlayarak ') + son.r + '. sıradadır';
+      // sıralama yönü değerle anlatılır ("en düşük değerden başlayarak"); iyi/kötü yargısı yapılmaz
+      c = son.n + ' ' + L.es + ' içinde ' + (g.yon === 'dusuk_iyi' ? 'en düşük değerden başlayarak ' : 'en yüksek değerden başlayarak ') + son.r + '. sıradadır';
       var r0 = s.length > 1 ? s[0] : null;
       if (r0 && r0.r && r0.y !== son.y && Math.abs(r0.r - son.r) >= (son.n >= 40 ? 3 : 1)) c += ' (' + r0.y + ' yılında ' + r0.r + '. sıradaydı)';
-      if (yonlu && son.n >= 10 && son.r <= Math.ceil(son.n * 0.2)) c += '; bu göstergede en iyi beşte bir arasında yer almaktadır';
-      else if (yonlu && son.n >= 10 && son.r > Math.floor(son.n * 0.8)) c += '; bu göstergede en geride kalan beşte bir arasında yer almaktadır';
+      var dus = g.yon === 'dusuk_iyi';
+      if (yonlu && son.n >= 10 && son.r <= Math.ceil(son.n * 0.2)) c += '; değeri ' + (dus ? 'en düşük' : 'en yüksek') + ' beşte birlik dilimdedir';
+      else if (yonlu && son.n >= 10 && son.r > Math.floor(son.n * 0.8)) c += '; değeri ' + (dus ? 'en yüksek' : 'en düşük') + ' beşte birlik dilimdedir';
       c = L.ozne(U) + ', ' + c + '.';
     }
     if (L.tur === 'ilce') {
@@ -463,11 +465,11 @@
     guclu.sort(function (a, b) { return a.p - b.p; }); zayif.sort(function (a, b) { return a.p - b.p; });
     hareket.sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); });
     var h = '<p>' + esc(satir.join(' ')) + '</p>';
-    h += '<p>Bu rapor, Veri Köprüsü\'nde yayımlanan göstergelerden ' + CAP + ' yılı esas alınarak otomatik olarak hazırlanmıştır. Sıralamalarda yönü tanımlı göstergeler (yüksek ya da düşük değerin olumlu kabul edildiği göstergeler) en iyi değerden başlayarak sıralanır; yorumlar yalnızca verideki değişimi, ' + esc(L.ustAd) + ' ile karşılaştırmayı ve ' + L.es + 'ler arasındaki konumu özetler.</p>';
-    if (guclu.length) h += '<h3>Görece güçlü yönler</h3><ul>' + guclu.slice(0, 8).map(l).join('') + '</ul>';
-    if (zayif.length) h += '<h3>Görece zayıf yönler</h3><ul>' + zayif.slice(0, 8).map(l).join('') + '</ul>';
+    h += '<p>Bu rapor, Veri Köprüsü\'nde yayımlanan göstergelerden ' + CAP + ' yılı esas alınarak otomatik olarak hazırlanmıştır. Sıralamalarda düşük değerin olumlu kabul edildiği göstergeler (ör. ölüm oranları) en düşük, diğerleri en yüksek değerden başlayarak sıralanır. Yorumlar değerlendirme içermez; yalnızca verideki değişimi, ' + esc(L.ustAd) + ' ile karşılaştırmayı ve ' + L.es + 'ler arasındaki konumu özetler.</p>';
+    if (guclu.length) h += '<h3>Sıralamada ilk beşte birlik dilimdeki göstergeler</h3><ul>' + guclu.slice(0, 8).map(l).join('') + '</ul>';
+    if (zayif.length) h += '<h3>Sıralamada son beşte birlik dilimdeki göstergeler</h3><ul>' + zayif.slice(0, 8).map(l).join('') + '</ul>';
     if (hareket.length) h += '<h3>Son beş yılda sırası en çok değişen göstergeler</h3><ul>' + hareket.slice(0, 8).map(function (x) {
-      return '<li><b>' + esc(gAd(x.g)) + '</b>: ' + x.y0 + ' yılında ' + x.r0 + '. sıradan ' + x.s.y + ' yılında ' + x.s.r + '. sıraya ' + (x.d > 0 ? 'yükselmiştir' : 'gerilemiştir') + '.</li>';
+      return '<li><b>' + esc(gAd(x.g)) + '</b>: ' + x.y0 + ' yılında ' + x.r0 + '. sıradan ' + x.s.y + ' yılında ' + x.s.r + '. sıraya ' + (x.d > 0 ? 'yükselmiştir' : 'düşmüştür') + '.</li>';
     }).join('') + '</ul>';
     return h;
   }
@@ -548,7 +550,7 @@
   }
   function temaGorsel(t, gs) {
     var h = '', kr = L.tur === 'turkiye' ? '' : karne(gs, t.renk), ad = L.ad(U);
-    if (kr) h += sekil('Grafik', ad + ', ' + t.ad + ' göstergelerinde ' + L.ustAd + ' ile karşılaştırma (' + L.ustAd + ' = 100)', kr, 'Son yıl değerleri. Yeşil: ' + L.ustAd + '\'den iyi, kırmızı: kötü (yönü tanımlı göstergelerde).', kaynaklarYaz(gs.filter(function (g) { return !g.toplanabilir; })));
+    if (kr) h += sekil('Grafik', ad + ', ' + t.ad + ' göstergelerinde ' + L.ustAd + ' ile karşılaştırma (' + L.ustAd + ' = 100)', kr, 'Son yıl değerleri. Yönü tanımlı göstergelerde yeşil, değerin ' + L.ustAd + ' değerinden olumlu kabul edilen yönde (yüksek ya da düşük) ayrıştığını, kırmızı ters yönde ayrıştığını gösterir.', kaynaklarYaz(gs.filter(function (g) { return !g.toplanabilir; })));
     var g = haritaGostergesi(gs), s = g && seri(g), o = s && s[s.length - 1];
     if (!o) return h ? '<div class="kent-tema__gorsel kent-tema__gorsel--tek">' + h + '</div>' : '';
     if (L.tur === 'ilce') {
@@ -652,7 +654,7 @@
       var tum = (nuf ? [nuf] : []).concat(sec);
       if (!tum.length) return '';
       var nT = 0, h = '<section class="kent-bolum" id="kb-ilce"><h2>' + no + '. İlçeler arası karşılaştırma</h2>';
-      h += '<p>' + esc(il.ad + ' ilinin ' + B.length + ' ilçesi aşağıdaki göstergelerde karşılaştırılmıştır. Her gösterge için ' + CAP + ' yılına kadarki en güncel yıl kullanılır; ilçe büyüklüğünden bağımsız karşılaştırma için mümkün olduğunca oran göstergeleri seçilmiştir. Sıralamalarda yönü tanımlı göstergelerde en iyi değer, diğerlerinde en yüksek değer 1. sıradadır.') + '</p>';
+      h += '<p>' + esc(il.ad + ' ilinin ' + B.length + ' ilçesi aşağıdaki göstergelerde karşılaştırılmıştır. Her gösterge için ' + CAP + ' yılına kadarki en güncel yıl kullanılır; ilçe büyüklüğünden bağımsız karşılaştırma için mümkün olduğunca oran göstergeleri seçilmiştir. Sıralamalarda düşük değerin olumlu kabul edildiği göstergelerde en düşük, diğerlerinde en yüksek değer 1. sıradadır.') + '</p>';
       // 1) özet tablo: ilçeler × göstergeler
       var kolon = tum.slice(0, 7);
       var sira = kolon.map(function (o) { return VK.ranks(o.a, o.g.yon); });
@@ -683,7 +685,7 @@
           var a0 = LI.vals(g, y0), r0 = a0 ? VK.ranks(a0, g.yon) : null, mv = [];
           if (r0) l.forEach(function (q) { var i = B.indexOf(q.x); if (r0.r[i] && q.r) mv.push({ x: q.x, d: r0.r[i] - q.r }); });
           mv.sort(function (p, q) { return q.d - p.d; });
-          if (mv.length && mv[0].d >= 2) c.push(y0 + '–' + o.y + ' döneminde sırası en çok yükselen ilçe ' + I.ilceAdi(mv[0].x) + ' (' + mv[0].d + ' basamak)' + (mv[mv.length - 1].d <= -2 ? ', en çok gerileyen ' + I.ilceAdi(mv[mv.length - 1].x) + ' (' + (-mv[mv.length - 1].d) + ' basamak)' : '') + ' olmuştur.');
+          if (mv.length && mv[0].d >= 2) c.push(y0 + '–' + o.y + ' döneminde sırası en çok yükselen ilçe ' + I.ilceAdi(mv[0].x) + ' (' + mv[0].d + ' basamak)' + (mv[mv.length - 1].d <= -2 ? ', sırası en çok düşen ' + I.ilceAdi(mv[mv.length - 1].x) + ' (' + (-mv[mv.length - 1].d) + ' basamak)' : '') + ' olmuştur.');
         }
         var vals = VK.ilceVals(det, g.kod, o.y) || {}, renk = (I.ST.temalar.filter(function (x) { return x.ad === g.kategori; })[0] || {}).renk || BORDO;
         h += '<article class="kent-g"><h4><span>Tablo 0:</span> ' + esc(il.ad) + ' ilçelerinde ' + esc(kucuk(gAd(g))) + (g.birim ? ' <small>(' + esc(g.birim) + ')</small>' : '') + ' (' + o.y + ')</h4>' +
@@ -881,12 +883,12 @@
     var bolN = bolIc.filter(function (b) { return b.ts.length || b.i === 0; }).length;
     var icindekiler = '<section class="kent-icindekiler"><h2>İçindekiler</h2><ol class="kent-ic"></ol></section>';
     var yontem = {
-      il: '"Sıra", göstergenin 81 il içindeki sırasıdır; yönü tanımlı göstergelerde en iyi değer 1. sıradadır, diğerlerinde en yüksek değer 1. sıradadır. "Türkiye = 100" sütunu il değerinin Türkiye değerine oranıdır. Sayı türündeki göstergelerde il değerinin Türkiye toplamındaki payı verilir.',
+      il: '"Sıra", göstergenin 81 il içindeki sırasıdır; düşük değerin olumlu kabul edildiği göstergelerde (ör. ölüm oranları) en düşük, diğerlerinde en yüksek değer 1. sıradadır. "Türkiye = 100" sütunu il değerinin Türkiye değerine oranıdır. Sayı türündeki göstergelerde il değerinin Türkiye toplamındaki payı verilir.',
       bolge: 'Bölge değerleri il verilerinden hesaplanmıştır: sayı türündeki göstergelerde bölgedeki illerin toplamı (bütün illerin verisi varsa), oran ve ortalama türündeki göstergelerde illerin nüfus ağırlıklı ortalamasıdır (illerin en az dörtte üçünün verisi varsa). Nüfus ağırlıklı ortalama, oranın paydası nüfus değilse yaklaşık bir değerdir. Sıra ve kademe göstergeleri bölge düzeyinde birleştirilemediği için rapora alınmamıştır. "Sıra", 7 coğrafi bölge içindeki sıradır.',
       ilce: '"Sıra", göstergenin ilin ilçeleri içindeki sırasıdır; Türkiye sırası, bütün ilçelerin verisinin bulunduğu son yıl için verilir. "İl" sütunu, sayı türündeki göstergelerde ilçelerin toplamı, diğerlerinde ilçelerin ortalamasıdır.',
       turkiye: 'Türkiye değeri, kaynakta yayımlanmışsa resmî değerdir; yayımlanmamışsa sayı türündeki göstergelerde il toplamı, oran türündeki göstergelerde 81 ilin ortalamasıdır. "İller arası fark (DK)", il değerlerinin değişim katsayısıdır (standart sapma / ortalama); büyüdükçe iller arasındaki fark artar. Bölge değerleri, bölgedeki illerin toplamı ya da nüfus ağırlıklı ortalamasıdır.'
     }[L.tur];
-    if (L.tema) yontem = 'Rapor, ' + L.tema.ad + ' temasındaki göstergelerden her alt başlık için en fazla ' + TEMA_BASINA + ' göstergeyi seçer. ' + yontem + ' İl sıralaması tablolarında yönü tanımlı göstergelerde en iyi değer, diğerlerinde en yüksek değer 1. sıradadır.';
+    if (L.tema) yontem = 'Rapor, ' + L.tema.ad + ' temasındaki göstergelerden her alt başlık için en fazla ' + TEMA_BASINA + ' göstergeyi seçer. ' + yontem + ' İl sıralaması tablolarında düşük değerin olumlu kabul edildiği göstergelerde en düşük, diğerlerinde en yüksek değer 1. sıradadır.';
     var kaynak = '<section class="kent-bolum" id="kb-kaynak"><h2>Kaynaklar ve notlar</h2><p>Veriler TÜİK, SGK, BDDK, YÖK, MEB, Sağlık Bakanlığı, İŞKUR, TİM, TOBB, EPDK, Kültür ve Turizm Bakanlığı, AFAD, Hazine ve Maliye Bakanlığı ile diğer kamu kurumlarının yayımladığı istatistiklerden derlenmiştir. Her tablonun ve şeklin altında ilgili göstergenin kaynağı yer alır.</p>' +
       (Object.keys(KUL).length ? '<h3>Bu raporda kullanılan kaynaklar</h3><ul class="kent-kaynaklar">' + Object.keys(KUL).sort(function (a, b) { return a.localeCompare(b, 'tr'); }).map(function (k) { return '<li>' + esc(k) + (KUL[k] ? ': <a href="' + esc(KUL[k]) + '" target="_blank" rel="noopener">' + esc(KUL[k]) + '</a>' : '') + '</li>'; }).join('') + '</ul>' : '') +
       '<p>' + yontem + ' Oran ve yüzde göstergelerinde değişim puan farkı olarak, diğerlerinde yüzde değişim olarak gösterilir. Rapor ' + CAP + ' yılı esas alınarak hazırlanmıştır; tablolar bu yıla kadar olan son ' + YIL + ' yılı, grafikler serinin tamamını gösterir.</p>' +

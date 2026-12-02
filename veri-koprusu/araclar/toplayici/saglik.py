@@ -269,11 +269,11 @@ GOSTERGELER = [
 ]
 ACIKLAMA = {
     'sb_nitelikli_yatak_oran': 'Nitelikli yatak / (toplam yatak − yoğun bakım yatağı). Tüm sektörler.',
-    'sb_ahb_nufus': 'Aile hekimliği birimi başına düşen nüfus; düşük değer daha iyi erişim demektir.',
+    'sb_ahb_nufus': 'Aile hekimliği birimi başına düşen nüfus; düşük değer, birim başına daha az kişi düştüğünü gösterir.',
     'sb_mur_kisi': 'Tüm basamaklarda hekime yapılan müracaatların nüfusa oranı.',
     'sb_asistan_hekim': 'Uzmanlık eğitimindeki hekimler; eğitim hastanesi olan illerde yoğunlaşır.',
-    'sb_112_istasyon_nufus': 'İstasyon başına düşen nüfus; düşük değer daha iyi erişim demektir.',
-    'sb_112_ambulans_nufus': 'Ambulans başına düşen nüfus; düşük değer daha iyi erişim demektir.',
+    'sb_112_istasyon_nufus': 'İstasyon başına düşen nüfus; düşük değer, birim başına daha az kişi düştüğünü gösterir.',
+    'sb_112_ambulans_nufus': 'Ambulans başına düşen nüfus; düşük değer, birim başına daha az kişi düştüğünü gösterir.',
 }
 
 

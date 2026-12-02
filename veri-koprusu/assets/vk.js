@@ -1046,7 +1046,7 @@
     var tm = kTema();
     return { tur: (lvl === 'il' ? 'İl' : 'İlçe') + ' karşılaştırma raporu', ad: adlar.join(' · '), alt: (tm ? tm.ad + ' göstergeleri' : 'Bütün göstergeler') + ', her biri son yılıyla', yatay: items.length > 2, ozet: ozet,
       dosya: dosyaAd('karsilastirma-' + adlar.join('-')), kaynak: 'TÜİK ve ilgili kamu kurumları',
-      notlar: ['Yeşil değer, yönü tanımlı (yüksek ya da düşük değerin iyi olduğu) göstergelerde karşılaştırılanlar arasındaki en iyi değerdir. ' + (lvl === 'il' ? '"Sıra" 81 il içindeki sıradır.' : '"İl" kendi ilinin ilçeleri, "TR" Türkiye\'deki bütün ilçeler içindeki sıradır.')],
+      notlar: ['Yeşil değer, yönü tanımlı göstergelerde karşılaştırılanlar arasında sıralamanın ilk sırasındaki değerdir (düşük değerin olumlu kabul edildiği göstergelerde en düşük, diğerlerinde en yüksek değer). ' + (lvl === 'il' ? '"Sıra" 81 il içindeki sıradır.' : '"İl" kendi ilinin ilçeleri, "TR" Türkiye\'deki bütün ilçeler içindeki sıradır.')],
       tablolar: [{ baslik: 'Karşılaştırma tablosu', kolonlar: kol, satirlar: satirlar }] };
   }
   /* Tek bir tabloyu PDF'e çevirir (tema sıralaması, ilçe tablosu, köy listesi) */
@@ -1201,10 +1201,10 @@
       return '<li class="vk-egilim__r' + iyi + '" data-g="' + g.kod + '"><span class="vk-egilim__ad"><b>' + esc(g.ad) + '</b><small>' + e.y0 + '–' + e.y1 + ' · ' + VK.fmt(e.v0, g, true) + ' → ' + VK.fmt(e.v1, g, true) + (g.birim ? ' ' + esc(g.birim) : '') + '</small>' + kiyas + '</span>' +
         spark(e.vals, renk, 120, 34) + '<span class="vk-egilim__v">' + pctf(e.yillik) + '<small>yılda</small>' + guven + '</span></li>';
     };
-    $(pre + '-egilim-sub').textContent = ad + ' için göstergelerin yıllık ortalama değişimi. Değer, seçili dönemdeki bütün yıllara uydurulan eğilim çizgisinden hesaplanır; tek yıllık sıçramalar sonucu az etkiler. Yeşil iyi yönde, kırmızı kötü yönde değişimi gösterir (yönü tanımlı göstergelerde). TL cinsinden tutarlar enflasyonu da içerdiği için "' + trEk(kiyasAd, 'e') + ' göre" sıralaması daha anlamlıdır: ' + trEk(ad, 'in') + ' ' + trEk(kiyasAd, 'den') + ' hızlı ya da yavaş değiştiği alanları gösterir.';
+    $(pre + '-egilim-sub').textContent = ad + ' için göstergelerin yıllık ortalama değişimi. Değer, seçili dönemdeki bütün yıllara uydurulan eğilim çizgisinden hesaplanır; tek yıllık sıçramalar sonucu az etkiler. Yönü tanımlı göstergelerde yeşil, değişimin olumlu kabul edilen yönde; kırmızı ters yönde olduğunu gösterir. TL cinsinden tutarlar enflasyonu da içerdiği için "' + trEk(kiyasAd, 'e') + ' göre" sıralaması daha anlamlıdır: ' + trEk(ad, 'in') + ' ' + trEk(kiyasAd, 'den') + ' hızlı ya da yavaş değiştiği alanları gösterir.';
     $(pre + '-egilim-icerik').innerHTML =
       '<article class="panel vk-card"><h3 class="vk-h3 vk-egilim__h vk-egilim__h--up">' + (gore === 'fark' ? trEk(kiyasAd, 'den') + ' hızlı artanlar' : 'En hızlı artanlar') + ' <small>' + liste.filter(function (e) { return e.yillik > 0; }).length + ' gösterge artışta</small></h3>' + (art.length ? '<ol class="vk-egilim__l">' + art.map(satir).join('') + '</ol>' : '<p class="vk-none">Artış eğiliminde gösterge yok.</p>') + '</article>' +
-      '<article class="panel vk-card"><h3 class="vk-h3 vk-egilim__h vk-egilim__h--down">' + (gore === 'fark' ? trEk(kiyasAd, 'in') + ' gerisinde kalanlar' : 'En hızlı azalanlar') + ' <small>' + liste.filter(function (e) { return e.yillik < 0; }).length + ' gösterge azalışta</small></h3>' + (az.length ? '<ol class="vk-egilim__l">' + az.map(satir).join('') + '</ol>' : '<p class="vk-none">Azalış eğiliminde gösterge yok.</p>') + '</article>';
+      '<article class="panel vk-card"><h3 class="vk-h3 vk-egilim__h vk-egilim__h--down">' + (gore === 'fark' ? kiyasAd + ' ile kıyasla daha düşük seyredenler' : 'En hızlı azalanlar') + ' <small>' + liste.filter(function (e) { return e.yillik < 0; }).length + ' gösterge azalışta</small></h3>' + (az.length ? '<ol class="vk-egilim__l">' + az.map(satir).join('') + '</ol>' : '<p class="vk-none">Azalış eğiliminde gösterge yok.</p>') + '</article>';
   }
   function egilimIl(idx) {
     var il = VK.iller[idx], d = ST.egDonem == null ? 10 : ST.egDonem;
@@ -2570,7 +2570,7 @@
     ST.kBos = bos;
     $('k-table').innerHTML = h + '</tbody>';
     var tm = kTema(); $('k-table-title').textContent = tm ? tm.ad + ' göstergeleri' : 'Tüm göstergeler';
-    $('k-table-meta').textContent = 'Göstergeler tema ve alt başlığa göre gruplu, her biri son yılıyla. Değerin altındaki ' + (lvl === 'il' ? 'sayı 81 il içindeki sıradır' : '"İl" kendi ilinin ilçeleri, "TR" Türkiye\'deki bütün ilçeler içindeki sıradır') + '; ● yönü tanımlı göstergelerde seçilenler arasındaki en iyi değeri gösterir.' + (ST.kBos ? ' Seçilenlerin hiçbirinde verisi olmayan ' + ST.kBos + ' gösterge gizlendi.' : '');
+    $('k-table-meta').textContent = 'Göstergeler tema ve alt başlığa göre gruplu, her biri son yılıyla. Değerin altındaki ' + (lvl === 'il' ? 'sayı 81 il içindeki sıradır' : '"İl" kendi ilinin ilçeleri, "TR" Türkiye\'deki bütün ilçeler içindeki sıradır') + '; ● yönü tanımlı göstergelerde seçilenler arasında sıralamanın ilk sırasındaki değeri gösterir.' + (ST.kBos ? ' Seçilenlerin hiçbirinde verisi olmayan ' + ST.kBos + ' gösterge gizlendi.' : '');
   }
   function kInsights(gs) {
     var K = ST.K, items = K.items, pal = kPal(), out = [];
@@ -2592,7 +2592,7 @@
     });
     if (tot) {
       var bi = wins.indexOf(Math.max.apply(null, wins));
-      out.push({ tag: 'Genel tablo', c: pal[items[bi].slot], baslik: kShort(K.lvl, items[bi].id) + ', ' + tot + ' göstergenin ' + VK.ek3(wins[bi]) + ' önde', metin: 'Yönü tanımlı (yüksek ya da düşük değerin iyi olduğu) ' + tot + ' gösterge içinde en iyi değerler: ' + items.map(function (x, i) { return kShort(K.lvl, x.id) + ' ' + wins[i]; }).join(', ') + '.' });
+      out.push({ tag: 'Genel tablo', c: pal[items[bi].slot], baslik: kShort(K.lvl, items[bi].id) + ', ' + tot + ' göstergenin ' + VK.ek3(wins[bi]) + ' sıralamada ilk sırada', metin: 'Yönü tanımlı ' + tot + ' göstergede seçilenler arasında ilk sırada olma sayısı: ' + items.map(function (x, i) { return kShort(K.lvl, x.id) + ' ' + wins[i]; }).join(', ') + '.' });
     }
     gaps.sort(function (a, b) { return b.k - a.k; });
     if (gaps[0] && gaps[0].k >= 1.3) {
@@ -2710,7 +2710,7 @@
       });
       var ilLink = function (i, arr) { return i == null ? '—' : '<a href="#/il/' + VK.iller[i].slug + '">' + esc(VK.iller[i].ad) + '</a> <small>' + VK.fmt(arr[i], g, true) + '</small>'; };
       var hdrPay = g.toplanabilir ? 'Pay ' + y1 : 'Türkiye = 100';
-      $('b-karne').innerHTML = '<thead><tr><th>Sıra</th><th>' + (bolgeMi ? 'Bölge' : 'Grup') + '</th><th class="num">İl</th><th class="num">' + y0 + '</th><th class="num">' + y1 + '</th><th class="num">Değişim</th>' + (yil > 1 ? '<th class="num">Yıllık ort.</th>' : '') + '<th class="num">' + hdrPay + '</th><th>' + (g.yon === 'notr' || !g.yon ? 'En yüksek il' : 'En iyi il') + '</th><th>' + (g.yon === 'notr' || !g.yon ? 'En düşük il' : 'En zayıf il') + '</th></tr></thead><tbody>' +
+      $('b-karne').innerHTML = '<thead><tr><th>Sıra</th><th>' + (bolgeMi ? 'Bölge' : 'Grup') + '</th><th class="num">İl</th><th class="num">' + y0 + '</th><th class="num">' + y1 + '</th><th class="num">Değişim</th>' + (yil > 1 ? '<th class="num">Yıllık ort.</th>' : '') + '<th class="num">' + hdrPay + '</th><th>' + (g.yon === 'dusuk_iyi' ? 'En düşük il' : 'En yüksek il') + '</th><th>' + (g.yon === 'dusuk_iyi' ? 'En yüksek il' : 'En düşük il') + '</th></tr></thead><tbody>' +
         satir.map(function (r) {
           var tone = r.ch == null || !g.yon || g.yon === 'notr' ? '' : ((g.yon === 'yuksek_iyi') === (r.ch > 0) ? ' vk-pos' : ' vk-neg');
           return '<tr><td>' + r1[r.s.ad] + (r.d ? ' <small class="' + (r.d > 0 ? 'vk-pos' : 'vk-neg') + '">' + (r.d > 0 ? '▲' : '▼') + Math.abs(r.d) + '</small>' : '') + '</td><td><span class="vk-kname"><i style="background:' + r.s.renk + '"></i>' + esc(r.s.tam) + '</span></td><td class="num">' + r.s.ids.length + '</td>' +
@@ -2731,14 +2731,14 @@
 
       // Sonuçlar
       var bas = satir[0], son = satir[satir.length - 1], iyiAd = g.yon === 'notr' || !g.yon;
-      ins.push({ tag: 'Durum', baslik: bas.s.tam + (iyiAd ? ' en yüksek' : ' önde'), metin: y1 + ' yılında ' + D(g.ad) + ' bakımından ' + bas.s.tam + ' ' + VK.fmt(bas.v1, g) + unit(g) + ' ile ' + (iyiAd ? 'en yüksek' : 'en iyi') + ' ' + GR + '; ' + son.s.tam + ' ' + VK.fmt(son.v1, g) + unit(g) + ' ile ' + (iyiAd ? 'en düşük' : 'en geride') + '.' + (g.toplanabilir && bas.pay1 != null ? ' ' + bas.s.ad + ' tek başına toplamın %' + nf(bas.pay1, 1) + '\'ini oluşturuyor.' : '') });
+      ins.push({ tag: 'Durum', baslik: bas.s.tam + (g.yon === 'dusuk_iyi' ? ' en düşük' : ' en yüksek'), metin: y1 + ' yılında ' + D(g.ad) + ' bakımından ' + bas.s.tam + ' ' + VK.fmt(bas.v1, g) + unit(g) + ' ile ' + (g.yon === 'dusuk_iyi' ? 'en düşük' : 'en yüksek') + ' ' + GR + '; ' + son.s.tam + ' ' + VK.fmt(son.v1, g) + unit(g) + ' ile ' + (g.yon === 'dusuk_iyi' ? 'en yüksek' : 'en düşük') + '.' + (g.toplanabilir && bas.pay1 != null ? ' ' + bas.s.ad + ' tek başına toplamın %' + nf(bas.pay1, 1) + '\'ini oluşturuyor.' : '') });
       if (yil > 0) {
         var art = satir.filter(function (r) { return r.ch != null; }).sort(function (a, b) { return b.ch - a.ch; });
         if (art.length > 1) ins.push({ tag: 'Değişim', baslik: 'En hızlı değişen: ' + art[0].s.tam, metin: y0 + '–' + y1 + ' arasında ' + art[0].s.tam + ' ' + pctf(art[0].ch) + (art[0].cagr != null && yil > 1 ? ' (yılda ortalama ' + pctf(art[0].cagr) + ')' : '') + ', ' + art[art.length - 1].s.tam + ' ' + pctf(art[art.length - 1].ch) + ' değişti.' });
         var f0 = fark[i0], f1 = fark[i1];
         if (f0 && f1) { var rel = (f1 - f0) / Math.abs(f0) * 100; ins.push({ tag: 'Bölgesel fark', baslik: (bolgeMi ? 'Bölgeler' : 'Gruplar') + ' arası fark ' + (Math.abs(rel) < 3 ? 'yerinde sayıyor' : rel < 0 ? 'kapanıyor' : 'açılıyor'), metin: pozitif ? 'En yüksek ' + GR + ', en düşük ' + GRun + ' ' + y0 + ' yılında ' + nf(f0, 2) + ' katıydı; ' + y1 + ' yılında ' + nf(f1, 2) + ' katı.' : 'En yüksek ile en düşük ' + GR + ' arasındaki fark ' + y0 + ' yılında ' + VK.fmt(f0, g) + unit(g) + ', ' + y1 + ' yılında ' + VK.fmt(f1, g) + unit(g) + '.' }); }
         var hareket = satir.filter(function (r) { return r.d; }).sort(function (a, b) { return Math.abs(b.d) - Math.abs(a.d); })[0];
-        if (hareket) ins.push({ tag: 'Sıralama', baslik: hareket.s.tam + ' ' + Math.abs(hareket.d) + ' basamak ' + (hareket.d > 0 ? 'yükseldi' : 'geriledi'), metin: y0 + ' yılında ' + (r0[hareket.s.ad]) + '. sıradaydı, ' + y1 + ' yılında ' + r1[hareket.s.ad] + '. sırada.' });
+        if (hareket) ins.push({ tag: 'Sıralama', baslik: hareket.s.tam + ' ' + Math.abs(hareket.d) + ' basamak ' + (hareket.d > 0 ? 'yükseldi' : 'düştü'), metin: y0 + ' yılında ' + (r0[hareket.s.ad]) + '. sıradaydı, ' + y1 + ' yılında ' + r1[hareket.s.ad] + '. sırada.' });
       }
       // Grup içi en büyük açıklık
       var ici = satir.filter(function (r) { return r.ust != null && r.alt != null && r.arr[r.alt] > 0; }).map(function (r) { return { r: r, k: r.arr[r.ust] / r.arr[r.alt] }; }).sort(function (a, b) { return b.k - a.k; })[0];
@@ -2795,9 +2795,9 @@
         return h + '<tr><th scope="row">' + esc(r.g.ad) + ' <small>' + r.y + '</small></th>' + r.lq.map(function (v, k) { return '<td class="num" style="background:' + renk(v) + '" data-tip="' + esc('<b>' + gruplar[k].deger + '</b><span>' + r.g.ad + ', ' + r.y + '</span><br><span>Nüfus payına göre ' + (v == null ? '—' : nf(v, 2) + ' kat') + '</span>') + '">' + (v == null ? '—' : nf(v, 2)) + '</td>'; }).join('') + '</tr>';
       }).join('') + '</tbody></table></div>';
     // Sonuç: her grubun en belirgin üç uzmanlığı
-    son.innerHTML = '<h4>Her ' + (kat.key === 'bolge' ? 'bölgenin' : 'grubun') + ' öne çıktığı alanlar</h4><ul>' + gruplar.map(function (gr, k) {
+    son.innerHTML = '<h4>Her ' + (kat.key === 'bolge' ? 'bölgenin' : 'grubun') + ' Türkiye ortalamasının en çok üzerinde olduğu alanlar</h4><ul>' + gruplar.map(function (gr, k) {
       var o = satir.filter(function (r) { return r.lq[k] != null; }).sort(function (a, b) { return b.lq[k] - a.lq[k]; }).slice(0, 3).filter(function (r) { return r.lq[k] > 1.25; });
-      return '<li><b>' + esc(kisa(gr.deger)) + ':</b> ' + (o.length ? o.map(function (r) { return esc(VK.lc ? r.g.ad : r.g.ad) + ' (' + nf(r.lq[k], 1) + ' kat)'; }).join(', ') : 'nüfusuna göre belirgin biçimde öne çıktığı alan yok') + '</li>';
+      return '<li><b>' + esc(kisa(gr.deger)) + ':</b> ' + (o.length ? o.map(function (r) { return esc(VK.lc ? r.g.ad : r.g.ad) + ' (' + nf(r.lq[k], 1) + ' kat)'; }).join(', ') : 'nüfusuna göre Türkiye ortalamasından belirgin biçimde ayrıştığı alan yok') + '</li>';
     }).join('') + '</ul>';
   }
   /* Analizler sayfası sekmeleri: yalnızca açık sekme hesaplanır; diğerleri açıldığında çizilir */
@@ -2888,7 +2888,7 @@
       b.pts.forEach(function (p) { s += '<circle class="vk-dotp" style="--acc:' + col + '" cx="' + PX(p.x).toFixed(1) + '" cy="' + PY(p.y).toFixed(1) + '" r="5.5" data-tip="' + esc('<b>' + VK.iller[p.i].ad + '</b><span>' + b.y0 + ': ' + VK.fmt(p.x, g) + esc(unit(g)) + '</span><br><span>Yıllık değişim: ' + pctf(p.y) + '</span>') + '"/>'; });
       el.innerHTML = s + '</svg>';
       var a = Math.abs(b.r), sonuc;
-      if (a < 0.2) sonuc = 'Başlangıç düzeyi ile sonraki değişim arasında belirgin bir ilişki yok; geride olan illerin yetiştiğine dair işaret görülmüyor.';
+      if (a < 0.2) sonuc = 'Başlangıç düzeyi ile sonraki değişim arasında belirgin bir ilişki yok; başlangıç değeri düşük illerin daha hızlı değiştiğine dair işaret görülmüyor.';
       else if (b.b < 0) sonuc = 'Başlangıçta düşük değerli iller daha hızlı arttı (ya da yüksek olanlar daha hızlı düştü): iller birbirine yaklaşma eğiliminde.';
       else sonuc = 'Başlangıçta yüksek değerli iller daha hızlı arttı: aradaki mesafe açılma eğiliminde.';
       $('a-beta-meta').textContent = 'Her nokta bir il. Kesikli eğri eğilimi gösterir (korelasyon ' + (b.r < 0 ? '−' : '') + nf(Math.abs(b.r), 2) + ', ' + b.n + ' il).';
@@ -3100,7 +3100,7 @@
     var rankTR = rows.map(function (r) { return r.c; }).indexOf('TUR') + 1;
     var med = VK.stats(rows.filter(function (r) { return r.c !== 'TUR'; }).map(function (r) { return r.v; }));
     $('wbar-title').textContent = g.ad + (g.birim ? ' (' + g.birim + ')' : '');
-    $('wbar-meta').textContent = yr + ' ya da en yakın yıl. ' + (rankTR ? 'Türkiye ' + gr[1] + ' içinde ' + rows.length + ' ülke arasında ' + rankTR + '. sırada' + (g.yon === 'dusuk_iyi' ? ' (düşük değer daha iyi)' : g.yon === 'yuksek_iyi' ? ' (yüksek değer daha iyi)' : '') + '.' : '');
+    $('wbar-meta').textContent = yr + ' ya da en yakın yıl. ' + (rankTR ? 'Türkiye ' + gr[1] + ' içinde ' + rows.length + ' ülke arasında ' + rankTR + '. sırada' + (g.yon === 'dusuk_iyi' ? ' (en düşük değer 1. sırada)' : ' (en yüksek değer 1. sırada)') + '.' : '');
 
     var W = 560, rowH = 22, m = { l: 150, r: 64, t: 8, b: 8 }, H = m.t + m.b + rows.length * rowH;
     var mx = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.v); })) || 1, BX = function (v) { return Math.abs(v) / mx * (W - m.l - m.r); };

@@ -270,7 +270,7 @@
     var B = u.birim || 'ton', ADK = u.ad.toLocaleLowerCase('tr'), ne = u.hayvan ? ' sayısı' : ' üretimi', T = function (v) { return ton(v, B); };
     var ilk = s[0], son = s[s.length - 1], mx = s.reduce(function (a, b) { return b.v > a.v ? b : a; }), mn = s.reduce(function (a, b) { return b.v < a.v ? b : a; });
     var d = ilk.v ? (son.v - ilk.v) / ilk.v * 100 : null, c = [];
-    c.push(ilk.y + '–' + son.y + ' döneminde Türkiye ' + ADK + ne + ' ' + T(ilk.v) + ' düzeyinden ' + T(son.v) + ' düzeyine ' + (d == null ? 'değişmiştir' : d >= 0 ? 'çıkmıştır (%' + nf(d, 1) + ' artış)' : 'gerilemiştir (%' + nf(-d, 1) + ' azalış)') + '.');
+    c.push(ilk.y + '–' + son.y + ' döneminde Türkiye ' + ADK + ne + ' ' + T(ilk.v) + ' düzeyinden ' + T(son.v) + ' düzeyine ' + (d == null ? 'değişmiştir' : d >= 0 ? 'çıkmıştır (%' + nf(d, 1) + ' artış)' : 'azalmıştır (%' + nf(-d, 1) + ' azalış)') + '.');
     if (mx !== son && mx !== ilk) c.push('En yüksek değer ' + mx.y + ' yılında (' + T(mx.v) + ') gerçekleşmiştir.');
     if (mn !== son && mn !== ilk) c.push('En düşük değer ' + mn.y + ' yılında (' + T(mn.v) + ') görülmüştür.');
     var son5 = s.filter(function (o) { return o.y > son.y - 5; });
