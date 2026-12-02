@@ -820,7 +820,9 @@
     Array.prototype.forEach.call(document.styleSheets, function (ss) {
       var r; try { r = ss.cssRules; } catch (e) { return; }
       Array.prototype.forEach.call(r || [], function (k) {
-        if (k.media && /print/.test(k.media.mediaText)) Array.prototype.forEach.call(k.cssRules, function (x) { if (x.type === 1 || x.type === 4) css.push(x.cssText); });
+        // baskıda sayfa genişliği 184 mm (≈695 px) olduğu için ekranın dar ekran kuralları da baskıda geçerlidir: onlar da eklenir
+        var mt = k.media ? k.media.mediaText : '', mx = /max-width:\s*(\d+)px/.exec(mt);
+        if (k.media && (/print/.test(mt) || mx && +mx[1] >= 696 && !/min-width|screen/.test(mt))) Array.prototype.forEach.call(k.cssRules, function (x) { if (x.type === 1 || x.type === 4) css.push(x.cssText); });
       });
     });
     var MM = 96 / 25.4;
@@ -832,11 +834,20 @@
       // yazılır; böylece Chrome sayfayı kendisi bölmek zorunda kalmaz ve hesaplanan sayfa numaraları basılı sayfalarla birebir örtüşür.
       var H = 255 * MM, at = [];
       belge.querySelectorAll('.vk-sb').forEach(function (e) { e.classList.remove('vk-sb'); });
+      // zorunlu kesmede üst kenar boşluğu korunur: öğenin (ilk çocuğu olduğu atalarıyla birlikte) kenar boşluğu dahil üst sınırı
+      var ustBas = function (el) {
+        var t = el.getBoundingClientRect().top - (parseFloat(getComputedStyle(el).marginTop) || 0);
+        while (el.parentElement && el.parentElement !== belge && el.parentElement.firstElementChild === el) {
+          el = el.parentElement; var cs = getComputedStyle(el);
+          t = Math.min(t, el.getBoundingClientRect().top - (parseFloat(cs.marginTop) || 0));
+        }
+        return t;
+      };
       var gez = function (el) {
         var cs = getComputedStyle(el); if (cs.display === 'none') return;
         var r = el.getBoundingClientRect(); if (!r.height && !el.id) return;
         if (el.classList.contains('vk-kapak')) { at.push({ k: 1 }); return; }
-        if (cs.breakBefore === 'page') at.push({ kir: 1 });
+        if (cs.breakBefore === 'page') at.push({ kir: 1, t: ustBas(el) });
         var cocuk = Array.prototype.filter.call(el.children, function (c) { var d = getComputedStyle(c).display; return d !== 'none' && d !== 'inline' && d !== 'inline-block' && d !== 'contents'; });
         var metin = Array.prototype.some.call(el.childNodes, function (c) { return c.nodeType === 3 && c.textContent.trim(); });
         var lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
@@ -849,18 +860,18 @@
         if (cs.breakAfter === 'page') at.push({ kir: 1 });
       };
       Array.prototype.forEach.call(belge.children, gez);
-      var p = 0, y0 = null, dolu = false, no = {};
+      var p = 0, y0 = null, dolu = false, no = {}, kirT = null;
       at.forEach(function (x, i) {
         if (x.k) { if (dolu) p++; p++; y0 = null; dolu = false; return; }
-        if (x.kir) { if (dolu) { p++; y0 = null; dolu = false; } return; }
-        if (y0 === null) y0 = x.t;
+        if (x.kir) { if (dolu) { p++; y0 = null; dolu = false; } if (x.t != null && y0 === null) kirT = x.t; return; }
+        if (y0 === null) { y0 = kirT != null ? Math.min(kirT, x.t) : x.t; kirT = null; }
         var alt = x.b;
         if (x.yap) { var s = at[i + 1]; if (s && s.t != null) alt = s.b - s.t > H / 2 ? s.t + 3 * s.lh : s.b; }
         if (dolu && alt - y0 > H) {
           // kesmenin önünde aynı sayfada kalan başlık(lar) varsa onlar da yeni sayfaya geçsin (başlık sayfa sonunda yalnız kalmasın)
           var bas = x, j = i - 1;
           while (j >= 0 && at[j].yap && at[j].p === p && at[j].el !== belge) { bas = at[j]; j--; }
-          p++; y0 = bas.t - (bas.th || 0); bas.el.classList.add('vk-sb');
+          p++; y0 = (bas.th ? bas.t - bas.th : ustBas(bas.el)); bas.el.classList.add('vk-sb');
           for (var m = j + 1; m < i; m++) { at[m].p = p; if (at[m].el.id && no[at[m].el.id]) no[at[m].el.id] = p + 1; }
         }
         while (x.b - y0 > H * 1.04) { y0 += H; p++; }   // bir sayfadan uzun öğe: Chrome kendisi böler
