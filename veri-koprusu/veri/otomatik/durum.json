@@ -4,56 +4,88 @@
    "kaynak_id": "sgk",
    "kaynak": "SGK Veri Uygulaması",
    "url": "https://veri.sgk.gov.tr",
-   "alindi": "2026-11-28T16:20:00Z",
-   "durum": "tamam",
-   "il_gosterge": 75,
+   "alindi": "2026-12-02T05:28:35Z",
+   "durum": "kismi",
+   "il_gosterge": 74,
    "ilce_gosterge": 0,
    "yillar": [
     "2009",
     "2025"
    ],
    "mesajlar": [
-    "İlk çekim yönetici tarafından tarayıcıda yapıldı (2026-11-28). Sonraki çekimler otomatik."
+    "3 kategori, yıllar 2009–2026",
+    "Stajyer ve Kursiyerler (4a): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 36. il 2014: 143 → 25 → 189",
+    "Diğer Sigortalılar (4a): 2009→2010 arasında değerler topluca 0.0571 katına değişiyor; birim ya da sütun kayması olabilir",
+    "Diğer Sigortalılar (4c): 2009 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Diğer Sigortalılar (4c): 2010 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Diğer Sigortalılar (4c): 2011 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Diğer Sigortalılar (4c): 2012 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Diğer Sigortalılar (4c): 2013 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2010 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2011 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2012 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2013 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2019 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2020 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2021 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2022 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2023 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2024 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2025 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): son verisi 2015 yılına ait; güncelliğini yitirmiş seri alınmadı."
    ],
    "dosya": "sgk.json",
-   "boyut": 524806,
-   "sure_sn": null
+   "boyut": 523823,
+   "ekler": [],
+   "sure_sn": 1723
   },
   "tuik_sdmx": {
    "kaynak_id": "tuik_sdmx",
    "kaynak": "TÜİK Veri Portalı",
    "url": "https://veriportali.tuik.gov.tr/tr/bulk-download",
-   "alindi": "2026-12-01T13:59:35Z",
-   "durum": "kismi",
-   "il_gosterge": 120,
+   "alindi": "2026-12-02T05:12:00Z",
+   "durum": "tamam",
+   "il_gosterge": 142,
    "ilce_gosterge": 4,
    "yillar": [
-    "2000",
+    "2001",
     "2025"
    ],
    "mesajlar": [
-    "Portalda 534 veri seti var; 59 tanesi katalogda tanımlı, 297 tanesi otomatik taranıyor.",
-    "DF_ULUSAL_EGITIM_ISTATISTIK_BED_NUFUS+V1.0: \"Yaş Grubu\" boyutunda 2 değer var (15+, 6+…), toplam yok; veri seti atlandı (katalogda filtre tanımlayın).",
+    "Portalda 542 veri seti var; 59 tanesi katalogda tanımlı, 0 tanesi otomatik taranıyor.",
+    "Atık hizmeti verilen belediye sayısı: ad düzeltildi: Belediye atık hizmeti → Atık hizmeti verilen belediye sayısı",
+    "Atık hizmeti verilen belediye sayısı: sayı (toplanabilir) olarak işaretlendi (elle)",
+    "Belediye atık yönetimi – Atık Hizmeti Veren Belediye Sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Belediye atık yönetimi – Toplanan Atık Miktarı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Belediye atıksu arıtma tesisleri – Arıtılan Miktar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Belediye atıksu arıtma tesisleri – Kapasitesi: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Belediye atıksu arıtma tesisleri – Sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Belediye atıksu arıtma tesisleri – Sayısı: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 1. il 2022: 7 → 73 → 10",
+    "Belediye içme ve kullanma suyu arıtma tesisleri – Arıtılan Miktar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Belediye içme ve kullanma suyu arıtma tesisleri – Kapasitesi: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Belediye içme ve kullanma suyu arıtma tesisleri – Sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Girişim doğum ve ölüm göstergeleri – Doğan Girişimler (ilin Türkiye içindeki payı, %): değerler illerin Türkiye içindeki payı; ad ve tür düzeltildi",
+    "Girişim doğum ve ölüm göstergeleri – Doğan Girişimler (ilin Türkiye içindeki payı, %): Türkiye değeri kaldırıldı (pay dağılımında anlamsız)",
+    "Girişim doğum ve ölüm göstergeleri – Ölen Girişimler (ilin Türkiye içindeki payı, %): değerler illerin Türkiye içindeki payı; ad ve tür düzeltildi",
+    "Girişim doğum ve ölüm göstergeleri – Ölen Girişimler (ilin Türkiye içindeki payı, %): Türkiye değeri kaldırıldı (pay dağılımında anlamsız)",
+    "İl/ilçe merkezi ve belde/köy nüfusu – Belde ve köyler: son verisi 2012 yılına ait; güncelliğini yitirmiş seri alınmadı.",
     "İl/ilçe merkezi ve belde/köy nüfusu – Belde ve köyler: il düzeyinde yeterli veri yok, alınmadı.",
-    "Medeni duruma göre nüfus – Bilinmeyen: il düzeyinde yeterli veri yok, alınmadı.",
-    "Yabancılara konut satışı – Konut Satış Sayıları: il düzeyinde yeterli veri yok, alınmadı.",
-    "Yabancılara konut satışı – İş Yeri Satış Sayıları: il düzeyinde yeterli veri yok, alınmadı.",
-    "Büyüklük grubuna göre girişim sayısı – İBBS-1 (12 Bölge): il düzeyinde yeterli veri yok, alınmadı.",
-    "Büyüklük grubuna göre girişim sayısı – İBBS-2 (26 Bölge): il düzeyinde yeterli veri yok, alınmadı.",
-    "Otomatik tarama: 0 veri setinden gösterge alındı; 297 veri seti il/ilçe düzeyinde değil; 0 veri seti toplamı olmayan çok değerli boyut nedeniyle atlandı (katalogda filtre tanımlanabilir)."
+    "Yıllık nüfus artış hızı (‰), ilçe tablosundan: ad düzeltildi: Yıllık nüfus artış hızı (ilçe) → Yıllık nüfus artış hızı (‰), ilçe tablosundan",
+    "Medeni duruma göre nüfus – Bilinmeyen: il düzeyinde yeterli veri yok, alınmadı."
    ],
    "dosya": "tuik_sdmx.json",
-   "boyut": 935763,
+   "boyut": 1166429,
    "ekler": [
+    "tuik_sdmx_piramit.json",
     "tuik_sdmx_tarama.json"
    ],
-   "sure_sn": 4212
+   "sure_sn": 657
   },
   "tuik_cip": {
    "kaynak_id": "tuik_cip",
    "kaynak": "TÜİK Coğrafi İstatistik Portalı",
    "url": "https://cip.tuik.gov.tr",
-   "alindi": "2026-12-01T08:59:07Z",
+   "alindi": "2026-12-02T05:02:22Z",
    "durum": "tamam",
    "il_gosterge": 77,
    "ilce_gosterge": 7,
@@ -62,62 +94,115 @@
     "2025"
    ],
    "mesajlar": [
+    "Atıksu Arıtma Hizmeti Verilen Nüfus Oranı: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 24. il 2016: 70.7 → 2.7 → 55.1",
     "Ortalama Sosyoekonomik Seviye Skorları: il düzeyinde yeterli veri yok, alınmadı.",
-    "Ortalama Sosyoekonomik Seviye Skorları: ilçe düzeyinde yeterli veri yok, alınmadı."
+    "Ortalama Sosyoekonomik Seviye Skorları: ilçe düzeyinde yeterli veri yok, alınmadı.",
+    "Okuma Yazma Bilmeyen Sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Sinema Salon Sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Sinema Film Sayısı: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 54. il 2002: 40 → 277 → 48; 22. il 2003: 155 → 28 → 141; 20. il 2004: 119 → 783 → 132; 40. il 2009: 150 → 15 → 110",
+    "Konut satış sayıları – toplam: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Konut satış sayıları – ilk satış: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Yapı ruhsatına göre bina sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Yapı ruhsatına göre daire sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Yapı ruhsatına göre daire sayısı: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 65. il 2011: 7199 → 1374 → 8795",
+    "Yapı ruhsatına göre yüzölçümü: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Yapı kullanma izin belgesine göre bina sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Yapı kullanma izin belgesine göre bina sayısı: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 2. il 2023: 768 → 121 → 915",
+    "Yapı kullanma izin belgesine göre daire sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Yapı kullanma izin belgesine göre daire sayısı: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 72. il 2019: 1794 → 235 → 1235; 2. il 2023: 4953 → 702 → 3551; 31. il 2023: 10095 → 1600 → 8457",
+    "Yapı kullanma izin belgesine göre yüzölçümü: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Toplam Nüfus: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Erkek Nüfus: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Kadın Nüfus: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)"
    ],
    "dosya": "tuik_cip.json",
-   "boyut": 2321745,
-   "sure_sn": 223
+   "boyut": 2331500,
+   "ekler": [],
+   "sure_sn": 172
   },
   "bddk": {
    "kaynak_id": "bddk",
    "kaynak": "BDDK FinTürk",
    "url": "https://www.bddk.org.tr/BultenFinturk",
-   "alindi": "2026-12-01T08:59:07Z",
+   "alindi": "2026-12-02T05:00:44Z",
    "durum": "tamam",
    "il_gosterge": 76,
    "ilce_gosterge": 0,
    "yillar": [
-    "2007",
+    "2008",
     "2025"
    ],
    "mesajlar": [
-    "Altın Kredileri ve Altın Mevduatı (Bin TL): 2007–2014 dönemleri için veri yok; tablo 2015 yılından itibaren yayımlanıyor."
+    "Diğer Mevduat (DTH) (Mevduat): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 56. il 2013: 120831 → 5523 → 82526",
+    "Takipteki Taşıt Kredisi (Bireysel Bankacılık): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 74. il 2023: 319 → 52 → 395; 4. il 2024: 448 → 72 → 560",
+    "Finansal Kuruluşlar (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 24. il 2012: 374 → 3336 → 374; 3. il 2013: 2227 → 45062 → 2365; 81. il 2015: 2095 → 13439 → 2223; 15. il 2021: 4025 → 24247 → 4035; 69. il 2023: 2411 → 320 → 2244",
+    "Tekstil ve Tekstil Ürünleri (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 12. il 2012: 346 → 35 → 487",
+    "Enerji (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 12. il 2013: 464 → 5609 → 497; 29. il 2023: 2530 → 16298 → 2604; 74. il 2024: 4618 → 595 → 5504",
+    "Denizcilik (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 58. il 2010: 45 → 256 → 51; 23. il 2015: 97 → 10 → 69; 41. il 2015: 99463 → 518298 → 91524; 10. il 2016: 294857 → 19589 → 340053; 41. il 2016: 518298 → 91524 → 716079",
+    "Takipteki İnşaat (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 28. il 2011: 776 → 88 → 699; 69. il 2012: 57 → 2 → 46; 40. il 2024: 2529 → 276 → 1869; 76. il 2024: 6067 → 586 → 4488",
+    "Takipteki Metal ve İşlenmiş Maden (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 72. il 2009: 3 → 58 → 3; 53. il 2014: 136 → 16 → 118; 39. il 2015: 3078 → 229 → 2223; 32. il 2017: 274 → 1967 → 252; 8. il 2018: 25 → 139 → 20",
+    "Takipteki Finansal Kuruluşlar (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 32. il 2010: 5 → 173 → 6; 14. il 2011: 1 → 2337 → 1; 32. il 2011: 173 → 6 → 177; 48. il 2015: 815 → 131 → 787; 28. il 2019: 16 → 82 → 13",
+    "Takipteki Tekstil ve Tekstil Ürünleri (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 39. il 2012: 1933 → 12207 → 1529; 15. il 2013: 196 → 6846 → 208; 58. il 2013: 429 → 17724 → 423; 25. il 2014: 742 → 5531 → 716; 12. il 2019: 1 → 93 → 1",
+    "Takipteki Turizm (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 2. il 2009: 72 → 4 → 49; 64. il 2009: 34 → 237 → 29; 13. il 2010: 7 → 154 → 5; 65. il 2010: 65 → 457 → 62; 37. il 2011: 140 → 23 → 132",
+    "Takipteki Enerji (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 31. il 2010: 321 → 3016 → 272; 63. il 2012: 183 → 3372 → 187; 40. il 2013: 3 → 124 → 3; 63. il 2013: 3372 → 187 → 2452; 60. il 2014: 2093 → 305 → 2652",
+    "Takipteki Denizcilik (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 55. il 2012: 735 → 14 → 858; 35. il 2014: 38489 → 802 → 52713; 48. il 2014: 3588 → 532 → 3316",
+    "Gayrinakdi Gıda Meşrubat ve Tütün (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 74. il 2012: 1203 → 204 → 1473; 25. il 2014: 5843 → 306437 → 7809; 48. il 2019: 23079 → 142267 → 27376",
+    "Gayrinakdi Metal ve İşlenmiş Maden (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 7. il 2009: 31105 → 4561 → 33079; 24. il 2011: 248 → 1558 → 247; 66. il 2013: 2300 → 298 → 2701; 43. il 2014: 1720 → 10194 → 1933; 28. il 2019: 833 → 166 → 891",
+    "Gayrinakdi Finansal Kuruluşlar (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 5. il 2010: 587 → 3425 → 477; 3. il 2011: 1174 → 6020 → 1002; 25. il 2014: 1839 → 23241 → 1585; 61. il 2014: 2801 → 37843 → 3146; 51. il 2017: 645 → 11420 → 630",
+    "Gayrinakdi Tekstil ve Tekstil Ürünleri (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 5. il 2011: 2747 → 145 → 2465; 73. il 2012: 60 → 590 → 60; 8. il 2013: 108 → 783 → 152; 79. il 2014: 318 → 8083 → 418; 51. il 2017: 24458 → 1855 → 26448",
+    "Gayrinakdi Turizm (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 12. il 2009: 140 → 16 → 148; 67. il 2013: 272 → 1764 → 312; 80. il 2013: 3850 → 532 → 3765; 14. il 2020: 48200 → 5091 → 38484",
+    "Gayrinakdi Enerji (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 69. il 2009: 57 → 5 → 40; 43. il 2013: 8660 → 66639 → 11983; 37. il 2015: 2081 → 61026 → 1644; 57. il 2015: 264 → 2211 → 200; 74. il 2015: 247 → 1335 → 240",
+    "Gayrinakdi Denizcilik (Seçilmiş Sektörel Krediler): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 1. il 2018: 2220 → 13018 → 1866; 59. il 2018: 15 → 375446 → 15; 1. il 2019: 13018 → 1866 → 9868"
    ],
    "dosya": "bddk.json",
-   "boyut": 755412,
+   "boyut": 732634,
    "ekler": [],
-   "sure_sn": 88
+   "sure_sn": 74
   },
   "yok": {
    "kaynak_id": "yok",
    "kaynak": "YÖK Yükseköğretim İstatistikleri",
    "url": "https://istatistik.yok.gov.tr/",
-   "alindi": "2026-11-29T10:16:41Z",
-   "durum": "tamam",
-   "il_gosterge": 10,
-   "ilce_gosterge": 8,
+   "alindi": "2026-12-02T05:02:56Z",
+   "durum": "kismi",
+   "il_gosterge": 13,
+   "ilce_gosterge": 11,
    "yillar": [
-    "2014",
+    "2017",
     "2025"
    ],
    "mesajlar": [
+    "2016-2017 ogrenci: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
+    "2016-2017 yeni: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
+    "2016-2017 mezun: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
+    "2015-2016 ogrenci: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
+    "2015-2016 yeni: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
+    "2015-2016 mezun: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
+    "2014-2015 ogrenci: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
+    "2014-2015 yeni: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
+    "2014-2015 mezun: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
+    "Öğretim elemanı sayısı: 2016 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Öğretim elemanı sayısı: 2015 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Öğretim elemanı sayısı: 2014 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Öğretim üyesi sayısı: 2016 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Öğretim üyesi sayısı: 2015 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Öğretim üyesi sayısı: 2014 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
     "645 ilçede 832 üniversite birimi (2025-2026)."
    ],
    "dosya": "yok.json",
-   "boyut": 596521,
+   "boyut": 781714,
    "ekler": [
     "yok_ilce_universiteler.json"
    ],
-   "sure_sn": 199
+   "sure_sn": 188
   },
   "iskur": {
    "kaynak_id": "iskur",
    "kaynak": "İŞKUR İstatistik Yıllıkları",
    "url": "https://www.iskur.gov.tr/kurumsal/istatistikler/istatistik-yilliklari/",
-   "alindi": "2026-11-29T10:25:05Z",
+   "alindi": "2026-12-02T05:01:57Z",
    "durum": "tamam",
-   "il_gosterge": 7,
+   "il_gosterge": 8,
    "ilce_gosterge": 0,
    "yillar": [
     "2009",
@@ -127,15 +212,15 @@
     "2008: il tablosu bulunamadı ya da eksik (0 il)."
    ],
    "dosya": "iskur.json",
-   "boyut": 38151,
+   "boyut": 42511,
    "ekler": [],
-   "sure_sn": 138
+   "sure_sn": 148
   },
   "ktb": {
    "kaynak_id": "ktb",
    "kaynak": "Kültür ve Turizm Bakanlığı Konaklama İstatistikleri",
    "url": "https://yigm.ktb.gov.tr/TR-201120/konaklama-istatistikleri.html",
-   "alindi": "2026-11-29T10:13:10Z",
+   "alindi": "2026-12-02T04:59:43Z",
    "durum": "tamam",
    "il_gosterge": 6,
    "ilce_gosterge": 4,
@@ -145,15 +230,15 @@
    ],
    "mesajlar": [],
    "dosya": "ktb.json",
-   "boyut": 48569,
+   "boyut": 49359,
    "ekler": [],
-   "sure_sn": 10
+   "sure_sn": 9
   },
   "tim": {
    "kaynak_id": "tim",
    "kaynak": "TİM İhracat Rakamları",
    "url": "https://tim.org.tr/tr/ihracat-rakamlari",
-   "alindi": "2026-11-29T10:23:08Z",
+   "alindi": "2026-12-02T04:59:45Z",
    "durum": "tamam",
    "il_gosterge": 1,
    "ilce_gosterge": 0,
@@ -165,15 +250,15 @@
     "2026 yılı henüz tamamlanmadı (son dosya: 10. ay); yalnızca tam yıllar alındı."
    ],
    "dosya": "tim.json",
-   "boyut": 7581,
+   "boyut": 7636,
    "ekler": [],
-   "sure_sn": 3
+   "sure_sn": 4
   },
   "tobb": {
    "kaynak_id": "tobb",
    "kaynak": "TOBB Kurulan/Kapanan Şirket İstatistikleri",
    "url": "https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/KurulanKapananSirketistatistikleri.php",
-   "alindi": "2026-11-29T10:51:42Z",
+   "alindi": "2026-12-02T05:00:42Z",
    "durum": "tamam",
    "il_gosterge": 6,
    "ilce_gosterge": 0,
@@ -182,18 +267,19 @@
     "2025"
    ],
    "mesajlar": [
-    "2026 yılı henüz tamamlanmadı (son dosya: 10. ay); yalnızca tam yıllar alındı."
+    "2026 yılı henüz tamamlanmadı (son dosya: 10. ay); yalnızca tam yıllar alındı.",
+    "Kapanan gerçek kişi ticari işletme: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 71. il 2023: 21 → 111 → 22"
    ],
    "dosya": "tobb.json",
-   "boyut": 23828,
+   "boyut": 24646,
    "ekler": [],
-   "sure_sn": 30
+   "sure_sn": 55
   },
   "meb": {
    "kaynak_id": "meb",
    "kaynak": "MEB Milli Eğitim İstatistikleri",
    "url": "https://istatistik.meb.gov.tr",
-   "alindi": "2026-11-30T05:41:55Z",
+   "alindi": "2026-12-02T05:01:04Z",
    "durum": "tamam",
    "il_gosterge": 20,
    "ilce_gosterge": 0,
@@ -201,17 +287,19 @@
     "2012",
     "2025"
    ],
-   "mesajlar": [],
+   "mesajlar": [
+    "Öğrenci sayısı – Okul Öncesi: 2 hatalı değer çıkarıldı."
+   ],
    "dosya": "meb.json",
-   "boyut": 137878,
+   "boyut": 139064,
    "ekler": [],
-   "sure_sn": 127
+   "sure_sn": 95
   },
   "afad": {
    "kaynak_id": "afad",
    "kaynak": "AFAD Deprem Kataloğu",
    "url": "https://deprem.afad.gov.tr/event-instrumental",
-   "alindi": "2026-11-29T11:20:14Z",
+   "alindi": "2026-12-02T05:26:17Z",
    "durum": "tamam",
    "il_gosterge": 2,
    "ilce_gosterge": 1,
@@ -223,18 +311,18 @@
     "Deniz, yurt dışı ya da adı eşleşmeyen yerler (alınmadı): 594 farklı yer."
    ],
    "dosya": "afad.json",
-   "boyut": 27156,
+   "boyut": 27339,
    "ekler": [],
-   "sure_sn": 1629
+   "sure_sn": 1605
   },
   "tuik_medas": {
    "kaynak_id": "tuik_medas",
    "kaynak": "TÜİK Tarım İstatistikleri (MEDAS)",
    "url": "https://biruni.tuik.gov.tr/medas/",
-   "alindi": "2026-11-29T18:25:54Z",
+   "alindi": "2026-12-02T05:21:41Z",
    "durum": "tamam",
-   "il_gosterge": 65,
-   "ilce_gosterge": 59,
+   "il_gosterge": 64,
+   "ilce_gosterge": 58,
    "yillar": [
     "2010",
     "2026"
@@ -248,10 +336,21 @@
     "Keçi sayısı: ilçe düzeyinde yeterli veri yok, alınmadı.",
     "Çiğ süt üretimi: il düzeyinde yeterli veri yok, alınmadı.",
     "Çiğ süt üretimi: ilçe düzeyinde yeterli veri yok, alınmadı.",
-    "358 MEDAS kodu alındı; son yıl 2025. Ayrıntı dökümü il başına ek dosyalarda."
+    "Nadas alanı: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 52. il 2017: 105041 → 50 → 104050; 28. il 2019: 126567 → 7009 → 135534; 28. il 2023: 125733 → 2323 → 102950",
+    "Süs bitkileri alanı: 2010 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Süs bitkileri alanı: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 41. il 2012: 728.3 → 27.1 → 657.8; 26. il 2019: 54.2 → 384.7 → 53.3",
+    "Buğday üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 28. il 2021: 15457 → 2807 → 18762",
+    "Arpa üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 12. il 2012: 2865 → 243 → 3158; 79. il 2015: 5148 → 38684 → 7005; 30. il 2021: 407 → 51 → 358",
+    "Mısır (dane) üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 49. il 2023: 1410 → 270 → 1443",
+    "Nohut üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 79. il 2014: 1987 → 252 → 1668",
+    "Mercimek üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 79. il 2014: 5585 → 1030 → 5796",
+    "Ayçiçeği üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 77. il 2012: 80 → 3 → 70",
+    "Şeker pancarı üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 54. il 2015: 47706 → 4500 → 35890; 45. il 2018: 242 → 4415 → 184; 81. il 2018: 553 → 81 → 417",
+    "Patates üretimi: 1 hatalı değer çıkarıldı.",
+    "Tütün üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 13. il 2016: 341 → 2400 → 265; 44. il 2019: 2681 → 72 → 2502; 49. il 2019: 160 → 7 → 165"
    ],
    "dosya": "tuik_medas.json",
-   "boyut": 6449600,
+   "boyut": 6418848,
    "ekler": [
     "tuik_medas_katalog.json",
     "tuik_medas_tarim_01.json",
@@ -336,7 +435,7 @@
     "tuik_medas_tarim_80.json",
     "tuik_medas_tarim_81.json"
    ],
-   "sure_sn": 210
+   "sure_sn": 1331
   },
   "derbis": {
    "kaynak_id": "derbis",
@@ -384,37 +483,48 @@
    "kaynak_id": "tuik_db",
    "kaynak": "TÜİK Dağıtım Yönetim Sistemi (Veri Portalı tabloları)",
    "url": "https://databrowser2.tuik.gov.tr",
-   "alindi": "2026-12-01T13:52:32Z",
+   "alindi": "2026-12-02T05:30:58Z",
    "durum": "tamam",
-   "il_gosterge": 93,
+   "il_gosterge": 89,
    "ilce_gosterge": 4,
    "yillar": [
     "2000",
     "2025"
    ],
    "mesajlar": [
-    "Veri Portalı'nda toplu indirmeye kapalı 193 tablo taranıyor.",
-    "61 tablodan gösterge alındı; 11 tablo atlandı; 7 tablo indirilemedi.",
-    "DF_UGOC_T8+V1.0: HTTP 404: Dataflow not found",
-    "DF_UGOC_T6+V1.0: HTTP 404: Dataflow not found",
-    "DF_UGOC_T1+V1.0: HTTP 404: Dataflow not found",
-    "DF_UGOC_T5+V1.0: HTTP 404: Dataflow not found",
-    "DF_UGOC_T4+V1.0: HTTP 404: Dataflow not found",
-    "DF_UGOC_T2+V1.0: HTTP 404: Dataflow not found",
-    "DF_UGOC_T3+V1.0: HTTP 404: Dataflow not found"
+    "Veri Portalı'nda toplu indirmeye kapalı 201 tablo taranıyor.",
+    "Bölgesel gayrisafi yurt içi hasıla (cari fiyatlarla): sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Bölgesel gayrisafi yurt içi hasıla (zincirlenmiş hacim endeksine göre) – Zincirlenmiş hacim: sayı (toplanabilir) olarak işaretlendi (elle)",
+    "Büyüklük Grubuna Göre Girişim Sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İkamet İli ve Cinsiyete Göre İntiharlar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl Düzeyinde Karşılıklı Yaş Grubuna Göre Evlenenler: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Annenin Evlilik Süresine Göre Doğumlar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Annenin Yasal Medeni Durumuna Göre Doğumlar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Aya Göre Doğumlar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Aya göre Evlenmeler: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Babanın Yaş Grubuna Göre Doğumlar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Cinsiyete Göre Bebek Ölümleri: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Cinsiyete Göre Günlük Bebek Ölümleri: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Cinsiyete Göre Günlük Bebek Ölümleri, 2001-2008: son verisi 2008 yılına ait; güncelliğini yitirmiş seri alınmadı.",
+    "İl ve Cinsiyete Göre İntiharlar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Dava Süresine Göre Boşanmalar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Eşlerin Karşılıklı Yaş Grubuna Göre Boşanmalar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Eşlerin Yaş Farkına Göre Boşanmalar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Eşlerin Yaş Farkına Göre Evlilikler: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Evlilik Süresine Göre Boşanmalar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)"
    ],
    "dosya": "tuik_db.json",
-   "boyut": 1352036,
+   "boyut": 1350474,
    "ekler": [
     "tuik_db_tarama.json"
    ],
-   "sure_sn": 2266
+   "sure_sn": 1891
   },
   "vgm": {
    "kaynak_id": "vgm",
    "kaynak": "Vakıflar Genel Müdürlüğü Yeni Vakıf İstatistikleri",
    "url": "https://www.vgm.gov.tr/vakif-islemleri/vakif-istatistikleri/yeni-vakiflar",
-   "alindi": "2026-11-30T13:10:14Z",
+   "alindi": "2026-12-02T05:00:16Z",
    "durum": "tamam",
    "il_gosterge": 1,
    "ilce_gosterge": 1,
@@ -427,7 +537,7 @@
     "İlçe tablosu: 972 ilçe"
    ],
    "dosya": "vgm.json",
-   "boyut": 259977,
+   "boyut": 260163,
    "ekler": [],
    "sure_sn": 3
   },
@@ -435,7 +545,7 @@
    "kaynak_id": "muhasebat",
    "kaynak": "Muhasebat Mahalli İdareler Bütçe İstatistikleri",
    "url": "https://muhasebat.hmb.gov.tr/mahalli-idareler-alt-sektoru-mali-istatistikleri",
-   "alindi": "2026-12-01T13:52:32Z",
+   "alindi": "2026-12-02T05:02:53Z",
    "durum": "kismi",
    "il_gosterge": 12,
    "ilce_gosterge": 0,
@@ -452,15 +562,15 @@
     "İller itibarıyla tablolar: mhs_mb_gider 2004–2025, mhs_mb_sermaye 2004–2025, mhs_mb_personel 2004–2025, mhs_vergi_tahakkuk 2004–2025, mhs_vergi_tahsilat 2004–2025, mhs_vergi_oran 2004–2025, mhs_mb_gelir 2007–2025, mhs_mi_gelir 2007–2025, mhs_mi_vergi 2007–2025, mhs_mi_gider 2009–2025"
    ],
    "dosya": "muhasebat.json",
-   "boyut": 151491,
+   "boyut": 159501,
    "ekler": [],
-   "sure_sn": 232
+   "sure_sn": 201
   },
   "mgm": {
    "kaynak_id": "mgm",
    "kaynak": "MGM İl İklim İstatistikleri",
    "url": "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx",
-   "alindi": "2026-11-30T13:43:33Z",
+   "alindi": "2026-12-02T05:01:06Z",
    "durum": "tamam",
    "il_gosterge": 8,
    "ilce_gosterge": 0,
@@ -472,15 +582,15 @@
     "81 il bağlantısı bulundu."
    ],
    "dosya": "mgm.json",
-   "boyut": 6759,
+   "boyut": 7447,
    "ekler": [],
-   "sure_sn": 130
+   "sure_sn": 98
   },
   "tobb_kapasite": {
    "kaynak_id": "tobb_kapasite",
    "kaynak": "TOBB Sanayi Kapasite Raporu İstatistikleri",
    "url": "https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/sanayi-kapasite-raporu-istatistikleri.php",
-   "alindi": "2026-11-30T16:22:08Z",
+   "alindi": "2026-12-02T05:00:35Z",
    "durum": "tamam",
    "il_gosterge": 9,
    "ilce_gosterge": 0,
@@ -492,15 +602,15 @@
     "15 yıl okundu: 2011–2025."
    ],
    "dosya": "tobb_kapasite.json",
-   "boyut": 56327,
+   "boyut": 57354,
    "ekler": [],
-   "sure_sn": 36
+   "sure_sn": 53
   },
   "oranlar": {
    "kaynak_id": "oranlar",
    "kaynak": "Nüfusa oranlanmış göstergeler (türetilmiş)",
    "url": "https://data.tuik.gov.tr",
-   "alindi": "2026-12-01T13:52:32Z",
+   "alindi": "2026-12-02T04:59:30Z",
    "durum": "tamam",
    "il_gosterge": 11,
    "ilce_gosterge": 1,
@@ -509,10 +619,14 @@
     "2025"
    ],
    "mesajlar": [
-    "Kaynak paketi henüz olmayan oranlar atlandı: derbis."
+    "1000 kişiye motorlu kara taşıtı: il düzeyinde yeterli veri yok, alınmadı.",
+    "1000 kişiye motosiklet: il düzeyinde yeterli veri yok, alınmadı.",
+    "1000 kişiye kamyonet: il düzeyinde yeterli veri yok, alınmadı.",
+    "Kişi başı günlük dağıtılan su (belediyeler, il nüfusuna göre): il düzeyinde yeterli veri yok, alınmadı.",
+    "Kaynak paketi henüz olmayan oranlar atlandı: btk, dhmi, epdk, saglik, tuik_bulten, turkpatent."
    ],
    "dosya": "oranlar.json",
-   "boyut": 156483,
+   "boyut": 158080,
    "ekler": [],
    "sure_sn": 0
   },
@@ -520,7 +634,7 @@
    "kaynak_id": "ogm",
    "kaynak": "Ormancılık İstatistikleri (Tarım ve Orman Bakanlığı)",
    "url": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2363",
-   "alindi": "2026-11-30T16:36:14Z",
+   "alindi": "2026-12-02T05:00:33Z",
    "durum": "tamam",
    "il_gosterge": 9,
    "ilce_gosterge": 0,
@@ -529,13 +643,174 @@
     "2025"
    ],
    "mesajlar": [
-    "Bültenler: 2025, 2024"
+    "Bültenler: 2025, 2024",
+    "Ağaçlandırma yapılan alan: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 25. il 2005: 385 → 50 → 450; 6. il 2006: 150 → 1642 → 120; 73. il 2009: 9 → 94.4 → 12; 11. il 2010: 34.01 → 368.8 → 45; 74. il 2010: 93.2 → 4 → 88.5",
+    "Orman köyü nüfusu: 2 hatalı değer çıkarıldı."
    ],
    "dosya": "ogm.json",
-   "boyut": 29328,
+   "boyut": 30573,
    "ekler": [],
-   "sure_sn": 7
+   "sure_sn": 8
+  },
+  "btk": {
+   "kaynak_id": "btk",
+   "kaynak": "BTK İl Bazında Elektronik Haberleşme İstatistikleri",
+   "durum": "hata",
+   "son_deneme": "2026-12-02T05:01:31Z",
+   "son_hata": "Sabit genişbant internet abone sayısı: bültenlerde bulunamadı.; Fiber internet abone sayısı: bültenlerde bulunamadı.; xDSL internet abone sayısı: bültenlerde bulunamadı."
+  },
+  "dhmi": {
+   "kaynak_id": "dhmi",
+   "kaynak": "DHMİ Havalimanı İstatistikleri",
+   "url": "https://www.dhmi.gov.tr/Sayfalar/Istatistikler.aspx",
+   "alindi": "2026-12-02T05:00:02Z",
+   "durum": "kismi",
+   "il_gosterge": 3,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2011",
+    "2025"
+   ],
+   "mesajlar": [
+    "15 yıl sonu dosyası okundu.",
+    "İle eşlenemeyen havalimanları: ",
+    "Havalimanı dış hat yolcu trafiği: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 16. il 2021: 9479 → 381 → 13729; 63. il 2021: 6866 → 295 → 5635; 59. il 2022: 1340 → 15955 → 1640"
+   ],
+   "dosya": "dhmi.json",
+   "boyut": 20588,
+   "ekler": [],
+   "sure_sn": 27
+  },
+  "epdk": {
+   "kaynak_id": "epdk",
+   "kaynak": "EPDK Piyasa Gelişim Raporları (elektrik ve doğal gaz)",
+   "url": "https://www.epdk.gov.tr/Detay/Icerik/3-0-24-3/elektrikyillik-sektor-raporu",
+   "alindi": "2026-12-02T05:08:07Z",
+   "durum": "tamam",
+   "il_gosterge": 19,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2016",
+    "2025"
+   ],
+   "mesajlar": [
+    "elektrik: 10 yıllık rapor okundu.",
+    "gaz: 10 yıllık rapor okundu.",
+    "petrol: 2 yıllık rapor okundu.",
+    "lpg: 10 yıllık rapor okundu.",
+    "19 il göstergesi alındı."
+   ],
+   "dosya": "epdk.json",
+   "boyut": 93522,
+   "ekler": [],
+   "sure_sn": 517
+  },
+  "hava": {
+   "kaynak_id": "hava",
+   "kaynak": "Hava Kalitesi İzleme (SİM)",
+   "durum": "hata",
+   "son_deneme": "2026-12-02T05:01:40Z",
+   "son_hata": "HTTPSConnectionPool(host='sim.csb.gov.tr', port=443): Max retries exceeded with url: /STN/STN_Report/StationDataDownloadNew (Caused by ConnectTimeoutError(<HTTPSConnection(host='sim.csb.gov.tr', port=443) at 0x7f9859671af0>, 'Connection to sim.csb.gov.tr timed out. (connect timeout=60)'))"
+  },
+  "saglik": {
+   "kaynak_id": "saglik",
+   "kaynak": "Sağlık Bakanlığı Sağlık İstatistikleri Yıllığı",
+   "url": "https://sbsgm.saglik.gov.tr/TR-93566/saglik-istatistikleri-yilligi.html",
+   "alindi": "2026-12-02T05:00:46Z",
+   "durum": "kismi",
+   "il_gosterge": 31,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2018",
+    "2024"
+   ],
+   "mesajlar": [
+    "2017: kurum 72 il, ahb_acil 72 il, acil 0 il, kullanim 74 il, yatis 43 il, personel 58 il",
+    "2018: kurum 40 il, ahb_acil 77 il, acil 0 il, kullanim 41 il, yatis 24 il, personel 44 il",
+    "2019: kurum 81 il, ahb_acil 0 il, acil 81 il, kullanim 81 il, yatis 81 il, personel 81 il",
+    "2020: kurum 81 il, ahb_acil 0 il, acil 81 il, kullanim 81 il, yatis 81 il, personel 81 il",
+    "2021: kurum 81 il, ahb_acil 0 il, acil 81 il, kullanim 81 il, yatis 81 il, personel 81 il",
+    "2022: kurum 81 il, ahb_acil 0 il, acil 81 il, kullanim 81 il, yatis 81 il, personel 81 il",
+    "2023: kurum 81 il, ahb_acil 0 il, acil 81 il, kullanim 81 il, yatis 81 il, personel 81 il",
+    "2024: kurum 81 il, ahb_acil 0 il, acil 81 il, kullanim 81 il, yatis 81 il, personel 81 il",
+    "Hastanelerde yatan hasta sayısı: il toplamı Türkiye değerini tutmuyor: 2024 (1.05) (yanlış sütun ya da eksik il olabilir)"
+   ],
+   "dosya": "saglik.json",
+   "boyut": 94930,
+   "ekler": [],
+   "sure_sn": 37
+  },
+  "ticaret": {
+   "kaynak_id": "ticaret",
+   "kaynak": "Ticaret Bakanlığı Faaliyet İllerine Göre İhracat",
+   "url": "https://ticaret.gov.tr/istatistikler/bakanlik-istatistikleri/dis-ticaret-istatistikleri/faaliyet-illerine-gore-istatistikler",
+   "alindi": "2026-12-02T05:00:42Z",
+   "durum": "tamam",
+   "il_gosterge": 1,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2024",
+    "2025"
+   ],
+   "mesajlar": [],
+   "dosya": "ticaret.json",
+   "boyut": 2959,
+   "ekler": [],
+   "sure_sn": 11
+  },
+  "tuik_bulten": {
+   "kaynak_id": "tuik_bulten",
+   "kaynak": "TÜİK Haber Bültenleri İl Tabloları",
+   "url": "https://veriportali.tuik.gov.tr",
+   "alindi": "2026-12-02T05:04:44Z",
+   "durum": "kismi",
+   "il_gosterge": 18,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2018",
+    "2025"
+   ],
+   "mesajlar": [
+    "İç Göç İstatistikleri: 5 dönem okundu.",
+    "Net göç: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 32. il 2022: 2634 → 295 → 3302",
+    "Sinema ve Gösteri Sanatları İstatistikleri: 5 dönem okundu.",
+    "Sinema seyirci sayısı: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 76. il 2022: 6328 → 66229 → 9356; 57. il 2024: 8697 → 101372 → 12310",
+    "Sinema ve Gösteri Sanatları İstatistikleri: 5 dönem okundu.",
+    "Tiyatro seyirci sayısı: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 80. il 2023: 7375 → 1035 → 6021; 81. il 2023: 15997 → 1520 → 19453",
+    "Tiyatro gösteri sayısı: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 31. il 2024: 102 → 1781 → 112; 39. il 2024: 68 → 479 → 83",
+    "Kütüphane İstatistikleri: 5 dönem okundu.",
+    "Kültürel Miras İstatistikleri: 5 dönem okundu.",
+    "Ölüm ve Ölüm Nedeni İstatistikleri: 7 dönem okundu.",
+    "Ceza İnfaz Kurumu İstatistikleri: 0 dönem okundu.",
+    "Ceza infaz kurumuna giren hükümlü (ikamet iline göre): tabloda bulunamadı."
+   ],
+   "dosya": "tuik_bulten.json",
+   "boyut": 45500,
+   "ekler": [],
+   "sure_sn": 286
+  },
+  "turkpatent": {
+   "kaynak_id": "turkpatent",
+   "kaynak": "TÜRKPATENT Sınai Mülkiyet İstatistikleri",
+   "url": "https://www.turkpatent.gov.tr/istatistikler",
+   "alindi": "2026-12-02T04:59:56Z",
+   "durum": "tamam",
+   "il_gosterge": 8,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2000",
+    "2025"
+   ],
+   "mesajlar": [
+    "Patent başvurusu: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 60. il 2019: 7 → 53 → 5",
+    "Tasarım başvurusu: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 15. il 2021: 13 → 106 → 17; 49. il 2022: 15 → 85 → 10",
+    "Tasarım tescili: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 49. il 2022: 12 → 74 → 13"
+   ],
+   "dosya": "turkpatent.json",
+   "boyut": 51866,
+   "ekler": [],
+   "sure_sn": 4
   }
  },
- "guncelleme": "2026-12-01T05:47:41Z"
+ "guncelleme": "2026-12-02T05:30:58Z"
 }
