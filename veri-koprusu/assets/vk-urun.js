@@ -192,14 +192,23 @@
       var h = '<div class="kent-arac"><a class="btn btn--sm" href="#/urunler">← Bütün ürünler</a><label class="fld-inline"><span>Ürün</span><select id="urun-sec">' +
         l.map(function (x) { return '<option value="' + x.slug + '"' + (x === u ? ' selected' : '') + '>' + esc(x.ad) + '</option>'; }).join('') + '</select></label>' +
         (u.g ? '<a class="btn btn--sm" href="#/tema/' + (I.ST.temalar.filter(function (t) { return t.ad === u.g.kategori; })[0] || { slug: 'tarim' }).slug + '?g=' + encodeURIComponent(u.g.kod) + '">Haritada aç</a>' : '') + '</div>';
-      h += '<div class="kent-belge vk-urun" style="--c:' + renk + '"><section class="kent-bolum"><p class="kent-kapak__ust">' + esc(u.grup) + '</p><h1 class="vk-urun__h">' + esc(u.ad) + '</h1><p class="vk-urun__lead">' + esc(c.join(' ')) + '</p>' +
-        kutular([
-          [(H ? 'Türkiye toplamı (' : 'Türkiye üretimi (') + il.y + ')', T(trTop), d10 != null ? y10.y + '–' + son.y + ': ' + (d10 >= 0 ? '+' : '') + nf(d10, 1) + '%' : ''],
-          sirali.length ? [H ? 'En çok bulunduğu il' : 'En çok üreten il', esc(ilAd(sirali[0].i)), T(sirali[0].v) + ', ' + pay(sirali[0].v, top)] : null,
-          ['İlk 5 ilin payı', pay(bes, top), H ? 'yoğunlaşma' : 'üretimin yoğunlaşması'],
-          [H ? 'Kayıt bulunan il / ilçe' : 'Üreten il / ilçe', n + (ilce ? ' / ' + ilce.length : ''), '81 il, 973 ilçe içinde'],
-          ilce && ilce.length ? [H ? 'En çok bulunduğu ilçe' : 'En çok üreten ilçe', esc(I.ilceAdi(ilce[0].x)), ilAd(ilce[0].x.plaka - 1) + ', ' + T(ilce[0].v)] : null
-        ]) + '</section>';
+      // tanıtım alanı: fotoğraf + kısa tanıtım (Vikipedi) + kimlik kartı (Wikidata ve sitenin verisi)
+      var kim = [
+        ['Grup', esc(u.grup)],
+        [(H ? 'Türkiye toplamı (' : 'Türkiye üretimi (') + il.y + ')', T(trTop) + (d10 != null ? ' <small>(' + y10.y + '–' + son.y + ': ' + (d10 >= 0 ? '+' : '') + nf(d10, 1) + '%)</small>' : '')],
+        sirali.length ? [H ? 'En çok bulunduğu il' : 'En çok üreten il', '<a href="#/il/' + VK.iller[sirali[0].i].slug + '">' + esc(ilAd(sirali[0].i)) + '</a> <small>(' + pay(sirali[0].v, top) + ')</small>'] : null,
+        ['İlk 5 ilin payı', pay(bes, top)],
+        [H ? 'Kayıt bulunan il / ilçe' : 'Üretilen il / ilçe', n + (ilce ? ' / ' + ilce.length : '') + ' <small>(81 il, 973 ilçe)</small>'],
+        ilce && ilce.length ? [H ? 'En çok bulunduğu ilçe' : 'En çok üreten ilçe', '<a href="#/il/' + VK.byKod[ilce[0].x.plaka].slug + '/' + ilce[0].x.slug + '">' + esc(I.ilceAdi(ilce[0].x)) + '</a> <small>(' + esc(ilAd(ilce[0].x.plaka - 1)) + ')</small>'] : null,
+        bolL.length ? ['En çok ' + (H ? 'bulunduğu' : 'üretildiği') + ' bölge', esc(bolL[0].ad) + ' <small>(' + pay(bolL[0].v, top) + ')</small>'] : null,
+        s.length > 1 ? ['Veri dönemi', s[0].y + '–' + son.y] : ['Veri yılı', String(il.y)]
+      ].filter(Boolean);
+      var kimHtml = function (ek) { return '<dl class="vk-kimlik">' + ek.concat(kim).map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>'; };
+      h += '<div class="kent-belge vk-urun" style="--c:' + renk + '"><section class="panel vk-tanit has-foto vk-urun__tanit" id="urun-tanit">' +
+        '<figure class="vk-tanit__foto is-ad" aria-hidden="true" style="background:linear-gradient(135deg,' + renk + ',' + I.mixHex(renk, '#1b1e26', 0.45) + ')"><span>' + esc(u.ad) + '</span></figure>' +
+        '<div class="vk-tanit__b"><p class="kent-kapak__ust">' + esc(u.grup) + '</p><h1 class="vk-urun__h">' + esc(u.ad) + '</h1><p class="vk-tanit__lead">' + esc(c.join(' ')) + '</p>' +
+        '<p class="vk-tanit__txt" data-w="txt"></p><div data-w="kim">' + kimHtml([]) + '</div><p class="vk-tanit__src">Sayılar Veri Köprüsü verisidir (TÜİK).</p></div></section>';
+      TANIT = { u: u, kimHtml: kimHtml };
       h += '<section class="kent-bolum"><h2>' + (H ? 'İllere göre dağılım' : 'Üretimin coğrafyası') + '</h2><div class="kent-iki">' + sekil('İllere göre ' + ADK + (H ? ' sayısı' : ' üretimi') + ' (' + il.y + ', ' + B + ')', harita(a, renk, B)) +
         sekil((H ? 'En çok bulunduğu iller (' : 'En çok üreten iller (') + il.y + ')', cubuk(sirali.slice(0, 12).map(function (r) { return { ad: ilAd(r.i), v: r.v }; }), renk, top)) + '</div>' + KAYNAK + '</section>';
       if (s.length > 1) h += '<section class="kent-bolum"><h2>' + (H ? 'Türkiye\'de yıllar içindeki seyir' : 'Türkiye üretiminin seyri') + '</h2>' + sekil('Türkiye ' + ADK + (H ? ' sayısı, ' : ' üretimi, ') + s[0].y + '–' + son.y, cizgi(s, renk, B)) +
@@ -218,9 +227,33 @@
       if (benzer.length) h += '<section class="kent-bolum"><h2>' + (H ? 'Diğer hayvancılık profilleri' : 'Diğer ' + esc(u.grup.toLocaleLowerCase('tr'))) + '</h2><p class="vk-urun__benzer">' + benzer.map(function (x) { return '<a href="#/urun/' + x.slug + '">' + esc(x.ad) + '</a>'; }).join('') + '</p></section>';
       kok.innerHTML = h + '</div>';
       document.getElementById('urun-sec').onchange = function () { location.hash = '#/urun/' + this.value; };
+      tanitDoldur(u, TANIT.kimHtml);
       window.scrollTo(0, 0);
       return u;
     });
+  }
+  var TANIT = null;
+  // Vikipedi/Wikidata gelince fotoğraf, kısa tanıtım ve bilimsel ad eklenir; gelmezse ürün adlı renkli alan kalır
+  function tanitDoldur(u, kimHtml) {
+    if (!window.VKWiki || !VKWiki.urun) return;
+    VKWiki.urun(u.ad).then(function (w) {
+      var el = document.getElementById('urun-tanit'); if (!el || !w || !TANIT || TANIT.u !== u) return;
+      if (w.foto) {
+        el.querySelector('.vk-tanit__foto').outerHTML = '<figure class="vk-tanit__foto"><img src="' + esc(w.foto.src) + '" alt="' + esc(u.ad) + '" loading="lazy" decoding="async"><figcaption><a href="' + esc(w.foto.sayfa) + '" target="_blank" rel="noopener">Fotoğraf: ' + esc(w.foto.yazar || 'Wikimedia Commons') + (w.foto.lisans ? ', ' + esc(w.foto.lisans) : '') + '</a></figcaption></figure>';
+      }
+      var tx = el.querySelector('[data-w=txt]');
+      if (w.metin) {
+        var m = w.metin.split(/(?<=[.!?])\s+(?=[A-ZÇĞİÖŞÜ0-9])/), out = '';
+        for (var i = 0; i < m.length; i++) { if ((out + ' ' + m[i]).length > 560 && out) break; out = out ? out + ' ' + m[i] : m[i]; }
+        tx.innerHTML = esc(out) + (w.vikipedi ? ' <a href="' + esc(w.vikipedi) + '" target="_blank" rel="noopener">Vikipedi\'de devamı</a>' : '');
+      } else tx.remove();
+      var ek = [];
+      if (w.bilimsel) ek.push(['Bilimsel adı', '<i>' + esc(w.bilimsel) + '</i>']);
+      if (w.familya && w.familya !== w.bilimsel) ek.push(['Familya', '<i>' + esc(w.familya) + '</i>']);
+      else if (w.ust) ek.push(['Üst takson', esc(w.ust)]);
+      el.querySelector('[data-w=kim]').innerHTML = kimHtml(ek);
+      el.querySelector('.vk-tanit__src').textContent = 'Tanıtım metni Vikipedi\'den (CC BY-SA 4.0), bilimsel ad Wikidata\'dan alınmıştır; sayılar Veri Köprüsü verisidir (TÜİK).';
+    }, function () { /* yalnızca sitenin verisi kalır */ });
   }
   function seriYorum(s, u) {
     var B = u.birim || 'ton', ADK = u.ad.toLocaleLowerCase('tr'), ne = u.hayvan ? ' sayısı' : ' üretimi', T = function (v) { return ton(v, B); };

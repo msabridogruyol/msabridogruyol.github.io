@@ -139,7 +139,56 @@
     return (mem[anahtar] = p);
   }
 
+
+  /* Ürün ve hayvan tanıtımı: Vikipedi özeti, fotoğraf ve Wikidata'dan bilimsel ad / üst takson.
+     Madde, metninde bitki ya da hayvan sözcükleri geçiyorsa kabul edilir (anlam ayrımı ve yer adları elenir). */
+  var URUN_ES = { 'et tavugu': ['Tavuk'], 'yumurta tavugu': ['Tavuk'], 'kuru sogan': ['Soğan'], 'kuru sarimsak': ['Sarımsak'], 'misir dane': ['Mısır (bitki)', 'Mısır'],
+    'silajlik misir': ['Silaj', 'Mısır (bitki)'], 'cay yas yaprak': ['Çay (bitki)', 'Çay'], 'pamuk kutlu': ['Pamuk'], 'kuru fasulye': ['Fasulye'], 'sakiz kabagi': ['Kabak'],
+    'yonca yesil ot': ['Yonca'], 'hiyar': ['Salatalık', 'Hıyar'], 'kanola': ['Kolza', 'Kanola'], 'hashas tohumu': ['Haşhaş'], 'buyukbas hayvan': ['Büyükbaş hayvancılık', 'Sığır'],
+    'kucukbas hayvan': ['Küçükbaş hayvancılık', 'Koyun'], 'aricilik': ['Arıcılık'], 'sigir': ['Sığır'], 'manda': ['Manda (hayvan)', 'Su sığırı', 'Manda'], 'kivi': ['Kivi (meyve)', 'Kivi'],
+    'nar': ['Nar (meyve)', 'Nar'], 'erik': ['Erik'], 'misir': ['Mısır (bitki)'], 'biber': ['Biber (bitki)', 'Biber'], 'cilek': ['Çilek'], 'ceviz': ['Ceviz'], 'kavun': ['Kavun'] };
+  var CANLI = /bitki|meyve|tahıl|sebze|baklagil|tür(ü|üdür|leri)?\b|cinsi|familya|ağaç|çalı|tohum|tarım|yetiştir|hayvan|memeli|evcil|kanatlı|kümes|arı|bal\b|yaprak|kök|yumru|yem/i;
+  function urunBul(ad, adaylar) {
+    var i = 0;
+    function dene() {
+      if (i >= adaylar.length) return Promise.resolve(null);
+      return ozet(adaylar[i++]).then(function (s) {
+        if (s && s.type === 'standard' && CANLI.test((s.description || '') + ' ' + (s.extract || '').slice(0, 400))) return s;
+        return dene();
+      });
+    }
+    return dene();
+  }
+  function takson(qid) {
+    if (!qid) return Promise.resolve({});
+    var q = 'SELECT ?ad ?ust ?ustAd ?fam ?famAd WHERE { OPTIONAL{wd:' + qid + ' wdt:P225 ?ad} OPTIONAL{wd:' + qid + ' wdt:P171 ?ust. ?ust rdfs:label ?ustAd FILTER(lang(?ustAd)="tr")} ' +
+      'OPTIONAL{wd:' + qid + ' wdt:P171* ?fam. ?fam wdt:P105 wd:Q35409. ?fam wdt:P225 ?famAd} } LIMIT 3';
+    return sparql(q).then(function (r) { var o = {}; r.forEach(function (x) { ['ad', 'ustAd', 'famAd'].forEach(function (k) { if (x[k] && !o[k]) o[k] = x[k]; }); }); return o; }).catch(function () { return {}; });
+  }
+  function urun(ad) {
+    var n = norm(ad), anahtar = 'urun:' + n;
+    if (mem[anahtar]) return mem[anahtar];
+    var c = store[anahtar];
+    if (c && Date.now() - c.t < TTL) return (mem[anahtar] = Promise.resolve(c.v));
+    var sade = ad.replace(/\s*\([^)]*\)\s*/g, ' ').trim();
+    var adaylar = (URUN_ES[n] || []).concat([ad + ' (bitki)', ad + ' (meyve)', ad, sade + ' (bitki)', sade]).filter(function (x, i, a) { return a.indexOf(x) === i; });
+    var p = urunBul(ad, adaylar).then(function (s) {
+      if (!s) return null;
+      var si = s.originalimage || s.thumbnail, dosya = si && fotoMu(si.source) ? dosyaAdi(si.source) : null;
+      return Promise.all([foto(dosya), takson(s.wikibase_item)]).then(function (r) {
+        var t = r[1] || {};
+        var v = { qid: s.wikibase_item || null, baslik: s.title, aciklama: s.description || '', metin: s.extract || '', vikipedi: s.content_urls ? s.content_urls.desktop.page : null, foto: r[0],
+          bilimsel: t.ad || null, ust: t.ustAd || null, familya: t.famAd || null };
+        store[anahtar] = { t: Date.now(), v: v }; save();
+        return v;
+      });
+    });
+    p.catch(function () { delete mem[anahtar]; });
+    return (mem[anahtar] = p);
+  }
+
   root.VKWiki = {
+    urun: urun,
     il: function (plaka, ad) { return getir('il:' + plaka, function () { return bulIl(plaka, ad); }, [ad + ' (il)', ad + ' ili', ad], '', ad); },
     ilce: function (plaka, ilAd, ad, merkez) {
       var adaylar = merkez ? [ilAd, ilAd + ' Merkez', 'Merkez, ' + ilAd] : [ad + ' (ilçe)', ad + ', ' + ilAd, ad];
