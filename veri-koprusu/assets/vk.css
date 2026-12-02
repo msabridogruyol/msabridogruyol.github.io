@@ -1267,3 +1267,18 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
   .kent-yorum{margin:2mm 0 0}
   .kent-g{margin:0 0 4.5mm;padding-bottom:3.5mm}
 }
+
+/* Ürün raporu: içindekiler ve bölüm şeridi yalnızca baskıda; tablo başlıkları ürün renginde */
+.vk-urun .kent-icindekiler,.vk-urun .kent-bolum__serit{display:none}
+.vk-urun .kent-tablo th{background:color-mix(in srgb,var(--c,var(--bordo)) 82%,#000)}
+@media print{
+  .vk-urun .kent-icindekiler{display:block;break-after:page}
+  .vk-urun .kent-bolum__serit{display:flex}
+  .vk-urun .kent-bolum>h2{color:color-mix(in srgb,var(--c) 78%,#000);border-bottom-color:var(--c)}
+  .vk-urun .kent-sekil figcaption>b{color:color-mix(in srgb,var(--c) 82%,#000)}
+  .vk-ekran{display:none!important}
+  .vk-urun__baski{display:none!important}
+  .kent-bolum__serit{break-after:avoid}
+  .vk-urun .kent-bolum__serit{margin-top:8mm}
+  .vk-urun .kent-bolum__serit+h2{margin-top:0}
+}
