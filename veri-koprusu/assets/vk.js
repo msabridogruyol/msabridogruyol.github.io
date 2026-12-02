@@ -147,8 +147,10 @@
     });
   }
 
+  // ilk açılış: veri gelene kadar boş sayfa bölümleri yerine yükleniyor göstergesi (body.vk-yukl, bkz. vk.css)
+  function yuklendi() { document.body.classList.remove('vk-yukl'); }
   Promise.all([fileJson('assets/tr-iller.json'), loadData(), fileJson('assets/ilceler.json')]).then(function (r) {
-    if (!r[0]) return;
+    if (!r[0]) { yuklendi(); return; }
     ST.map = r[0]; VK.init(r[0]); VK.initIlce(r[2]);
     var raw = r[1] || {};
     ST.raw = { detay_veri: raw.detay_veri };
@@ -161,7 +163,9 @@
     buildThemes();
     setup();
     route();
-  });
+    yuklendi();
+  }).catch(yuklendi);
+  setTimeout(yuklendi, 20000);   // ağ takılırsa sayfa yine görünsün
 
   function buildThemes() {
     var ds = ST.ds, order = (ds.temalar || []).map(function (t) { return t.ad; }), seen = {};

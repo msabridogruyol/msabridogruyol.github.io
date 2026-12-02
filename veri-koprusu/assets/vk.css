@@ -1157,3 +1157,11 @@ body.vk::before{content:"";position:fixed;inset:0 0 auto 0;height:6px;background
 .vk-urun .vk-urun__tanit .vk-tanit__foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:.35rem .6rem;font:500 .68rem/1.3 var(--sans);background:linear-gradient(transparent,rgba(0,0,0,.55))}
 .vk-urun .vk-urun__tanit .vk-tanit__foto figcaption a{color:#fff;text-decoration:none}
 @media (max-width:760px){.vk-urun .vk-urun__tanit.has-foto{grid-template-columns:1fr}.vk-urun .vk-urun__tanit .vk-tanit__foto{min-height:200px}}
+
+/* ilk açılış: veri yüklenene kadar görünümler gizli, yerine yükleniyor göstergesi (boş bölümlerin görünüp kaybolmasını önler) */
+.vk-yukleyici{display:none}
+body.vk-yukl .vk-view,body.vk-yukl .vk-themes-wrap{display:none!important}
+body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:center;gap:.8rem;min-height:55vh;font:600 1rem/1.3 var(--sans);color:var(--ink-2,rgba(21,28,63,.62))}
+.vk-yukleyici__d{width:26px;height:26px;border-radius:50%;border:3px solid color-mix(in srgb,currentColor 25%,transparent);border-top-color:#7D1D33;animation:vk-don .8s linear infinite}
+@keyframes vk-don{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.vk-yukleyici__d{animation-duration:2.4s}}
