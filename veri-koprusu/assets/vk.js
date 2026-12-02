@@ -10,7 +10,19 @@
   function slug(s) { return VK.norm(s).replace(/ /g, '-'); }
   function cssv(n) { return getComputedStyle(document.body).getPropertyValue(n).trim(); }
   function nf(v, d) { return VK.NF({ maximumFractionDigits: d == null ? 1 : d }).format(v); }
-  function pctf(p) { if (Math.abs(p) < 0.05) return '%0'; return (p > 0 ? '+' : p < 0 ? '−' : '') + '%' + nf(Math.abs(p), Math.abs(p) < 10 ? 1 : 0); }
+  function pctf(p) {
+    if (Math.abs(p) < 0.05) return '%0';
+    if (p >= 1000) { var k = 1 + p / 100; return nf(k, k < 10 ? 1 : 0) + ' kat'; }   // küçük tabandan büyük artış: "+%6.800" yerine "69 kat"
+    return (p > 0 ? '+' : p < 0 ? '−' : '') + '%' + nf(Math.abs(p), Math.abs(p) < 10 ? 1 : 0);
+  }
+  // Yüzde fark yalnızca iki değer de pozitifse anlamlıdır (SEGE skoru, net göç gibi eksi değerli ya da ortalaması sıfıra yakın
+  // göstergelerde yüzde milyonlara çıkar): öyle değilse birimli fark yazılır.
+  function yuzdeAnlamli(v, ref) { return v != null && ref != null && ref > 0 && v >= 0; }
+  function farkMetin(v, ref, g) {
+    if (yuzdeAnlamli(v, ref)) return pctf((v - ref) / ref * 100);
+    var d = v - ref; return (d > 0 ? '+' : d < 0 ? '−' : '') + VK.fmt(Math.abs(d), g) + unit(g);
+  }
+  function yilBeri(y) { return VK.de(y) + 'n beri'; }   // 2010'dan beri, 2000'den beri
 
   var ST = { ds: null, map: null, temalar: [], tema: null, g: null, yi: null, il: 2, cmp: '', mode: '2d', dir: 'top', sort: { k: 'sira', asc: true } };
 
@@ -709,11 +721,11 @@
   }
   function ilTip0(i) {
     var g = ST.g, v = ST.arr[i], r = ST.rk.r[i];
-    var dif = ST.tr && v != null && !g.toplanabilir ? (v - ST.tr.v) / Math.abs(ST.tr.v) * 100 : null;
+    var dif = ST.tr && v != null && ST.tr.v != null && !g.toplanabilir ? farkMetin(v, ST.tr.v, g) : null;
     var share = ST.tr && v != null && g.toplanabilir && ST.tr.v ? v / ST.tr.v * 100 : null;
     return '<b>' + esc(VK.iller[i].ad) + '</b><span>' + esc(g.ad) + ': ' + VK.fmt(v, g) + esc(unit(g)) + '</span>' +
       (r ? '<br><span>' + ST.rk.n + ' il içinde ' + r + '. sırada</span>' : '') +
-      (dif != null && isFinite(dif) ? '<br><span>Türkiye\'ye göre ' + pctf(dif) + '</span>' : '') +
+      (dif != null ? '<br><span>Türkiye\'ye göre ' + esc(dif) + '</span>' : '') +
       (share != null ? '<br><span>Türkiye toplamının ' + VK.pctEk(share, 1) + '</span>' : '');
   }
   function breaks(arr) {
@@ -882,8 +894,8 @@
   function tableRows() {
     var g = ST.g, ys = curYears(), y = curYear(), y0 = ys[0], a0 = VK.values(ST.ds, g.kod, y0);
     return VK.iller.map(function (il, i) {
-      var v = ST.arr[i], d = ST.tr && v != null && !g.toplanabilir && ST.tr.v ? (v - ST.tr.v) / Math.abs(ST.tr.v) * 100 : null;
-      var ch = y0 !== y && a0 && a0[i] != null && v != null && a0[i] ? (v - a0[i]) / Math.abs(a0[i]) * 100 : null;
+      var v = ST.arr[i], d = ST.tr && !g.toplanabilir && yuzdeAnlamli(v, ST.tr.v) ? (v - ST.tr.v) / ST.tr.v * 100 : null;
+      var ch = y0 !== y && a0 && yuzdeAnlamli(v, a0[i]) ? (v - a0[i]) / a0[i] * 100 : null;
       return { i: i, sira: (ST.rkG || ST.rk).r[i], il: il.ad, bolge: il.bolge, deger: v, tr: d, degisim: ch };
     }).filter(function (r) { return !ST.gset || ST.gset[r.i]; });
   }
@@ -896,7 +908,7 @@
     });
     var cols = [['sira', 'Sıra', 1], ['il', 'İl'], ['bolge', 'Bölge'], ['deger', esc(g.ad) + ' (' + curYear() + ')', 1]];
     if (!g.toplanabilir) cols.push(['tr', 'Türkiye\'ye göre', 1]);
-    if (ys.length > 1) cols.push(['degisim', ys[0] + '\'den beri', 1]);
+    if (ys.length > 1) cols.push(['degisim', yilBeri(ys[0]), 1]);
     // Renk yalnızca yönü tanımlı göstergelerde: iyi yönde yeşil, kötü yönde kırmızı
     var cls = function (v) { if (v == null || !v || !g.yon || g.yon === 'notr') return ''; return ((g.yon === 'yuksek_iyi') === (v > 0)) ? ' vk-pos' : ' vk-neg'; };
     var html = '<thead><tr>' + cols.map(function (c) { return '<th data-k="' + c[0] + '"' + (c[2] ? ' class="num"' : '') + (k === c[0] ? ' aria-sort="' + (asc ? 'ascending' : 'descending') + '"' : '') + '>' + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>';
@@ -963,8 +975,8 @@
       var ys = VK.years(ds, g.kod); if (!ys.length) return null;
       var y = ys[ys.length - 1], arr = VK.values(ds, g.kod, y) || [], v = arr[idx]; if (v == null) return null;
       var rk = VK.ranks(arr, g.yon), tr = VK.turkiye(ds, g, y), y0 = ys[0], a0 = (VK.values(ds, g.kod, y0) || [])[idx];
-      var trTxt = !tr || tr.v == null ? '—' : g.toplanabilir && tr.v ? hucre('%' + nf(v / tr.v * 100, 2) + ' pay', 'TR ' + VK.fmt(tr.v, g, true)) : hucre(VK.fmt(tr.v, g, true), tr.v ? 'fark ' + pctf((v - tr.v) / Math.abs(tr.v) * 100) : '');
-      return { h: [hucre(g.ad, g.birim || ''), y, VK.fmt(v, g, true), rk.r[idx] ? rk.r[idx] + ' / ' + rk.n : '—', trTxt, a0 != null && y0 !== y && a0 ? hucre(pctf((v - a0) / Math.abs(a0) * 100), y0 + '\'den beri') : '—', ''], spark: ilSeries(g, idx).vals };
+      var trTxt = !tr || tr.v == null ? '—' : g.toplanabilir && tr.v ? hucre('%' + nf(v / tr.v * 100, 2) + ' pay', 'TR ' + VK.fmt(tr.v, g, true)) : hucre(VK.fmt(tr.v, g, true), 'fark ' + farkMetin(v, tr.v, g));
+      return { h: [hucre(g.ad, g.birim || ''), y, VK.fmt(v, g, true), rk.r[idx] ? rk.r[idx] + ' / ' + rk.n : '—', trTxt, a0 != null && y0 !== y ? hucre(farkMetin(v, a0, g), yilBeri(y0)) : '—', ''], spark: ilSeries(g, idx).vals };
     });
     var ozet = [['Bölge', il.bolge], ['İlçe sayısı', String(o.ilceN || '—')]];
     if (o.nufus) ozet.unshift(['Nüfus (' + o.nufus.y + ')', VK.fmt(o.nufus.v, { ondalik: 0 }), '81 il içinde ' + o.nufus.r + '. sırada']);
@@ -1000,7 +1012,7 @@
       var satirlar = pdfGrupla(gs, function (g) {
         var ys = VK.ilceYears(det, g.kod), y = ys[ys.length - 1], m = VK.ilceVals(det, g.kod, y) || {}, v = m[x.kod]; if (v == null) return null;
         var rk = VK.ilceRanks(m, g.yon), tr = VK.ilceTrSira(det, g.kod, x.kod), m0 = VK.ilceVals(det, g.kod, ys[0]) || {};
-        return { h: [hucre(g.ad, g.birim || ''), y, VK.fmt(v, g, true), rk.r[x.kod] ? rk.r[x.kod] + ' / ' + rk.n : '—', tr ? hucre(tr.r + ' / ' + tr.n, tr.y !== +y ? String(tr.y) : '') : '—', ys.length > 1 && m0[x.kod] ? hucre(pctf((v - m0[x.kod]) / Math.abs(m0[x.kod]) * 100), ys[0] + '\'den beri') : '—', ''],
+        return { h: [hucre(g.ad, g.birim || ''), y, VK.fmt(v, g, true), rk.r[x.kod] ? rk.r[x.kod] + ' / ' + rk.n : '—', tr ? hucre(tr.r + ' / ' + tr.n, tr.y !== +y ? String(tr.y) : '') : '—', ys.length > 1 && m0[x.kod] != null ? hucre(farkMetin(v, m0[x.kod], g), yilBeri(ys[0])) : '—', ''],
           spark: ys.map(function (yy) { return (VK.ilceVals(det, g.kod, yy) || {})[x.kod]; }) };
       });
       var koyN = (det.koyler || []).filter(function (k) { return k.ilce === x.kod; }).length;
@@ -1273,7 +1285,7 @@
       if (v == null) return '';
       var tr = VK.turkiye(ST.ds, g, y), extra;
       if (g.toplanabilir && tr && tr.v && v != null) extra = 'Türkiye\'nin ' + VK.pctEk(v / tr.v * 100, 2);
-      else if (tr && v != null && tr.v) { var d = (v - tr.v) / Math.abs(tr.v) * 100; extra = 'Türkiye\'ye göre ' + pctf(d); }
+      else if (tr && v != null && tr.v != null) extra = 'Türkiye\'ye göre ' + farkMetin(v, tr.v, g);
       return '<article class="vk-k" data-tema="' + t.slug + '" data-g="' + g.kod + '" data-track="İl kartı: ' + esc(g.ad) + '" tabindex="0"><span class="vk-k__l">' + esc(g.ad) + ' <small>' + y + '</small></span><span class="vk-k__v">' + VK.fmt(v, g, true) + '<small>' + esc(g.birim || '') + '</small></span>' +
         '<div class="vk-k__sira"><span>Türkiye\'de ' + (r ? siraRozet(r, rk.n, tierOf(g, r, rk.n), rk.n + ' il içinde sıra (' + y + ')') : '—') + '</span>' + (extra ? '<span>' + esc(extra) + '</span>' : '') + '</div>' + spark(ilSeries(g, idx).vals, t.renk, 200, 34) + '<span class="vk-k__kay">' + kaynakLink(g) + '</span></article>';
     }, 'il', function (t) { return '<a href="#/tema/' + t.slug + '?il=' + il.slug + '" data-track="İl: temayı haritada aç">Haritada gör</a>'; });
@@ -2213,13 +2225,13 @@
     var kart = function (g) {
       var ys = VK.ilceYears(det, g.kod), y = ys[ys.length - 1], m = VK.ilceVals(det, g.kod, y) || {}, v = m[x.kod]; if (v == null) return '';
       var rk = VK.ilceRanks(m, g.yon), r = rk.r[x.kod], m0 = VK.ilceVals(det, g.kod, ys[0]) || {};
-      var ch = ys.length > 1 && m0[x.kod] ? (v - m0[x.kod]) / Math.abs(m0[x.kod]) * 100 : null;
+      var ch = ys.length > 1 && yuzdeAnlamli(v, m0[x.kod]) ? (v - m0[x.kod]) / m0[x.kod] * 100 : null;
       var tone = ch == null || !g.yon || g.yon === 'notr' ? '' : ((g.yon === 'yuksek_iyi') === (ch > 0) ? ' up' : ' down');
       var tr = VK.ilceTrSira(det, g.kod, x.kod);
       return '<article class="vk-k vk-k--d" data-g="' + g.kod + '" tabindex="0" style="--c:' + katRenk(g.kategori) + '" data-track="İlçe kartı: ' + esc(g.ad) + '"><span class="vk-k__l">' + esc(g.ad) + ' <small>' + y + '</small></span><span class="vk-k__v">' + VK.fmt(v, g, true) + '<small>' + esc(g.birim || '') + '</small></span>' +
-        '<div class="vk-k__sira"><span>' + esc(il.ad) + ' içinde ' + siraRozet(r, rk.n, tierOf(g, r, rk.n), il.ad + '\'ın ' + rk.n + ' ilçesi içinde sıra (' + y + ')') + '</span>' +
+        '<div class="vk-k__sira"><span>' + esc(il.ad) + ' içinde ' + siraRozet(r, rk.n, tierOf(g, r, rk.n), trEk(il.ad, 'in') + ' ' + rk.n + ' ilçesi içinde sıra (' + y + ')') + '</span>' +
         (tr ? '<span>Türkiye\'de ' + siraRozet(tr.r, tr.n, tierOf(g, tr.r, tr.n), 'Türkiye\'deki ' + tr.n + ' ilçe içinde sıra (' + tr.y + ')') + (tr.y !== +y ? ' <small>' + tr.y + '</small>' : '') + '</span>' : '') + '</div>' +
-        (ch != null ? '<div class="vk-k__row"><span class="vk-chg' + tone + '">' + pctf(ch) + ' ' + ys[0] + '\'den beri</span></div>' : '') +
+        (ch != null ? '<div class="vk-k__row"><span class="vk-chg' + tone + '">' + pctf(ch) + ' ' + yilBeri(ys[0]) + '</span></div>' : '') +
         spark(ys.map(function (yy) { return (VK.ilceVals(det, g.kod, yy) || {})[x.kod]; }), katRenk(g.kategori), 200, 34) + '<span class="vk-k__kay">' + kaynakLink(g) + '</span></article>';
     };
     $('ilcep-durum').innerHTML = (cards.length ? '<div class="vk-kgrid vk-kgrid--durum">' + cards.join('') + '</div>' : '') + (has ? kartBolumleri(gs, kart, 'ilcep') : '');
@@ -2586,7 +2598,7 @@
       }
       if (!g.toplanabilir) { var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals); if (mn > 0) gaps.push({ g: g, k: mx / mn, y: y, vals: vals }); }
       if (ys.length >= 2) {
-        var ch = items.map(function (x) { var a = kVal(x.id, g, ys[0]), c = kVal(x.id, g, y); return a && c != null ? (c - a) / Math.abs(a) * 100 : null; });
+        var ch = items.map(function (x) { var a = kVal(x.id, g, ys[0]), c = kVal(x.id, g, y); return yuzdeAnlamli(c, a) ? (c - a) / a * 100 : null; });
         if (ch.some(function (v) { return v != null && v > 1; }) && ch.some(function (v) { return v != null && v < -1; })) trends.push({ g: g, ch: ch, y0: ys[0], y1: y, sp: Math.max.apply(null, ch.filter(function (v) { return v != null; })) - Math.min.apply(null, ch.filter(function (v) { return v != null; })) });
       }
     });
@@ -2704,7 +2716,7 @@
       var sira = function (i) { var o = seri.slice().sort(function (a, b) { return iyiYuksek ? b.vals[i] - a.vals[i] : a.vals[i] - b.vals[i]; }); var r = {}; o.forEach(function (s, k) { r[s.ad] = k + 1; }); return r; };
       var r0 = sira(i0), r1 = sira(i1), payI = function (s, i) { return paySeri[seri.indexOf(s)].vals[i]; };
       var satir = seri.slice().sort(function (a, b) { return r1[a.ad] - r1[b.ad]; }).map(function (s) {
-        var v0 = s.vals[i0], v1 = s.vals[i1], ch = v0 ? (v1 - v0) / Math.abs(v0) * 100 : null, cagr = yil > 0 && v0 > 0 && v1 > 0 ? (Math.pow(v1 / v0, 1 / yil) - 1) * 100 : null;
+        var v0 = s.vals[i0], v1 = s.vals[i1], ch = yuzdeAnlamli(v1, v0) ? (v1 - v0) / v0 * 100 : null, cagr = yil > 0 && v0 > 0 && v1 > 0 ? (Math.pow(v1 / v0, 1 / yil) - 1) * 100 : null;
         var arr = VK.values(ds, g.kod, y1) || [], ic = s.ids.filter(function (i) { return arr[i] != null; }).sort(function (a, b) { return iyiYuksek ? arr[b] - arr[a] : arr[a] - arr[b]; });
         return { s: s, v0: v0, v1: v1, ch: ch, cagr: cagr, pay0: payI(s, i0), pay1: payI(s, i1), d: r0[s.ad] - r1[s.ad], ust: ic[0], alt: ic[ic.length - 1], arr: arr };
       });

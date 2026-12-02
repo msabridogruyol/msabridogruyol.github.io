@@ -893,11 +893,11 @@
       (Object.keys(KUL).length ? '<h3>Bu raporda kullanılan kaynaklar</h3><ul class="kent-kaynaklar">' + Object.keys(KUL).sort(function (a, b) { return a.localeCompare(b, 'tr'); }).map(function (k) { return '<li>' + esc(k) + (KUL[k] ? ': <a href="' + esc(KUL[k]) + '" target="_blank" rel="noopener">' + esc(KUL[k]) + '</a>' : '') + '</li>'; }).join('') + '</ul>' : '') +
       '<p>' + yontem + ' Oran ve yüzde göstergelerinde değişim puan farkı olarak, diğerlerinde yüzde değişim olarak gösterilir. Rapor ' + CAP + ' yılı esas alınarak hazırlanmıştır; tablolar bu yıla kadar olan son ' + YIL + ' yılı, grafikler serinin tamamını gösterir.</p>' +
       '<p>Bu rapor Veri Köprüsü tarafından ' + tarih + ' tarihinde, yayımlanan son verilerle otomatik olarak üretilmiştir. Çevrim içi sürüm: msabridogruyol.com/veri-koprusu/' + esc(rota(o)) + '</p>' +
-      '<p class="kent-imza">© ' + new Date().getFullYear() + ' Mustafa Sabri Doğruyol. Tüm hakları saklıdır. Atıf: Doğruyol, M. S. (' + new Date().getFullYear() + '). ' + esc(ad) + ' ' + raporAd + ' (' + CAP + '). Veri Köprüsü.</p></section>';
+      '<p class="kent-imza">© ' + new Date().getFullYear() + ' Mustafa Sabri Doğruyol. Tüm hakları saklıdır. Atıf: Doğruyol, M. S. (' + new Date().getFullYear() + '). ' + esc(L.tur === 'turkiye' ? '' : ad + ' ') + raporAd + ' (' + CAP + '). Veri Köprüsü.</p></section>';
     kok.innerHTML = arac(o, ys) + '<div class="kent-belge">' + kapak + icindekiler + '<section class="kent-bolum" id="kb-ozet"><h2>Yönetici özeti</h2>' + ozet() + '</section>' + govde + (L.tur === 'il' ? '<div data-ek="ilcekars"></div>' : '') + kaynak + arka + '</div>';
     aracBagla(o, ys);
     document.getElementById('kent-yazdir').onclick = function () {
-      var eski = document.title; document.title = ad + ' ' + raporAd + ' (' + CAP + ') – Veri Köprüsü';
+      var eski = document.title; document.title = (L.tur === 'turkiye' ? '' : ad + ' ') + raporAd + ' (' + CAP + ') – Veri Köprüsü';
       I.olay('download', raporAd + ': ' + ad); sayfaNumarala(kok); window.print(); setTimeout(function () { document.title = eski; }, 1500);
     };
     var numarala = function () {

@@ -174,7 +174,9 @@
       var ilceTop = ilce ? ilce.reduce(function (t, r) { return t + r.v; }, 0) : 0;
       // giriş cümlesi
       var c = [];
-      c.push((H ? 'Türkiye\'de ' + il.y + ' yılında ' + (B === 'işletme' ? 'arıcılık yapan ' + T(trTop) + ' bulunmaktadır' : T(trTop) + ' ' + ADK + ' bulunmaktadır') : 'Türkiye\'de ' + il.y + ' yılında ' + T(trTop) + ' ' + ADK + ' üretilmiştir') + (d10 != null ? '; ' + (H ? 'sayı' : 'üretim') + ' ' + y10.y + ' yılına göre %' + nf(Math.abs(d10), 1) + ' ' + (d10 >= 0 ? 'artmıştır' : 'azalmıştır') : '') + '.');
+      // hayvan sayılarında içinde bulunulan yıl Haziran sayımıdır (Aralık değeri henüz yayımlanmamıştır)
+      var yilAd = H && il.y >= new Date().getFullYear() ? il.y + ' Haziran sayımında' : il.y + ' yılında';
+      c.push((H ? 'Türkiye\'de ' + yilAd + ' ' + (B === 'işletme' ? 'arıcılık yapan ' + T(trTop) + ' bulunmaktadır' : T(trTop) + ' ' + ADK + ' bulunmaktadır') : 'Türkiye\'de ' + il.y + ' yılında ' + T(trTop) + ' ' + ADK + ' üretilmiştir') + (d10 != null ? '; ' + (H ? 'sayı' : 'üretim') + ' ' + y10.y + ' yılına göre %' + nf(Math.abs(d10), 1) + ' ' + (d10 >= 0 ? 'artmıştır' : 'azalmıştır') : '') + '.');
       if (sirali.length) c.push((H ? 'En çok bulunduğu il ' : 'En çok üreten il ') + ilAd(sirali[0].i) + ' (Türkiye ' + (H ? 'toplamındaki' : 'üretimindeki') + ' payı ' + pay(sirali[0].v, top) + ')' + (sirali.length > 5 ? '; ilk beş ilin toplam payı ' + pay(bes, top) : '') + '. ' + (H ? (ilce && ilce.length ? n + ' il ve ' + ilce.length + ' ilçede kayıt bulunmaktadır.' : n + ' ilde kayıt bulunmaktadır.') : 'Ürün ' + n + ' ilde' + (ilce && ilce.length ? ' ve ' + ilce.length + ' ilçede' : '') + ' üretilmektedir.'));
       if (ilce && ilce.length) c.push('İlçeler arasında ilk sırada ' + I.ilceAdi(ilce[0].x) + ' yer alır (' + ilAd(ilce[0].x.plaka - 1) + ', ilçeler toplamındaki payı ' + pay(ilce[0].v, ilceTop) + ').');
       // bölgeler
@@ -270,14 +272,15 @@
     var B = u.birim || 'ton', ADK = u.ad.toLocaleLowerCase('tr'), ne = u.hayvan ? ' sayısı' : ' üretimi', T = function (v) { return ton(v, B); };
     var ilk = s[0], son = s[s.length - 1], mx = s.reduce(function (a, b) { return b.v > a.v ? b : a; }), mn = s.reduce(function (a, b) { return b.v < a.v ? b : a; });
     var d = ilk.v ? (son.v - ilk.v) / ilk.v * 100 : null, c = [];
-    c.push(ilk.y + '–' + son.y + ' döneminde Türkiye ' + ADK + ne + ' ' + T(ilk.v) + ' düzeyinden ' + T(son.v) + ' düzeyine ' + (d == null ? 'değişmiştir' : d >= 0 ? 'çıkmıştır (%' + nf(d, 1) + ' artış)' : 'azalmıştır (%' + nf(-d, 1) + ' azalış)') + '.');
+    c.push(ilk.y + '–' + son.y + ' döneminde Türkiye ' + ADK + ne + ' ' + T(ilk.v) + ' düzeyinden ' + T(son.v) + ' düzeyine ' + (d == null ? 'değişmiştir' : d >= 0 ? 'çıkmıştır (' + (d >= 1000 ? 'yaklaşık ' + nf(1 + d / 100, 0) + ' kat' : '%' + nf(d, 1) + ' artış') + ')' : 'azalmıştır (%' + nf(-d, 1) + ' azalış)') + '.');
     if (mx !== son && mx !== ilk) c.push('En yüksek değer ' + mx.y + ' yılında (' + T(mx.v) + ') gerçekleşmiştir.');
     if (mn !== son && mn !== ilk) c.push('En düşük değer ' + mn.y + ' yılında (' + T(mn.v) + ') görülmüştür.');
     var son5 = s.filter(function (o) { return o.y > son.y - 5; });
     if (son5.length >= 4) {
       var art = 0; for (var i = 1; i < son5.length; i++) art += son5[i].v > son5[i - 1].v ? 1 : -1;
-      c.push('Son beş yılda' + ne + ' ' + (art >= 2 ? 'genel olarak artış eğilimindedir.' : art <= -2 ? 'genel olarak azalış eğilimindedir.' : 'dalgalı bir seyir izlemiştir.'));
+      c.push('Son beş yılda ' + ADK + ne + ' ' + (art >= 2 ? 'genel olarak artış eğilimindedir.' : art <= -2 ? 'genel olarak azalış eğilimindedir.' : 'dalgalı bir seyir izlemiştir.'));
     }
+    if (u.hayvan && son.y >= new Date().getFullYear()) c.push(son.y + ' değeri Haziran sayımıdır; önceki yıllar yıl sonu (Aralık) değeridir.');
     return c.join(' ');
   }
 

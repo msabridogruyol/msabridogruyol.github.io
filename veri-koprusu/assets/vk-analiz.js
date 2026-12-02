@@ -655,7 +655,7 @@
     if (sg.length >= 2) {
       var c0 = sg[0], c1 = sg[sg.length - 1], rel = (c1.cv - c0.cv) / Math.abs(c0.cv || 1) * 100;
       var yon = Math.abs(rel) < 3 ? 'belirgin biçimde değişmedi' : rel < 0 ? 'daraldı' : 'açıldı';
-      var t0 = VK.turkiye(ds, gg, c0.y), t1 = VK.turkiye(ds, gg, c1.y), trD = t0 && t1 && t0.v ? (t1.v - t0.v) / Math.abs(t0.v) * 100 : null;
+      var t0 = VK.turkiye(ds, gg, c0.y), t1 = VK.turkiye(ds, gg, c1.y), trD = t0 && t1 && t0.v > 0 && t1.v >= 0 ? (t1.v - t0.v) / t0.v * 100 : null;
       var bt = VK.beta(ds, gg.kod), bs = '';
       if (bt && bt.n >= 30 && Math.abs(bt.r) >= 0.2) bs = bt.b < 0 ? '; başlangıç değeri düşük olan illerde değişim daha hızlı oldu' : '; başlangıç değeri yüksek olan illerde değişim daha hızlı oldu';
       var trMetin = trD == null ? '' : trD >= 200 ? 'Türkiye değeri ' + nf(t1.v / t0.v, t1.v / t0.v < 10 ? 1 : 0) + ' katına çıktı' + (/TL|\$|lira|dolar/i.test(gg.birim || '') ? ' (nominal)' : '') + ', ' : 'Türkiye değeri ' + pctf(trD) + ' değişti, ';
@@ -977,7 +977,7 @@
     var gen = rows.reduce(function (a, o) { return a + (o.hi - o.lo); }, 0) / rows.length, oyn = rows.slice().sort(function (p, q) { return (q.hi - q.lo) - (p.hi - p.lo); }).slice(0, 5);
     var karar = gen < 6 ? 'Sıralama ağırlık seçimine karşı sağlam' : gen < 14 ? 'Sıralama ağırlık seçimine orta düzeyde duyarlı' : 'Sıralama ağırlık seçimine belirgin biçimde duyarlı';
     $('x-guv-meta').textContent = 'Her sütun bir il. Nokta mevcut ağırlıklarla sıra; çubuk, her göstergenin ağırlığı rastgele %50 artırılıp azaltıldığında (' + DN + ' deneme) sıranın %90 olasılıkla düştüğü aralık. Kısa çubuk, ilin sırasının ağırlık seçimine bağlı olmadığını gösterir.';
-    $('x-guv-sonuc').innerHTML = '<h4>' + karar + '</h4><p>İller ortalama ' + nf(gen, 1) + ' basamaklık bir aralıkta oynuyor. İlk 10\'daki illerin ' + sabit + '\'i denemelerin en az %95\'inde ilk 10\'da kalıyor. Sırası ağırlıklara en duyarlı iller: ' + oyn.map(function (o) { return ilLink(o.i) + ' <small>(' + o.lo + '.–' + o.hi + '.)</small>'; }).join(', ') + '.</p>';
+    $('x-guv-sonuc').innerHTML = '<h4>' + karar + '</h4><p>İller ortalama ' + nf(gen, 1) + ' basamaklık bir aralıkta oynuyor. İlk 10\'daki illerin ' + VK.ek3(sabit) + ' denemelerin en az %95\'inde ilk 10\'da kalıyor. Sırası ağırlıklara en duyarlı iller: ' + oyn.map(function (o) { return ilLink(o.i) + ' <small>(' + o.lo + '.–' + o.hi + '.)</small>'; }).join(', ') + '.</p>';
     $('x-guv-csv').onclick = function () { csv('veri-koprusu-endeks-guvenilirlik.csv', ['İl', 'Mevcut sıra', 'Ortanca sıra', 'Alt sınır (%5)', 'Üst sınır (%95)'], rows.map(function (o) { return [ilAd(o.i), o.r, o.med, o.lo, o.hi]; })); };
   }
 

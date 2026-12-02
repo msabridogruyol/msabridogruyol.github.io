@@ -337,6 +337,9 @@
     if (p.length >= 2 && norm(p[1]).indexOf(norm(p[0])) === 0) p.shift();
     x = p.map(cumleBicimi).join(' – ');
     x = x.replace(/([0-9A-Za-zÇĞİÖŞÜçğıöşü])\((?!\))/g, '$1 (');
+    // BDDK tablo adı tekrarı ("Toplam mevduat (Mevduat)") ve CİP yazımı ("İlkokul /Öğretmen başına")
+    x = x.replace(/\s+\((Mevduat|Krediler|Oranlar|Dosya|Şubeler \(Adet\) ve nüfusa göre dağılım|Altın kredileri ve altın mevduatı)\)$/, '')
+      .replace(/\s+\/(\S)/g, function (m, c) { return ' ' + c.toLocaleLowerCase('tr'); });
     return x.charAt(0).toLocaleUpperCase('tr') + x.slice(1);
   };
   // TÜİK CİP'te birim alanına kırılım yazılmış göstergeler ("Konut satış sayıları" / "ilk satış"); toplayıcı artık doğru yazar
@@ -477,9 +480,11 @@
     return n + "'" + e;
   }
   D.lc = lc; D.de = de;
-  function pct(a, b) { return a ? (b - a) / Math.abs(a) * 100 : null; }
+  function pct(a, b) { return a != null && b != null && a > 0 && b >= 0 ? (b - a) / a * 100 : null; }   // eksi ya da sıfır tabanda yüzde anlamsız
+  // "%12 arttı", "%8 azaldı"; %1000 üstünde "yaklaşık 69 katına çıktı"
+  function degSoz(p) { return Math.abs(p) < 0.05 ? 'değişmedi' : p >= 1000 ? 'yaklaşık ' + pf(p) + 'ına çıktı' : pf(p) + ' ' + (p > 0 ? 'arttı' : 'azaldı'); }
   function yonKelime(p) { return p > 0 ? 'arttı' : p < 0 ? 'azaldı' : 'değişmedi'; }
-  function pf(p) { return '%' + NF({ maximumFractionDigits: Math.abs(p) < 10 ? 1 : 0 }).format(Math.abs(p)); }
+  function pf(p) { if (p >= 1000) { var k = 1 + p / 100; return NF({ maximumFractionDigits: k < 10 ? 1 : 0 }).format(k) + ' kat'; } return '%' + NF({ maximumFractionDigits: Math.abs(p) < 10 ? 1 : 0 }).format(Math.abs(p)); }
   function valAt(ds, kod, y, idx) {
     if (idx == null) { var t = D.turkiye(ds, ds.byKod[kod], y); return t ? t.v : null; }
     var a = D.values(ds, kod, y); return a ? a[idx] : null;
@@ -747,7 +752,7 @@
           var farkla = !g.toplanabilir || Object.keys(m0).some(function (k) { return m0[k] < 0; }) || Object.keys(m1).some(function (k) { return m1[k] < 0; });
           Object.keys(m1).forEach(function (k) {
             if (m1[k] == null || m0[k] == null) return;
-            if (farkla) ch.push([k, m1[k] - m0[k]]); else if (m0[k]) ch.push([k, (m1[k] - m0[k]) / Math.abs(m0[k]) * 100]);
+            if (farkla) ch.push([k, m1[k] - m0[k]]); else if (m0[k] > 0 && m1[k] >= 0) ch.push([k, (m1[k] - m0[k]) / m0[k] * 100]);
           });
           if (ch.length >= 3) {
             ch.sort(function (a, b) { return b[1] - a[1]; });
@@ -756,7 +761,7 @@
             var od = g.ondalik != null ? g.ondalik : 1;
             var sp = farkla
               ? function (v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + nfmt(Math.abs(v), od) + (g.birim === '%' ? ' puan' : g.birim ? ' ' + g.birim : ''); }
-              : function (v) { return Math.abs(v) < 0.05 ? '%0' : (v > 0 ? '+' : '−') + '%' + nfmt(Math.abs(v), 1); };
+              : function (v) { return Math.abs(v) < 0.05 ? '%0' : v >= 1000 ? pf(v) : (v > 0 ? '+' : '−') + '%' + nfmt(Math.abs(v), 1); };
             var nn = ch.length, artan = ch.filter(function (x) { return x[1] > esik; }).length;
             var bas = dusen === 0 ? g.ad + ': hiçbir ilçede düşüş yok' : dusen === nn ? g.ad + ': tüm ilçelerde düşüş' : g.ad + ': ' + dusen + ' ilçede düşüş, ' + artan + ' ilçede artış';
             out.push({ tur: 'degisim', baslik: bas, metin: y0 + '–' + y1 + ' döneminde ' + lc(g.ad) + ' en çok ' + ilcede(up[0]) + ' (' + sp(up[1]) + '), en az ' + ilcede(dn[0]) + ' (' + sp(dn[1]) + ') değişti.' + (dusen && dusen < nn ? ' ' + nn + ' ilçenin ' + ek3(dusen) + ' azaldı.' : ''), onem: 40 + (farkla ? 20 : Math.min(40, Math.abs(up[1] - dn[1]))), kodlar: [g.kod] });
@@ -778,12 +783,12 @@
         if (m1[ik] == null) return;
         var rk = D.ilceRanks(m1, g.yon), r = rk.r[ik];
         if (ys.length >= 2 && m0[ik] && !(g.formul && /\balan\b/.test(g.formul))) {
-          var p = (m1[ik] - m0[ik]) / Math.abs(m0[ik]) * 100, ilv0 = D.ilceIlDegeri(det, g, y0), ilv1 = D.ilceIlDegeri(det, g, y1);
-          var pil = ilv0 && ilv1 && ilv0.v ? (ilv1.v - ilv0.v) / Math.abs(ilv0.v) * 100 : null;
+          var p = pct(m0[ik], m1[ik]), ilv0 = D.ilceIlDegeri(det, g, y0), ilv1 = D.ilceIlDegeri(det, g, y1);
+          var pil = ilv0 && ilv1 ? pct(ilv0.v, ilv1.v) : null;
           if (Math.abs(p) >= 1 || (pil != null && Math.abs(p - pil) >= 2)) {
             var ters = pil != null && ((p > 0.5 && pil < -0.5) || (p < -0.5 && pil > 0.5));
             var ik2 = !g.yon || g.yon === 'notr' ? '' : ((g.yon === 'yuksek_iyi') === (p > 0) ? 'olumlu' : 'olumsuz');
-            out.push({ tur: ters ? 'ayrisma' : 'degisim', baslik: g.ad + ' ' + (p > 0 ? '+' : '−') + '%' + nfmt(Math.abs(p), 1), metin: y0 + '–' + y1 + ' döneminde ' + ilcede(ik) + ' ' + lc(g.ad) + ' ' + '%' + nfmt(Math.abs(p), 1) + ' ' + (p > 0 ? 'arttı' : 'azaldı') + (pil != null ? '; il genelinde ' + (ilv1.tur === 'ortalama' ? 'ilçe ortalaması ' : '') + '%' + nfmt(Math.abs(pil), 1) + ' ' + (pil > 0 ? 'arttı' : pil < 0 ? 'azaldı' : 'değişmedi') : '') + '.', onem: (ters ? 80 : 35) + Math.min(40, Math.abs(p)), kodlar: [g.kod], iyi: ik2 });
+            out.push({ tur: ters ? 'ayrisma' : 'degisim', baslik: g.ad + ' ' + (p >= 1000 ? pf(p) : (p > 0 ? '+' : '−') + pf(p)), metin: y0 + '–' + y1 + ' döneminde ' + ilcede(ik) + ' ' + lc(g.ad) + ' ' + degSoz(p) + (pil != null ? '; il genelinde ' + (ilv1.tur === 'ortalama' ? 'ilçe ortalaması ' : '') + degSoz(pil) : '') + '.', onem: (ters ? 80 : 35) + Math.min(40, Math.abs(p)), kodlar: [g.kod], iyi: ik2 });
           }
         }
         if (rk.n >= 4 && r && (r === 1 || r === rk.n)) {
