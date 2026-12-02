@@ -610,23 +610,20 @@
    "kaynak_id": "oranlar",
    "kaynak": "Nüfusa oranlanmış göstergeler (türetilmiş)",
    "url": "https://data.tuik.gov.tr",
-   "alindi": "2026-12-02T04:59:30Z",
+   "alindi": "2026-12-02T05:32:02Z",
    "durum": "tamam",
-   "il_gosterge": 11,
+   "il_gosterge": 36,
    "ilce_gosterge": 1,
    "yillar": [
     "2007",
     "2025"
    ],
    "mesajlar": [
-    "1000 kişiye motorlu kara taşıtı: il düzeyinde yeterli veri yok, alınmadı.",
-    "1000 kişiye motosiklet: il düzeyinde yeterli veri yok, alınmadı.",
-    "1000 kişiye kamyonet: il düzeyinde yeterli veri yok, alınmadı.",
-    "Kişi başı günlük dağıtılan su (belediyeler, il nüfusuna göre): il düzeyinde yeterli veri yok, alınmadı.",
-    "Kaynak paketi henüz olmayan oranlar atlandı: btk, dhmi, epdk, saglik, tuik_bulten, turkpatent."
+    "100 bin kişiye ceza infaz kurumuna giren hükümlü: il düzeyinde yeterli veri yok, alınmadı.",
+    "Kaynak paketi henüz olmayan oranlar atlandı: btk."
    ],
    "dosya": "oranlar.json",
-   "boyut": 158080,
+   "boyut": 327516,
    "ekler": [],
    "sure_sn": 0
   },
@@ -812,5 +809,5 @@
    "sure_sn": 4
   }
  },
- "guncelleme": "2026-12-02T05:30:58Z"
+ "guncelleme": "2026-12-02T05:32:02Z"
 }
