@@ -1281,3 +1281,15 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
   .vk-urun .kent-bolum__serit{margin-top:8mm}
   .vk-urun .kent-bolum__serit+h2{margin-top:0}
 }
+
+/* Üst çubuk: Veri Köprüsü sayfasında menüde fazladan bağlantılar (Raporlar, Ürünler) olduğu için ana siteye dönüş düğmesi daha geniş ekranda gizlenir; aksi hâlde çubuk 1080–1460 px arasında taşıyordu */
+@media (max-width:1460px){ body.vk .bar__cta{display:none} }
+
+/* Dar ekran: rapor tabloları kaydırılabilir, tema başlığındaki PDF düğmesi alt satıra iner, ürün tanıtım kartı taşmaz */
+@media screen and (max-width:700px){
+  .kent-g__ic,.kent-iki>*{min-width:0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .kent-g__ic>.kent-tablo,.kent-iki .kent-tablo{min-width:max-content}
+  .vk-theme-head{flex-wrap:wrap}
+  .vk-theme-head .vk-tema-rapor{margin-left:0}
+  .vk-urun__tanit,.vk-urun__tanit>*{min-width:0;max-width:100%}
+}
