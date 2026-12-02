@@ -305,25 +305,97 @@
       return '<a class="vk-tab" href="#/tema/' + t.slug + '" data-slug="' + t.slug + '" style="--c:' + t.renk + '" data-track="Tema: ' + esc(t.ad) + '"><span class="vk-tab__ico">' + t.ikon + '</span>' + esc(t.ad) + '</a>';
     }).join('');
     $('themes').parentNode.hidden = !ST.temalar.length;
-    $('il-list').innerHTML = VK.iller.map(function (il) { return '<option value="' + esc(il.ad) + '">'; }).join('') +
-      VK.ilceler.filter(function (x) { return !x.merkez; }).map(function (x) { return '<option value="' + esc(x.ad + ' (' + VK.byKod[x.plaka].ad + ')') + '">'; }).join('');
-    function findPlace(v) {
-      var m = VK.matchIl('', v); if (m.il) return { il: m.il };
-      var mm = /^(.*)\((.*)\)\s*$/.exec(v || ''), ilAd = mm ? mm[2] : null, ad = mm ? mm[1] : v;
-      if (ilAd) { var i2 = VK.matchIl('', ilAd).il; if (i2) { var x = VK.matchIlce(i2.kod, ad).ilce; if (x) return { il: i2, ilce: x }; } }
-      var n = VK.norm(ad), hits = VK.ilceler.filter(function (x) { return !x.merkez && x.n === n; });
-      if (hits.length === 1) return { il: VK.byKod[hits[0].plaka], ilce: hits[0] };
-      return null;
+    /* Ana sayfa araması: il, ilçe ve gösterge ("arpa", "işsizlik", "hemşire"…) aynı kutuda.
+       Öneriler kutunun altında gruplu listelenir; ok tuşları ve Enter ile seçilir. */
+    var ARA = { el: null, l: [], i: -1 };
+    function araDizin() {
+      if (ARA.dz) return ARA.dz;
+      var n = VK.norm, dz = [];
+      VK.iller.forEach(function (il) { dz.push({ tur: 'il', ad: il.ad, n: n(il.ad), alt: il.bolge + ' Bölgesi', git: 'il/' + il.slug }); });
+      VK.ilceler.forEach(function (x) { if (x.merkez) return; var il = VK.byKod[x.plaka]; dz.push({ tur: 'ilce', ad: x.ad, n: n(x.ad), alt: il.ad + ' ili', git: 'il/' + il.slug + '/' + x.slug }); });
+      var gor = {};
+      ST.temalar.forEach(function (t) {
+        t.gs.forEach(function (g) {
+          var ys = VK.years(ST.ds, g.kod); if (!ys.length) return;
+          var ad = VK.adSade ? VK.adSade(g.ad) : g.ad, k = n(ad); if (gor[k]) return; gor[k] = 1;
+          dz.push({ tur: 'g', ad: ad, n: k, gk: g.kod, ek: n((g.alttema || '') + ' ' + t.ad), alt: t.ad + (g.alttema ? ' · ' + g.alttema : '') + ' · ' + ys[0] + (ys.length > 1 ? '–' + ys[ys.length - 1] : ''), renk: t.renk, git: 'tema/' + t.slug, g: g.kod, yon: g.yon && g.yon !== 'notr', topl: g.toplanabilir });
+        });
+      });
+      // yalnızca ilçe düzeyinde bulunan göstergeler: il profilinin ilçe haritasında görülür
+      // ilçe düzeyindeki göstergeler: il profilindeki ilçe haritasında açılır (aynı adlı il göstergesi varsa en yüksek değerli ilde)
+      var gorI = {};
+      (ST.ds.ilce_gostergeler || []).forEach(function (g) {
+        var ad = (VK.adSade ? VK.adSade(g.ad) : g.ad).replace(/\s*\(ilçe\)$/i, ''), k = n(ad); if (gorI[k]) return; gorI[k] = 1;
+        var es = dz.filter(function (o) { return o.tur === 'g' && o.n === k; })[0];
+        dz.push({ tur: 'gi', ad: ad + ' (ilçeler)', n: k, ek: n(g.kategori || ''), alt: (g.kategori || 'Gösterge') + ' · ilçe haritası', renk: katRenk(g.kategori), git: null, g: g.kod, esKod: es ? es.gk : null });
+      });
+      return (ARA.dz = dz);
     }
+    function araBul(q) {
+      var n = VK.norm(q).trim(); if (n.length < 2) return [];
+      var kel = n.split(/\s+/);
+      var puan = function (o) {
+        var p = 0;
+        var ilkKelime = o.n.split(' ')[0];
+        if (o.n === n) p += 100; else if (ilkKelime === n) p += 70; else if (o.n.indexOf(n) === 0) p += 60; else if ((' ' + o.n).indexOf(' ' + n) >= 0) p += 45; else if (o.n.indexOf(n) >= 0) p += 25;
+        else if (kel.every(function (k) { return (o.n + ' ' + (o.ek || '')).indexOf(k) >= 0; })) p += 12; else return 0;
+        if (o.tur === 'il') p += 8; if (o.tur === 'g') p += (o.yon ? 3 : 0) - o.ad.length / 40; if (o.tur === 'gi') p -= 6;
+        return p;
+      };
+      var l = araDizin().map(function (o) { return { o: o, p: puan(o) }; }).filter(function (x) { return x.p > 0; }).sort(function (a, b) { return b.p - a.p; });
+      var yer = l.filter(function (x) { return x.o.tur === 'il' || x.o.tur === 'ilce'; }).slice(0, 5), gos = l.filter(function (x) { return x.o.tur === 'g' || x.o.tur === 'gi'; }).slice(0, 8);
+      // en iyi eşleşmenin bulunduğu grup önce gelir; Enter ilk satırı açar ("arpa" → Arpa üretimi, "bolv" → Bolvadin)
+      var once = gos.length && (!yer.length || gos[0].p > yer[0].p) ? gos.concat(yer) : yer.concat(gos);
+      return once.map(function (x) { return x.o; });
+    }
+    function araCiz() {
+      var q = $('il-search').value, l = ARA.l = araBul(q); ARA.i = l.length ? 0 : -1;
+      var el = ARA.el; if (!el) { el = ARA.el = document.createElement('div'); el.className = 'vk-ara'; el.id = 'ara-sonuc'; el.setAttribute('role', 'listbox'); $('il-search').parentNode.appendChild(el); }
+      if (!l.length) { el.hidden = q.trim().length < 2; el.innerHTML = '<p class="vk-ara__yok">"' + esc(q) + '" için il, ilçe ya da gösterge bulunamadı.</p>'; return; }
+      var bas = { il: 'İl ve ilçeler', ilce: 'İl ve ilçeler', g: 'Göstergeler', gi: 'Göstergeler' }, son = '';
+      el.innerHTML = l.map(function (o, i) {
+        var h = bas[o.tur] !== son ? '<p class="vk-ara__bas">' + (son = bas[o.tur]) + '</p>' : '';
+        return h + '<a role="option" class="vk-ara__o' + (i === ARA.i ? ' is-on' : '') + '" data-i="' + i + '" href="' + (o.git ? '#/' + o.git + (o.g ? '?g=' + encodeURIComponent(o.g) : '') : '#/') + '"' + (o.renk ? ' style="--c:' + o.renk + '"' : '') + '>' +
+          '<span class="vk-ara__ik vk-ara__ik--' + o.tur + '"></span><span class="vk-ara__ad">' + esc(o.ad) + '</span><span class="vk-ara__alt">' + esc(o.alt) + '</span></a>';
+      }).join('');
+      el.hidden = false;
+    }
+    function araSec(o) {
+      if (!o) return;
+      ARA.el.hidden = true; $('il-search').blur();
+      I_olay('İl ara: ' + (o.tur === 'g' || o.tur === 'gi' ? 'gösterge' : o.tur), o.ad);
+      if (o.tur === 'gi') {   // ilçe göstergesi: aynı adlı il göstergesinde en yüksek değerli ilin ilçe haritasında açılır
+        var hedef = ST.il != null ? ST.il : 5;
+        if (o.esKod) { var ys = VK.years(ST.ds, o.esKod), a = ys.length ? VK.values(ST.ds, o.esKod, ys[ys.length - 1]) : null; if (a) { var mx = -1; a.forEach(function (v, i) { if (v != null && (mx < 0 || v > a[mx])) mx = i; }); if (mx >= 0) hedef = mx; } }
+        var il = VK.iller[hedef];
+        ST.ig = o.g; setHash('il/' + il.slug, { ilce: '1' }); return;
+      }
+      if (o.g) setHash(o.git, { g: o.g }); else setHash(o.git);
+    }
+    function I_olay(a, b) { try { if (window.VKI && VKI.olay) VKI.olay('search', a + ': ' + b); } catch (e) { /* */ } }
     function goIl() {
-      var f = findPlace($('il-search').value);
-      if (f && f.ilce) setHash('il/' + f.il.slug + '/' + f.ilce.slug);
-      else if (f) setHash('il/' + f.il.slug);
-      else { $('il-search').setCustomValidity('İl ya da ilçe bulunamadı'); $('il-search').reportValidity(); setTimeout(function () { $('il-search').setCustomValidity(''); }, 1500); }
+      if (ARA.l.length && ARA.i >= 0) return araSec(ARA.l[ARA.i]);
+      var l = araBul($('il-search').value);
+      if (l.length) return araSec(l[0]);
+      $('il-search').setCustomValidity('İl, ilçe ya da gösterge bulunamadı'); $('il-search').reportValidity(); setTimeout(function () { $('il-search').setCustomValidity(''); }, 1500);
     }
+    $('il-search').removeAttribute('list');
     $('il-go').onclick = goIl;
-    $('il-search').addEventListener('keydown', function (e) { if (e.key === 'Enter') goIl(); });
-    $('il-search').addEventListener('change', function () { if (findPlace(this.value)) goIl(); });
+    $('il-search').addEventListener('input', araCiz);
+    $('il-search').addEventListener('focus', function () { if (this.value.trim().length >= 2) araCiz(); });
+    $('il-search').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); goIl(); return; }
+      if (e.key === 'Escape' && ARA.el) { ARA.el.hidden = true; return; }
+      if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && ARA.l.length) {
+        e.preventDefault(); ARA.i = (ARA.i + (e.key === 'ArrowDown' ? 1 : -1) + ARA.l.length) % ARA.l.length;
+        ARA.el.querySelectorAll('.vk-ara__o').forEach(function (a) { var on = +a.dataset.i === ARA.i; a.classList.toggle('is-on', on); if (on) a.scrollIntoView({ block: 'nearest' }); });
+      }
+    });
+    document.addEventListener('click', function (e) {
+      if (!ARA.el || ARA.el.hidden) return;
+      var a = e.target.closest('.vk-ara__o'); if (a) { e.preventDefault(); araSec(ARA.l[+a.dataset.i]); return; }
+      if (!e.target.closest('.vk-search')) ARA.el.hidden = true;
+    });
 
     // İlçe katmanı
     $('ilce-year').onchange = function () { ST.iy = +this.value; drawIlceSection(); };

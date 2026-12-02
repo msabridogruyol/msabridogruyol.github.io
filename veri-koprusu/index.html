@@ -39,7 +39,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="assets/vk.css?v=202612021130">
+<link rel="stylesheet" href="assets/vk.css?v=202612021145">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -122,10 +122,9 @@
           </div>
           <p class="vk-lead">Türkiye'nin 81 ili için açık kamu verilerini temalara ayrılmış haritalar, il ve ilçe profilleri, köy bilgileri, analizler ve dünya karşılaştırmasıyla bir arada sunar.</p>
           <div class="vk-search">
-            <label for="il-search" class="sr">İl ya da ilçe ara</label>
-            <input id="il-search" type="search" list="il-list" placeholder="İl ya da ilçe ara: Afyonkarahisar, Bolvadin…" autocomplete="off">
-            <datalist id="il-list"></datalist>
-            <button class="btn btn--solid" type="button" id="il-go" data-track="İl ara: Git">Profili aç</button>
+            <label for="il-search" class="sr">İl, ilçe ya da gösterge ara</label>
+            <input id="il-search" type="search" placeholder="İl, ilçe ya da konu ara: Bolvadin, arpa, işsizlik…" autocomplete="off" role="combobox" aria-controls="ara-sonuc" aria-autocomplete="list">
+            <button class="btn btn--solid" type="button" id="il-go" data-track="İl ara: Git">Ara</button>
           </div>
         </div>
         <dl class="vk-facts" id="facts"></dl>
@@ -805,7 +804,7 @@
 <script src="../assets/config.js"></script>
 <script src="assets/vk-data.js?v=202612021000"></script>
 <script src="assets/vk-wiki.js?v=202611301730"></script>
-<script src="assets/vk.js?v=202612021130"></script>
+<script src="assets/vk.js?v=202612021145"></script>
 <script src="../assets/tracker.js?v=202611301730"></script>
 </body>
 </html>
