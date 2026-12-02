@@ -197,6 +197,13 @@ window.SITE = {
       tags: ["JavaScript", "Supabase", "3B harita"],
       href: "veri-koprusu/",
       cta: { tr: "Paneli aç", en: "Open the dashboard" }
+    },
+    {
+      title: { tr: "Hukuk Sade", en: "Hukuk Sade (Plain Law)" },
+      desc: { tr: "14 temel kanunun 5.723 maddesini çocuk, genç ve yetişkin okurlar için sade dille, örneklerle ve resmî metinle anlatan okuma uygulaması ve cep kitabı serisi.", en: "A reader and pocket-book series explaining 5,723 articles of 14 core Turkish laws in plain language for children, teens and adults, with examples and the official text." },
+      tags: ["Hukuk okuryazarlığı", "JavaScript", "Python"],
+      href: "hukuk-sade/",
+      cta: { tr: "Uygulamayı aç", en: "Open the app" }
     }
   ],
 

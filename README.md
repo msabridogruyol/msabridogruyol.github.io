@@ -24,6 +24,18 @@ Sitenin en altındaki **Yönetici** bağlantısından giriş yapın.
 
 Önceki Afyonkarahisar Power BI panelinin yerini Afyonkarahisar'ın ilçe ve köy verisi alır; veri yüklenene kadar il sayfasından eski panele bağlantı verilir. Veri yayınlanana kadar sayfa eski Power BI panelini gösterir. Tasarımı sentetik veriyle görmek için `veri-koprusu/?ornek=1`.
 
+## Hukuk Sade
+
+`msabridogruyol.com/hukuk-sade/` adresinde 14 temel kanunun 5.723 maddesi; çocuk (8–12), genç (13–17) ve yetişkin seviyesinde sade anlatım, örnek ve resmî metin. Genel bakış (seviye örneği, kanun kartları, cep kitabı rafları, yöntem) ve okuma ekranı (`#/oku/<kanun>/<madde>/<seviye>`) tek sayfadadır. Tüm kanunlarda arama `veri/dizin.json` ile, ilk aramada yüklenir.
+
+Veri güncelleme: Hukuk Sade projesinde `python3 araclar/derle.py` çalıştırıldıktan sonra
+
+```
+python3 hukuk-sade/araclar/site_veri.py <hukuk-sade proje klasörü>
+```
+
+`hukuk-sade/veri/` klasörünü yeniden üretir (yalnızca okura gösterilen alanlar; iç notlar yayımlanmaz).
+
 ## Otomatik veri toplama
 
 `.github/workflows/veri-topla.yml` her ayın 3'ünde çalışır (GitHub > Actions > "Veri topla" > **Run workflow** ile istendiğinde de). Kaynakları çeker, `veri-koprusu/veri/otomatik/` klasörüne yazar ve depoya işler. Supabase'e yazmaz; yayına alma panelden yapılır:
@@ -78,6 +90,7 @@ Tek seferlik Supabase kurulumu için `supabase/KURULUM.md` dosyasına bakın.
 - `veri-koprusu/veri/otomatik/`: toplayıcının çıktıları (`durum.json` ve kaynak başına paket)
 - `.github/workflows/veri-topla.yml`: aylık otomatik çalışma
 - `veri-koprusu.html`: eski adres; yeni sayfaya yönlendirir
+- `hukuk-sade/`: Hukuk Sade sayfası (`assets/hs.js`, `hs.css`, `img/amblem.svg`, `veri/*.json`, `araclar/site_veri.py`)
 - `assets/admin-vk.js`, `assets/vendor/xlsx.full.min.js`: panelde Excel okuma/yazma
 - `data.js`: içeriğin yedeği; Supabase'e ulaşılamazsa kullanılır
 - `assets/config.js`: Supabase adresi ve herkese açık anahtar

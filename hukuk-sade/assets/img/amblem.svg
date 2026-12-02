@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+<defs><path id="hs-yay" d="M34,128 A86,86 0 0 1 206,128"/></defs>
+<text fill="currentColor" stroke="none" font-family="'Plus Jakarta Sans',system-ui,sans-serif" font-weight="800" font-size="25" letter-spacing="2.5"><textPath href="#hs-yay" startOffset="50%" text-anchor="middle">HUKUK SADE</textPath></text>
+<g fill="currentColor" stroke="none"><circle cx="19.1" cy="149.2" r="10"/><circle cx="220.9" cy="149.2" r="10"/><circle cx="29.9" cy="176.0" r="7"/><circle cx="210.1" cy="176.0" r="7"/><circle cx="45.2" cy="196.2" r="5"/><circle cx="194.8" cy="196.2" r="5"/><circle cx="120" cy="66" r="8"/></g>
+<path d="M120,74 V190" stroke-width="10"/>
+<path d="M60,104 Q120,82 180,104" stroke-width="7"/>
+<path d="M60,104 L42,152 M60,104 L78,152 M180,104 L162,152 M180,104 L198,152" stroke-width="3.2"/>
+<path d="M36,152 Q60,176 84,152 Z M156,152 Q180,176 204,152 Z" fill="currentColor" stroke-width="3"/>
+<path d="M120,192 C102,180 82,180 62,186 V206 C82,200 102,200 120,212 C138,200 158,200 178,206 V186 C158,180 138,180 120,192 Z" stroke-width="7"/>
+<path d="M120,192 V212" stroke-width="4"/>
+</svg>
