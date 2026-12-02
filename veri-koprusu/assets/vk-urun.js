@@ -204,7 +204,9 @@
         s.length > 1 ? ['Veri dönemi', s[0].y + '–' + son.y] : ['Veri yılı', String(il.y)]
       ].filter(Boolean);
       var kimHtml = function (ek) { return '<dl class="vk-kimlik">' + ek.concat(kim).map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>'; };
-      h += '<div class="kent-belge vk-urun" style="--c:' + renk + '"><p class="vk-urun__baski">Veri Köprüsü · Ürün Raporu · ' + new Date().toLocaleDateString('tr-TR') + ' · msabridogruyol.com/veri-koprusu/#/urun/' + u.slug + '</p><section class="panel vk-tanit has-foto vk-urun__tanit" id="urun-tanit">' +
+      var kap = { tur: 'Ürün Raporu', baslik: u.ad, alt: u.grup + ' · Türkiye geneli, iller' + (ilce && ilce.length ? ', ilçeler' : '') + ' ve bölgeler', renk: renk, donem: s.length > 1 ? s[0].y + '–' + son.y : String(il.y), yil: il.y, harita: { a: a }, etiket: u.grup, adres: '#/urun/' + u.slug,
+        hakkinda: u.ad + ' için Türkiye ' + (H ? 'toplamı' : 'üretimi') + ', en çok ' + (H ? 'bulunduğu' : 'üretildiği') + ' il ve ilçeler, bölgelere göre dağılım' + (s.length > 1 ? ' ve yıllar içindeki seyir' : '') + ' özetlenmiştir (TÜİK).' };
+      h += '<div class="kent-belge vk-urun" style="--c:' + renk + '">' + I.kapak(kap).replace('class="vk-kapak"', 'class="vk-kapak vk-kapak--baski"') + '<p class="vk-urun__baski">Veri Köprüsü · Ürün Raporu · ' + new Date().toLocaleDateString('tr-TR') + ' · msabridogruyol.com/veri-koprusu/#/urun/' + u.slug + '</p><section class="panel vk-tanit has-foto vk-urun__tanit" id="urun-tanit">' +
         '<figure class="vk-tanit__foto is-ad" aria-hidden="true" style="background:linear-gradient(135deg,' + renk + ',' + I.mixHex(renk, '#1b1e26', 0.45) + ')"><span>' + esc(u.ad) + '</span></figure>' +
         '<div class="vk-tanit__b"><p class="kent-kapak__ust">' + esc(u.grup) + '</p><h1 class="vk-urun__h">' + esc(u.ad) + '</h1><p class="vk-tanit__lead">' + esc(c.join(' ')) + '</p>' +
         '<p class="vk-tanit__txt" data-w="txt"></p><div data-w="kim">' + kimHtml([]) + '</div><p class="vk-tanit__src">Sayılar Veri Köprüsü verisidir (TÜİK).</p></div></section>';
@@ -225,7 +227,7 @@
       }
       if (ces.length > 1) h += '<section class="kent-bolum"><h2>Çeşitler ve türler (' + med.kat.yil + ')</h2>' + sekil(u.ad + ' üretiminin çeşitlere göre dağılımı', cubuk(ces, renk, ces.reduce(function (t, x) { return t + x.v; }, 0))) + KAYNAK + '</section>';
       if (benzer.length) h += '<section class="kent-bolum"><h2>' + (H ? 'Diğer hayvancılık profilleri' : 'Diğer ' + esc(u.grup.toLocaleLowerCase('tr'))) + '</h2><p class="vk-urun__benzer">' + benzer.map(function (x) { return '<a href="#/urun/' + x.slug + '">' + esc(x.ad) + '</a>'; }).join('') + '</p></section>';
-      kok.innerHTML = h + '</div>';
+      kok.innerHTML = h + I.arkaKapak(kap).replace('class="vk-kapak vk-kapak--arka"', 'class="vk-kapak vk-kapak--arka vk-kapak--baski"') + '</div>';
       document.getElementById('urun-sec').onchange = function () { location.hash = '#/urun/' + this.value; };
       tanitDoldur(u, TANIT.kimHtml);
       document.getElementById('urun-yazdir').onclick = function () {

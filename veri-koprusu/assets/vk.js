@@ -3277,7 +3277,49 @@
     $('csv-all').hidden = !ds.gostergeler.length;
   }
   // Çok göstergeli analiz modülü (vk-analiz.js) için iç yardımcılar
-  window.VKI = { kaynakBilgi: kaynakBilgi, kaynakLink: kaynakLink, kirilmaNotu: kirilmaNotu, IMZA: IMZA, analizHash: analizHash, yenidenCiz: function () { ST.atKey = {}; renderAnaliz(true); }, logTicks: logTicks, niceTicksF: niceTicks, ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
+
+  /* ------------------------------------------------------------------
+     Rapor kapakları (ön ve arka): bütün PDF raporlarında ortak.
+     Gece mavisi zemin, raporun konusuna göre boyanmış Türkiye haritası, raporun renginde ince şerit.
+     o: { tur: 'Kent Raporu', baslik, alt, renk, donem, yil, harita: { sec: [il sırası], a: [81 değer] }, adres }
+     ------------------------------------------------------------------ */
+  function kapakHarita(h, renk) {
+    var m = ST.map; if (!m) return '';
+    h = h || {};
+    var sec = {}; (h.sec || []).forEach(function (i) { sec[i] = 1; });
+    var a = h.a, br = [];
+    if (a) { var v = a.filter(function (x) { return x != null && x > 0; }).sort(function (p, q) { return p - q; }); for (var k = 1; k < 5; k++) { var j = (v.length - 1) * k / 5, lo = Math.floor(j); if (v.length) br.push(v[lo] + (v[Math.ceil(j)] - v[lo]) * (j - lo)); } }
+    var ton = function (x) { if (x == null || !(x > 0)) return null; var c = 0; while (c < br.length && x > br[c]) c++; return mixHex('#2a3463', renk, 0.25 + c * 0.17); };
+    var yol = m.iller.map(function (x, i) {
+      var f = h.sec && h.sec.length ? (sec[i] ? renk : '#262f5a') : a ? (ton(a[i]) || '#222a52') : '#28315c';
+      return '<path d="' + x.d + '" fill="' + f + '"' + (sec[i] ? ' class="sec"' : '') + '/>';
+    }).join('');
+    return '<svg class="vk-kapak__svg" viewBox="' + m.viewBox + '" aria-hidden="true">' + yol + '</svg>';
+  }
+  function tarihUzun(d) { return (d || new Date()).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+  function kapak(o) {
+    var renk = o.renk || '#9E1F3B';
+    return '<section class="vk-kapak" style="--kc:' + renk + '">' +
+      '<div class="vk-kapak__serit" aria-hidden="true"></div>' +
+      '<header class="vk-kapak__bas"><img src="assets/img/amblem-beyaz.webp" alt="" width="54" height="54"><div><b>Veri Köprüsü</b><span>Türkiye\'nin 81 ili için açık veri</span></div><span class="vk-kapak__tur">' + esc(o.tur) + '</span></header>' +
+      '<div class="vk-kapak__harita">' + kapakHarita(o.harita, renk) + '</div>' +
+      '<div class="vk-kapak__metin"><p class="vk-kapak__etiket">' + esc(o.etiket || o.tur) + '</p><h1>' + esc(o.baslik) + '</h1>' + (o.alt ? '<p class="vk-kapak__alt">' + esc(o.alt) + '</p>' : '') + '</div>' +
+      '<dl class="vk-kapak__bilgi">' + [['Dönem', o.donem], ['Esas yıl', o.yil], ['Hazırlanma tarihi', tarihUzun()], ['Hazırlayan', 'Mustafa Sabri Doğruyol']].filter(function (x) { return x[1]; }).map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + esc(String(x[1])) + '</dd></div>'; }).join('') + '</dl>' +
+      '<footer class="vk-kapak__alt2">msabridogruyol.com/veri-koprusu</footer></section>';
+  }
+  function arkaKapak(o) {
+    var renk = o.renk || '#9E1F3B', yil = new Date().getFullYear();
+    return '<section class="vk-kapak vk-kapak--arka" style="--kc:' + renk + '">' +
+      '<div class="vk-kapak__serit" aria-hidden="true"></div>' +
+      '<div class="vk-kapak__arka-ic">' +
+      '<img src="assets/img/amblem-beyaz.webp" alt="" width="96" height="96">' +
+      '<h2>Veri Köprüsü</h2><p class="vk-kapak__slogan">Türkiye\'nin 81 ili, 973 ilçesi ve 7 bölgesi için açık kamu verilerini tek panelde buluşturan bağımsız veri platformu.</p>' +
+      '<div class="vk-kapak__hakkinda"><h3>Bu rapor hakkında</h3><p>' + esc(o.hakkinda || '') + '</p>' +
+      '<p>Veriler TÜİK, SGK, BDDK, YÖK, MEB, Sağlık Bakanlığı ve diğer kamu kurumlarının yayımladığı istatistiklerden derlenmiştir; her tablonun altında kaynağı yer alır. Yorumlar verinin söylediğiyle sınırlıdır ve otomatik üretilmiştir.</p></div>' +
+      '<dl class="vk-kapak__bilgi vk-kapak__bilgi--arka"><div><dt>Rapor</dt><dd>' + esc(o.baslik + ' · ' + o.tur) + '</dd></div><div><dt>Hazırlanma tarihi</dt><dd>' + tarihUzun() + '</dd></div><div><dt>Çevrim içi sürüm</dt><dd>msabridogruyol.com/veri-koprusu/' + esc(o.adres || '') + '</dd></div></dl>' +
+      '</div><footer class="vk-kapak__alt2">© ' + yil + ' Mustafa Sabri Doğruyol · Tüm hakları saklıdır · msabridogruyol.com</footer></section>';
+  }
+  window.VKI = { kapak: kapak, arkaKapak: arkaKapak, tarihUzun: tarihUzun, kaynakBilgi: kaynakBilgi, kaynakLink: kaynakLink, kirilmaNotu: kirilmaNotu, IMZA: IMZA, analizHash: analizHash, yenidenCiz: function () { ST.atKey = {}; renderAnaliz(true); }, logTicks: logTicks, niceTicksF: niceTicks, ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
     niceTicks: niceTicks, download: download, csvCell: csvCell, ilNufusKod: ilNufusKod, bPal: bPal, setHash: setHash, shouldLog: shouldLog, olay: olay,
     hiyerarsi: hiyerarsi, ilSayilar: ilSayilar, loadDetay: loadDetay, loadTarimKat: loadTarimKat, loadTarim: loadTarim, ilceAdi: ilceAdi,
     ilceGeo: ilceGeo, loadPiramit: loadPiramit, piramitSvg: piramitSvg, piramitOzet: piramitOzet };

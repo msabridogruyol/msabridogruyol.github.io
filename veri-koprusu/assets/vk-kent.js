@@ -822,8 +822,21 @@
     bol = bol.filter(function (b) { return b.ts.length; });
     var yMin = CAP - YIL + 1;
     var alt = L.tema ? 'Türkiye geneli, iller ve bölgeler · ' + L.gs.length + ' gösterge' : L.tur === 'il' ? 'İl profili ve göstergeler' : L.tur === 'ilce' ? L.ilAd + ' ili · ilçe profili ve göstergeler' : L.tur === 'bolge' ? L.birimler[U].uye.length + ' il · bölge profili ve göstergeler' : '81 il · ülke profili, iller ve bölgeler arası dağılım';
-    var kapak = '<section class="kent-kapak"><div class="kent-kapak__ust">Veri Köprüsü · ' + raporAd + '</div><h1>' + esc(ad) + '</h1><p class="kent-kapak__alt">' + esc(alt) + ' (' + yMin + '–' + CAP + ')</p>' +
-      '<p class="kent-kapak__ad">Mustafa Sabri Doğruyol</p><p class="kent-kapak__tarih">' + tarih + '</p><p class="kent-kapak__site">msabridogruyol.com/veri-koprusu</p></section>';
+    // ön kapak: raporun konusuna göre boyanmış harita (il/bölge/ilçenin ili vurgulu; Türkiye ve tema raporunda dağılım)
+    var kh = {};
+    if (L.tur === 'il') kh.sec = [U];
+    else if (L.tur === 'bolge') kh.sec = L.birimler[U].uye;
+    else if (L.tur === 'ilce') kh.sec = [L.plaka - 1];
+    else {
+      var hg = L.tema ? haritaGostergesi(L.gs.filter(function (g) { return yillar(g).length; })) : nufusG();
+      if (hg) { var hy = yillar(hg); kh.a = hy.length ? VK.values(ds(), hg.kod, hy[hy.length - 1]) : null; }
+    }
+    var kRenk = L.tema ? L.tema.renk : '#9E1F3B';
+    var kapak = I.kapak({ tur: raporAd, baslik: ad, alt: alt, renk: kRenk, donem: yMin + '–' + CAP, yil: CAP, harita: kh,
+      etiket: L.tur === 'ilce' ? L.ilAd + ' ili' : L.tur === 'il' ? VK.iller[U].bolge + ' Bölgesi' : L.tur === 'bolge' ? L.birimler[U].uye.length + ' il' : L.tema ? 'Tema' : 'Ülke geneli' });
+    var hakkinda = (L.tema ? L.tema.ad + ' temasındaki göstergelerin Türkiye geneli, iller ve bölgeler arasındaki dağılımı' : ad + ' için ' + (L.tur === 'turkiye' ? 'ülke geneli göstergeler, iller ve bölgeler arası dağılım' : 'temel göstergeler, ' + L.ustAd + ' ile karşılaştırma ve ' + L.es + 'ler arasındaki konum')) +
+      ' ' + yMin + '–' + CAP + ' dönemi için, ' + CAP + ' yılı esas alınarak özetlenmiştir.';
+    var arka = I.arkaKapak({ tur: raporAd, baslik: ad, renk: kRenk, adres: rota(o), hakkinda: hakkinda });
     var bolIc = [];
     var govde = bol.map(function (b, i) {
       var h = '<section class="kent-bolum" id="kb-' + i + '"><h2>' + (i + 1) + '. ' + esc(b.ad) + '</h2>', icler = [];
@@ -857,7 +870,7 @@
       '<p>' + yontem + ' Oran ve yüzde göstergelerinde değişim puan farkı olarak, diğerlerinde yüzde değişim olarak gösterilir. Rapor ' + CAP + ' yılı esas alınarak hazırlanmıştır; tablolar bu yıla kadar olan son ' + YIL + ' yılı, grafikler serinin tamamını gösterir.</p>' +
       '<p>Bu rapor Veri Köprüsü tarafından ' + tarih + ' tarihinde, yayımlanan son verilerle otomatik olarak üretilmiştir. Çevrim içi sürüm: msabridogruyol.com/veri-koprusu/' + esc(rota(o)) + '</p>' +
       '<p class="kent-imza">© ' + new Date().getFullYear() + ' Mustafa Sabri Doğruyol. Tüm hakları saklıdır. Atıf: Doğruyol, M. S. (' + new Date().getFullYear() + '). ' + esc(ad) + ' ' + raporAd + ' (' + CAP + '). Veri Köprüsü.</p></section>';
-    kok.innerHTML = arac(o, ys) + '<div class="kent-belge">' + kapak + icindekiler + '<section class="kent-bolum" id="kb-ozet"><h2>Yönetici özeti</h2>' + ozet() + '</section>' + govde + (L.tur === 'il' ? '<div data-ek="ilcekars"></div>' : '') + kaynak + '</div>';
+    kok.innerHTML = arac(o, ys) + '<div class="kent-belge">' + kapak + icindekiler + '<section class="kent-bolum" id="kb-ozet"><h2>Yönetici özeti</h2>' + ozet() + '</section>' + govde + (L.tur === 'il' ? '<div data-ek="ilcekars"></div>' : '') + kaynak + arka + '</div>';
     aracBagla(o, ys);
     document.getElementById('kent-yazdir').onclick = function () {
       var eski = document.title; document.title = ad + ' ' + raporAd + ' (' + CAP + ') – Veri Köprüsü';
