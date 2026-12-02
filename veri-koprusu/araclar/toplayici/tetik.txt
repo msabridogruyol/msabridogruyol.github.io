@@ -1,3 +1,3 @@
 # Bu dosya değişince "Veri topla" çalışır. Satır: virgüllü kaynak listesi (boş = hepsi). # ile başlayan satırlar yok sayılır.
-# 2026-12-02 08:50 sağlık düzeltmesi
-saglik
+# 2026-12-02 08:58 oranlar
+oranlar
