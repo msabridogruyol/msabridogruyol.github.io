@@ -9,6 +9,9 @@ import tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bddk  # noqa: E402
 import ortak  # noqa: E402
+
+ESKI_GERCEK = ortak.ESKI_SERI_YAS
+ortak.ESKI_SERI_YAS = 100   # test verileri eski yıllı; kural ayrıca test_eski_seri'de denenir
 import sgk  # noqa: E402
 import tuik_cip  # noqa: E402
 import tuik_sdmx  # noqa: E402
@@ -730,6 +733,17 @@ def test_saglik():
             and alan['uzman'][1] == 9000 and alan['ebe'][0][81] == 121, str(bilgi))
 
 
+def test_eski_seri():
+    ortak.ESKI_SERI_YAS = ESKI_GERCEK
+    try:
+        kontrol('eski seri: 2018 biten seri 2026da eski', ortak.eski_seri_mi({'2010': 1, '2018': 2}, 2026) and not ortak.eski_seri_mi({'2019': 1}, 2026))
+        p = ortak.Paket('x', 'X', 'https://x', 'x_')
+        ok = p.il_gosterge({'kod': 'x_a', 'ad': 'A'}, {2010: {i: i for i in range(1, 82)}})
+        kontrol('eski seri: Paket almaz', not ok and not p.d['gostergeler'] and any('güncelliğini' in m for m in p.d['mesajlar']), str(p.d.get('mesajlar')))
+    finally:
+        ortak.ESKI_SERI_YAS = 100
+
+
 if __name__ == '__main__':
     test_sdmx()
     test_cip()
@@ -747,6 +761,7 @@ if __name__ == '__main__':
     test_denetim_duzeltme()
     test_hava()
     test_saglik()
+    test_eski_seri()
     test_tuik_bulten_olum()
     test_afad_meb()
     test_medas()

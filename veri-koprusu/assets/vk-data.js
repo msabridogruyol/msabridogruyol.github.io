@@ -267,12 +267,17 @@
       Object.keys(dv).forEach(function (y) { (dv[y] || []).forEach(function (v) { if (v != null) { set[v] = 1; n++; } }); });
       return !(n >= 60 && Object.keys(set).length <= 1);
     });
-    // sona ermiş seriler: son yılı 2015'ten eski
-    ds.gostergeler.forEach(function (g) {
-      var ys = Object.keys(ds.degerler[g.kod] || {}).map(Number).filter(function (y) { return y > 0; }).sort(), son = ys[ys.length - 1];
-      if (son && son < 2015) { g.eski = son; if (!/sona erdi/.test(g.aciklama || '')) g.aciklama = (g.aciklama || '') + ' Bu seri ' + son + ' yılında sona erdi; güncel değildir.'; }
+    // güncelliğini yitirmiş seriler gösterilmez: son yılı bu yıldan 7 yıl önceden eski (2026'da 2018 ve öncesinde biten).
+    // Değerler ds.degerler'de kalır: bunlara dayanan güncel formüller çalışmaya devam eder.
+    var sinir = new Date().getFullYear() - D.ESKI_SERI_YAS;
+    ds.eskiSeriler = [];
+    ds.gostergeler = ds.gostergeler.filter(function (g) {
+      var ys = Object.keys(ds.degerler[g.kod] || {}).map(Number).filter(function (y) { return y > 0; }), son = ys.length ? Math.max.apply(null, ys) : 0;
+      if (son && son < sinir) { ds.eskiSeriler.push({ kod: g.kod, ad: g.ad, son: son }); return false; }
+      return true;
     });
   };
+  D.ESKI_SERI_YAS = 7;
 
   D.prepare = function (src, opt) {
     var ds = opt && opt.yerinde ? (src || {}) : JSON.parse(JSON.stringify(src || {}));

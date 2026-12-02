@@ -421,6 +421,15 @@ def tema_duzelt(g):
     return None
 
 
+# Güncelliğini yitirmiş seriler alınmaz: son yılı bu yıldan 7 yıl önceden eski olan (2026'da 2018 ve öncesinde biten)
+ESKI_SERI_YAS = 7
+
+
+def eski_seri_mi(yillar, bugun=None):
+    ys = [int(y) for y in yillar if str(y).isdigit()]
+    return bool(ys) and max(ys) < (bugun or _dt.date.today().year) - ESKI_SERI_YAS
+
+
 class Paket:
     def __init__(self, kaynak_id, kaynak, url, onek):
         self.d = {'kaynak_id': kaynak_id, 'kaynak': kaynak, 'url': url, 'alindi': None, 'durum': 'tamam',
@@ -472,6 +481,10 @@ class Paket:
             self.mesaj(f'{g["ad"]}: il düzeyinde yeterli veri yok, alınmadı.')
             self.kodlar.discard(g['kod'])
             return False
+        if eski_seri_mi(out):
+            self.mesaj(f'{g["ad"]}: son verisi {max(out)} yılına ait; güncelliğini yitirmiş seri alınmadı.')
+            self.kodlar.discard(g['kod'])
+            return False
         sabit = {v for a in out.values() for v in a if v is not None}
         if len(sabit) <= 1 and max(sum(1 for v in a if v is not None) for a in out.values()) >= 20:
             self.mesaj(f'{g["ad"]}: bütün il ve yıllarda aynı değer ({next(iter(sabit), "—")}); bilgi taşımadığı için alınmadı.')
@@ -503,6 +516,9 @@ class Paket:
         out = {y: v for y, v in out.items() if len(v) >= en_az}
         if not out:
             self.mesaj(f'{g["ad"]}: ilçe düzeyinde yeterli veri yok, alınmadı.')
+            return False
+        if eski_seri_mi(out):
+            self.mesaj(f'{g["ad"]}: son verisi {max(out)} yılına ait; güncelliğini yitirmiş seri alınmadı.')
             return False
         g['yon'] = YON.get(g.get('yon') or 'notr', g.get('yon') or 'notr')
         g.setdefault('toplanabilir', False)
