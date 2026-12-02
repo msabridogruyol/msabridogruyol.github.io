@@ -508,7 +508,7 @@
     return '<article class="kent-g" data-kod="' + esc(g.kod) + '">' +
       '<h4><span>Tablo ' + n + ':</span> ' + esc(ad) + ' – ' + esc(gAd(g)) + (g.birim ? ' <small>(' + esc(g.birim) + ')</small>' : '') + '</h4>' +
       '<div class="kent-g__ic"><table class="kent-tablo"><thead><tr>' + kol.map(function (k) { return '<th>' + esc(k) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>' +
-      sekil('Grafik', gAd(g) + ', ' + s[0].y + '–' + s[s.length - 1].y, cizgi(g, s, renk || BORDO, ad)) + '</div>' +
+      (s.length > 1 ? sekil('Grafik', gAd(g) + ', ' + s[0].y + '–' + s[s.length - 1].y, cizgi(g, s, renk || BORDO, ad)) : '') + '</div>' +
       '<p class="kent-yorum">' + esc(yorum(g, s)) + '</p>' + (L.tema ? ilSiraTablo(g, s[s.length - 1].y) : '') +
       '<p class="kent-kaynak">' + kaynakYaz(g) + (g.aciklama ? ' · ' + esc(g.aciklama.length > 220 ? g.aciklama.slice(0, 217) + '…' : g.aciklama) : '') + '</p>' +
       '</article>';
@@ -856,9 +856,15 @@
         if (y0 === null) y0 = x.t;
         var alt = x.b;
         if (x.yap) { var s = at[i + 1]; if (s && s.t != null) alt = s.b - s.t > H / 2 ? s.t + 3 * s.lh : s.b; }
-        if (dolu && alt - y0 > H) { p++; y0 = x.t - (x.th || 0); x.el.classList.add('vk-sb'); }
+        if (dolu && alt - y0 > H) {
+          // kesmenin önünde aynı sayfada kalan başlık(lar) varsa onlar da yeni sayfaya geçsin (başlık sayfa sonunda yalnız kalmasın)
+          var bas = x, j = i - 1;
+          while (j >= 0 && at[j].yap && at[j].p === p && at[j].el !== belge) { bas = at[j]; j--; }
+          p++; y0 = bas.t - (bas.th || 0); bas.el.classList.add('vk-sb');
+          for (var m = j + 1; m < i; m++) { at[m].p = p; if (at[m].el.id && no[at[m].el.id]) no[at[m].el.id] = p + 1; }
+        }
         while (x.b - y0 > H * 1.04) { y0 += H; p++; }   // bir sayfadan uzun öğe: Chrome kendisi böler
-        dolu = true;
+        dolu = true; x.p = p;
         if (x.yap && x.el.id) no[x.el.id] = p + 1;
         if (!x.yap) x.el.querySelectorAll('h2[id],h3[id]').forEach(function (h) { if (!no[h.id]) no[h.id] = p + 1; });
       });
