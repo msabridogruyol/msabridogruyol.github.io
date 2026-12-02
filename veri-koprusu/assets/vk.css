@@ -1249,3 +1249,21 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
     @bottom-left{content:"Veri Köprüsü · msabridogruyol.com/veri-koprusu";font:7pt/1 Inter,system-ui,sans-serif;color:#8a8fa3;vertical-align:middle;padding-left:10.5mm;background:url(img/amblem.webp) no-repeat left center/8.5mm 8.5mm}
     @bottom-right{content:counter(page);font:600 7.5pt/1 Inter,system-ui,sans-serif;color:#151C3F;vertical-align:middle}}
 }
+
+/* ---------- İç sayfa: bölüm şeridi, tema renginde tablo başlıkları, sade kaynak satırları ---------- */
+.kent-bolum__serit{display:flex;align-items:center;gap:.7rem;margin:0 0 .5rem}
+.kent-bolum__serit::before{content:"";flex:0 0 46px;height:6px;border-radius:3px;background:var(--c,var(--bordo))}
+.kent-bolum__serit span{font:700 .78rem/1 var(--sans);color:var(--c,var(--bordo))}
+.kent-bolum[style*="--c"]>h2{color:color-mix(in srgb,var(--c) 78%,#000);border-bottom-color:var(--c)}
+.kent-tema .kent-tablo th,.kent-bolum[style*="--c"] .kent-tablo th{background:color-mix(in srgb,var(--c,var(--bordo)) 82%,#000)}
+.kent-tema[style*="--c"]>h3{color:color-mix(in srgb,var(--c) 78%,#000)}
+.kent-tema[style*="--c"] .kent-g h4>span,.kent-tema[style*="--c"] .kent-sekil figcaption>b{color:color-mix(in srgb,var(--c) 82%,#000)}
+@media print{
+  .kent-bolum__serit{margin:0 0 3mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kent-bolum__serit::before{flex-basis:18mm;height:2.2mm}
+  .kent-bolum__serit span{font-size:8pt}
+  .kent-kaynak{font-size:6.6pt;line-height:1.35;color:#8a8fa3;margin:.6mm 0 0}
+  .kent-kaynak a{text-decoration:none}
+  .kent-yorum{margin:2mm 0 0}
+  .kent-g{margin:0 0 4.5mm;padding-bottom:3.5mm}
+}

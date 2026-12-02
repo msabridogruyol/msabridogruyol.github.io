@@ -922,9 +922,12 @@
     var hakkinda = (L.tema ? L.tema.ad + ' temasındaki göstergelerin Türkiye geneli, iller ve bölgeler arasındaki dağılımı' : ad + ' için ' + (L.tur === 'turkiye' ? 'ülke geneli göstergeler, iller ve bölgeler arası dağılım' : 'temel göstergeler, ' + L.ustAd + ' ile karşılaştırma ve ' + L.es + 'ler arasındaki konum')) +
       ' ' + yMin + '–' + CAP + ' dönemi için, ' + CAP + ' yılı esas alınarak özetlenmiştir.';
     var arka = I.arkaKapak({ tur: raporAd, baslik: ad, renk: kRenk, adres: rota(o), hakkinda: hakkinda });
+    var bolSay = bol.filter(function (b, i) { return i === 0 || b.ts.some(function (t) { return sec(t).length; }); }).length;
+    var bolumSerit = function (no, top) { return '<div class="kent-bolum__serit" aria-hidden="true"><span>Bölüm ' + no + (top ? ' / ' + top : '') + '</span></div>'; };
     var bolIc = [];
     var govde = bol.map(function (b, i) {
-      var h = '<section class="kent-bolum" id="kb-' + i + '"><h2>' + (i + 1) + '. ' + esc(b.ad) + '</h2>', icler = [];
+      var bRenk = (b.ts[0] && b.ts[0].renk) || BORDO;
+      var h = '<section class="kent-bolum" id="kb-' + i + '" style="--c:' + bRenk + '">' + bolumSerit(i + 1, bolSay) + '<h2>' + (i + 1) + '. ' + esc(b.ad) + '</h2>', icler = [];
       if (i === 0 && !L.tema) h += genelGorunum() + (L.tur === 'il' ? '<div data-ek="piramit"></div><div data-ek="ilce"></div>' : '');
       if (i === 0 && L.tema && L.tema.aciklama) h += '<p class="kent-tema__ac">' + esc(L.tema.aciklama) + '</p>';
       b.ts.forEach(function (t) {
