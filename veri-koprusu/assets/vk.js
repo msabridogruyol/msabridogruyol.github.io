@@ -241,6 +241,13 @@
       kFromRoute(r.q);
       show('kars'); setAccent('#2a78d6'); renderKars();
       setMeta((ST.K.items.length ? ST.K.items.map(function (x) { return kName(ST.K.lvl, x.id); }).join(', ') + ' karşılaştırması' : (ST.K.lvl === 'il' ? 'İl' : 'İlçe') + ' karşılaştırma') + ' | Veri Köprüsü', 'İl ve ilçeleri yan yana karşılaştırın: göstergeler, sıralar, zaman serileri ve en benzer il/ilçe önerileri.');
+    } else if ((p0 === 'urun' || p0 === 'urunler') && ST.has) {
+      // ürün profilleri: #/urun/<ürün>, dizin: #/urunler
+      show('urun'); setAccent('#6b8e23');
+      var uk = $('urun'), uslug = p0 === 'urun' ? r.p[1] : null;
+      urunYukle().then(function () { return uslug ? window.VKUrun.profil(uk, uslug) : window.VKUrun.dizin(uk); }).then(function (u) {
+        setMeta((u ? u.ad + ' üretimi: iller, ilçeler ve çeşitler' : 'Tarım ürünleri') + ' | Veri Köprüsü', u ? u.ad + ' için Türkiye üretimi, en çok üreten il ve ilçeler, bölgelere göre dağılım ve çeşitler (TÜİK).' : 'Tarla ürünleri, meyveler ve sebzeler için il ve ilçe üretim profilleri (TÜİK).');
+      }).catch(function () { uk.innerHTML = '<p class="vk-none">Ürün sayfası yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>'; });
     } else if (p0 === 'rapor' && ST.has && r.p[1]) {
       // raporlar: #/rapor/<il>, #/rapor/<il>/<ilçe>, #/rapor/bolge/<bölge>, #/rapor/turkiye — ?yil=YYYY ile yıl seçilir
       var ro = { yil: r.q.yil ? +r.q.yil : null }, rad;
@@ -322,6 +329,12 @@
         });
       });
       // yalnızca ilçe düzeyinde bulunan göstergeler: il profilinin ilçe haritasında görülür
+      // tarım ürünleri: ürün profili (yayımlanan üretim göstergelerinden; MEDAS'taki ek ürünler profil sayfasında)
+      ST.ds.gostergeler.forEach(function (g) {
+        if (!/^trm_uretim_/.test(g.kod) || !VK.years(ST.ds, g.kod).length) return;
+        var ad = g.ad.replace(/\s+üretimi$/i, '');
+        dz.push({ tur: 'u', ad: ad, n: n(ad), ek: 'urun tarim', alt: 'Ürün profili · ' + (g.alttema || 'Tarım') + ' · iller, ilçeler, çeşitler', renk: '#6b8e23', git: 'urun/' + n(ad).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') });
+      });
       // ilçe düzeyindeki göstergeler: il profilindeki ilçe haritasında açılır (aynı adlı il göstergesi varsa en yüksek değerli ilde)
       var gorI = {};
       (ST.ds.ilce_gostergeler || []).forEach(function (g) {
@@ -339,11 +352,11 @@
         var ilkKelime = o.n.split(' ')[0];
         if (o.n === n) p += 100; else if (ilkKelime === n) p += 70; else if (o.n.indexOf(n) === 0) p += 60; else if ((' ' + o.n).indexOf(' ' + n) >= 0) p += 45; else if (o.n.indexOf(n) >= 0) p += 25;
         else if (kel.every(function (k) { return (o.n + ' ' + (o.ek || '')).indexOf(k) >= 0; })) p += 12; else return 0;
-        if (o.tur === 'il') p += 8; if (o.tur === 'g') p += (o.yon ? 3 : 0) - o.ad.length / 40; if (o.tur === 'gi') p -= 6;
+        if (o.tur === 'il') p += 8; if (o.tur === 'u') p += 9; if (o.tur === 'g') p += (o.yon ? 3 : 0) - o.ad.length / 40; if (o.tur === 'gi') p -= 6;
         return p;
       };
       var l = araDizin().map(function (o) { return { o: o, p: puan(o) }; }).filter(function (x) { return x.p > 0; }).sort(function (a, b) { return b.p - a.p; });
-      var yer = l.filter(function (x) { return x.o.tur === 'il' || x.o.tur === 'ilce'; }).slice(0, 5), gos = l.filter(function (x) { return x.o.tur === 'g' || x.o.tur === 'gi'; }).slice(0, 8);
+      var yer = l.filter(function (x) { return x.o.tur === 'il' || x.o.tur === 'ilce'; }).slice(0, 5), gos = l.filter(function (x) { return x.o.tur === 'u' || x.o.tur === 'g' || x.o.tur === 'gi'; }).slice(0, 8);
       // en iyi eşleşmenin bulunduğu grup önce gelir; Enter ilk satırı açar ("arpa" → Arpa üretimi, "bolv" → Bolvadin)
       var once = gos.length && (!yer.length || gos[0].p > yer[0].p) ? gos.concat(yer) : yer.concat(gos);
       return once.map(function (x) { return x.o; });
@@ -352,7 +365,7 @@
       var q = $('il-search').value, l = ARA.l = araBul(q); ARA.i = l.length ? 0 : -1;
       var el = ARA.el; if (!el) { el = ARA.el = document.createElement('div'); el.className = 'vk-ara'; el.id = 'ara-sonuc'; el.setAttribute('role', 'listbox'); $('il-search').parentNode.appendChild(el); }
       if (!l.length) { el.hidden = q.trim().length < 2; el.innerHTML = '<p class="vk-ara__yok">"' + esc(q) + '" için il, ilçe ya da gösterge bulunamadı.</p>'; return; }
-      var bas = { il: 'İl ve ilçeler', ilce: 'İl ve ilçeler', g: 'Göstergeler', gi: 'Göstergeler' }, son = '';
+      var bas = { il: 'İl ve ilçeler', ilce: 'İl ve ilçeler', u: 'Göstergeler ve ürünler', g: 'Göstergeler ve ürünler', gi: 'Göstergeler ve ürünler' }, son = '';
       el.innerHTML = l.map(function (o, i) {
         var h = bas[o.tur] !== son ? '<p class="vk-ara__bas">' + (son = bas[o.tur]) + '</p>' : '';
         return h + '<a role="option" class="vk-ara__o' + (i === ARA.i ? ' is-on' : '') + '" data-i="' + i + '" href="' + (o.git ? '#/' + o.git + (o.g ? '?g=' + encodeURIComponent(o.g) : '') : '#/') + '"' + (o.renk ? ' style="--c:' + o.renk + '"' : '') + '>' +
@@ -363,7 +376,7 @@
     function araSec(o) {
       if (!o) return;
       ARA.el.hidden = true; $('il-search').blur();
-      I_olay('İl ara: ' + (o.tur === 'g' || o.tur === 'gi' ? 'gösterge' : o.tur), o.ad);
+      I_olay('İl ara: ' + (o.tur === 'g' || o.tur === 'gi' ? 'gösterge' : o.tur === 'u' ? 'ürün' : o.tur), o.ad);
       if (o.tur === 'gi') {   // ilçe göstergesi: aynı adlı il göstergesinde en yüksek değerli ilin ilçe haritasında açılır
         var hedef = ST.il != null ? ST.il : 5;
         if (o.esKod) { var ys = VK.years(ST.ds, o.esKod), a = ys.length ? VK.values(ST.ds, o.esKod, ys[ys.length - 1]) : null; if (a) { var mx = -1; a.forEach(function (v, i) { if (v != null && (mx < 0 || v > a[mx])) mx = i; }); if (mx >= 0) hedef = mx; } }
@@ -1929,7 +1942,7 @@
     if (urun.length) {
       var ys = Math.max.apply(null, urun.map(function (u) { return u.y; }));
       urun = urun.filter(function (u) { return u.y === ys; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 3);
-      out.push(['Başlıca tarım ürünleri', esc(urun.map(function (u) { return u.ad; }).join(', ')) + ' <small>(' + ys + ', üretim miktarına göre)</small>']);
+      out.push(['Başlıca tarım ürünleri', urun.map(function (u) { return '<a href="#/urun/' + VK.norm(u.ad).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '">' + esc(u.ad) + '</a>'; }).join(', ') + ' <small>(' + ys + ', üretim miktarına göre)</small>']);
     }
     return out;
   }
@@ -2945,6 +2958,8 @@
   var analiz2P = null;
   var kentP = null;
   function kentYukle() { if (!kentP) kentP = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-kent.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { kentP = null; no(new Error('kent')); }; document.head.appendChild(sc); }); return kentP; }
+  var urunP = null;
+  function urunYukle() { if (!urunP) urunP = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-urun.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { urunP = null; no(new Error('urun')); }; document.head.appendChild(sc); }); return urunP; }
   function analiz2Yukle() { if (!analiz2P) analiz2P = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-analiz.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { analiz2P = null; no(new Error('analiz')); }; document.head.appendChild(sc); }); return analiz2P; }
   function mixHex(a, b, t) { var A = toOklab(a), B = toOklab(b); return fromOklab(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t); }
   /* ------------------------------------------------------------------
