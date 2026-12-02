@@ -16,7 +16,7 @@ import json
 import os
 
 from ortak import Paket, Ulasilamiyor, getir, norm
-from tuik_cip import TABAN, coz, donem_carpanlari, donem_duzelt, ilce_eslemesi, veri
+from tuik_cip import TABAN, coz, ilce_eslemesi, stok_veri, veri
 
 GRUP_AD = {'H': 'Hayvancılık', 'TR': 'Alet ve makine', 'BD': 'Alet ve makine', 'A': 'Alet ve makine', 'AL': 'Tarım alanı',
            'T': 'Tarla ürünleri', 'M': 'Meyve ve bahçe ürünleri', 'S': 'Sebzeler'}
@@ -76,11 +76,15 @@ def topla(katalog, oturum, klasor=None):
     n3 = getir(oturum, TABAN + '/assets/geometri/nuts3.json').json()
     n4 = getir(oturum, TABAN + '/assets/geometri/nuts4.json').json()
     es, sorun = ilce_eslemesi(n3, n4)
-    il, ilce, hata, yari = {}, {}, [], []
+    il, ilce, hata = {}, {}, []
     for i, g in enumerate(kat):
         try:
-            d3 = coz(veri(oturum, {'gostergeNo': g['kod']}, 3))
-            d4 = coz(veri(oturum, {'gostergeNo': g['kod']}, 4))
+            if g['grup'] == 'H':   # hayvan sayıları: dönemlik veri, yıl sonu (Aralık) değeri
+                d3 = stok_veri(oturum, {'gostergeNo': g['kod']}, 3)
+                d4 = stok_veri(oturum, {'gostergeNo': g['kod']}, 4)
+            else:
+                d3 = coz(veri(oturum, {'gostergeNo': g['kod']}, 3))
+                d4 = coz(veri(oturum, {'gostergeNo': g['kod']}, 4))
         except Ulasilamiyor as e:
             p.mesaj(str(e), True)
             break
@@ -89,15 +93,8 @@ def topla(katalog, oturum, klasor=None):
             continue
         il[g['kod']] = {y: {k: v for k, v in kv.items() if 1 <= k <= 81} for y, kv in d3.items() if y >= en_eski}
         ilce[g['kod']] = {y: {es[k]: v for k, v in kv.items() if k in es} for y, kv in d4.items() if y >= en_eski}
-        if g['grup'] == 'H':   # hayvan sayıları: iki dönem toplamı gelen yıllar dönem ortalamasına çevrilir
-            c = donem_carpanlari(il[g['kod']])
-            if any(v != 1 for v in c.values()):
-                il[g['kod']], ilce[g['kod']] = donem_duzelt(il[g['kod']], c), donem_duzelt(ilce[g['kod']], c)
-                yari.append(g['ad'] + ' (' + ', '.join(str(y) for y in sorted(c) if c[y] != 1) + ')')
         if i % 25 == 0:
             print(f'  {i + 1}/{len(kat)} {g["ad"]}', flush=True)
-    if yari:
-        p.mesaj('İki dönem (Haziran + Aralık) toplamı olarak gelen yıllar dönem ortalamasına çevrildi: ' + '; '.join(yari))
     if hata:
         p.mesaj(f'{len(hata)} kod alınamadı: ' + ', '.join(hata[:10]), True)
     if not il:
@@ -120,7 +117,7 @@ def topla(katalog, oturum, klasor=None):
         if x['kod'] in CIP_DE_VAR:
             continue
         if x['grup'] == 'H':
-            gosterge(p.kod(x['ad']), x['ad'], x['birim'], 'H', [x['kod']], 'hayvancılık istatistikleri. İki dönemin (Haziran, Aralık) yayımlandığı yıllarda kaynak iki dönemi topladığından değer dönem ortalamasına çevrilmiştir; serinin son yılı yalnızca Haziran dönemi olabilir.')
+            gosterge(p.kod(x['ad']), x['ad'], x['birim'], 'H', [x['kod']], 'hayvancılık istatistikleri; yıl sonu (Aralık) değeri. Aralık değeri henüz yayımlanmamış içinde bulunulan yılda Haziran dönemi gösterilir.')
         elif x['grup'] == 'AL':
             gosterge(p.kod(x['ad']), x['ad'], 'Dekar', 'AL', [x['kod']], 'bitkisel üretim istatistikleri, tarım alanı.')
     gosterge('trm_traktor', 'Traktör sayısı', 'Adet', 'TR', [x['kod'] for x in kat if x['grup'] == 'TR'], 'tarımsal alet ve makine istatistikleri; bütün traktör türlerinin toplamı.')

@@ -756,6 +756,10 @@ def test_donem():
     s = {2012: {1: 10, 2: 10}, 2013: {1: 11, 2: 11}, 2014: {1: 22, 2: 23}, 2015: {1: 23, 2: 23}, 2016: {1: 12, 2: 12}, 2017: {1: 12, 2: 13}}
     c = donem_carpanlari(s)
     kontrol('dönem: iki dönem toplamı yılları yarıya', [y for y in sorted(c) if c[y] != 1] == [2014, 2015] and donem_duzelt(s, c)[2014][1] == 11)
+    from tuik_cip import coz_donem
+    j = {'tarihler': ['2026/1', '2025/1', '2025/0', '2013/0'], 'veriler': [{'duzeyKodu': '42', 'veri': ['989380', '976383', '965476', '716172']}]}
+    d = coz_donem(j)
+    kontrol('dönem: yıl sonu (Aralık), yoksa Haziran', d[2025][42] == 965476 and d[2026][42] == 989380 and d[2013][42] == 716172, str(d))
     kontrol('dönem: normal artış dokunulmaz', all(v == 1 for v in donem_carpanlari({2010: {1: 10}, 2011: {1: 15}, 2012: {1: 16}}).values()))
 
 

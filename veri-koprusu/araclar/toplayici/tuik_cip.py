@@ -119,6 +119,47 @@ def donem_duzelt(seri, carpan):
     return {y: ({k: (v * carpan.get(y, 1.0) if v is not None else v) for k, v in kv.items()} if carpan.get(y, 1.0) != 1.0 else kv) for y, kv in seri.items()}
 
 
+def coz_donem(j):
+    """period=donemlik yanıtı -> {yil: {duzeyKodu: değer}}. Tarihler "2025/0" (Aralık, yıl sonu; tek dönemli yıllarda
+    yıllık değer) ve "2025/1" (Haziran) biçimindedir. Her yıl için yıl sonu alınır; yıl sonu henüz yayımlanmamışsa
+    (içinde bulunulan yıl) Haziran değeri kullanılır."""
+    tar = j.get('tarihler') or []
+    out, haz = {}, {}
+    for rec in j.get('veriler') or []:
+        for t, v in zip(tar, rec.get('veri') or []):
+            m = str(t).split('/')
+            if len(m) != 2 or not m[0].isdigit():
+                continue
+            x = sayi(v)
+            if x is None:
+                continue
+            hedef = out if m[1] == '0' else haz
+            hedef.setdefault(int(m[0]), {})[int(rec['duzeyKodu'])] = x
+    for y, kv in haz.items():
+        if y not in out:
+            out[y] = kv
+    return out
+
+
+def stok_veri(oturum, g, duzey):
+    """Stok göstergesi (hayvan sayısı): dönemlik veri; alınamazsa yıllık veri iki dönem toplamı düzeltmesiyle."""
+    try:
+        d = veri_donem(oturum, g['gostergeNo'], duzey, g.get('kaynak', 'medas'))
+        if d:
+            return d
+    except Ulasilamiyor:
+        raise
+    except Exception:  # noqa: BLE001
+        pass
+    d = coz(veri(oturum, g, duzey))
+    return donem_duzelt(d, donem_carpanlari({y: {k: v for k, v in kv.items() if 1 <= k <= 81} for y, kv in d.items()}) if duzey == 3 else {})
+
+
+def veri_donem(oturum, no, duzey, kaynak='medas'):
+    """Dönemlik (Haziran/Aralık) veri: hayvan sayıları gibi stok göstergeleri için."""
+    return coz_donem(veri(oturum, {'gostergeNo': no, 'kaynak': kaynak, 'period': 'donemlik'}, duzey))
+
+
 def coz(j):
     """{yil: {duzeyKodu: değer}}"""
     tar = j.get('tarihler') or []
@@ -181,17 +222,17 @@ def topla(katalog, oturum, klasor=None):
         dz = g.get('duzeyler') or []
         try:
             if 3 in dz:
-                d = coz(veri(oturum, g, 3))
+                hyv = g['gostergeNo'].startswith('HYV')
+                d = stok_veri(oturum, g, 3) if hyv else coz(veri(oturum, g, 3))
                 il_yil = {y: {k: v for k, v in kv.items() if 1 <= k <= 81} for y, kv in d.items()}
-                carpan = donem_carpanlari(il_yil) if g['gostergeNo'].startswith('HYV') else {}
-                il_yil = donem_duzelt(il_yil, carpan)
-                ek = ' İki dönem (Haziran + Aralık) toplamı olarak gelen ' + ', '.join(str(y) for y in sorted(carpan) if carpan[y] != 1) + ' yıllarında değer dönem ortalamasına çevrildi.' if any(v != 1 for v in carpan.values()) else ''
+                ek = ' Hayvan sayıları yıl sonu (Aralık) değeridir; içinde bulunulan yılın değeri Haziran dönemidir.' if hyv else ''
                 gg = {'kod': p.kod(g['gostergeNo']), 'ad': ad, 'kategori': kat, 'birim': birim, 'kaynak': 'TÜİK CİP',
                       'aciklama': f'TÜİK Coğrafi İstatistik Portalı, {g["gostergeNo"]}.' + ek}
                 p.il_gosterge(gg, il_yil)
             if 4 in dz and es:
                 d = coz(veri(oturum, g, 4))
-                ilce_yil = donem_duzelt({y: {es[k]: v for k, v in kv.items() if k in es} for y, kv in d.items()}, carpan if 3 in dz and g['gostergeNo'].startswith('HYV') else {})
+                d = stok_veri(oturum, g, 4) if g['gostergeNo'].startswith('HYV') else d
+                ilce_yil = {y: {es[k]: v for k, v in kv.items() if k in es} for y, kv in d.items()}
                 gg = {'kod': p.kod('ilce', g['gostergeNo']), 'ad': ad, 'kategori': kat, 'birim': birim, 'kaynak': 'TÜİK CİP',
                       'aciklama': f'TÜİK Coğrafi İstatistik Portalı, {g["gostergeNo"]} (ilçe).'}
                 p.ilce_gosterge(gg, ilce_yil)
