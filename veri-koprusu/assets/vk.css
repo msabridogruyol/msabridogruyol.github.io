@@ -1111,3 +1111,13 @@ body.vk::before{content:"";position:fixed;inset:0 0 auto 0;height:6px;background
 .kent-tablo--ilcekars td.ust{background:#e3f2ea;font-weight:600}
 .kent-tablo--ilcekars td.alt{background:#fbe7e5}
 @media print{.kent-tablo-kay{overflow:visible}.kent-tablo--ilcekars{font-size:6.6pt}.kent-tablo--ilcekars th{min-width:0}}
+
+/* profil sayfalarında tek sınıflandırma: tema sekmeleri büyük görünümde, üstteki şerit gizli */
+.vk-themes-wrap.is-gizli{display:none}
+.vk-tnav.vk-tnav--buyuk{flex-wrap:wrap;gap:.5rem;padding:.6rem 0}
+.vk-tnav.vk-tnav--buyuk::-webkit-scrollbar{display:none}
+.vk-tnav.vk-tnav--buyuk button.vk-tab{font:700 .9rem/1 var(--sans);border-radius:8px;border:1px solid var(--rule);background:var(--surface);padding:.45rem .85rem .45rem .45rem;gap:.55rem;color:var(--ink)}
+.vk-tnav.vk-tnav--buyuk button.vk-tab .vk-tab__ico{border-radius:6px;background:var(--c);color:#fff;width:28px;height:28px}
+.vk-tnav.vk-tnav--buyuk button.vk-tab:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 7%,var(--surface))}
+.vk-tnav.vk-tnav--buyuk button.vk-tab[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.vk-tnav.vk-tnav--buyuk button.vk-tab[aria-pressed="true"] .vk-tab__ico{background:rgba(255,255,255,.22)}

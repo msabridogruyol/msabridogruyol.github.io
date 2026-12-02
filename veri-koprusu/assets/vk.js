@@ -199,6 +199,8 @@
     document.body.classList.toggle('vk-kent-baski', view === 'kent');
     document.querySelectorAll('.vk-view').forEach(function (s) { s.hidden = s.dataset.view !== view; });
     document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('is-active', a.dataset.route === view); });
+    // il ve ilçe profillerinde konular sayfadaki sekmelerden seçilir; üstteki tema şeridi iki ayrı sınıflandırma görünmesin diye gizlenir
+    var ts = $('themes'); if (ts) ts.parentNode.classList.toggle('is-gizli', view === 'il' || view === 'ilce');
     ST.view = view;
   }
   function setAccent(col) {
@@ -1383,7 +1385,10 @@
     });
     // Tema sekmeleri: "Tümü" ya da tek tema; seçim sayfa yenilenene kadar hatırlanır
     var sec = TNAV[on] && bolumler.some(function (b) { return b.t.slug === TNAV[on]; }) ? TNAV[on] : '';
-    var nav = bolumler.length > 2 ? '<nav class="vk-tnav" aria-label="Tema seç" data-on="' + on + '"><button type="button" data-tsec="" aria-pressed="' + !sec + '">Tümü</button>' + bolumler.map(function (b) { return '<button type="button" data-tsec="' + b.t.slug + '" aria-pressed="' + (sec === b.t.slug) + '" style="--c:' + b.t.renk + '"><i aria-hidden="true"></i>' + esc(b.t.ad) + '</button>'; }).join('') + '</nav>' : '';
+    // profil sayfasında tek sınıflandırma: üstteki tema şeridi gizlenir, bu sekmeler aynı büyük görünümle gösterilir
+    var GENEL_IKON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+    var nav = bolumler.length > 2 ? '<nav class="vk-tnav vk-tnav--buyuk" aria-label="Tema seç" data-on="' + on + '"><button type="button" class="vk-tab" data-tsec="" aria-pressed="' + !sec + '" style="--c:#7D1D33"><span class="vk-tab__ico">' + GENEL_IKON + '</span>Tümü</button>' +
+      bolumler.map(function (b) { return '<button type="button" class="vk-tab" data-tsec="' + b.t.slug + '" aria-pressed="' + (sec === b.t.slug) + '" style="--c:' + b.t.renk + '"><span class="vk-tab__ico">' + b.t.ikon + '</span>' + esc(b.t.ad) + '</button>'; }).join('') + '</nav>' : '';
     return nav + bolumler.map(function (b) { return b.html.replace('<section ', '<section data-tslug="' + b.t.slug + '"' + (sec && sec !== b.t.slug ? ' hidden' : '') + ' '); }).join('');
   }
   var TNAV = {};
@@ -1778,6 +1783,85 @@
     });
   }
 
+
+  /* Kimlik kartı ek bilgileri: sitenin kendi verisinden son yıl değerleri (gösterge yoksa satır çıkmaz).
+     Kodlar önce, bulunamazsa ad kalıbı denenir; her değerin yanında yılı ve gerektiğinde sırası yazılır. */
+  function gBul(gs, kodlar, re) {
+    var by = {}; (gs || []).forEach(function (g) { by[g.kod] = g; });
+    for (var i = 0; i < kodlar.length; i++) if (by[kodlar[i]]) return by[kodlar[i]];
+    return re ? (gs || []).filter(function (g) { return re.test(g.ad); })[0] || null : null;
+  }
+  function ilSon(g, idx) {
+    if (!g) return null;
+    var ys = VK.years(ST.ds, g.kod);
+    for (var k = ys.length - 1; k >= 0; k--) { var a = VK.values(ST.ds, g.kod, ys[k]); if (a && a[idx] != null) { var rk = VK.ranks(a, g.yon || 'yuksek_iyi'); return { v: a[idx], y: ys[k], r: rk.r[idx], n: rk.n, a: a }; } }
+    return null;
+  }
+  function ilceSon(det, g, kod) {
+    if (!g || !det) return null;
+    var ys = VK.ilceYears(det, g.kod);
+    for (var k = ys.length - 1; k >= 0; k--) { var m = VK.ilceVals(det, g.kod, ys[k]); if (m && m[kod] != null) return { v: m[kod], y: ys[k], m: m }; }
+    return null;
+  }
+  function kDeger(o, g, ek) { return o ? VK.fmt(o.v, g) + (ek || '') + ' <small>(' + o.y + ')</small>' : null; }
+  function ilEkBilgi(idx, o) {
+    var gs = ST.ds.gostergeler, out = [];
+    if (o.nufus && o.nufus.g) {
+      var a = VK.values(ST.ds, o.nufus.g.kod, o.nufus.y) || [], t = VK.turkiye(ST.ds, o.nufus.g, o.nufus.y);
+      if (t && t.v) out.push(['Türkiye nüfusundaki payı', '%' + nf(o.nufus.v / t.v * 100, 2) + ' <small>(' + o.nufus.y + ')</small>']);
+    }
+    var sat = function (ad, kodlar, re, bicim) {
+      var g = gBul(gs, kodlar, re), x = ilSon(g, idx); if (!x) return;
+      out.push([ad, bicim ? bicim(x, g) : kDeger(x, g, g.birim && !/^(Kişi|Yaş)$/.test(g.birim) ? ' ' + esc(g.birim) : (g.birim === 'Yaş' ? ' yaş' : ''))]);
+    };
+    var sirali = function (x, g, b) { return VK.fmt(x.v, g) + (b || '') + ' <small>(' + x.y + ', ' + x.r + '. sıra)</small>'; };
+    sat('Ortanca yaş', ['tuik_nufus_t23'], /^ortanca yaş$/i);
+    sat('Yıllık nüfus artış hızı', ['tuik_nufus_t29_yillik_nufus_art', 'tuik_nufus_t38'], /yıllık nüfus artış hızı/i, function (x, g) { return VK.fmt(x.v, Object.assign({}, g, { ondalik: 1 })) + ' ‰ <small>(' + x.y + ')</small>'; });
+    sat('Ortalama hanehalkı büyüklüğü', ['tuik_nufus_t25', 'cip_nfs_gk069_o005'], /ortalama hane ?halkı büyüklüğü/i, function (x, g) { return VK.fmt(x.v, Object.assign({}, g, { ondalik: 2 })) + ' kişi <small>(' + x.y + ')</small>'; });
+    sat('Kişi başına GSYH', ['cip_uhs_gk095_o0011'], null, function (x, g) { return VK.fmt(x.v, Object.assign({}, g, { ondalik: 0 })) + ' $ <small>(' + x.y + ', ' + x.r + '. sıra)</small>'; });
+    sat('İşsizlik oranı', ['cip_isgd_gk18575_o18504'], /^işsizlik oranı$/i, function (x, g) { return '%' + VK.fmt(x.v, Object.assign({}, g, { ondalik: 1 })) + ' <small>(' + x.y + ')</small>'; });
+    sat('İhracat', ['tim_ihracat'], null, function (x) { return nf(x.v / 1000, x.v < 1e5 ? 1 : 0) + ' milyon $ <small>(' + x.y + ', ' + x.r + '. sıra)</small>'; });
+    sat('SEGE gelişmişlik', ['sege_il_sira'], null, function (x) {
+      var k = ilSon(gBul(gs, ['sege_il_kademe']), idx);
+      return x.v + '. sıra' + (k && k.y === x.y ? ', ' + k.v + '. kademe' : '') + ' <small>(' + x.y + ')</small>';
+    });
+    return out;
+  }
+  function ilceEkBilgi(x, det, o) {
+    var gs = ST.ds.ilce_gostergeler || [], out = [], il = VK.byKod[x.plaka];
+    if (o.nufus) {
+      var t = VK.ilceTrSira(det, o.nufus.g.kod, x.kod);
+      if (t && t.y === o.nufus.y) out.push(['Türkiye\'deki nüfus sırası', t.r + ' <small>(' + t.n + ' ilçe, ' + t.y + ')</small>']);
+      var m = VK.ilceVals(det, o.nufus.g.kod, o.nufus.y) || {}, top = 0; Object.keys(m).forEach(function (k) { top += m[k] || 0; });
+      if (top) out.push(['İl nüfusundaki payı', '%' + nf(o.nufus.v / top * 100, 1) + ' <small>(' + o.nufus.y + ')</small>']);
+    }
+    var mer = ilceSon(det, gBul(gs, ['tuik_ilce_nufus_t22_il_ve_ilce']), x.kod), tp = ilceSon(det, gBul(gs, ['tuik_ilce_nufus_t22_toplam']), x.kod);
+    if (mer && tp && tp.v && mer.y === tp.y) out.push(['İlçe merkezinde yaşayan', '%' + nf(mer.v / tp.v * 100, 1) + ' <small>(' + mer.y + ')</small>']);
+    var ah = ilceSon(det, gBul(gs, ['tuik_ilce_nufus_t38'], /yıllık nüfus artış hızı/i), x.kod);
+    if (ah) out.push(['Yıllık nüfus artış hızı', nf(ah.v, 1) + ' ‰ <small>(' + ah.y + ')</small>']);
+    var dg = ilceSon(det, gBul(gs, ['tdb_ilce_dogum_il_ilce_c'], /doğum/i), x.kod);
+    if (dg && o.nufus) { var ny = VK.ilceVals(det, o.nufus.g.kod, dg.y); var nv = ny && ny[x.kod]; if (nv) out.push(['Kaba doğum hızı', nf(dg.v / nv * 1000, 1) + ' ‰ <small>(' + dg.y + ')</small>']); }
+    var sg = ilceSon(det, gBul(gs, ['sege_ilce_sira']), x.kod), sk = ilceSon(det, gBul(gs, ['sege_ilce_skor']), x.kod);
+    if (sg) out.push(['SEGE gelişmişlik', sg.v + '. sıra <small>(973 ilçe, ' + sg.y + ')</small>']);
+    else if (sk) out.push(['SEGE gelişmişlik skoru', nf(sk.v, 3) + ' <small>(' + sk.y + ')</small>']);
+    var dr = ilceSon(det, gBul(gs, ['drn_10bin']), x.kod);
+    if (dr) out.push(['10 bin kişiye dernek', nf(dr.v, 1) + ' <small>(' + dr.y + ')</small>']);
+    var yo = ilceSon(det, gBul(gs, ['yok_ilce_ogrenci']), x.kod);
+    if (yo && yo.v > 0) out.push(['Üniversite öğrencisi', nf(yo.v, 0) + ' <small>(' + yo.y + ')</small>']);
+    var kg = ilceSon(det, gBul(gs, ['ktb_ilce_gelis']), x.kod);
+    if (kg && kg.v > 0) out.push(['Konaklama tesislerine geliş', nf(kg.v, 0) + ' <small>(' + kg.y + ')</small>']);
+    var ta = ilceSon(det, gBul(gs, ['cip_ilce_btur_gk4056122_o32001']), x.kod);
+    if (ta && ta.v > 0) out.push(['Tarım alanı', nf(ta.v / 1000, 0) + ' km² <small>(' + ta.y + (o.alan ? ', yüzölçümünün %' + nf(Math.min(100, ta.v / 1000 / o.alan * 100), 0) : '') + ')</small>']);
+    // başlıca tarım ürünleri: son yılda en çok üretilen üç ürün (ton)
+    var urun = gs.filter(function (g) { return /^trm_ilce_uretim_/.test(g.kod) && !/silajlık|yonca/i.test(g.ad); }).map(function (g) { var s = ilceSon(det, g, x.kod); return s && s.v > 0 ? { ad: g.ad.replace(/ üretimi$/i, ''), v: s.v, y: s.y } : null; }).filter(Boolean);
+    if (urun.length) {
+      var ys = Math.max.apply(null, urun.map(function (u) { return u.y; }));
+      urun = urun.filter(function (u) { return u.y === ys; }).sort(function (a, b) { return b.v - a.v; }).slice(0, 3);
+      out.push(['Başlıca tarım ürünleri', esc(urun.map(function (u) { return u.ad; }).join(', ')) + ' <small>(' + ys + ', üretim miktarına göre)</small>']);
+    }
+    return out;
+  }
+
   function tanitIl(idx) {
     var el = $('il-tanit'); if (!el) return;
     var il = VK.iller[idx], o = ilSayilar(idx), tok = el._tok = {};
@@ -1787,7 +1871,7 @@
       ['Yüzölçümü', o.alan ? nf(o.alan, 0) + ' km² <small>(yaklaşık)</small>' : null],
       ['Nüfus yoğunluğu', o.nufus && o.alan ? nf(o.nufus.v / o.alan, 0) + ' kişi/km²' : null],
       ['İlçe sayısı', String(o.ilceN)]
-    ], wikiIl(il));
+    ].concat(ilEkBilgi(idx, o)), wikiIl(il));
   }
   function tanitIlce(x) {
     var el = $('ilce-tanit'); if (!el) return;
@@ -1801,7 +1885,7 @@
         ['Nüfus', o.nufus ? VK.fmt(o.nufus.v, { ondalik: 0 }) + ' <small>(' + o.nufus.y + ')</small>' : null],
         ['Yüzölçümü', o.alan ? nf(o.alan, 0) + ' km²' : null],
         ['Nüfus yoğunluğu', o.nufus && o.alan ? nf(o.nufus.v / o.alan, 0) + ' kişi/km²' : null]
-      ], wikiIlce(x));
+      ].concat(ilceEkBilgi(x, det, o)), wikiIlce(x));
     });
   }
 
