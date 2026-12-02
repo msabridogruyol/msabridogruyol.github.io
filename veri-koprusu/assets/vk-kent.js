@@ -798,6 +798,74 @@
     ciz2(kok, o);
     return Promise.resolve();
   }
+
+  /* İçindekiler: belgedeki bölüm (h2) ve iç başlıklardan (h3) kurulur; sayfa numaraları yazdırmadan hemen önce hesaplanır. */
+  function icindekilerKur(kok) {
+    var ol = kok.querySelector('.kent-ic'); if (!ol) return;
+    var n = 0, satir = function (el, cls) {
+      if (!el.id || /^kb-b\d/.test(el.id)) el.id = 'kb-b' + (++n);
+      return '<li class="' + cls + '"><a href="#' + el.id + '"><span class="kent-ic__ad">' + esc(el.textContent.trim()) + '</span><span class="kent-ic__no" data-no="' + el.id + '"></span></a></li>';
+    };
+    ol.innerHTML = Array.prototype.map.call(kok.querySelectorAll('.kent-belge section.kent-bolum'), function (sec) {
+      var h2 = sec.querySelector(':scope > h2'); if (!h2) return '';
+      var alt = sec.querySelectorAll(':scope > h3, :scope > section > h3');
+      return satir(h2, 'kent-ic__b') + Array.prototype.map.call(alt, function (h) { return satir(h, 'kent-ic__a'); }).join('');
+    }).join('');
+  }
+  // Basılı sayfaları Chrome'un yerleşimine göre benzetir: baskı kuralları geçici olarak ekrana uygulanır, öğeler ölçülür, sayfalara bölünür.
+  // Hepsi tek eşzamanlı adımda yapıldığı için ekranda görünmez.
+  function sayfaNumarala(kok) {
+    var belge = kok.querySelector('.kent-belge'); if (!belge) return;
+    var css = [];
+    Array.prototype.forEach.call(document.styleSheets, function (ss) {
+      var r; try { r = ss.cssRules; } catch (e) { return; }
+      Array.prototype.forEach.call(r || [], function (k) {
+        if (k.media && /print/.test(k.media.mediaText)) Array.prototype.forEach.call(k.cssRules, function (x) { if (x.type === 1 || x.type === 4) css.push(x.cssText); });
+      });
+    });
+    var MM = 96 / 25.4;
+    var st = document.createElement('style');
+    st.textContent = css.join('\n') + '\nbody.vk-kent-baski .kent-belge{width:' + (184 * MM) + 'px!important;box-sizing:border-box}';
+    document.head.appendChild(st);
+    try {
+      // H: sayfa içerik yüksekliği (297 − 20 − 17 mm), 5 mm güvenlik payıyla. Benzetimin koyduğu her sayfa sonu belgeye zorunlu kesme olarak
+      // yazılır; böylece Chrome sayfayı kendisi bölmek zorunda kalmaz ve hesaplanan sayfa numaraları basılı sayfalarla birebir örtüşür.
+      var H = 255 * MM, at = [];
+      belge.querySelectorAll('.vk-sb').forEach(function (e) { e.classList.remove('vk-sb'); });
+      var gez = function (el) {
+        var cs = getComputedStyle(el); if (cs.display === 'none') return;
+        var r = el.getBoundingClientRect(); if (!r.height && !el.id) return;
+        if (el.classList.contains('vk-kapak')) { at.push({ k: 1 }); return; }
+        if (cs.breakBefore === 'page') at.push({ kir: 1 });
+        var cocuk = Array.prototype.filter.call(el.children, function (c) { var d = getComputedStyle(c).display; return d !== 'none' && d !== 'inline' && d !== 'inline-block' && d !== 'contents'; });
+        var metin = Array.prototype.some.call(el.childNodes, function (c) { return c.nodeType === 3 && c.textContent.trim(); });
+        var lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
+        if (el.tagName === 'TABLE' && cs.breakInside !== 'avoid') {
+          var th = el.tHead ? el.tHead.getBoundingClientRect().height : 0;
+          Array.prototype.forEach.call(el.tBodies, function (tb) { Array.prototype.forEach.call(tb.rows, function (tr) { var q = tr.getBoundingClientRect(); at.push({ t: q.top, b: q.bottom, th: th, el: tr }); }); });
+        } else if (cs.breakInside === 'avoid' || !cocuk.length || metin || !/^(block|list-item|flow-root)$/.test(cs.display) || /^(FIGURE|SVG|IMG)$/i.test(el.tagName)) {
+          at.push({ t: r.top, b: r.bottom, el: el, lh: lh, yap: /^H[1-6]$/.test(el.tagName) });
+        } else cocuk.forEach(gez);
+        if (cs.breakAfter === 'page') at.push({ kir: 1 });
+      };
+      Array.prototype.forEach.call(belge.children, gez);
+      var p = 0, y0 = null, dolu = false, no = {};
+      at.forEach(function (x, i) {
+        if (x.k) { if (dolu) p++; p++; y0 = null; dolu = false; return; }
+        if (x.kir) { if (dolu) { p++; y0 = null; dolu = false; } return; }
+        if (y0 === null) y0 = x.t;
+        var alt = x.b;
+        if (x.yap) { var s = at[i + 1]; if (s && s.t != null) alt = s.b - s.t > H / 2 ? s.t + 3 * s.lh : s.b; }
+        if (dolu && alt - y0 > H) { p++; y0 = x.t - (x.th || 0); x.el.classList.add('vk-sb'); }
+        while (x.b - y0 > H * 1.04) { y0 += H; p++; }   // bir sayfadan uzun öğe: Chrome kendisi böler
+        dolu = true;
+        if (x.yap && x.el.id) no[x.el.id] = p + 1;
+        if (!x.yap) x.el.querySelectorAll('h2[id],h3[id]').forEach(function (h) { if (!no[h.id]) no[h.id] = p + 1; });
+      });
+      kok.querySelectorAll('.kent-ic__no').forEach(function (s) { s.textContent = no[s.getAttribute('data-no')] || ''; });
+    } finally { st.remove(); }
+  }
+
   function ciz2(kok, o) {
     var tarih = new Date().toLocaleDateString('tr-TR');
     sayac = { t: 0, g: 0 }; BD = null;
@@ -854,10 +922,7 @@
       return icler.length || i === 0 ? h + '</section>' : '';
     }).join('');
     var bolN = bolIc.filter(function (b) { return b.ts.length || b.i === 0; }).length;
-    var icindekiler = '<section class="kent-icindekiler"><h2>İçindekiler</h2><ol><li><a href="#kb-ozet">Yönetici özeti</a></li>' +
-      bolIc.filter(function (b) { return b.ts.length || b.i === 0; }).map(function (b) { return '<li><a href="#kb-' + b.i + '">' + esc(b.ad) + '</a>' + (L.tema ? '' : '<ol>' + b.ts.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>') + '</li>'; }).join('') +
-      (L.tur === 'il' ? '<li data-ic="ilce" hidden><a href="#kb-ilce">İlçeler arası karşılaştırma</a></li>' : '') +
-      '<li><a href="#kb-kaynak">Kaynaklar ve notlar</a></li></ol></section>';
+    var icindekiler = '<section class="kent-icindekiler"><h2>İçindekiler</h2><ol class="kent-ic"></ol></section>';
     var yontem = {
       il: '"Sıra", göstergenin 81 il içindeki sırasıdır; yönü tanımlı göstergelerde en iyi değer 1. sıradadır, diğerlerinde en yüksek değer 1. sıradadır. "Türkiye = 100" sütunu il değerinin Türkiye değerine oranıdır. Sayı türündeki göstergelerde il değerinin Türkiye toplamındaki payı verilir.',
       bolge: 'Bölge değerleri il verilerinden hesaplanmıştır: sayı türündeki göstergelerde bölgedeki illerin toplamı (bütün illerin verisi varsa), oran ve ortalama türündeki göstergelerde illerin nüfus ağırlıklı ortalamasıdır (illerin en az dörtte üçünün verisi varsa). Nüfus ağırlıklı ortalama, oranın paydası nüfus değilse yaklaşık bir değerdir. Sıra ve kademe göstergeleri bölge düzeyinde birleştirilemediği için rapora alınmamıştır. "Sıra", 7 coğrafi bölge içindeki sıradır.',
@@ -874,7 +939,7 @@
     aracBagla(o, ys);
     document.getElementById('kent-yazdir').onclick = function () {
       var eski = document.title; document.title = ad + ' ' + raporAd + ' (' + CAP + ') – Veri Köprüsü';
-      I.olay('download', raporAd + ': ' + ad); window.print(); setTimeout(function () { document.title = eski; }, 1500);
+      I.olay('download', raporAd + ': ' + ad); sayfaNumarala(kok); window.print(); setTimeout(function () { document.title = eski; }, 1500);
     };
     var numarala = function () {
       // sonradan eklenen tablo, harita ve grafiklerle birlikte numaraları belge sırasına göre ver
@@ -882,16 +947,18 @@
       ['Grafik', 'Harita'].forEach(function (tur) {
         kok.querySelectorAll('.kent-sekil[data-tur="' + tur + '"] > figcaption > b').forEach(function (b, i) { b.textContent = tur + ' ' + (i + 1) + ':'; });
       });
+      icindekilerKur(kok);
     };
     numarala();
+    window.onbeforeprint = function () { var b = document.querySelector('#vk-kent .kent-belge'); if (b && document.body.classList.contains('vk-kent-baski')) sayfaNumarala(b.parentNode); };
     if (L.tur === 'il') {
       var il = VK.iller[U];
       var ek = function (adx, p) { return p.then(function (h) { var el = kok.querySelector('[data-ek="' + adx + '"]'); if (el) el.outerHTML = h || ''; }); };
-      var ik = ilceKarsilastirma(il, bolN + 1).then(function (h) { var li = kok.querySelector('[data-ic="ilce"]'); if (li && h) li.hidden = false; return h; });
+      var ik = ilceKarsilastirma(il, bolN + 1);
       Promise.all([ek('piramit', piramit(il)), ek('ilce', ilceTablosu(il)), ek('tarim', tarimTablosu(il)), ek('ilcekars', ik)]).then(numarala);
     }
     window.scrollTo(0, 0);
   }
 
-  window.VKKent = { ciz: ciz, bolgeler: bolgeler };
+  window.VKKent = { ciz: ciz, bolgeler: bolgeler, sayfaNumarala: sayfaNumarala };
 })();
