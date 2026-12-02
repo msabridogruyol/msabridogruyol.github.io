@@ -751,6 +751,14 @@ def test_eski_seri():
         ortak.ESKI_SERI_YAS = 100
 
 
+def test_donem():
+    from tuik_cip import donem_carpanlari, donem_duzelt
+    s = {2012: {1: 10, 2: 10}, 2013: {1: 11, 2: 11}, 2014: {1: 22, 2: 23}, 2015: {1: 23, 2: 23}, 2016: {1: 12, 2: 12}, 2017: {1: 12, 2: 13}}
+    c = donem_carpanlari(s)
+    kontrol('dönem: iki dönem toplamı yılları yarıya', [y for y in sorted(c) if c[y] != 1] == [2014, 2015] and donem_duzelt(s, c)[2014][1] == 11)
+    kontrol('dönem: normal artış dokunulmaz', all(v == 1 for v in donem_carpanlari({2010: {1: 10}, 2011: {1: 15}, 2012: {1: 16}}).values()))
+
+
 if __name__ == '__main__':
     test_sdmx()
     test_cip()
@@ -769,6 +777,7 @@ if __name__ == '__main__':
     test_hava()
     test_saglik()
     test_eski_seri()
+    test_donem()
     test_tuik_bulten_olum()
     test_afad_meb()
     test_medas()

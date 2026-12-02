@@ -11,13 +11,22 @@
   'use strict';
   var I = window.VKI, VK = window.VK, esc = I.esc, nf = I.nf;
   var BORDO = '#7D1D33';
-  var GRUP_RENK = { 'Tarla ürünleri': '#6b8e23', 'Meyve ve bahçe ürünleri': '#c0392b', 'Sebzeler': '#2e8b57' };
+  var GRUP_RENK = { 'Tarla ürünleri': '#6b8e23', 'Meyve ve bahçe ürünleri': '#c0392b', 'Sebzeler': '#2e8b57', 'Hayvancılık': '#8d5a2b' };
+  // hayvancılık profilleri: yayımlanan il göstergeleri (kod → ad, birim, MEDAS adı); büyükbaş ve küçükbaş türlere ayrılır
+  var HAYVAN = [
+    ['trm_buyukbas_hayvan_sayisi', 'Büyükbaş hayvan', 'baş', 'Büyükbaş hayvan sayısı', ['trm_sigir_sayisi', 'trm_manda_sayisi']],
+    ['trm_kucukbas_hayvan_sayisi', 'Küçükbaş hayvan', 'baş', 'Küçükbaş hayvan sayısı', ['trm_koyun_sayisi', 'trm_keci_sayisi']],
+    ['trm_sigir_sayisi', 'Sığır', 'baş', 'Sığır sayısı'], ['trm_manda_sayisi', 'Manda', 'baş', 'Manda sayısı'],
+    ['trm_koyun_sayisi', 'Koyun', 'baş', 'Koyun sayısı'], ['trm_keci_sayisi', 'Keçi', 'baş', 'Keçi sayısı'],
+    ['trm_et_tavugu_sayisi', 'Et tavuğu', 'adet', 'Et tavuğu sayısı'], ['cip_hyv_gk1696800_o32507', 'Yumurta tavuğu', 'adet', 'Yumurta tavuğu sayısı'],
+    ['trm_aricilik_yapan_isletme_sayi', 'Arıcılık', 'işletme', 'Arıcılık yapan işletme sayısı']
+  ];
   var YEM = /yeşil ot|silajlık|hasıl|\(ot\)/i;
 
   function slugU(s) { return VK.norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function ds() { return I.ST.ds; }
   function ilAd(i) { return VK.iller[i].ad; }
-  function ton(v) { return v >= 1e6 ? nf(v / 1e6, 2) + ' milyon ton' : v >= 1e4 ? nf(v / 1e3, 0) + ' bin ton' : nf(v, 0) + ' ton'; }
+  function ton(v, b) { b = b || 'ton'; return v >= 1e6 ? nf(v / 1e6, 2) + ' milyon ' + b : v >= 1e4 ? nf(v / 1e3, 0) + ' bin ' + b : nf(v, 0) + ' ' + b; }
   function pay(v, t) { return t ? '%' + nf(v / t * 100, v / t < 0.01 ? 2 : 1) : '—'; }
 
   /* ---------------------------------------------------------- ürün listesi */
@@ -37,8 +46,15 @@
       var ad = g.ad.replace(/\s+üretimi$/i, ''), u = { slug: slugU(ad), ad: ad, n: VK.norm(ad), grup: g.alttema || 'Tarla ürünleri', g: g, gi: 'trm_ilce_uretim_' + g.kod.slice(11), medas: [] };
       by[u.slug] = u; l.push(u);
     });
+    var byKod = {}; (ds().gostergeler || []).forEach(function (g) { byKod[g.kod] = g; });
+    HAYVAN.forEach(function (h) {
+      var g = byKod[h[0]]; if (!g || !VK.years(ds(), g.kod).length) return;
+      var u = { slug: slugU(h[1]), ad: h[1], n: VK.norm(h[1]), grup: 'Hayvancılık', g: g, birim: h[2], hayvan: true, medasAd: h[3], turler: (h[4] || []).map(function (k) { return byKod[k]; }).filter(Boolean), medas: [] };
+      by[u.slug] = u; l.push(u);
+    });
     if (kat) {
-      var bas = l.slice().sort(function (a, b) { return b.n.length - a.n.length; });
+      kat.kodlar.forEach(function (x, i) { if (x.g !== 'H') return; var u = l.filter(function (u) { return u.hayvan && VK.norm(u.medasAd) === VK.norm(x.a); })[0]; if (u) u.medas.push(i); });
+      var bas = l.filter(function (u) { return !u.hayvan; }).sort(function (a, b) { return b.n.length - a.n.length; });
       var kel = function (metin, k) { return (' ' + metin.replace(/[()]/g, ' ') + ' ').indexOf(' ' + k.replace(/[()]/g, ' ').replace(/\s+/g, ' ').trim() + ' ') >= 0; };
       var kalan = {};
       kat.kodlar.forEach(function (x, i) {
@@ -100,16 +116,16 @@
   }
 
   /* ---------------------------------------------------------- görseller */
-  function harita(a, renk) {
+  function harita(a, renk, B) {
     var m = I.ST.map; if (!m) return '';
     var v = a.filter(function (x) { return x > 0; }).sort(function (p, q) { return p - q; }), br = [];
     for (var k = 1; k < 5; k++) { var i = (v.length - 1) * k / 5, lo = Math.floor(i); if (v.length) br.push(v[lo] + (v[Math.ceil(i)] - v[lo]) * (i - lo)); }
     var cols = [0.16, 0.34, 0.54, 0.74, 0.95].map(function (t) { return I.mixHex('#f4f5f7', renk, t); });
     var sinif = function (x) { if (!(x > 0)) return -1; var k = 0; while (k < br.length && x > br[k]) k++; return k; };
-    var yol = m.iller.map(function (x, i) { var c = sinif(a[i]); return '<path d="' + x.d + '" fill="' + (c < 0 ? '#e9eaee' : cols[c]) + '"><title>' + esc(ilAd(i)) + ': ' + (a[i] > 0 ? ton(a[i]) : 'üretim yok') + '</title></path>'; }).join('');
+    var yol = m.iller.map(function (x, i) { var c = sinif(a[i]); return '<path d="' + x.d + '" fill="' + (c < 0 ? '#e9eaee' : cols[c]) + '"><title>' + esc(ilAd(i)) + ': ' + (a[i] > 0 ? ton(a[i], B) : 'kayıt yok') + '</title></path>'; }).join('');
     var ed = v.length ? [v[0]].concat(br, [v[v.length - 1]]) : [];
     return '<div class="kent-harita"><svg viewBox="' + m.viewBox + '" role="img" aria-label="İllere göre üretim haritası">' + yol + '</svg></div>' +
-      (ed.length ? '<div class="kent-lejant">' + cols.map(function (c, k) { return '<span><i style="background:' + c + '"></i>' + nf(ed[k], 0) + '–' + nf(ed[k + 1], 0) + '</span>'; }).join('') + '<span><i class="yok"></i>Üretim yok</span></div>' : '');
+      (ed.length ? '<div class="kent-lejant">' + cols.map(function (c, k) { return '<span><i style="background:' + c + '"></i>' + nf(ed[k], 0) + '–' + nf(ed[k + 1], 0) + '</span>'; }).join('') + '<span><i class="yok"></i>Kayıt yok</span></div>' : '');
   }
   function cubuk(rows, renk, toplam) {
     if (!rows.length) return '';
@@ -121,7 +137,7 @@
         '<text class="d" x="' + (sol + w + 6).toFixed(1) + '" y="' + (y + 14) + '">' + nf(r.v, 0) + (toplam ? ' (' + pay(r.v, toplam) + ')' : '') + '</text>';
     }).join('') + '</svg>';
   }
-  function cizgi(s, renk) {
+  function cizgi(s, renk, B) {
     if (s.length < 2) return '';
     var W = 560, H = 220, m = { l: 62, r: 60, t: 12, b: 26 }, vs = s.map(function (o) { return o.v; });
     var mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs), pad = (mx - mn) * 0.12 || mx * 0.1, lo = Math.max(0, mn - pad);
@@ -135,20 +151,20 @@
       s.map(function (o, i) { var son = i === s.length - 1; return (i % her && !son) || (!son && sonX - X(o.y) < 30) ? '' : '<text class="e" x="' + X(o.y) + '" y="' + (H - 7) + '" text-anchor="middle">' + o.y + '</text>'; }).join('') +
       '<path d="M' + X(s[0].y) + ',' + Y(lo) + d.slice(1).replace(/^/, 'L') + 'L' + sonX + ',' + Y(lo) + 'Z" fill="' + renk + '" opacity=".12"/>' +
       '<path d="' + d + '" fill="none" stroke="' + renk + '" stroke-width="2.6"/>' +
-      s.map(function (o, i) { return '<circle cx="' + X(o.y).toFixed(1) + '" cy="' + Y(o.v).toFixed(1) + '" r="' + (i === s.length - 1 ? 4 : 2.2) + '" fill="' + renk + '"><title>' + o.y + ': ' + ton(o.v) + '</title></circle>'; }).join('') +
+      s.map(function (o, i) { return '<circle cx="' + X(o.y).toFixed(1) + '" cy="' + Y(o.v).toFixed(1) + '" r="' + (i === s.length - 1 ? 4 : 2.2) + '" fill="' + renk + '"><title>' + o.y + ': ' + ton(o.v, B) + '</title></circle>'; }).join('') +
       '<text class="s" x="' + (sonX + 7) + '" y="' + (Y(s[s.length - 1].v) + 4) + '" fill="' + renk + '">' + kisa(s[s.length - 1].v) + '</text></svg>';
   }
   function sekil(baslik, ic, not) { return ic ? '<figure class="kent-sekil">' + ic + '<figcaption>' + esc(baslik) + (not ? '<span>' + esc(not) + '</span>' : '') + '</figcaption></figure>' : ''; }
   function kutular(k) { return '<div class="kent-kutular kent-kutular--dik">' + k.filter(Boolean).map(function (x) { return '<div class="vk-pir-kutu"><span>' + esc(x[0]) + '</span><strong>' + x[1] + '</strong>' + (x[2] ? '<small>' + esc(x[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>'; }
 
   /* ---------------------------------------------------------- ürün profili */
-  var KAYNAK = '<p class="kent-kaynak">Kaynak: <a href="https://biruni.tuik.gov.tr/medas/" target="_blank" rel="noopener">TÜİK Bitkisel Üretim İstatistikleri (MEDAS)</a>. Türkiye değeri il toplamıdır; il ve ilçe değerleri ton cinsindendir.</p>';
+  var KAYNAK = '<p class="kent-kaynak">Kaynak: <a href="https://biruni.tuik.gov.tr/medas/" target="_blank" rel="noopener">TÜİK Bitkisel Üretim İstatistikleri (MEDAS)</a>. Türkiye değeri il toplamıdır.</p>';
   function profil(kok, slug) {
     kok.innerHTML = '<p class="vk-meta">Ürün bilgileri yükleniyor…</p>';
     return medasYukle().then(function (med) {
       var l = listeKur(med && med.kat), u = l.filter(function (x) { return x.slug === slug; })[0];
       if (!u) { kok.innerHTML = '<p class="vk-none">Bu ürün bulunamadı. <a href="#/urunler">Bütün ürünler</a></p>'; return null; }
-      var renk = GRUP_RENK[u.grup] || BORDO, s = seriTr(u), il = ilDegerleri(u, med), ilce = ilceDegerleri(u, med), ces = cesitler(u, med);
+      var B = u.birim || 'ton', H = !!u.hayvan, T = function (v) { return ton(v, B); }, ADK = u.ad.toLocaleLowerCase('tr'), renk = GRUP_RENK[u.grup] || BORDO, s = seriTr(u), il = ilDegerleri(u, med), ilce = ilceDegerleri(u, med), ces = cesitler(u, med);
       if (!il) { kok.innerHTML = '<p class="vk-none">' + esc(u.ad) + ' için il verisi yok.</p>'; return u; }
       var a = il.a, top = 0, n = 0; a.forEach(function (v) { if (v > 0) { top += v; n++; } });
       var son = s.length ? s[s.length - 1] : null, trTop = son && son.y === il.y ? son.v : top;
@@ -158,16 +174,16 @@
       var ilceTop = ilce ? ilce.reduce(function (t, r) { return t + r.v; }, 0) : 0;
       // giriş cümlesi
       var c = [];
-      c.push('Türkiye\'de ' + il.y + ' yılında ' + ton(trTop) + ' ' + u.ad.toLocaleLowerCase('tr') + ' üretilmiştir' + (d10 != null ? '; üretim ' + y10.y + ' yılına göre %' + nf(Math.abs(d10), 1) + ' ' + (d10 >= 0 ? 'artmıştır' : 'azalmıştır') : '') + '.');
-      if (sirali.length) c.push('En çok üreten il ' + ilAd(sirali[0].i) + ' (Türkiye üretimindeki payı ' + pay(sirali[0].v, top) + ')' + (sirali.length > 5 ? '; ilk beş ilin toplam payı ' + pay(bes, top) : '') + '. Ürün ' + n + ' ilde' + (ilce && ilce.length ? ' ve ' + ilce.length + ' ilçede' : '') + ' üretilmektedir.');
-      if (ilce && ilce.length) c.push('İlçeler arasında ilk sırada ' + I.ilceAdi(ilce[0].x) + ' yer alır (' + ilAd(ilce[0].x.plaka - 1) + ', ilçe üretimindeki payı ' + pay(ilce[0].v, ilceTop) + ').');
+      c.push((H ? 'Türkiye\'de ' + il.y + ' yılında ' + (B === 'işletme' ? 'arıcılık yapan ' + T(trTop) + ' bulunmaktadır' : T(trTop) + ' ' + ADK + ' bulunmaktadır') : 'Türkiye\'de ' + il.y + ' yılında ' + T(trTop) + ' ' + ADK + ' üretilmiştir') + (d10 != null ? '; ' + (H ? 'sayı' : 'üretim') + ' ' + y10.y + ' yılına göre %' + nf(Math.abs(d10), 1) + ' ' + (d10 >= 0 ? 'artmıştır' : 'azalmıştır') : '') + '.');
+      if (sirali.length) c.push((H ? 'En çok bulunduğu il ' : 'En çok üreten il ') + ilAd(sirali[0].i) + ' (Türkiye ' + (H ? 'toplamındaki' : 'üretimindeki') + ' payı ' + pay(sirali[0].v, top) + ')' + (sirali.length > 5 ? '; ilk beş ilin toplam payı ' + pay(bes, top) : '') + '. ' + (H ? (ilce && ilce.length ? n + ' il ve ' + ilce.length + ' ilçede kayıt bulunmaktadır.' : n + ' ilde kayıt bulunmaktadır.') : 'Ürün ' + n + ' ilde' + (ilce && ilce.length ? ' ve ' + ilce.length + ' ilçede' : '') + ' üretilmektedir.'));
+      if (ilce && ilce.length) c.push('İlçeler arasında ilk sırada ' + I.ilceAdi(ilce[0].x) + ' yer alır (' + ilAd(ilce[0].x.plaka - 1) + ', ilçeler toplamındaki payı ' + pay(ilce[0].v, ilceTop) + ').');
       // bölgeler
       var bol = {}; a.forEach(function (v, i) { if (v > 0) { var b = VK.iller[i].bolge; bol[b] = (bol[b] || 0) + v; } });
       var bolL = Object.keys(bol).map(function (b) { return { ad: b, v: bol[b] }; }).sort(function (p, q) { return q.v - p.v; });
       // 5 yıllık il değişimi (yalnızca gösterge serisi olan ürünlerde)
       var y5 = null, a5 = null;
       if (u.g && il.kaynak === 'gosterge') { var ys = VK.years(ds(), u.g.kod).filter(function (y) { return y <= il.y - 5; }); y5 = ys[ys.length - 1]; a5 = y5 ? VK.values(ds(), u.g.kod, y5) : null; }
-      var tablo = '<div class="kent-tablo-kay"><table class="kent-tablo"><thead><tr><th>Sıra</th><th>İl</th><th>Üretim (ton, ' + il.y + ')</th><th>Türkiye içindeki pay</th>' + (a5 ? '<th>' + y5 + '–' + il.y + ' değişim</th>' : '') + '</tr></thead><tbody>' +
+      var tablo = '<div class="kent-tablo-kay"><table class="kent-tablo"><thead><tr><th>Sıra</th><th>İl</th><th>' + (H ? 'Sayı' : 'Üretim') + ' (' + B + ', ' + il.y + ')</th><th>Türkiye içindeki pay</th>' + (a5 ? '<th>' + y5 + '–' + il.y + ' değişim</th>' : '') + '</tr></thead><tbody>' +
         sirali.slice(0, 25).map(function (r, k) {
           var d = a5 && a5[r.i] ? (r.v - a5[r.i]) / a5[r.i] * 100 : null;
           return '<tr><td>' + (k + 1) + '</td><td><a href="#/il/' + VK.iller[r.i].slug + '">' + esc(ilAd(r.i)) + '</a></td><td><b>' + nf(r.v, 0) + '</b></td><td>' + pay(r.v, top) + '</td>' + (a5 ? '<td>' + (d == null ? '—' : (d > 0 ? '+' : '') + nf(d, 0) + '%') + '</td>' : '') + '</tr>';
@@ -175,26 +191,31 @@
       var benzer = l.filter(function (x) { return x.grup === u.grup && x !== u; });
       var h = '<div class="kent-arac"><a class="btn btn--sm" href="#/urunler">← Bütün ürünler</a><label class="fld-inline"><span>Ürün</span><select id="urun-sec">' +
         l.map(function (x) { return '<option value="' + x.slug + '"' + (x === u ? ' selected' : '') + '>' + esc(x.ad) + '</option>'; }).join('') + '</select></label>' +
-        (u.g ? '<a class="btn btn--sm" href="#/tema/tarim?g=' + encodeURIComponent(u.g.kod) + '">Haritada aç</a>' : '') + '</div>';
+        (u.g ? '<a class="btn btn--sm" href="#/tema/' + (I.ST.temalar.filter(function (t) { return t.ad === u.g.kategori; })[0] || { slug: 'tarim' }).slug + '?g=' + encodeURIComponent(u.g.kod) + '">Haritada aç</a>' : '') + '</div>';
       h += '<div class="kent-belge vk-urun" style="--c:' + renk + '"><section class="kent-bolum"><p class="kent-kapak__ust">' + esc(u.grup) + '</p><h1 class="vk-urun__h">' + esc(u.ad) + '</h1><p class="vk-urun__lead">' + esc(c.join(' ')) + '</p>' +
         kutular([
-          ['Türkiye üretimi (' + il.y + ')', ton(trTop), d10 != null ? y10.y + '–' + son.y + ': ' + (d10 >= 0 ? '+' : '') + nf(d10, 1) + '%' : ''],
-          sirali.length ? ['En çok üreten il', esc(ilAd(sirali[0].i)), ton(sirali[0].v) + ', ' + pay(sirali[0].v, top)] : null,
-          ['İlk 5 ilin payı', pay(bes, top), 'üretimin yoğunlaşması'],
-          ['Üreten il / ilçe', n + (ilce ? ' / ' + ilce.length : ''), '81 il, 973 ilçe içinde'],
-          ilce && ilce.length ? ['En çok üreten ilçe', esc(I.ilceAdi(ilce[0].x)), ilAd(ilce[0].x.plaka - 1) + ', ' + ton(ilce[0].v)] : null
+          [(H ? 'Türkiye toplamı (' : 'Türkiye üretimi (') + il.y + ')', T(trTop), d10 != null ? y10.y + '–' + son.y + ': ' + (d10 >= 0 ? '+' : '') + nf(d10, 1) + '%' : ''],
+          sirali.length ? [H ? 'En çok bulunduğu il' : 'En çok üreten il', esc(ilAd(sirali[0].i)), T(sirali[0].v) + ', ' + pay(sirali[0].v, top)] : null,
+          ['İlk 5 ilin payı', pay(bes, top), H ? 'yoğunlaşma' : 'üretimin yoğunlaşması'],
+          [H ? 'Kayıt bulunan il / ilçe' : 'Üreten il / ilçe', n + (ilce ? ' / ' + ilce.length : ''), '81 il, 973 ilçe içinde'],
+          ilce && ilce.length ? [H ? 'En çok bulunduğu ilçe' : 'En çok üreten ilçe', esc(I.ilceAdi(ilce[0].x)), ilAd(ilce[0].x.plaka - 1) + ', ' + T(ilce[0].v)] : null
         ]) + '</section>';
-      h += '<section class="kent-bolum"><h2>Üretimin coğrafyası</h2><div class="kent-iki">' + sekil('İllere göre ' + u.ad.toLocaleLowerCase('tr') + ' üretimi (' + il.y + ', ton)', harita(a, renk)) +
-        sekil('En çok üreten iller (' + il.y + ')', cubuk(sirali.slice(0, 12).map(function (r) { return { ad: ilAd(r.i), v: r.v }; }), renk, top)) + '</div>' + KAYNAK + '</section>';
-      if (s.length > 1) h += '<section class="kent-bolum"><h2>Türkiye üretiminin seyri</h2>' + sekil('Türkiye ' + u.ad.toLocaleLowerCase('tr') + ' üretimi, ' + s[0].y + '–' + son.y, cizgi(s, renk)) +
+      h += '<section class="kent-bolum"><h2>' + (H ? 'İllere göre dağılım' : 'Üretimin coğrafyası') + '</h2><div class="kent-iki">' + sekil('İllere göre ' + ADK + (H ? ' sayısı' : ' üretimi') + ' (' + il.y + ', ' + B + ')', harita(a, renk, B)) +
+        sekil((H ? 'En çok bulunduğu iller (' : 'En çok üreten iller (') + il.y + ')', cubuk(sirali.slice(0, 12).map(function (r) { return { ad: ilAd(r.i), v: r.v }; }), renk, top)) + '</div>' + KAYNAK + '</section>';
+      if (s.length > 1) h += '<section class="kent-bolum"><h2>' + (H ? 'Türkiye\'de yıllar içindeki seyir' : 'Türkiye üretiminin seyri') + '</h2>' + sekil('Türkiye ' + ADK + (H ? ' sayısı, ' : ' üretimi, ') + s[0].y + '–' + son.y, cizgi(s, renk, B)) +
         '<p class="kent-yorum">' + esc(seriYorum(s, u)) + '</p></section>';
       h += '<section class="kent-bolum"><h2>İl sıralaması</h2>' + tablo + '</section>';
-      if (ilce && ilce.length) h += '<section class="kent-bolum"><h2>En çok üreten ilçeler (' + med.kat.yil + ')</h2>' +
-        sekil('Türkiye\'de en çok ' + u.ad.toLocaleLowerCase('tr') + ' üreten ilçeler', cubuk(ilce.slice(0, 20).map(function (r) { return { ad: I.ilceAdi(r.x) + ' (' + ilAd(r.x.plaka - 1) + ')', v: r.v }; }), renk, ilceTop)) +
+      if (ilce && ilce.length) h += '<section class="kent-bolum"><h2>' + (H ? 'En çok bulunduğu ilçeler (' : 'En çok üreten ilçeler (') + med.kat.yil + ')</h2>' +
+        sekil(H ? 'Türkiye\'de ' + ADK + ' sayısının en yüksek olduğu ilçeler' : 'Türkiye\'de en çok ' + ADK + ' üreten ilçeler', cubuk(ilce.slice(0, 20).map(function (r) { return { ad: I.ilceAdi(r.x) + ' (' + ilAd(r.x.plaka - 1) + ')', v: r.v }; }), renk, ilceTop)) +
         '<p class="vk-urun__ilce">' + ilce.slice(0, 20).map(function (r) { var ilx = VK.byKod[r.x.plaka]; return '<a href="#/il/' + ilx.slug + '/' + r.x.slug + '">' + esc(I.ilceAdi(r.x)) + '</a>'; }).join(' · ') + '</p>' + KAYNAK + '</section>';
-      h += '<section class="kent-bolum"><h2>Bölgelere göre üretim (' + il.y + ')</h2>' + sekil('Coğrafi bölgelere göre üretim', cubuk(bolL, renk, top)) + '</section>';
+      h += '<section class="kent-bolum"><h2>Bölgelere göre ' + (H ? 'dağılım' : 'üretim') + ' (' + il.y + ')</h2>' + sekil('Coğrafi bölgelere göre ' + (H ? 'dağılım' : 'üretim'), cubuk(bolL, renk, top)) + '</section>';
+      if (u.turler && u.turler.length) {
+        var tr = u.turler.map(function (g) { var t = VK.turkiye(ds(), g, il.y); return t ? { ad: g.ad.replace(/\s+sayısı$/i, ''), v: t.v, slug: slugU(g.ad.replace(/\s+sayısı$/i, '')) } : null; }).filter(Boolean).sort(function (p, q) { return q.v - p.v; });
+        if (tr.length) h += '<section class="kent-bolum"><h2>Türlere göre (' + il.y + ')</h2>' + sekil(u.ad + ' sayısının türlere göre dağılımı', cubuk(tr, renk, tr.reduce(function (t, x) { return t + x.v; }, 0))) +
+          '<p class="vk-urun__benzer">' + tr.map(function (x) { return '<a href="#/urun/' + x.slug + '">' + esc(x.ad) + '</a>'; }).join('') + '</p></section>';
+      }
       if (ces.length > 1) h += '<section class="kent-bolum"><h2>Çeşitler ve türler (' + med.kat.yil + ')</h2>' + sekil(u.ad + ' üretiminin çeşitlere göre dağılımı', cubuk(ces, renk, ces.reduce(function (t, x) { return t + x.v; }, 0))) + KAYNAK + '</section>';
-      if (benzer.length) h += '<section class="kent-bolum"><h2>Diğer ' + esc(u.grup.toLocaleLowerCase('tr')) + '</h2><p class="vk-urun__benzer">' + benzer.map(function (x) { return '<a href="#/urun/' + x.slug + '">' + esc(x.ad) + '</a>'; }).join('') + '</p></section>';
+      if (benzer.length) h += '<section class="kent-bolum"><h2>' + (H ? 'Diğer hayvancılık profilleri' : 'Diğer ' + esc(u.grup.toLocaleLowerCase('tr'))) + '</h2><p class="vk-urun__benzer">' + benzer.map(function (x) { return '<a href="#/urun/' + x.slug + '">' + esc(x.ad) + '</a>'; }).join('') + '</p></section>';
       kok.innerHTML = h + '</div>';
       document.getElementById('urun-sec').onchange = function () { location.hash = '#/urun/' + this.value; };
       window.scrollTo(0, 0);
@@ -202,15 +223,16 @@
     });
   }
   function seriYorum(s, u) {
+    var B = u.birim || 'ton', ADK = u.ad.toLocaleLowerCase('tr'), ne = u.hayvan ? ' sayısı' : ' üretimi', T = function (v) { return ton(v, B); };
     var ilk = s[0], son = s[s.length - 1], mx = s.reduce(function (a, b) { return b.v > a.v ? b : a; }), mn = s.reduce(function (a, b) { return b.v < a.v ? b : a; });
     var d = ilk.v ? (son.v - ilk.v) / ilk.v * 100 : null, c = [];
-    c.push(ilk.y + '–' + son.y + ' döneminde Türkiye ' + u.ad.toLocaleLowerCase('tr') + ' üretimi ' + ton(ilk.v) + ' düzeyinden ' + ton(son.v) + ' düzeyine ' + (d == null ? 'değişmiştir' : d >= 0 ? 'çıkmıştır (%' + nf(d, 1) + ' artış)' : 'gerilemiştir (%' + nf(-d, 1) + ' azalış)') + '.');
-    if (mx !== son && mx !== ilk) c.push('En yüksek üretim ' + mx.y + ' yılında (' + ton(mx.v) + ') gerçekleşmiştir.');
-    if (mn !== son && mn !== ilk) c.push('En düşük üretim ' + mn.y + ' yılında (' + ton(mn.v) + ') görülmüştür.');
+    c.push(ilk.y + '–' + son.y + ' döneminde Türkiye ' + ADK + ne + ' ' + T(ilk.v) + ' düzeyinden ' + T(son.v) + ' düzeyine ' + (d == null ? 'değişmiştir' : d >= 0 ? 'çıkmıştır (%' + nf(d, 1) + ' artış)' : 'gerilemiştir (%' + nf(-d, 1) + ' azalış)') + '.');
+    if (mx !== son && mx !== ilk) c.push('En yüksek değer ' + mx.y + ' yılında (' + T(mx.v) + ') gerçekleşmiştir.');
+    if (mn !== son && mn !== ilk) c.push('En düşük değer ' + mn.y + ' yılında (' + T(mn.v) + ') görülmüştür.');
     var son5 = s.filter(function (o) { return o.y > son.y - 5; });
     if (son5.length >= 4) {
       var art = 0; for (var i = 1; i < son5.length; i++) art += son5[i].v > son5[i - 1].v ? 1 : -1;
-      c.push('Son beş yılda üretim ' + (art >= 2 ? 'genel olarak artış eğilimindedir.' : art <= -2 ? 'genel olarak azalış eğilimindedir.' : 'dalgalı bir seyir izlemiştir.'));
+      c.push('Son beş yılda' + ne + ' ' + (art >= 2 ? 'genel olarak artış eğilimindedir.' : art <= -2 ? 'genel olarak azalış eğilimindedir.' : 'dalgalı bir seyir izlemiştir.'));
     }
     return c.join(' ');
   }
@@ -225,11 +247,11 @@
         var il = ilDegerleri(u, med); if (!il) return '';
         var top = 0, mx = -1; il.a.forEach(function (v, i) { if (v > 0) { top += v; if (mx < 0 || v > il.a[mx]) mx = i; } });
         if (!top) return '';
-        return '<a class="vk-urunk" href="#/urun/' + u.slug + '"><b>' + esc(u.ad) + '</b><span>' + ton(top) + ' <small>(' + il.y + ')</small></span><small>En çok: ' + esc(ilAd(mx)) + ' (' + pay(il.a[mx], top) + ')</small></a>';
+        return '<a class="vk-urunk" href="#/urun/' + u.slug + '"><b>' + esc(u.ad) + '</b><span>' + ton(top, u.birim) + ' <small>(' + il.y + ')</small></span><small>En çok: ' + esc(ilAd(mx)) + ' (' + pay(il.a[mx], top) + ')</small></a>';
       };
-      var sira = ['Tarla ürünleri', 'Meyve ve bahçe ürünleri', 'Sebzeler'];
-      var h = '<div class="kent-belge vk-urun"><section class="kent-bolum"><h1 class="vk-urun__h">Tarım ürünleri</h1><p class="vk-urun__lead">Her ürün için Türkiye üretimi, en çok üreten il ve ilçeler, bölgelere göre dağılım ve çeşitler. Yıllık seri bulunan ürünlerde üretimin seyri de gösterilir.</p>' +
-        '<input id="urun-ara" class="vk-urun__ara" type="search" placeholder="Ürün ara: arpa, kiraz, domates…" autocomplete="off"></section>';
+      var sira = ['Tarla ürünleri', 'Meyve ve bahçe ürünleri', 'Sebzeler', 'Hayvancılık'];
+      var h = '<div class="kent-belge vk-urun"><section class="kent-bolum"><h1 class="vk-urun__h">Tarım ürünleri ve hayvancılık</h1><p class="vk-urun__lead">Her ürün ve hayvan türü için Türkiye toplamı, en çok üretilen ya da bulunan il ve ilçeler, bölgelere göre dağılım, çeşit ve türler. Yıllık seri bulunanlarda yıllar içindeki seyir de gösterilir.</p>' +
+        '<input id="urun-ara" class="vk-urun__ara" type="search" placeholder="Ürün ara: arpa, kiraz, koyun…" autocomplete="off"></section>';
       Object.keys(gr).sort(function (a, b) { return (sira.indexOf(a) + 1 || 9) - (sira.indexOf(b) + 1 || 9); }).forEach(function (g) {
         var k = gr[g].map(kart).filter(Boolean);
         if (k.length) h += '<section class="kent-bolum" style="--c:' + (GRUP_RENK[g] || BORDO) + '"><h2>' + esc(g) + ' <small>(' + k.length + ')</small></h2><div class="vk-urungrid">' + k.join('') + '</div></section>';

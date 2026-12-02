@@ -335,6 +335,11 @@
         var ad = g.ad.replace(/\s+üretimi$/i, '');
         dz.push({ tur: 'u', ad: ad, n: n(ad), ek: 'urun tarim', alt: 'Ürün profili · ' + (g.alttema || 'Tarım') + ' · iller, ilçeler, çeşitler', renk: '#6b8e23', git: 'urun/' + n(ad).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') });
       });
+      [['trm_buyukbas_hayvan_sayisi', 'Büyükbaş hayvan'], ['trm_kucukbas_hayvan_sayisi', 'Küçükbaş hayvan'], ['trm_sigir_sayisi', 'Sığır'], ['trm_manda_sayisi', 'Manda'], ['trm_koyun_sayisi', 'Koyun'], ['trm_keci_sayisi', 'Keçi'],
+        ['trm_et_tavugu_sayisi', 'Et tavuğu'], ['cip_hyv_gk1696800_o32507', 'Yumurta tavuğu'], ['trm_aricilik_yapan_isletme_sayi', 'Arıcılık']].forEach(function (h) {
+        if (!VK.years(ST.ds, h[0]).length) return;
+        dz.push({ tur: 'u', ad: h[1], n: n(h[1]), ek: 'hayvan hayvancilik tarim ' + n(h[1]) + ' sayisi', alt: 'Hayvancılık profili · iller, bölgeler, yıllar', renk: '#8d5a2b', git: 'urun/' + n(h[1]).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') });
+      });
       // ilçe düzeyindeki göstergeler: il profilindeki ilçe haritasında açılır (aynı adlı il göstergesi varsa en yüksek değerli ilde)
       var gorI = {};
       (ST.ds.ilce_gostergeler || []).forEach(function (g) {
