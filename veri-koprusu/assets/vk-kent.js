@@ -48,8 +48,9 @@
   }
   // sayı türündeki göstergelerde ondalık basamak belirtilmemişse tam sayı yazılır
   function gF(g) { return g.ondalik == null && g.toplanabilir ? Object.assign({}, g, { ondalik: 0 }) : g; }
-  function f(v, g) { return VK.fmt(v, gF(g)); }
-  function fb(v, g) { return v == null ? '—' : g.birim === '%' ? '%' + f(v, g) : f(v, g) + (g.birim ? ' ' + g.birim : ''); }
+  function f(v, g) { var t = VK.fmt(v, gF(g)); return /^-0([,.]0+)?$/.test(t) ? t.slice(1) : t; }
+  // cümle içinde birim küçük harfle yazılır ("684 kişi"); kısaltmalar (TL, MW, GSYH) olduğu gibi kalır
+  function fb(v, g) { return v == null ? '—' : g.birim === '%' ? '%' + f(v, g) : /^(sıra|kademe)$/i.test(g.birim || '') ? f(v, g) + '. ' + g.birim.toLocaleLowerCase('tr') : f(v, g) + (g.birim && !/^(endeks|skor|oran|değer)$/i.test(g.birim) ? ' ' + kucuk(g.birim) : ''); }
   // Raporda kullanılan kaynaklar: sonda bağlantılarıyla listelenir
   var KUL = {};
   function kaynakYaz(g) {
@@ -64,7 +65,14 @@
   }
   function sabitYaz(ad, url) { KUL[ad] = url; return 'Kaynak: <a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(ad) + '</a>'; }
   // ekranda gösterilen ad: kaynak ayırt etme eki (" – TÜİK Veri Portalı" vb.) atılır, ad sadeleştirilir
-  function gAd(g) { var a = VK.adSade ? VK.adSade(g.ad) : g.ad; return a.replace(/\s+–\s+(TÜİK[^–]*|SGK|BDDK|YÖK|MEB|EPDK|İŞKUR|TİM|TOBB)$/, ''); }
+  function gAd(g) {
+    var a = VK.adSade ? VK.adSade(g.ad) : g.ad;
+    return a.replace(/\s+–\s+(TÜİK[^–]*|SGK|BDDK|YÖK|MEB|EPDK|İŞKUR|TİM|TOBB)$/, '')
+      // BDDK tablo adları göstergenin adını tekrar eder: "Toplam mevduat (Mevduat)"
+      .replace(/\s+\((Mevduat|Krediler|Oranlar|Dosya|Şubeler \(Adet\) ve nüfusa göre dağılım|Altın kredileri ve altın mevduatı)\)$/, '')
+      // CİP adlarındaki "İlkokul /Öğretmen başına" yazımı
+      .replace(/\s+\/(\S)/g, function (m, c) { return ' ' + c.toLocaleLowerCase('tr'); });
+  }
   function degisim(a, b, g) {
     if (a == null || b == null) return null;
     if (yuzdeBirim(g)) return { puan: true, d: b - a };
@@ -73,7 +81,7 @@
     return { puan: false, d: (b - a) / Math.abs(a) * 100 };
   }
   function dMetin(d) { if (d == null) return '—'; if (d.fark) return (d.d > 0 ? '+' : '') + nf(d.d, d.d % 1 ? 1 : 0); return (d.d > 0 ? '+' : '') + nf(d.d, Math.abs(d.d) < 10 ? 1 : 0) + (d.puan ? ' puan' : '%'); }
-  function dSoz(d) { return d.fark ? nf(Math.abs(d.d), d.d % 1 ? 1 : 0) + (d.br ? ' ' + d.br : '') : d.puan ? nf(Math.abs(d.d), 1) + ' puan' : '%' + nf(Math.abs(d.d), 1); }
+  function dSoz(d) { return d.fark ? nf(Math.abs(d.d), d.d % 1 ? 1 : 0) + (d.br ? ' ' + kucuk(d.br) : '') : d.puan ? nf(Math.abs(d.d), 1) + ' puan' : '%' + nf(Math.abs(d.d), 1); }
   function kucuk(s) { return s && !/^.[A-ZÇĞİÖŞÜ]/.test(s) ? s.charAt(0).toLocaleLowerCase('tr') + s.slice(1) : s; }   // kısaltmalar (SEGE, GSYH) olduğu gibi kalır
   function yon(d) { return d > 0 ? 'artmıştır' : 'azalmıştır'; }
   function slugTr(s) { return VK.norm(s).replace(/\s+/g, '-'); }
@@ -300,14 +308,20 @@
       return bas + (Math.abs(pf) < 0.1 ? 'bu düzeydedir.' : 'bu değerin ' + nf(Math.abs(pf), 1) + ' puan ' + (pf > 0 ? 'üzerindedir.' : 'altındadır.'));
     }
     var o = (son.v - son.tr) / Math.abs(son.tr) * 100;
+    // karşılaştırma değeri sıfıra yakın ya da eksi işaretliyse (SEGE skoru, net göç) yüzde anlamsızdır: fark yazılır
+    if (son.tr <= 0 || son.v < 0 || Math.abs(o) > 300) {
+      var fk = son.v - son.tr;
+      return bas + 'bu değerin ' + fb(Math.abs(fk), g) + ' ' + (fk > 0 ? 'üzerindedir.' : 'altındadır.');
+    }
     return bas + (Math.abs(o) < 2 ? 'bu değerle hemen hemen aynı düzeydedir.' : 'bu değerin %' + nf(Math.abs(o), 1) + ' ' + (o > 0 ? 'üzerindedir.' : 'altındadır.'));
   }
   function siraCumle(g, s) {
     var son = s[s.length - 1], c = '';
     var esik = L.tur === 'il' ? 40 : L.tur === 'bolge' ? 5 : 3;
     if (son.r && son.n >= esik) {
-      var yonlu = g.yon && g.yon !== 'notr';
-      c = son.n + ' ' + L.es + ' içinde ' + (yonlu ? 'en iyi değerden başlayarak ' : 'en yüksek değerden başlayarak ') + son.r + '. sıradadır';
+      // sayı türündeki göstergelerde (kayıtlı işsiz, hemşire sayısı) sıra büyüklükten gelir: "iyi/kötü" yargısı yapılmaz
+      var yonlu = g.yon && g.yon !== 'notr' && !g.toplanabilir;
+      c = son.n + ' ' + L.es + ' içinde ' + (yonlu ? 'en iyi değerden başlayarak ' : g.yon === 'dusuk_iyi' ? 'en düşük değerden başlayarak ' : 'en yüksek değerden başlayarak ') + son.r + '. sıradadır';
       var r0 = s.length > 1 ? s[0] : null;
       if (r0 && r0.r && r0.y !== son.y && Math.abs(r0.r - son.r) >= (son.n >= 40 ? 3 : 1)) c += ' (' + r0.y + ' yılında ' + r0.r + '. sıradaydı)';
       if (yonlu && son.n >= 10 && son.r <= Math.ceil(son.n * 0.2)) c += '; bu göstergede en iyi beşte bir arasında yer almaktadır';
@@ -316,7 +330,7 @@
     }
     if (L.tur === 'ilce') {
       var t = VK.ilceTrSira(L.det, g.kod, L.birimler[U].kod);
-      if (t && t.y === son.y) c += (c ? ' ' : '') + 'Türkiye\'deki ' + t.n + ' ilçe içinde ' + t.r + '. sıradadır.';
+      if (t && t.y === son.y && !siraG(g)) c += (c ? ' ' : '') + 'Türkiye\'deki ' + t.n + ' ilçe içinde ' + t.r + '. sıradadır.';
     }
     return c;
   }
@@ -325,7 +339,7 @@
     if (!d) return '';
     if (g.toplanabilir && son.v) c.push('Aynı yıl en büyük pay ' + VK.iller[d.mx].ad + ' ilindedir (%' + nf(d.vmx / son.v * 100, 1) + '); en küçük değer ' + VK.iller[d.mn].ad + ' ilinde görülmüştür (' + fb(d.vmn, g) + ').');
     else c.push('Aynı yıl en yüksek değer ' + VK.iller[d.mx].ad + ' (' + fb(d.vmx, g) + '), en düşük değer ' + VK.iller[d.mn].ad + ' ilindedir (' + fb(d.vmn, g) + ').');
-    if (!g.toplanabilir && d.cv != null) {
+    if (!g.toplanabilir && d.cv != null && d.vmn >= 0 && d.cv < 500) {
       var d0 = s.length > 1 ? dagilim(g, s[0].y) : null, t = 'İller arasındaki farkı gösteren değişim katsayısı %' + nf(d.cv, 1);
       if (d0 && d0.cv != null && Math.abs(d.cv - d0.cv) >= 2) t += ' olup ' + s[0].y + ' yılındaki %' + nf(d0.cv, 1) + ' düzeyine göre iller arasındaki fark ' + (d.cv < d0.cv ? 'azalmıştır' : 'artmıştır');
       c.push(t + '.');
@@ -338,8 +352,9 @@
       var d = degisim(ilk.v, son.v, g);
       c.push(yer + ' ' + ad + ' ' + ilk.y + ' yılında ' + fb(ilk.v, g) + ' iken ' + son.y + ' yılında ' + fb(son.v, g) + ' olmuştur' +
         (!d || Math.abs(d.d) < (d.puan ? 0.05 : 0.5) ? '; dönem boyunca belirgin bir değişim göstermemiştir'
-          : !d.puan && !d.fark && d.d >= 200 ? '; dönem boyunca yaklaşık ' + nf(son.v / ilk.v, son.v / ilk.v < 10 ? 1 : 0) + ' katına çıkmıştır'
-          : '; dönem boyunca ' + dSoz(d) + ' ' + yon(d.d)) + '.');
+          : !d.puan && !d.fark && d.d >= 200 && Math.abs(ilk.v) < 10 && !/TL/.test(g.birim || '') ? '; dönem boyunca belirgin biçimde artmıştır'
+          : !d.puan && !d.fark && d.d >= 200 ? '; dönem boyunca ' + (/TL/.test(g.birim || '') && !/cari/i.test(g.ad) ? 'cari fiyatlarla ' : '') + 'yaklaşık ' + nf(son.v / ilk.v, son.v / ilk.v < 10 ? 1 : 0) + ' katına çıkmıştır'
+          : '; dönem boyunca ' + (/TL/.test(g.birim || '') && !/cari/i.test(g.ad) && !d.puan ? 'cari fiyatlarla ' : '') + dSoz(d) + ' ' + yon(d.d)) + '.');
       var mx = s.reduce(function (a, b) { return b.v > a.v ? b : a; }), mn = s.reduce(function (a, b) { return b.v < a.v ? b : a; });
       if (s.length > 3 && mx !== son && mx !== ilk && mx.v > son.v) c.push('Dönemin en yüksek değeri ' + mx.y + ' yılında (' + fb(mx.v, g) + ') görülmüştür.');
       else if (s.length > 3 && mn !== son && mn !== ilk && mn.v < son.v) c.push('Dönemin en düşük değeri ' + mn.y + ' yılında (' + fb(mn.v, g) + ') görülmüştür.');
@@ -348,10 +363,11 @@
         if (kir.length) c.push('Seride ' + kir.map(function (k) { return k.y1; }).join(', ') + ' yılında tanım ya da kapsam değişikliği bulunduğundan dönem karşılaştırması dikkatle yorumlanmalıdır.');
       }
     } else {
-      c.push(yer + ' ' + ad + ' ' + son.y + ' yılında ' + fb(son.v, g) + ' olarak gerçekleşmiştir.');
+      c.push(/^(sıra|kademe)$/i.test(g.birim || '') ? L.ad(U) + ', ' + son.y + ' yılında ' + ad + ' bakımından ' + fb(son.v, g) + (/kademe/i.test(g.birim) ? 'de' : 'da') + ' yer almıştır.' : yer + ' ' + ad + ' ' + son.y + ' yılında ' + fb(son.v, g) + ' olarak gerçekleşmiştir.');
     }
     if (L.tur === 'turkiye') c.push(trCumle(g, s));
-    else { c.push(ustCumle(g, son)); c.push(siraCumle(g, s)); }
+    // sıra göstergesinin kendisinde il sırası değerle aynıdır: tekrar edilmez (ilçede il içi sıra yine verilir)
+    else { c.push(ustCumle(g, son)); if (!(siraG(g) && L.tur !== 'ilce')) c.push(siraCumle(g, s)); }
     return c.filter(Boolean).join(' ');
   }
 
@@ -496,7 +512,7 @@
       kol = ['Yıl', 'Türkiye', 'Yıllık değişim', 'En yüksek il', 'En düşük il', 'İller arası fark (DK)'];
       rows = son6.map(function (o, i) {
         var onceki = i ? son6[i - 1] : s[s.length - son6.length - 1], d = dagilim(g, o.y);
-        return '<tr><td>' + o.y + '</td><td><b>' + f(o.v, g) + '</b></td><td>' + (onceki ? dMetin(degisim(onceki.v, o.v, g)) : '—') + '</td><td>' + (d ? esc(VK.iller[d.mx].ad) + ' ' + f(d.vmx, g) : '—') + '</td><td>' + (d ? esc(VK.iller[d.mn].ad) + ' ' + f(d.vmn, g) : '—') + '</td><td>' + (d && d.cv != null && !top ? '%' + nf(d.cv, 1) : '—') + '</td></tr>';
+        return '<tr><td>' + o.y + '</td><td><b>' + f(o.v, g) + '</b></td><td>' + (onceki ? dMetin(degisim(onceki.v, o.v, g)) : '—') + '</td><td>' + (d ? esc(VK.iller[d.mx].ad) + ' ' + f(d.vmx, g) : '—') + '</td><td>' + (d ? esc(VK.iller[d.mn].ad) + ' ' + f(d.vmn, g) : '—') + '</td><td>' + (d && d.cv != null && !top && d.vmn >= 0 && d.cv < 500 ? '%' + nf(d.cv, 1) : '—') + '</td></tr>';
       }).join('');
     } else {
       var sirali = s.some(function (o) { return o.r; });
