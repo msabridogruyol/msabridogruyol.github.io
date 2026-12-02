@@ -263,9 +263,12 @@
     });
     // her il ve yılda aynı değeri taşıyan (ör. her ilde %100) göstergeler bilgi taşımaz
     ds.gostergeler = ds.gostergeler.filter(function (g) {
-      var dv = ds.degerler[g.kod] || {}, set = {}, n = 0;
-      Object.keys(dv).forEach(function (y) { (dv[y] || []).forEach(function (v) { if (v != null) { set[v] = 1; n++; } }); });
-      return !(n >= 60 && Object.keys(set).length <= 1);
+      var dv = ds.degerler[g.kod] || {}, ilk = null, n = 0, ys = Object.keys(dv);
+      for (var k = 0; k < ys.length; k++) {
+        var a = dv[ys[k]] || [];
+        for (var i = 0; i < a.length; i++) { var v = a[i]; if (v == null) continue; if (n && v !== ilk) return true; ilk = v; n++; }
+      }
+      return n < 60;
     });
     // güncelliğini yitirmiş seriler gösterilmez: son yılı bu yıldan 7 yıl önceden eski (2026'da 2018 ve öncesinde biten).
     // Değerler ds.degerler'de kalır: bunlara dayanan güncel formüller çalışmaya devam eder.
@@ -380,20 +383,23 @@
   function kaynakOnek(kod) { var m = /^([a-z]+)_/.exec(kod); return m ? m[1] : ''; }
   D.kopyalariAyikla = function (ds) {
     ds.kopyalar = {};
+    // yıllar, puan, ad kökü ve toplamlar bir kez hesaplanır (karşılaştırmalar gösterge sayısının karesiyle büyür)
+    var YC = {}, yil = function (kod) { return YC[kod] || (YC[kod] = D.years(ds, kod)); };
     var formulde = {}; ds.gostergeler.forEach(function (g) { if (g._c) g._c.refs.forEach(function (r) { formulde[r] = 1; }); });
     var grup = {};
     ds.gostergeler.forEach(function (g) {
       if (g.formul) return;
-      var ys = D.years(ds, g.kod); if (!ys.length) return;
+      var ys = yil(g.kod); if (!ys.length) return;
       var a = ds.degerler[g.kod][ys[ys.length - 1]], n = 0;
       var k = ys[ys.length - 1] + '|' + a.map(function (v) { if (v != null) n++; return v == null ? '' : +(+v).toPrecision(6); }).join(',');
       if (n >= 60) (grup[k] = grup[k] || []).push(g);
     });
     var ayni = function (p, q) {
-      var yp = D.years(ds, p.kod), ortak = D.years(ds, q.kod).filter(function (y) { return yp.indexOf(y) >= 0; });
+      var yp = yil(p.kod), ortak = yil(q.kod).filter(function (y) { return yp.indexOf(y) >= 0; });
       return ortak.every(function (y) { var a = ds.degerler[p.kod][y], b = ds.degerler[q.kod][y]; for (var i = 0; i < 81; i++) { if ((a[i] == null) !== (b[i] == null)) return false; if (a[i] != null && Math.abs(a[i] - b[i]) > 1e-6 * Math.max(1, Math.abs(a[i]))) return false; } return true; });
     };
-    var puan = function (g) { var o = kaynakOnek(g.kod), i = KAYNAK_ONCELIK.indexOf(o); return (formulde[g.kod] ? 1e6 : 0) + (i < 0 && !/_/.test(g.kod) ? 5e5 : 0) + D.years(ds, g.kod).length * 10 + (i < 0 ? 0 : 3 - i) - (/\bgöre\b/i.test(g.ad) ? 2 : 0) - (/ – /.test(g.ad) ? 1 : 0); };
+    var PC = {}, puan = function (g) { return g.kod in PC ? PC[g.kod] : (PC[g.kod] = puan0(g)); };
+    var puan0 = function (g) { var o = kaynakOnek(g.kod), i = KAYNAK_ONCELIK.indexOf(o); return (formulde[g.kod] ? 1e6 : 0) + (i < 0 && !/_/.test(g.kod) ? 5e5 : 0) + yil(g.kod).length * 10 + (i < 0 ? 0 : 3 - i) - (/\bgöre\b/i.test(g.ad) ? 2 : 0) - (/ – /.test(g.ad) ? 1 : 0); };
     Object.keys(grup).forEach(function (k) {
       var l = grup[k]; if (l.length < 2) return;
       l.sort(function (p, q) { return puan(q) - puan(p); });
@@ -417,10 +423,11 @@
     });
     // Yakın kopyalar: iki kaynak aynı veriyi farklı yuvarlamayla yayımlar (ör. 3,25 ile 3,2512). Farklı kaynaktan gelen ya da adı aynı
     // olan göstergelerde ortak yılların her birinde iller ±%2 (ya da ±0,06) içinde ve en çok 2 ilde fark varsa kopya sayılır.
-    var adKok = function (g) { return norm(String(g.ad || '').split(' – ')[0].replace(/\s*\(.*?\)\s*/g, ' ')); };
-    var kalan = ds.gostergeler.filter(function (g) { return !ds.kopyalar[g.kod] && !g.formul && D.years(ds, g.kod).length; });
+    var AK = {}, adKok = function (g) { return AK[g.kod] || (AK[g.kod] = adKok0(g)); };
+    var adKok0 = function (g) { return norm(String(g.ad || '').split(' – ')[0].replace(/\s*\(.*?\)\s*/g, ' ')); };
+    var kalan = ds.gostergeler.filter(function (g) { return !ds.kopyalar[g.kod] && !g.formul && yil(g.kod).length; });
     var yakin = function (p, q) {
-      var yp = D.years(ds, p.kod), ortak = D.years(ds, q.kod).filter(function (y) { return yp.indexOf(y) >= 0; });
+      var yp = yil(p.kod), ortak = yil(q.kod).filter(function (y) { return yp.indexOf(y) >= 0; });
       if (!ortak.length) return false;
       return ortak.every(function (y) {
         var a = ds.degerler[p.kod][y], b = ds.degerler[q.kod][y], fark = 0, n = 0;
@@ -431,18 +438,19 @@
         return n >= 60 && fark <= 2;
       });
     };
-    var son = {}; kalan.forEach(function (g) { var ys = D.years(ds, g.kod); (son[ys[ys.length - 1]] = son[ys[ys.length - 1]] || []).push(g); });
+    var son = {}; kalan.forEach(function (g) { var ys = yil(g.kod); (son[ys[ys.length - 1]] = son[ys[ys.length - 1]] || []).push(g); });
     Object.keys(son).forEach(function (y) {
       var l = son[y].slice().sort(function (p, q) { return puan(q) - puan(p); });
+      var TOP = l.map(function (g) { var t = 0, n = 0; ds.degerler[g.kod][y].forEach(function (v) { if (v != null) { t += Math.abs(v); n++; } }); return { t: t, n: n }; });
+      var KO = l.map(function (g) { return kaynakOnek(g.kod); });
       for (var i = 0; i < l.length; i++) {
         if (ds.kopyalar[l[i].kod]) continue;
-        var a = ds.degerler[l[i].kod][y], ort = 0, n = 0; a.forEach(function (v) { if (v != null) { ort += Math.abs(v); n++; } }); if (n < 60) continue;
+        var ort = TOP[i].t; if (TOP[i].n < 60) continue;
         for (var j = i + 1; j < l.length; j++) {
           var q = l[j]; if (ds.kopyalar[q.kod] || formulde[q.kod]) continue;
-          var kaynakFarkli = kaynakOnek(l[i].kod) !== kaynakOnek(q.kod), adAyni = adKok(l[i]) === adKok(q);
-          if (!(kaynakFarkli || adAyni)) continue;
-          var b = ds.degerler[q.kod][y], ob = 0; b.forEach(function (v) { if (v != null) ob += Math.abs(v); });
-          if (!ort || Math.abs(ob / ort - 1) > 0.03) continue;
+          var ob = TOP[j].t;
+          if (!ort || Math.abs(ob / ort - 1) > 0.03) continue;   // önce ucuz eleme: il toplamları %3'ten fazla farklıysa kopya olamaz
+          if (!(KO[i] !== KO[j] || adKok(l[i]) === adKok(q))) continue;
           if (yakin(l[i], q)) ds.kopyalar[q.kod] = l[i].kod;
         }
       }

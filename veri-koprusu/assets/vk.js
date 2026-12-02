@@ -239,13 +239,20 @@
       kFromRoute(r.q);
       show('kars'); setAccent('#2a78d6'); renderKars();
       setMeta((ST.K.items.length ? ST.K.items.map(function (x) { return kName(ST.K.lvl, x.id); }).join(', ') + ' karşılaştırması' : (ST.K.lvl === 'il' ? 'İl' : 'İlçe') + ' karşılaştırma') + ' | Veri Köprüsü', 'İl ve ilçeleri yan yana karşılaştırın: göstergeler, sıralar, zaman serileri ve en benzer il/ilçe önerileri.');
-    } else if (p0 === 'rapor' && ST.has && r.p[1] && VK.bySlug[r.p[1]]) {
-      ST.il = VK.bySlug[r.p[1]].kod - 1;
-      var kil = VK.iller[ST.il];
+    } else if (p0 === 'rapor' && ST.has && r.p[1]) {
+      // raporlar: #/rapor/<il>, #/rapor/<il>/<ilçe>, #/rapor/bolge/<bölge>, #/rapor/turkiye — ?yil=YYYY ile yıl seçilir
+      var ro = { yil: r.q.yil ? +r.q.yil : null }, rad;
+      if (r.p[1] === 'turkiye') { ro.tur = 'turkiye'; rad = 'Türkiye Raporu'; }
+      else if (r.p[1] === 'bolge') { ro.tur = 'bolge'; ro.bolge = r.p[2] || ''; rad = 'Bölge Raporu'; }
+      else if (VK.bySlug[r.p[1]]) {
+        ST.il = VK.bySlug[r.p[1]].kod - 1; ro.il = ST.il;
+        var rilc = r.p[2] ? (VK.ilceByPlaka[ST.il + 1] || []).filter(function (x) { return x.slug === r.p[2]; })[0] : null;
+        if (rilc) { ro.tur = 'ilce'; ro.ilce = rilc.kod; rad = ilceAdi(rilc) + ' İlçe Raporu'; } else { ro.tur = 'il'; rad = VK.iller[ST.il].ad + ' Kent Raporu'; }
+      } else { setHash('', null, true); return route(); }
       show('kent'); setAccent('#7D1D33');
       $('kent').innerHTML = '<p class="vk-meta">Rapor hazırlanıyor…</p>';
-      kentYukle().then(function () { window.VKKent.ciz(ST.il); }).catch(function () { $('kent').innerHTML = '<p class="vk-none">Rapor yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>'; });
-      setMeta(kil.ad + ' Kent Raporu | Veri Köprüsü', kil.ad + ' için nüfus, eğitim, ekonomi, istihdam, konut, ulaşım ve enerji göstergelerinden otomatik hazırlanan yorumlu kent raporu.');
+      kentYukle().then(function () { return window.VKKent.ciz(ro); }).catch(function () { $('kent').innerHTML = '<p class="vk-none">Rapor yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>'; });
+      setMeta((rad || 'Rapor') + ' | Veri Köprüsü', 'Nüfus, eğitim, sağlık, ekonomi, istihdam, konut, ulaşım ve enerji göstergelerinden yıl bazında otomatik hazırlanan yorumlu rapor: il, ilçe, bölge ve Türkiye.');
     } else if (p0 === 'analizler' && ST.has) {
       if (r.q.g && ST.ds.byKod[r.q.g]) ST.ag = r.q.g;
       if (r.q.t && ATABS.indexOf(r.q.t) >= 0) ST.at = r.q.t;
@@ -1937,6 +1944,7 @@
     ST.ilce = x;
     $('ilce-crumb').innerHTML = '<a href="#/">Türkiye</a><span aria-hidden="true">/</span><a href="#/il/' + il.slug + '?ilce=1">' + esc(il.ad) + '</a><span aria-hidden="true">/</span><span aria-current="page">' + esc(x.ad) + '</span>';
     $('h-ilcep').textContent = ilceAdi(x);
+    if ($('ilcep-rapor')) $('ilcep-rapor').href = '#/rapor/' + il.slug + '/' + x.slug;
     $('ilcep-meta').textContent = il.ad + ' ili, ' + il.bolge + ' Bölgesi';
     tanitIlce(x); uniIlce(x); tarimIlce(x); resmiIlce(x);
     $('ilcep-sel').innerHTML = (VK.ilceByPlaka[plaka] || []).map(function (z) { return '<option value="' + z.kod + '"' + (z === x ? ' selected' : '') + '>' + esc(z.ad) + '</option>'; }).join('');
