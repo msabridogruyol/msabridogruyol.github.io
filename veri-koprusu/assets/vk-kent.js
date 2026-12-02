@@ -68,10 +68,12 @@
   function degisim(a, b, g) {
     if (a == null || b == null) return null;
     if (yuzdeBirim(g)) return { puan: true, d: b - a };
+    if (siraG(g) || a < 0 || b < 0) return { fark: true, d: b - a, br: siraG(g) ? (/kademe/i.test(g.birim || g.ad) ? 'kademe' : 'basamak') : (g.birim || '') };
     if (!a) return null;
     return { puan: false, d: (b - a) / Math.abs(a) * 100 };
   }
-  function dMetin(d) { return d == null ? '—' : (d.d > 0 ? '+' : '') + nf(d.d, Math.abs(d.d) < 10 ? 1 : 0) + (d.puan ? ' puan' : '%'); }
+  function dMetin(d) { if (d == null) return '—'; if (d.fark) return (d.d > 0 ? '+' : '') + nf(d.d, d.d % 1 ? 1 : 0); return (d.d > 0 ? '+' : '') + nf(d.d, Math.abs(d.d) < 10 ? 1 : 0) + (d.puan ? ' puan' : '%'); }
+  function dSoz(d) { return d.fark ? nf(Math.abs(d.d), d.d % 1 ? 1 : 0) + (d.br ? ' ' + d.br : '') : d.puan ? nf(Math.abs(d.d), 1) + ' puan' : '%' + nf(Math.abs(d.d), 1); }
   function kucuk(s) { return s && !/^.[A-ZÇĞİÖŞÜ]/.test(s) ? s.charAt(0).toLocaleLowerCase('tr') + s.slice(1) : s; }   // kısaltmalar (SEGE, GSYH) olduğu gibi kalır
   function yon(d) { return d > 0 ? 'artmıştır' : 'azalmıştır'; }
   function slugTr(s) { return VK.norm(s).replace(/\s+/g, '-'); }
@@ -287,7 +289,7 @@
 
   /* ---------------------------------------------------------- yorum */
   function ustCumle(g, son) {
-    if (son.tr == null || !son.tr || !L.ust) return '';
+    if (son.tr == null || !son.tr || !L.ust || siraG(g)) return '';
     var ilce = L.tur === 'ilce';
     if (son.trTur === 'toplam' || (g.toplanabilir && son.trTur === 'resmi')) {
       return 'Aynı yıl ' + kucuk(L.ozne(U)) + ', ' + (ilce ? L.ilAd + ' il toplamında' : 'Türkiye toplamında') + ' %' + nf(son.v / son.tr * 100, son.v / son.tr < 0.01 ? 2 : 1) + ' paya sahiptir.';
@@ -336,8 +338,8 @@
       var d = degisim(ilk.v, son.v, g);
       c.push(yer + ' ' + ad + ' ' + ilk.y + ' yılında ' + fb(ilk.v, g) + ' iken ' + son.y + ' yılında ' + fb(son.v, g) + ' olmuştur' +
         (!d || Math.abs(d.d) < (d.puan ? 0.05 : 0.5) ? '; dönem boyunca belirgin bir değişim göstermemiştir'
-          : !d.puan && d.d >= 200 ? '; dönem boyunca yaklaşık ' + nf(son.v / ilk.v, son.v / ilk.v < 10 ? 1 : 0) + ' katına çıkmıştır'
-          : '; dönem boyunca ' + (d.puan ? nf(Math.abs(d.d), 1) + ' puan' : '%' + nf(Math.abs(d.d), 1)) + ' ' + yon(d.d)) + '.');
+          : !d.puan && !d.fark && d.d >= 200 ? '; dönem boyunca yaklaşık ' + nf(son.v / ilk.v, son.v / ilk.v < 10 ? 1 : 0) + ' katına çıkmıştır'
+          : '; dönem boyunca ' + dSoz(d) + ' ' + yon(d.d)) + '.');
       var mx = s.reduce(function (a, b) { return b.v > a.v ? b : a; }), mn = s.reduce(function (a, b) { return b.v < a.v ? b : a; });
       if (s.length > 3 && mx !== son && mx !== ilk && mx.v > son.v) c.push('Dönemin en yüksek değeri ' + mx.y + ' yılında (' + fb(mx.v, g) + ') görülmüştür.');
       else if (s.length > 3 && mn !== son && mn !== ilk && mn.v < son.v) c.push('Dönemin en düşük değeri ' + mn.y + ' yılında (' + fb(mn.v, g) + ') görülmüştür.');
@@ -469,7 +471,7 @@
       var bes = s.filter(function (x) { return x.y <= son.y - 4; }).pop();
       if (bes && bes.v && !VK.kirilmalar(ds(), g.kod).some(function (k) { return k.y0 >= bes.y && k.y1 <= son.y; })) {
         var d = degisim(bes.v, son.v, g);
-        if (d && !d.puan && Math.abs(d.d) >= 5 && g.toplanabilir && !/TL/.test(g.birim || '')) (d.d > 0 ? art : azal).push({ g: g, d: d, y0: bes.y, v0: bes.v, s: son });
+        if (d && !d.puan && !d.fark && Math.abs(d.d) >= 5 && g.toplanabilir && !/TL/.test(g.birim || '')) (d.d > 0 ? art : azal).push({ g: g, d: d, y0: bes.y, v0: bes.v, s: son });
       }
       if (!g.toplanabilir && g.yon && g.yon !== 'notr') { var dg = dagilim(g, son.y); if (dg && dg.cv != null && dg.vmn > 0) fark.push({ g: g, s: son, d: dg }); }
     });
@@ -498,11 +500,12 @@
       }).join('');
     } else {
       var sirali = s.some(function (o) { return o.r; });
-      kol = ['Yıl', ad, L.ustAd, top ? L.ustAd + ' içindeki pay' : L.ustAd + ' = 100'].concat(sirali ? ['Sıra (' + (son6[son6.length - 1].n || '') + ' ' + L.es + ')'] : [], ['Yıllık değişim']);
+      var ustYok = siraG(g) || son6.every(function (o) { return !o.tr; });
+      kol = ['Yıl', ad].concat(ustYok ? [] : [L.ustAd, top ? L.ustAd + ' içindeki pay' : L.ustAd + ' = 100']).concat(sirali ? ['Sıra (' + (son6[son6.length - 1].n || '') + ' ' + L.es + ')'] : [], ['Yıllık değişim']);
       rows = son6.map(function (o, i) {
         var onceki = i ? son6[i - 1] : s[s.length - son6.length - 1];
         var oran = o.tr ? (top && o.trTur !== 'ortalama' ? '%' + nf(o.v / o.tr * 100, 2) : nf(o.v / o.tr * 100, 0)) : '—';
-        return '<tr><td>' + o.y + '</td><td><b>' + f(o.v, g) + '</b></td><td>' + f(o.tr, g) + '</td><td>' + oran + '</td>' + (sirali ? '<td>' + (o.r || '—') + '</td>' : '') + '<td>' + (onceki ? dMetin(degisim(onceki.v, o.v, g)) : '—') + '</td></tr>';
+        return '<tr><td>' + o.y + '</td><td><b>' + f(o.v, g) + '</b></td>' + (ustYok ? '' : '<td>' + f(o.tr, g) + '</td><td>' + oran + '</td>') + (sirali ? '<td>' + (o.r || '—') + '</td>' : '') + '<td>' + (onceki ? dMetin(degisim(onceki.v, o.v, g)) : '—') + '</td></tr>';
       }).join('');
     }
     return '<article class="kent-g" data-kod="' + esc(g.kod) + '">' +

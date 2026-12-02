@@ -3340,9 +3340,7 @@
     Array.prototype.forEach.call(document.styleSheets, function (ss) {
       var r; try { r = ss.cssRules; } catch (e) { return; }
       Array.prototype.forEach.call(r || [], function (k) {
-        // baskıda sayfa genişliği 184 mm (≈695 px) olduğu için ekranın dar ekran kuralları da baskıda geçerlidir: onlar da eklenir
-        var mt = k.media ? k.media.mediaText : '', mx = /max-width:\s*(\d+)px/.exec(mt);
-        if (k.media && (/print/.test(mt) || mx && +mx[1] >= 696 && !/min-width|screen/.test(mt))) Array.prototype.forEach.call(k.cssRules, function (x) { if (x.type === 1 || x.type === 4) css.push(x.cssText); });
+        if (k.media && /print/.test(k.media.mediaText)) Array.prototype.forEach.call(k.cssRules, function (x) { if (x.type === 1 || x.type === 4) css.push(x.cssText); });
       });
     });
     var MM = 96 / 25.4;
@@ -3373,7 +3371,7 @@
         var lh = parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.4;
         if (el.tagName === 'TABLE' && cs.breakInside !== 'avoid') {
           var th = el.tHead ? el.tHead.getBoundingClientRect().height : 0;
-          Array.prototype.forEach.call(el.tBodies, function (tb) { Array.prototype.forEach.call(tb.rows, function (tr) { var q = tr.getBoundingClientRect(); at.push({ t: q.top, b: q.bottom, th: th, el: tr }); }); });
+          Array.prototype.forEach.call(el.tBodies, function (tb) { Array.prototype.forEach.call(tb.rows, function (tr) { var q = tr.getBoundingClientRect(); at.push({ t: q.top, b: q.bottom, th: th, el: tr, tb: el }); }); });
         } else if (cs.breakInside === 'avoid' || !cocuk.length || metin || !/^(block|list-item|flow-root)$/.test(cs.display) || /^(FIGURE|SVG|IMG)$/i.test(el.tagName)) {
           at.push({ t: r.top, b: r.bottom, el: el, lh: lh, yap: /^H[1-6]$/.test(el.tagName) || el.classList.contains('kent-bolum__serit') });
         } else cocuk.forEach(gez);
@@ -3390,8 +3388,10 @@
         if (dolu && alt - y0 > H) {
           // kesmenin önünde aynı sayfada kalan başlık(lar) varsa onlar da yeni sayfaya geçsin (başlık sayfa sonunda yalnız kalmasın)
           var bas = x, j = i - 1;
+          // tablonun ilk 3 satırından azı bu sayfada kalacaksa tablo bütünüyle yeni sayfaya geçer (sayfa sonunda tek satır kalmasın)
+          if (x.tb) { var k0 = i; while (k0 > 0 && at[k0 - 1].tb === x.tb) k0--; if (i - k0 < 3 && k0 < i) { bas = { el: x.tb, t: x.tb.getBoundingClientRect().top }; j = k0 - 1; for (var q2 = k0; q2 < i; q2++) at[q2].p = p + 1; } }
           while (j >= 0 && at[j].yap && at[j].p === p && at[j].el !== belge) { bas = at[j]; j--; }
-          p++; y0 = (bas.th ? bas.t - bas.th : ustBas(bas.el)); bas.el.classList.add('vk-sb');
+          p++; y0 = (bas.th && bas === x ? bas.t - bas.th : ustBas(bas.el)); bas.el.classList.add('vk-sb');
           for (var m = j + 1; m < i; m++) { at[m].p = p; if (at[m].el.id && no[at[m].el.id]) no[at[m].el.id] = p + 1; }
         }
         while (x.b - y0 > H * 1.04) { y0 += H; p++; }   // bir sayfadan uzun öğe: Chrome kendisi böler
