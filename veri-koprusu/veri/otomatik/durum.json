@@ -610,7 +610,7 @@
    "kaynak_id": "oranlar",
    "kaynak": "Nüfusa oranlanmış göstergeler (türetilmiş)",
    "url": "https://data.tuik.gov.tr",
-   "alindi": "2026-12-02T05:32:02Z",
+   "alindi": "2026-12-02T05:38:41Z",
    "durum": "tamam",
    "il_gosterge": 36,
    "ilce_gosterge": 1,
@@ -619,11 +619,10 @@
     "2025"
    ],
    "mesajlar": [
-    "100 bin kişiye ceza infaz kurumuna giren hükümlü: il düzeyinde yeterli veri yok, alınmadı.",
-    "Kaynak paketi henüz olmayan oranlar atlandı: btk."
+    "100 bin kişiye ceza infaz kurumuna giren hükümlü: il düzeyinde yeterli veri yok, alınmadı."
    ],
    "dosya": "oranlar.json",
-   "boyut": 327516,
+   "boyut": 327480,
    "ekler": [],
    "sure_sn": 0
   },
@@ -808,5 +807,5 @@
    "sure_sn": 4
   }
  },
- "guncelleme": "2026-12-02T05:37:51Z"
+ "guncelleme": "2026-12-02T05:38:41Z"
 }
