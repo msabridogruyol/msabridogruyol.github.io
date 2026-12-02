@@ -1102,3 +1102,12 @@ body.vk::before{content:"";position:fixed;inset:0 0 auto 0;height:6px;background
 .kent-kaynaklar{margin:.4rem 0 1rem;padding-left:1.1rem;font-size:.85rem;line-height:1.5}
 .kent-kaynaklar a{word-break:break-all}
 @media print{.vk-k__kay{white-space:normal}}
+/* il raporu: ilçeler arası karşılaştırma tablosu */
+.kent-tablo-kay{overflow-x:auto;margin:.4rem 0}
+.kent-tablo--ilcekars{font-size:.74rem}
+.kent-tablo--ilcekars th{vertical-align:bottom;line-height:1.25;min-width:5.5rem}
+.kent-tablo--ilcekars th small{font-weight:400;opacity:.85}
+.kent-tablo--ilcekars td small{color:var(--ink-2);font-size:.68rem}
+.kent-tablo--ilcekars td.ust{background:#e3f2ea;font-weight:600}
+.kent-tablo--ilcekars td.alt{background:#fbe7e5}
+@media print{.kent-tablo-kay{overflow:visible}.kent-tablo--ilcekars{font-size:6.6pt}.kent-tablo--ilcekars th{min-width:0}}

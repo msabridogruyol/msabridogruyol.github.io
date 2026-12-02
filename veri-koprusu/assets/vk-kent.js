@@ -72,7 +72,7 @@
     return { puan: false, d: (b - a) / Math.abs(a) * 100 };
   }
   function dMetin(d) { return d == null ? '—' : (d.d > 0 ? '+' : '') + nf(d.d, Math.abs(d.d) < 10 ? 1 : 0) + (d.puan ? ' puan' : '%'); }
-  function kucuk(s) { return s ? s.charAt(0).toLocaleLowerCase('tr') + s.slice(1) : s; }
+  function kucuk(s) { return s && !/^.[A-ZÇĞİÖŞÜ]/.test(s) ? s.charAt(0).toLocaleLowerCase('tr') + s.slice(1) : s; }   // kısaltmalar (SEGE, GSYH) olduğu gibi kalır
   function yon(d) { return d > 0 ? 'artmıştır' : 'azalmıştır'; }
   function slugTr(s) { return VK.norm(s).replace(/\s+/g, '-'); }
   /* ---------------------------------------------------------- düzeyler */
@@ -595,6 +595,71 @@
     }, function () { return ''; });
   }
 
+
+  /* ---------------------------------------------------------- il raporu: ilçeler arası karşılaştırma */
+  function ilceKarsilastirma(il, no) {
+    return Promise.all([I.loadDetay(il.kod), I.ilceGeo(il.kod)]).then(function (r) {
+      var det = r[0], geo = r[1]; if (!det) return '';
+      var LI = ilceDuzey(il.kod, det), B = LI.birimler; if (B.length < 3) return '';
+      // her göstergenin rapor yılına kadarki son yılı; ilçelerin en az %60'ında veri olmalı
+      var son = function (g) { var ys = LI.years(g).filter(function (y) { return y <= CAP; }); for (var i = ys.length - 1; i >= 0; i--) { var a = LI.vals(g, ys[i]); if (a && a.filter(function (v) { return v != null; }).length >= B.length * 0.6) return { y: ys[i], a: a }; } return null; };
+      var aday = LI.gs.filter(function (g) { return !siraG(g); }).map(function (g) { var o = son(g); return o ? { g: g, y: o.y, a: o.a } : null; }).filter(Boolean);
+      if (!aday.length) return '';
+      // seçim: ilçe nüfusu + temalara dağılmış, yönü tanımlı oran göstergeleri (ilçe büyüklüğünden bağımsız karşılaştırma)
+      var nuf = aday.filter(function (o) { return o.g.kod === 'nufus'; })[0] || aday.filter(function (o) { return o.g.toplanabilir && /nüfus/i.test(o.g.ad) && !/oranı|yoğunluğu|belediye|erkek|kadın/i.test(o.g.ad); }).sort(function (p, q) { return (/toplam/i.test(q.g.ad) - /toplam/i.test(p.g.ad)) || q.y - p.y; })[0];
+      var puan = function (o) { return (o.g.yon && o.g.yon !== 'notr' ? 4 : 0) + (o.g.toplanabilir ? 0 : 3) + (/sege/i.test(o.g.ad) ? 3 : 0) - (/ – /.test(gAd(o.g)) ? 2 : 0) + (o.y >= CAP - 2 ? 1 : 0); };
+      var tema = {}, sec = [];
+      aday.filter(function (o) { return o !== nuf && !(o.g.toplanabilir && /nüfus/i.test(o.g.ad)); }).sort(function (p, q) { return puan(q) - puan(p); }).forEach(function (o) {
+        var k = o.g.kategori || 'Genel', kok = gAd(o.g).split(' – ')[0];
+        if (sec.length >= 9 || (tema[k] || 0) >= 2 || sec.some(function (x) { return gAd(x.g).split(' – ')[0] === kok; })) return;
+        tema[k] = (tema[k] || 0) + 1; sec.push(o);
+      });
+      var tum = (nuf ? [nuf] : []).concat(sec);
+      if (!tum.length) return '';
+      var nT = 0, h = '<section class="kent-bolum" id="kb-ilce"><h2>' + no + '. İlçeler arası karşılaştırma</h2>';
+      h += '<p>' + esc(il.ad + ' ilinin ' + B.length + ' ilçesi aşağıdaki göstergelerde karşılaştırılmıştır. Her gösterge için ' + CAP + ' yılına kadarki en güncel yıl kullanılır; ilçe büyüklüğünden bağımsız karşılaştırma için mümkün olduğunca oran göstergeleri seçilmiştir. Sıralamalarda yönü tanımlı göstergelerde en iyi değer, diğerlerinde en yüksek değer 1. sıradadır.') + '</p>';
+      // 1) özet tablo: ilçeler × göstergeler
+      var kolon = tum.slice(0, 7);
+      var sira = kolon.map(function (o) { return VK.ranks(o.a, o.g.yon); });
+      var satirlar = B.map(function (x, i) { return { x: x, i: i }; }).sort(function (p, q) { var a = kolon[0].a; return (a[q.i] || 0) - (a[p.i] || 0); });
+      nT++;
+      h += '<article class="kent-g"><h4><span>Tablo 0:</span> ' + esc(il.ad) + ' ilçelerinin karşılaştırması</h4><div class="kent-tablo-kay"><table class="kent-tablo kent-tablo--ilcekars"><thead><tr><th>İlçe</th>' +
+        kolon.map(function (o) { return '<th>' + esc(gAd(o.g)) + (o.g.birim ? ' <small>(' + esc(o.g.birim) + ')</small>' : '') + '<br><small>' + o.y + '</small></th>'; }).join('') + '</tr></thead><tbody>' +
+        satirlar.map(function (s) {
+          return '<tr><td>' + esc(I.ilceAdi(s.x)) + '</td>' + kolon.map(function (o, k) {
+            var v = o.a[s.i], rk = sira[k].r[s.i], n = sira[k].n, cls = rk === 1 ? ' class="ust"' : rk === n && n > 2 ? ' class="alt"' : '';
+            return '<td' + cls + '>' + (v == null ? '—' : f(v, o.g) + (rk ? ' <small>(' + rk + ')</small>' : '')) + '</td>';
+          }).join('') + '</tr>';
+        }).join('') + '</tbody></table></div><p class="kent-kaynak">Parantez içindeki sayı ilçenin il içindeki sırasıdır. ' + kaynaklarYaz(kolon.map(function (o) { return o.g; })) + '</p></article>';
+      // 2) gösterge başına harita, çubuk grafik ve yorum
+      tum.slice(0, 6).forEach(function (o) {
+        var g = o.g, a = o.a, rk = VK.ranks(a, g.yon), l = B.map(function (x, i) { return { x: x, v: a[i], r: rk.r[i] }; }).filter(function (q) { return q.v != null; });
+        var st = VK.stats(a), sirali = l.slice().sort(function (p, q) { return q.v - p.v; }), ust = sirali[0], alt = sirali[sirali.length - 1];
+        var ilD = VK.ilceIlDegeri(det, g, o.y), c = [];
+        c.push(o.y + ' yılında ' + kucuk(gAd(g)) + ' en yüksek ' + I.ilceAdi(ust.x) + ' (' + fb(ust.v, g) + '), en düşük ' + I.ilceAdi(alt.x) + ' (' + fb(alt.v, g) + ') ilçesindedir.');
+        if (alt.v > 0 && ust.v / alt.v >= 1.5) c.push('En yüksek değer en düşüğün ' + nf(ust.v / alt.v, ust.v / alt.v < 10 ? 1 : 0) + ' katıdır.');
+        if (g.toplanabilir && ilD && ilD.v) c.push('En büyük ilçenin il toplamındaki payı %' + nf(ust.v / ilD.v * 100, 1) + '.');
+        else if (st && st.mean > 0 && st.min >= 0 && !g.toplanabilir) c.push('İlçeler arasındaki farkı gösteren değişim katsayısı %' + nf(st.sd / Math.abs(st.mean) * 100, 1) + (ilD ? '; ilçe ortalaması ' + fb(ilD.v, g) : '') + '.');
+        var t = VK.ilceTrSira(det, g.kod, ust.x.kod);
+        if (t && t.y === o.y) c.push(I.ilceAdi(ust.x) + ', Türkiye\'deki ' + t.n + ' ilçe içinde ' + t.r + '. sıradadır.');
+        // dönem değişimi: 5 yıl önceye göre ilçelerin sıra hareketi
+        var ys = LI.years(g).filter(function (y) { return y <= o.y - 4; }), y0 = ys[ys.length - 1];
+        if (y0) {
+          var a0 = LI.vals(g, y0), r0 = a0 ? VK.ranks(a0, g.yon) : null, mv = [];
+          if (r0) l.forEach(function (q) { var i = B.indexOf(q.x); if (r0.r[i] && q.r) mv.push({ x: q.x, d: r0.r[i] - q.r }); });
+          mv.sort(function (p, q) { return q.d - p.d; });
+          if (mv.length && mv[0].d >= 2) c.push(y0 + '–' + o.y + ' döneminde sırası en çok yükselen ilçe ' + I.ilceAdi(mv[0].x) + ' (' + mv[0].d + ' basamak)' + (mv[mv.length - 1].d <= -2 ? ', en çok gerileyen ' + I.ilceAdi(mv[mv.length - 1].x) + ' (' + (-mv[mv.length - 1].d) + ' basamak)' : '') + ' olmuştur.');
+        }
+        var vals = VK.ilceVals(det, g.kod, o.y) || {}, renk = (I.ST.temalar.filter(function (x) { return x.ad === g.kategori; })[0] || {}).renk || BORDO;
+        h += '<article class="kent-g"><h4><span>Tablo 0:</span> ' + esc(il.ad) + ' ilçelerinde ' + esc(kucuk(gAd(g))) + (g.birim ? ' <small>(' + esc(g.birim) + ')</small>' : '') + ' (' + o.y + ')</h4>' +
+          '<div class="kent-iki kent-iki--ilce">' + (geo ? sekil('Harita', il.ad + ' ilçelerinde ' + kucuk(gAd(g)) + ' (' + o.y + ')', ilceHarita(geo, vals, g, renk)) : '') +
+          sekil('Grafik', il.ad + ' ilçelerinde ' + kucuk(gAd(g)) + ' (' + o.y + ')', cubuk(sirali.slice(0, 25).map(function (q) { return { ad: I.ilceAdi(q.x), v: q.v }; }), g, renk), sirali.length > 25 ? 'En yüksek 25 ilçe.' : '') + '</div>' +
+          '<p class="kent-yorum">' + esc(c.join(' ')) + '</p><p class="kent-kaynak">' + kaynakYaz(g) + '</p></article>';
+      });
+      return h + '</section>';
+    }, function () { return ''; });
+  }
+
   /* ---------------------------------------------------------- genel görünüm */
   function kutular(k) {
     return '<div class="kent-kutular kent-kutular--dik">' + k.map(function (x) { return '<div class="vk-pir-kutu"><span>' + esc(x[0]) + '</span><strong>' + esc(x[1]) + '</strong>' + (x[2] ? '<small>' + esc(x[2]) + '</small>' : '') + '</div>'; }).join('') + '</div>';
@@ -742,8 +807,10 @@
       bolIc.push({ i: i, ad: b.ad, ts: icler });
       return icler.length || i === 0 ? h + '</section>' : '';
     }).join('');
+    var bolN = bolIc.filter(function (b) { return b.ts.length || b.i === 0; }).length;
     var icindekiler = '<section class="kent-icindekiler"><h2>İçindekiler</h2><ol><li><a href="#kb-ozet">Yönetici özeti</a></li>' +
       bolIc.filter(function (b) { return b.ts.length || b.i === 0; }).map(function (b) { return '<li><a href="#kb-' + b.i + '">' + esc(b.ad) + '</a><ol>' + b.ts.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></li>'; }).join('') +
+      (L.tur === 'il' ? '<li data-ic="ilce" hidden><a href="#kb-ilce">İlçeler arası karşılaştırma</a></li>' : '') +
       '<li><a href="#kb-kaynak">Kaynaklar ve notlar</a></li></ol></section>';
     var yontem = {
       il: '"Sıra", göstergenin 81 il içindeki sırasıdır; yönü tanımlı göstergelerde en iyi değer 1. sıradadır, diğerlerinde en yüksek değer 1. sıradadır. "Türkiye = 100" sütunu il değerinin Türkiye değerine oranıdır. Sayı türündeki göstergelerde il değerinin Türkiye toplamındaki payı verilir.',
@@ -756,7 +823,7 @@
       '<p>' + yontem + ' Oran ve yüzde göstergelerinde değişim puan farkı olarak, diğerlerinde yüzde değişim olarak gösterilir. Rapor ' + CAP + ' yılı esas alınarak hazırlanmıştır; tablolar bu yıla kadar olan son ' + YIL + ' yılı, grafikler serinin tamamını gösterir.</p>' +
       '<p>Bu rapor Veri Köprüsü tarafından ' + tarih + ' tarihinde, yayımlanan son verilerle otomatik olarak üretilmiştir. Çevrim içi sürüm: msabridogruyol.com/veri-koprusu/' + esc(rota(o)) + '</p>' +
       '<p class="kent-imza">© ' + new Date().getFullYear() + ' Mustafa Sabri Doğruyol. Tüm hakları saklıdır. Atıf: Doğruyol, M. S. (' + new Date().getFullYear() + '). ' + esc(ad) + ' ' + raporAd + ' (' + CAP + '). Veri Köprüsü.</p></section>';
-    kok.innerHTML = arac(o, ys) + '<div class="kent-belge">' + kapak + icindekiler + '<section class="kent-bolum" id="kb-ozet"><h2>Yönetici özeti</h2>' + ozet() + '</section>' + govde + kaynak + '</div>';
+    kok.innerHTML = arac(o, ys) + '<div class="kent-belge">' + kapak + icindekiler + '<section class="kent-bolum" id="kb-ozet"><h2>Yönetici özeti</h2>' + ozet() + '</section>' + govde + (L.tur === 'il' ? '<div data-ek="ilcekars"></div>' : '') + kaynak + '</div>';
     aracBagla(o, ys);
     document.getElementById('kent-yazdir').onclick = function () {
       var eski = document.title; document.title = ad + ' ' + raporAd + ' (' + CAP + ') – Veri Köprüsü';
@@ -773,7 +840,8 @@
     if (L.tur === 'il') {
       var il = VK.iller[U];
       var ek = function (adx, p) { return p.then(function (h) { var el = kok.querySelector('[data-ek="' + adx + '"]'); if (el) el.outerHTML = h || ''; }); };
-      Promise.all([ek('piramit', piramit(il)), ek('ilce', ilceTablosu(il)), ek('tarim', tarimTablosu(il))]).then(numarala);
+      var ik = ilceKarsilastirma(il, bolN + 1).then(function (h) { var li = kok.querySelector('[data-ic="ilce"]'); if (li && h) li.hidden = false; return h; });
+      Promise.all([ek('piramit', piramit(il)), ek('ilce', ilceTablosu(il)), ek('tarim', tarimTablosu(il)), ek('ilcekars', ik)]).then(numarala);
     }
     window.scrollTo(0, 0);
   }
