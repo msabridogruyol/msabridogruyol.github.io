@@ -713,8 +713,8 @@
    "kaynak_id": "saglik",
    "kaynak": "Sağlık Bakanlığı Sağlık İstatistikleri Yıllığı",
    "url": "https://sbsgm.saglik.gov.tr/TR-93566/saglik-istatistikleri-yilligi.html",
-   "alindi": "2026-12-02T05:00:46Z",
-   "durum": "kismi",
+   "alindi": "2026-12-02T05:37:51Z",
+   "durum": "tamam",
    "il_gosterge": 31,
    "ilce_gosterge": 0,
    "yillar": [
@@ -729,13 +729,12 @@
     "2021: kurum 81 il, ahb_acil 0 il, acil 81 il, kullanim 81 il, yatis 81 il, personel 81 il",
     "2022: kurum 81 il, ahb_acil 0 il, acil 81 il, kullanim 81 il, yatis 81 il, personel 81 il",
     "2023: kurum 81 il, ahb_acil 0 il, acil 81 il, kullanim 81 il, yatis 81 il, personel 81 il",
-    "2024: kurum 81 il, ahb_acil 0 il, acil 81 il, kullanim 81 il, yatis 81 il, personel 81 il",
-    "Hastanelerde yatan hasta sayısı: il toplamı Türkiye değerini tutmuyor: 2024 (1.05) (yanlış sütun ya da eksik il olabilir)"
+    "2024: kurum 81 il, ahb_acil 0 il, acil 81 il, kullanim 81 il, yatis 81 il, personel 81 il"
    ],
    "dosya": "saglik.json",
-   "boyut": 94930,
+   "boyut": 94813,
    "ekler": [],
-   "sure_sn": 37
+   "sure_sn": 34
   },
   "ticaret": {
    "kaynak_id": "ticaret",
@@ -809,5 +808,5 @@
    "sure_sn": 4
   }
  },
- "guncelleme": "2026-12-02T05:32:02Z"
+ "guncelleme": "2026-12-02T05:37:51Z"
 }
