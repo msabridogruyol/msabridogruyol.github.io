@@ -191,7 +191,7 @@
       var benzer = l.filter(function (x) { return x.grup === u.grup && x !== u; });
       var h = '<div class="kent-arac"><a class="btn btn--sm" href="#/urunler">← Bütün ürünler</a><label class="fld-inline"><span>Ürün</span><select id="urun-sec">' +
         l.map(function (x) { return '<option value="' + x.slug + '"' + (x === u ? ' selected' : '') + '>' + esc(x.ad) + '</option>'; }).join('') + '</select></label>' +
-        (u.g ? '<a class="btn btn--sm" href="#/tema/' + (I.ST.temalar.filter(function (t) { return t.ad === u.g.kategori; })[0] || { slug: 'tarim' }).slug + '?g=' + encodeURIComponent(u.g.kod) + '">Haritada aç</a>' : '') + '</div>';
+        '<button class="btn btn--sm vk-pdfbtn" type="button" id="urun-yazdir">PDF olarak kaydet / yazdır</button>' + (u.g ? '<a class="btn btn--sm" href="#/tema/' + (I.ST.temalar.filter(function (t) { return t.ad === u.g.kategori; })[0] || { slug: 'tarim' }).slug + '?g=' + encodeURIComponent(u.g.kod) + '">Haritada aç</a>' : '') + '</div>';
       // tanıtım alanı: fotoğraf + kısa tanıtım (Vikipedi) + kimlik kartı (Wikidata ve sitenin verisi)
       var kim = [
         ['Grup', esc(u.grup)],
@@ -204,7 +204,7 @@
         s.length > 1 ? ['Veri dönemi', s[0].y + '–' + son.y] : ['Veri yılı', String(il.y)]
       ].filter(Boolean);
       var kimHtml = function (ek) { return '<dl class="vk-kimlik">' + ek.concat(kim).map(function (x) { return '<div><dt>' + x[0] + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>'; };
-      h += '<div class="kent-belge vk-urun" style="--c:' + renk + '"><section class="panel vk-tanit has-foto vk-urun__tanit" id="urun-tanit">' +
+      h += '<div class="kent-belge vk-urun" style="--c:' + renk + '"><p class="vk-urun__baski">Veri Köprüsü · Ürün Raporu · ' + new Date().toLocaleDateString('tr-TR') + ' · msabridogruyol.com/veri-koprusu/#/urun/' + u.slug + '</p><section class="panel vk-tanit has-foto vk-urun__tanit" id="urun-tanit">' +
         '<figure class="vk-tanit__foto is-ad" aria-hidden="true" style="background:linear-gradient(135deg,' + renk + ',' + I.mixHex(renk, '#1b1e26', 0.45) + ')"><span>' + esc(u.ad) + '</span></figure>' +
         '<div class="vk-tanit__b"><p class="kent-kapak__ust">' + esc(u.grup) + '</p><h1 class="vk-urun__h">' + esc(u.ad) + '</h1><p class="vk-tanit__lead">' + esc(c.join(' ')) + '</p>' +
         '<p class="vk-tanit__txt" data-w="txt"></p><div data-w="kim">' + kimHtml([]) + '</div><p class="vk-tanit__src">Sayılar Veri Köprüsü verisidir (TÜİK).</p></div></section>';
@@ -228,6 +228,11 @@
       kok.innerHTML = h + '</div>';
       document.getElementById('urun-sec').onchange = function () { location.hash = '#/urun/' + this.value; };
       tanitDoldur(u, TANIT.kimHtml);
+      document.getElementById('urun-yazdir').onclick = function () {
+        var eski = document.title; document.title = u.ad + ' Ürün Raporu – Veri Köprüsü';
+        try { I.olay('download', 'Ürün raporu: ' + u.ad); } catch (e) { /* */ }
+        window.print(); setTimeout(function () { document.title = eski; }, 1500);
+      };
       window.scrollTo(0, 0);
       return u;
     });

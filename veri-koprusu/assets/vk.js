@@ -200,7 +200,7 @@
   addEventListener('hashchange', route);
 
   function show(view) {
-    document.body.classList.toggle('vk-kent-baski', view === 'kent');
+    document.body.classList.toggle('vk-kent-baski', view === 'kent' || view === 'urun');
     document.querySelectorAll('.vk-view').forEach(function (s) { s.hidden = s.dataset.view !== view; });
     document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('is-active', a.dataset.route === view); });
     // il ve ilçe profillerinde konular sayfadaki sekmelerden seçilir; üstteki tema şeridi iki ayrı sınıflandırma görünmesin diye gizlenir
@@ -256,6 +256,7 @@
       // raporlar: #/rapor/<il>, #/rapor/<il>/<ilçe>, #/rapor/bolge/<bölge>, #/rapor/turkiye — ?yil=YYYY ile yıl seçilir
       var ro = { yil: r.q.yil ? +r.q.yil : null }, rad;
       if (r.p[1] === 'turkiye') { ro.tur = 'turkiye'; rad = 'Türkiye Raporu'; }
+      else if (r.p[1] === 'tema') { ro.tur = 'tema'; ro.tema = r.p[2] || ''; var rt = ST.temalar.filter(function (t) { return t.slug === ro.tema; })[0]; rad = (rt ? rt.ad + ' ' : '') + 'Tema Raporu'; }
       else if (r.p[1] === 'bolge') { ro.tur = 'bolge'; ro.bolge = r.p[2] || ''; rad = 'Bölge Raporu'; }
       else if (VK.bySlug[r.p[1]]) {
         ST.il = VK.bySlug[r.p[1]].kod - 1; ro.il = ST.il;
@@ -632,6 +633,7 @@
     $('h-tema').textContent = t.ad;
     $('tema-desc').textContent = t.aciklama || t.gs.length + ' gösterge';
     $('tema-ico').innerHTML = t.ikon;
+    if ($('tema-rapor')) $('tema-rapor').href = '#/rapor/tema/' + t.slug;
     // Tema → alt başlık → gösterge: ortak açılır seçici
     var var_ = function (g) { return VK.years(ST.ds, g.kod).length > 0; };
     var cizSec = function () { secici($('ind-sec'), t.gs, ST.g.kod, function (k) { sec(ST.ds.byKod[k]); }, 'Tema göstergesi'); };

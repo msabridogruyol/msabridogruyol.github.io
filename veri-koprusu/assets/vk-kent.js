@@ -455,8 +455,13 @@
   }
   function ozetTr() {
     var o = nufusOzet(0), satir = [], art = [], azal = [], fark = [], gor = {};
+    if (L.tema) {
+      var alt0 = (I.hiyerarsi(L.gs)[0] || { altlar: [] }).altlar;
+      satir.push(L.tema.ad + ' temasında ' + L.gs.length + ' gösterge ' + alt0.length + ' alt başlıkta toplanmıştır: ' + alt0.map(function (a) { return a.ad; }).join(', ') + '. Rapor her gösterge için Türkiye değerini, illerin ve bölgelerin dağılımını ve ilk/son beş ili verir.');
+      o = null;
+    }
     if (o) satir.push('Türkiye\'nin nüfusu ' + o.y + ' yılı itibarıyla ' + VK.fmt(o.v, { ondalik: 0 }) + ' kişidir' + (o.d != null ? '; nüfus ' + o.y0 + ' yılına göre %' + nf(Math.abs(o.d), 1) + ' ' + (o.d >= 0 ? 'artmıştır' : 'azalmıştır') : '') + '.');
-    satir.push('Ülke 81 il, ' + (VK.ilceler || []).length + ' ilçe ve 7 coğrafi bölgeden oluşur.');
+    if (!L.tema) satir.push('Ülke 81 il, ' + (VK.ilceler || []).length + ' ilçe ve 7 coğrafi bölgeden oluşur.');
     L.gs.forEach(function (g) {
       var s = seri(g); if (s.length < 2) return;
       var son = s[s.length - 1], anahtar = (g.kategori || '') + '|' + g.ad.split(/ – | \(|->/)[0].slice(0, 32);
@@ -504,10 +509,21 @@
       '<h4><span>Tablo ' + n + ':</span> ' + esc(ad) + ' – ' + esc(gAd(g)) + (g.birim ? ' <small>(' + esc(g.birim) + ')</small>' : '') + '</h4>' +
       '<div class="kent-g__ic"><table class="kent-tablo"><thead><tr>' + kol.map(function (k) { return '<th>' + esc(k) + '</th>'; }).join('') + '</tr></thead><tbody>' + rows + '</tbody></table>' +
       sekil('Grafik', gAd(g) + ', ' + s[0].y + '–' + s[s.length - 1].y, cizgi(g, s, renk || BORDO, ad)) + '</div>' +
-      '<p class="kent-yorum">' + esc(yorum(g, s)) + '</p>' +
+      '<p class="kent-yorum">' + esc(yorum(g, s)) + '</p>' + (L.tema ? ilSiraTablo(g, s[s.length - 1].y) : '') +
       '<p class="kent-kaynak">' + kaynakYaz(g) + (g.aciklama ? ' · ' + esc(g.aciklama.length > 220 ? g.aciklama.slice(0, 217) + '…' : g.aciklama) : '') + '</p>' +
       '</article>';
   }
+  // tema raporu: göstergede ilk ve son 5 il (yönü tanımlı göstergelerde iyi → kötü)
+  function ilSiraTablo(g, y) {
+    var a = VK.values(ds(), g.kod, y); if (!a) return '';
+    var rk = VK.ranks(a, g.yon || 'yuksek_iyi'), l = a.map(function (v, i) { return { i: i, v: v, r: rk.r[i] }; }).filter(function (x) { return x.v != null && x.r; }).sort(function (p, q) { return p.r - q.r; });
+    if (l.length < 20) return '';
+    var t = VK.turkiye(ds(), g, y), satir = function (x) { return '<tr><td>' + x.r + '</td><td><a href="#/il/' + VK.iller[x.i].slug + '">' + esc(VK.iller[x.i].ad) + '</a></td><td>' + f(x.v, g) + '</td><td>' + (t && t.v ? (g.toplanabilir ? pay(x.v, t.v) : nf(x.v / t.v * 100, 0)) : '—') + '</td></tr>'; };
+    var bas = '<thead><tr><th>Sıra</th><th>İl</th><th>Değer (' + y + ')</th><th>' + (g.toplanabilir ? 'Türkiye içindeki pay' : 'Türkiye = 100') + '</th></tr></thead>';
+    return '<div class="kent-ilsira"><table class="kent-tablo"><caption>İlk 5 il</caption>' + bas + '<tbody>' + l.slice(0, 5).map(satir).join('') + '</tbody></table>' +
+      '<table class="kent-tablo"><caption>Son 5 il</caption>' + bas + '<tbody>' + l.slice(-5).map(satir).join('') + '</tbody></table></div>';
+  }
+  function pay(v, t) { return t ? '%' + nf(v / t * 100, v / t < 0.01 ? 2 : 1) : '—'; }
   function haritaGostergesi(gs) {
     return gs.filter(function (x) { return x.yon && x.yon !== 'notr' && !x.toplanabilir; })[0] || gs.filter(function (x) { return !x.toplanabilir; })[0] || gs[0];
   }
@@ -713,9 +729,10 @@
     if (l.indexOf(vars) < 0) vars = l[0];
     return { l: l, vars: vars };
   }
-  var TURLER = [['il', 'İl raporu'], ['ilce', 'İlçe raporu'], ['bolge', 'Bölge raporu'], ['turkiye', 'Türkiye raporu']];
+  var TURLER = [['il', 'İl raporu'], ['ilce', 'İlçe raporu'], ['bolge', 'Bölge raporu'], ['turkiye', 'Türkiye raporu'], ['tema', 'Tema raporu']];
   function rota(o) {
     var y = o.yil ? '?yil=' + o.yil : '';
+    if (o.tur === 'tema') return '#/rapor/tema/' + (o.tema || I.ST.temalar[0].slug) + y;
     if (o.tur === 'turkiye') return '#/rapor/turkiye' + y;
     if (o.tur === 'bolge') return '#/rapor/bolge/' + o.bolge + y;
     var il = VK.iller[o.il];
@@ -725,11 +742,12 @@
   function arac(o, ys) {
     var sel = function (id, ad, opts) { return '<label class="fld-inline"><span>' + ad + '</span><select id="' + id + '">' + opts + '</select></label>'; };
     var opt = function (v, t, s) { return '<option value="' + esc(String(v)) + '"' + (s ? ' selected' : '') + '>' + esc(t) + '</option>'; };
-    var geri = o.tur === 'il' ? ['#/il/' + VK.iller[o.il].slug, VK.iller[o.il].ad + ' profili'] : o.tur === 'ilce' ? ['#/il/' + VK.iller[o.il].slug + '/' + L.birimler[U].slug, L.ad(U) + ' profili'] : ['#/', 'Veri Köprüsü'];
+    var geri = o.tur === 'tema' ? ['#/tema/' + o.tema, L.tema.ad + ' teması'] : o.tur === 'il' ? ['#/il/' + VK.iller[o.il].slug, VK.iller[o.il].ad + ' profili'] : o.tur === 'ilce' ? ['#/il/' + VK.iller[o.il].slug + '/' + L.birimler[U].slug, L.ad(U) + ' profili'] : ['#/', 'Veri Köprüsü'];
     var h = '<div class="kent-arac"><a class="btn btn--sm" href="' + esc(geri[0]) + '">← ' + esc(geri[1]) + '</a>';
     h += sel('kent-tur', 'Rapor', TURLER.map(function (t) { return opt(t[0], t[1], t[0] === o.tur); }).join(''));
     if (o.tur === 'il' || o.tur === 'ilce') h += sel('kent-il', 'İl', VK.iller.map(function (x, i) { return opt(i, x.ad, i === o.il); }).join(''));
     if (o.tur === 'ilce') h += sel('kent-ilce', 'İlçe', L.birimler.map(function (x, i) { return opt(x.kod, I.ilceAdi(x), i === U); }).join(''));
+    if (o.tur === 'tema') h += sel('kent-tema', 'Tema', I.ST.temalar.map(function (t) { return opt(t.slug, t.ad, t.slug === o.tema); }).join(''));
     if (o.tur === 'bolge') h += sel('kent-bolge', 'Bölge', bolgeler().map(function (b) { return opt(b.slug, b.ad, b.slug === o.bolge); }).join(''));
     h += sel('kent-yil', 'Yıl', ys.l.map(function (y) { return opt(y, y + (y === ys.vars ? ' (son)' : ''), y === CAP); }).join(''));
     return h + '<button class="btn btn--sm vk-pdfbtn" type="button" id="kent-yazdir">PDF olarak kaydet / yazdır</button><span class="kent-arac__not">Açılan pencerede hedef olarak "PDF olarak kaydet"i seçin.</span></div>';
@@ -741,10 +759,12 @@
       var t = this.value, n = { tur: t, yil: o.yil };
       if (t === 'il' || t === 'ilce') n.il = o.il != null ? o.il : (o.tur === 'bolge' ? bolgeler().filter(function (b) { return b.slug === o.bolge; })[0].uye[0] : (I.ST.il || 0));
       if (t === 'bolge') n.bolge = o.il != null ? slugTr(VK.iller[o.il].bolge) : bolgeler()[0].slug;
+      if (t === 'tema') n.tema = I.ST.temalar[0].slug;
       location.hash = rota(n);
     };
     if ($('kent-il')) $('kent-il').onchange = function () { git({ il: +this.value, ilce: null }); };
     if ($('kent-ilce')) $('kent-ilce').onchange = function () { git({ ilce: +this.value }); };
+    if ($('kent-tema')) $('kent-tema').onchange = function () { git({ tema: this.value }); };
     if ($('kent-bolge')) $('kent-bolge').onchange = function () { git({ bolge: this.value }); };
     $('kent-yil').onchange = function () { var y = +this.value; var n = Object.assign({}, o, { yil: y === ys.vars ? null : y }); location.hash = rota(n); };
   }
@@ -769,6 +789,11 @@
     GEO = null;
     if (o.tur === 'bolge') { L = bolgeDuzey(); U = Math.max(0, L.birimler.map(function (b) { return b.slug; }).indexOf(o.bolge)); o.bolge = L.birimler[U].slug; }
     else if (o.tur === 'turkiye') { L = trDuzey(); U = 0; }
+    else if (o.tur === 'tema') {
+      var tm = I.ST.temalar.filter(function (t) { return t.slug === o.tema; })[0] || I.ST.temalar[0];
+      o.tema = tm.slug; L = trDuzey(); U = 0; L.tema = tm;
+      L.gs = L.gs.filter(function (g) { return g.kategori === tm.ad; });
+    }
     else { L = ilDuzey(); U = o.il; }
     ciz2(kok, o);
     return Promise.resolve();
@@ -777,29 +802,37 @@
     var tarih = new Date().toLocaleDateString('tr-TR');
     sayac = { t: 0, g: 0 }; BD = null;
     var ys = yilSecenekleri(); CAP = o.yil && ys.l.indexOf(+o.yil) >= 0 ? +o.yil : ys.vars;
-    var ad = L.ad(U), raporAd = { il: 'Kent Raporu', ilce: 'İlçe Raporu', bolge: 'Bölge Raporu', turkiye: 'Türkiye Raporu' }[L.tur];
+    var ad = L.tema ? L.tema.ad : L.ad(U), raporAd = L.tema ? 'Tema Raporu' : { il: 'Kent Raporu', ilce: 'İlçe Raporu', bolge: 'Bölge Raporu', turkiye: 'Türkiye Raporu' }[L.tur];
     // ekler (piramit, ilçeler, tarım) sonradan çizilir: kaynakları baştan listeye alınır
     KUL = { 'TÜİK, Adrese Dayalı Nüfus Kayıt Sistemi': 'https://veriportali.tuik.gov.tr' };
     if (L.tur === 'il') KUL['TÜİK Tarım İstatistikleri (MEDAS)'] = 'https://biruni.tuik.gov.tr/medas/';
-    var temalar = temaListesi(L.gs), atanan = {}, bol = BOLUMLER.map(function (b) {
-      var ts = temalar.filter(function (t) { if (atanan[t.ad] || !b.tema.test(VK.norm(t.ad))) return false; atanan[t.ad] = 1; return true; });
-      return { ad: b.ad, ts: ts };
-    });
-    var kalan = temalar.filter(function (t) { return !atanan[t.ad]; });
+    var temalar = temaListesi(L.gs), atanan = {}, bol;
+    if (L.tema) {
+      // tema raporu: her alt başlık bir bölüm; bölümde en fazla 6 gösterge (Türkiye değeri, il dağılımı, bölgeler, il sıralaması)
+      var H0 = I.hiyerarsi(L.gs)[0];
+      bol = (H0 ? H0.altlar : []).map(function (a) { return { ad: a.ad, ts: [{ ad: a.ad, renk: L.tema.renk, aciklama: '', gs: a.gs, tek: true }] }; });
+    } else {
+      bol = BOLUMLER.map(function (b) {
+        var ts = temalar.filter(function (t) { if (atanan[t.ad] || !b.tema.test(VK.norm(t.ad))) return false; atanan[t.ad] = 1; return true; });
+        return { ad: b.ad, ts: ts };
+      });
+    }
+    var kalan = L.tema ? [] : temalar.filter(function (t) { return !atanan[t.ad]; });
     if (kalan.length) bol.push({ ad: 'Diğer göstergeler', ts: kalan });
     bol = bol.filter(function (b) { return b.ts.length; });
     var yMin = CAP - YIL + 1;
-    var alt = L.tur === 'il' ? 'İl profili ve göstergeler' : L.tur === 'ilce' ? L.ilAd + ' ili · ilçe profili ve göstergeler' : L.tur === 'bolge' ? L.birimler[U].uye.length + ' il · bölge profili ve göstergeler' : '81 il · ülke profili, iller ve bölgeler arası dağılım';
+    var alt = L.tema ? 'Türkiye geneli, iller ve bölgeler · ' + L.gs.length + ' gösterge' : L.tur === 'il' ? 'İl profili ve göstergeler' : L.tur === 'ilce' ? L.ilAd + ' ili · ilçe profili ve göstergeler' : L.tur === 'bolge' ? L.birimler[U].uye.length + ' il · bölge profili ve göstergeler' : '81 il · ülke profili, iller ve bölgeler arası dağılım';
     var kapak = '<section class="kent-kapak"><div class="kent-kapak__ust">Veri Köprüsü · ' + raporAd + '</div><h1>' + esc(ad) + '</h1><p class="kent-kapak__alt">' + esc(alt) + ' (' + yMin + '–' + CAP + ')</p>' +
       '<p class="kent-kapak__ad">Mustafa Sabri Doğruyol</p><p class="kent-kapak__tarih">' + tarih + '</p><p class="kent-kapak__site">msabridogruyol.com/veri-koprusu</p></section>';
     var bolIc = [];
     var govde = bol.map(function (b, i) {
       var h = '<section class="kent-bolum" id="kb-' + i + '"><h2>' + (i + 1) + '. ' + esc(b.ad) + '</h2>', icler = [];
-      if (i === 0) h += genelGorunum() + (L.tur === 'il' ? '<div data-ek="piramit"></div><div data-ek="ilce"></div>' : '');
+      if (i === 0 && !L.tema) h += genelGorunum() + (L.tur === 'il' ? '<div data-ek="piramit"></div><div data-ek="ilce"></div>' : '');
+      if (i === 0 && L.tema && L.tema.aciklama) h += '<p class="kent-tema__ac">' + esc(L.tema.aciklama) + '</p>';
       b.ts.forEach(function (t) {
         var gs = sec(t); if (!gs.length) return;
         icler.push(t.ad);
-        h += '<section class="kent-tema" style="--c:' + t.renk + '"><h3>' + (i + 1) + '.' + icler.length + '. ' + esc(t.ad) + '</h3>' + (t.aciklama ? '<p class="kent-tema__ac">' + esc(t.aciklama) + '</p>' : '');
+        h += '<section class="kent-tema" style="--c:' + t.renk + '">' + (t.tek ? '' : '<h3>' + (i + 1) + '.' + icler.length + '. ' + esc(t.ad) + '</h3>') + (t.aciklama ? '<p class="kent-tema__ac">' + esc(t.aciklama) + '</p>' : '');
         h += temaGorsel(t, gs);
         if (L.tur === 'il' && /tarım/i.test(t.ad)) h += '<div data-ek="tarim"></div>';
         h += gs.map(function (g) { return blok(g, t.renk); }).join('') + '</section>';
@@ -809,7 +842,7 @@
     }).join('');
     var bolN = bolIc.filter(function (b) { return b.ts.length || b.i === 0; }).length;
     var icindekiler = '<section class="kent-icindekiler"><h2>İçindekiler</h2><ol><li><a href="#kb-ozet">Yönetici özeti</a></li>' +
-      bolIc.filter(function (b) { return b.ts.length || b.i === 0; }).map(function (b) { return '<li><a href="#kb-' + b.i + '">' + esc(b.ad) + '</a><ol>' + b.ts.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol></li>'; }).join('') +
+      bolIc.filter(function (b) { return b.ts.length || b.i === 0; }).map(function (b) { return '<li><a href="#kb-' + b.i + '">' + esc(b.ad) + '</a>' + (L.tema ? '' : '<ol>' + b.ts.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>') + '</li>'; }).join('') +
       (L.tur === 'il' ? '<li data-ic="ilce" hidden><a href="#kb-ilce">İlçeler arası karşılaştırma</a></li>' : '') +
       '<li><a href="#kb-kaynak">Kaynaklar ve notlar</a></li></ol></section>';
     var yontem = {
@@ -818,6 +851,7 @@
       ilce: '"Sıra", göstergenin ilin ilçeleri içindeki sırasıdır; Türkiye sırası, bütün ilçelerin verisinin bulunduğu son yıl için verilir. "İl" sütunu, sayı türündeki göstergelerde ilçelerin toplamı, diğerlerinde ilçelerin ortalamasıdır.',
       turkiye: 'Türkiye değeri, kaynakta yayımlanmışsa resmî değerdir; yayımlanmamışsa sayı türündeki göstergelerde il toplamı, oran türündeki göstergelerde 81 ilin ortalamasıdır. "İller arası fark (DK)", il değerlerinin değişim katsayısıdır (standart sapma / ortalama); büyüdükçe iller arasındaki fark artar. Bölge değerleri, bölgedeki illerin toplamı ya da nüfus ağırlıklı ortalamasıdır.'
     }[L.tur];
+    if (L.tema) yontem = 'Rapor, ' + L.tema.ad + ' temasındaki göstergelerden her alt başlık için en fazla ' + TEMA_BASINA + ' göstergeyi seçer. ' + yontem + ' İl sıralaması tablolarında yönü tanımlı göstergelerde en iyi değer, diğerlerinde en yüksek değer 1. sıradadır.';
     var kaynak = '<section class="kent-bolum" id="kb-kaynak"><h2>Kaynaklar ve notlar</h2><p>Veriler TÜİK, SGK, BDDK, YÖK, MEB, Sağlık Bakanlığı, İŞKUR, TİM, TOBB, EPDK, Kültür ve Turizm Bakanlığı, AFAD, Hazine ve Maliye Bakanlığı ile diğer kamu kurumlarının yayımladığı istatistiklerden derlenmiştir. Her tablonun ve şeklin altında ilgili göstergenin kaynağı yer alır.</p>' +
       (Object.keys(KUL).length ? '<h3>Bu raporda kullanılan kaynaklar</h3><ul class="kent-kaynaklar">' + Object.keys(KUL).sort(function (a, b) { return a.localeCompare(b, 'tr'); }).map(function (k) { return '<li>' + esc(k) + (KUL[k] ? ': <a href="' + esc(KUL[k]) + '" target="_blank" rel="noopener">' + esc(KUL[k]) + '</a>' : '') + '</li>'; }).join('') + '</ul>' : '') +
       '<p>' + yontem + ' Oran ve yüzde göstergelerinde değişim puan farkı olarak, diğerlerinde yüzde değişim olarak gösterilir. Rapor ' + CAP + ' yılı esas alınarak hazırlanmıştır; tablolar bu yıla kadar olan son ' + YIL + ' yılı, grafikler serinin tamamını gösterir.</p>' +
