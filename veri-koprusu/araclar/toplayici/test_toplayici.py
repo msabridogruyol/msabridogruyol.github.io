@@ -703,11 +703,16 @@ def test_saglik():
             and saglik.pdf_bul('<a href="https://dosyamerkez.saglik.gov.tr/Eklenti/50500/0/siy2023pdf.pdf">') == 'https://dosyamerkez.saglik.gov.tr/Eklenti/50500/0/siy2023pdf.pdf')
     # pdfium yolu: 81 il, iki sayfaya bölünmüş personel tablosu + başlık satırları
     import io
-    from reportlab.pdfgen import canvas
-    from reportlab.pdfbase import pdfmetrics
-    from reportlab.pdfbase.ttfonts import TTFont
+    try:   # PDF üretimi yalnızca reportlab ve DejaVu yazı tipi olan ortamda denenir (toplama ortamında gerekmez)
+        from reportlab.pdfgen import canvas
+        from reportlab.pdfbase import pdfmetrics
+        from reportlab.pdfbase.ttfonts import TTFont
+        import pypdfium2  # noqa: F401
+        pdfmetrics.registerFont(TTFont('DV', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
+    except Exception as e:
+        print('  (saglik PDF testi atlandı: ' + str(e)[:80] + ')')
+        return
     from ortak import iller
-    pdfmetrics.registerFont(TTFont('DV', '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))
     by, _ = iller()
     tr_fmt = lambda x: f'{x:,}'.replace(',', '.')
     buf = io.BytesIO(); c = canvas.Canvas(buf, pagesize=(595, 842))
