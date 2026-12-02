@@ -85,7 +85,7 @@
    "kaynak_id": "tuik_cip",
    "kaynak": "TÜİK Coğrafi İstatistik Portalı",
    "url": "https://cip.tuik.gov.tr",
-   "alindi": "2026-12-02T05:02:22Z",
+   "alindi": "2026-12-02T08:52:01Z",
    "durum": "tamam",
    "il_gosterge": 77,
    "ilce_gosterge": 7,
@@ -116,9 +116,9 @@
     "Kadın Nüfus: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)"
    ],
    "dosya": "tuik_cip.json",
-   "boyut": 2331500,
+   "boyut": 2331803,
    "ekler": [],
-   "sure_sn": 172
+   "sure_sn": 25
   },
   "bddk": {
    "kaynak_id": "bddk",
@@ -319,7 +319,7 @@
    "kaynak_id": "tuik_medas",
    "kaynak": "TÜİK Tarım İstatistikleri (MEDAS)",
    "url": "https://biruni.tuik.gov.tr/medas/",
-   "alindi": "2026-12-02T05:21:41Z",
+   "alindi": "2026-12-02T08:54:52Z",
    "durum": "tamam",
    "il_gosterge": 64,
    "ilce_gosterge": 58,
@@ -328,6 +328,7 @@
     "2026"
    ],
    "mesajlar": [
+    "İki dönem (Haziran + Aralık) toplamı olarak gelen yıllar dönem ortalamasına çevrildi: Büyükbaş hayvan sayısı (2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025); Küçükbaş hayvan sayısı (2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025); Sığır sayısı (2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025); Manda sayısı (2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025); Koyun sayısı (2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025); Keçi sayısı (2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025); Et tavuğu sayısı (2014, 2015, 2016, 2017, 2018); Yumurta tavuğu sayısı (2014, 2015, 2016, 2017, 2018)",
     "Büyükbaş hayvan sayısı: ilçe düzeyinde yeterli veri yok, alınmadı.",
     "Küçükbaş hayvan sayısı: ilçe düzeyinde yeterli veri yok, alınmadı.",
     "Sığır sayısı: ilçe düzeyinde yeterli veri yok, alınmadı.",
@@ -346,11 +347,10 @@
     "Mercimek üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 79. il 2014: 5585 → 1030 → 5796",
     "Ayçiçeği üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 77. il 2012: 80 → 3 → 70",
     "Şeker pancarı üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 54. il 2015: 47706 → 4500 → 35890; 45. il 2018: 242 → 4415 → 184; 81. il 2018: 553 → 81 → 417",
-    "Patates üretimi: 1 hatalı değer çıkarıldı.",
-    "Tütün üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 13. il 2016: 341 → 2400 → 265; 44. il 2019: 2681 → 72 → 2502; 49. il 2019: 160 → 7 → 165"
+    "Patates üretimi: 1 hatalı değer çıkarıldı."
    ],
    "dosya": "tuik_medas.json",
-   "boyut": 6418848,
+   "boyut": 6425250,
    "ekler": [
     "tuik_medas_katalog.json",
     "tuik_medas_tarim_01.json",
@@ -435,7 +435,7 @@
     "tuik_medas_tarim_80.json",
     "tuik_medas_tarim_81.json"
    ],
-   "sure_sn": 1331
+   "sure_sn": 196
   },
   "derbis": {
    "kaynak_id": "derbis",
@@ -807,5 +807,5 @@
    "sure_sn": 4
   }
  },
- "guncelleme": "2026-12-02T05:38:41Z"
+ "guncelleme": "2026-12-02T08:54:53Z"
 }
