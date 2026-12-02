@@ -15,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       kaynaklar:
-        description: 'Kaynaklar (virgüllü; boş = hepsi): tuik_sdmx,tuik_db,tuik_cip,bddk,sgk,yok,tim,iskur,ktb,tobb,meb,afad,tuik_medas,vgm,muhasebat,mgm,tobb_kapasite,ogm,sege,epdk,btk,dhmi,tuik_bulten,turkpatent,ticaret,hava,saglik,oranlar'
+        description: 'Kaynaklar (virgüllü; boş = hepsi): tuik_sdmx,tuik_db,tuik_cip,bddk,sgk,yok,tim,iskur,ktb,tobb,meb,afad,tuik_medas,vgm,muhasebat,mgm,tobb_kapasite,ogm,sege,epdk,dhmi,tuik_bulten,turkpatent,ticaret,saglik,oranlar'
         required: false
         default: ''
 
@@ -42,7 +42,7 @@ jobs:
           if [ "${{ github.event_name }}" = "push" ] && [ -f veri-koprusu/araclar/toplayici/tetik.txt ]; then
             K="$(grep -v '^#' veri-koprusu/araclar/toplayici/tetik.txt | tr -d ' \n' || true)"
           fi
-          [ -z "$K" ] && K="tuik_sdmx,tuik_db,tuik_cip,bddk,sgk,yok,tim,iskur,ktb,tobb,meb,afad,tuik_medas,vgm,muhasebat,mgm,tobb_kapasite,ogm,epdk,btk,dhmi,tuik_bulten,turkpatent,ticaret,hava,saglik,oranlar"
+          [ -z "$K" ] && K="tuik_sdmx,tuik_db,tuik_cip,bddk,sgk,yok,tim,iskur,ktb,tobb,meb,afad,tuik_medas,vgm,muhasebat,mgm,tobb_kapasite,ogm,epdk,dhmi,tuik_bulten,turkpatent,ticaret,saglik,oranlar"
           echo "liste=$(echo "$K" | tr -d ' ' | jq -R -c 'split(",")')" >> "$GITHUB_OUTPUT"
 
   topla:

@@ -167,13 +167,14 @@ def _kullanim(v):
 
 
 def _yatis(v):
-    return (len(v) >= 7 and None not in (v[0], v[1], v[3], v[4]) and v[0] > 0 and 0 < v[3] <= 100
-            and abs(v[1] / v[0] - v[4]) <= max(0.06, v[4] * 0.02))
+    # yatılan gün > yatan hasta ve ortalama kalış ≥ 1 gün: yüzde tablolarındaki benzer satırlar elenir
+    return (len(v) >= 7 and None not in (v[0], v[1], v[3], v[4]) and v[0] >= 100 and v[1] > v[0] and 0 < v[3] <= 100
+            and 1 <= v[4] <= 30 and abs(v[1] / v[0] - v[4]) <= max(0.06, v[4] * 0.02))
 
 
 def _yatis_bosluklu(v):
     """Eski yıllıklarda bazı illerin ameliyat hücresi boş: değer kayar. Kalış günü bir sola kaymışsa boşluğu geri koyar."""
-    if (len(v) >= 6 and None not in v[:4] and v[0] > 0 and 0 < v[2] <= 100
+    if (len(v) >= 6 and None not in v[:4] and v[0] >= 100 and v[1] > v[0] and 0 < v[2] <= 100 and 1 <= v[3] <= 30
             and abs(v[1] / v[0] - v[3]) <= max(0.06, v[3] * 0.02)):
         return v[:2] + [None] + v[2:]
     return None

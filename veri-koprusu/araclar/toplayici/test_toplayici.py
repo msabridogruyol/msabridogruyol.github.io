@@ -696,6 +696,8 @@ def test_saglik():
             t = 'yatis'
         bulunan.append(t)
     kontrol('saglik: tablolar sütun ilişkisinden tanınır', bulunan == bek, str(bulunan))
+    ad, v = saglik.satir_ayir('Artvin | 169.280 | 39,8 | 60,2 | 0,0 | 15,0 | 18,6')
+    kontrol('saglik: yüzde tablosu satırı yatış sanılmaz', not saglik._yatis(v) and not saglik._yatis_bosluklu(v))
     kontrol('saglik: bozuk il adları', [saglik.il_bul(a) for a in ('Elaz', 'stanbul', 'anakkale', 'Kahramanmara', 'rnak', 'Tekirda', 'Kars')] == [23, 34, 17, 46, 73, 59, 36])
     kontrol('saglik: yıl ve PDF bağlantıları',
             saglik.yil_sayfalari('<a href="/TR-107087/saglik-istatistikleri-yilligi-2023.html">x</a><a href="/TR-93572/saglik-istatistikleri-yilligi-2017.html">') ==
