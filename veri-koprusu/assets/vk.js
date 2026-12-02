@@ -3312,7 +3312,7 @@
     return '<section class="vk-kapak vk-kapak--arka" style="--kc:' + renk + '">' +
       '<div class="vk-kapak__serit" aria-hidden="true"></div>' +
       '<div class="vk-kapak__arka-ic">' +
-      '<img src="assets/img/amblem-beyaz.webp" alt="" width="96" height="96">' +
+      '<img src="assets/img/amblem.webp" alt="" width="96" height="96">' +
       '<h2>Veri Köprüsü</h2><p class="vk-kapak__slogan">Türkiye\'nin 81 ili, 973 ilçesi ve 7 bölgesi için açık kamu verilerini tek panelde buluşturan bağımsız veri platformu.</p>' +
       '<div class="vk-kapak__hakkinda"><h3>Bu rapor hakkında</h3><p>' + esc(o.hakkinda || '') + '</p>' +
       '<p>Veriler TÜİK, SGK, BDDK, YÖK, MEB, Sağlık Bakanlığı ve diğer kamu kurumlarının yayımladığı istatistiklerden derlenmiştir; her tablonun altında kaynağı yer alır. Yorumlar verinin söylediğiyle sınırlıdır ve otomatik üretilmiştir.</p></div>' +
