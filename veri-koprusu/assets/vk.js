@@ -49,6 +49,23 @@
   ];
   // Panelde açıklama girilmemiş, sonradan eklenen temalar için
   var TEMA_ACIK = {
+    nufus: 'Nüfus büyüklüğü ve yapısı, doğum, ölüm, göç, hane ve yaş dağılımı.',
+    egitim: 'Okullaşma oranları, öğrenci ve öğretmen sayıları, derslik ve eğitim düzeyi.',
+    saglik: 'Hastane, yatak ve sağlık personeli sayıları; doğum, ölüm ve sağlık hizmetlerinin kullanımı.',
+    ekonomi: 'Gelir, üretim, dış ticaret, girişimler ve kredi-mevduat gibi temel ekonomik göstergeler.',
+    istihdam: 'Sigortalı çalışanlar, iş yerleri, işsizlik ve işgücü piyasasına ilişkin göstergeler.',
+    sosyal: 'Emekli ve hak sahipleri, sosyal yardımlar ve sosyal güvenlik kapsamı.',
+    cevre: 'Su, atık, hava ve arazi kullanımına ilişkin çevre göstergeleri.',
+    ulasim: 'Taşıt sayıları, karayolu, trafik kazaları ve ulaşım altyapısı.',
+    kultur: 'Sinema, tiyatro, müze, kütüphane ve kültürel etkinliklere katılım.',
+    konut: 'Konut satışları, yapı izinleri ve konut stokuna ilişkin göstergeler.',
+    tarim: 'Tarım alanı, bitkisel üretim, hayvancılık ve tarımsal makine istatistikleri.',
+    turizm: 'Konaklama tesisleri, tesislere geliş ve geceleme sayıları.',
+    bilim: 'Patent, faydalı model ve tasarım başvuruları; araştırma ve teknoloji göstergeleri.',
+    enerji: 'Elektrik tüketimi ve üretimi, enerji lisansları ve kurulu güç.',
+    finans: 'Banka kredileri, mevduat ve finansal hizmetlere erişim.',
+    guvenlik: 'Asayiş, suç ve trafik güvenliğine ilişkin göstergeler.',
+    sivil: 'Dernek, vakıf ve sivil toplum kuruluşları.',
     kamu: 'Vergi tahsilatı, merkezi yönetim ve yerel yönetim bütçeleri; il başına ve kişi başına kamu geliri ve harcaması.',
     kalkinma: 'Bileşik gelişmişlik ölçüleri: SEGE gelişmişlik endeksi ve alt boyutları, beşeri kalkınma endeksi.'
   };
@@ -355,8 +372,16 @@
 
   function pickHeadline(t) {
     var gs = t.gs.filter(function (g) { return VK.years(ST.ds, g.kod).length; });
-    return gs.filter(function (g) { return g.turetilmis && g.yon && g.yon !== 'notr'; })[0] ||
-      gs.filter(function (g) { return !g.toplanabilir && g.yon && g.yon !== 'notr'; })[0] || gs[0] || t.gs[0];
+    var sira = gs.filter(function (g) { return g.turetilmis && g.yon && g.yon !== 'notr'; })
+      .concat(gs.filter(function (g) { return !g.toplanabilir && g.yon && g.yon !== 'notr'; }), gs);
+    // Kartta gösterilecek değer anlamlı olmalı: son yılda Türkiye değeri olan, en az üç yıllık,
+    // ortalaması sıfır olacak biçimde ölçeklenmiş (ör. z-skor endeksleri) olmayan gösterge
+    var uygun = function (g, en) {
+      var s = trSeries(g), v = s.vals.filter(function (x) { return x != null; }), son = s.vals[s.vals.length - 1];
+      return v.length >= en && son != null && Math.abs(son) >= 1e-3;
+    };
+    for (var en = 3; en >= 1; en--) for (var i = 0; i < sira.length; i++) if (uygun(sira[i], en)) return sira[i];
+    return sira[0] || t.gs[0];
   }
 
   /* ------------------------------------------------------------------
