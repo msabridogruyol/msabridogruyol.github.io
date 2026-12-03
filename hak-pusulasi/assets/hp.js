@@ -1,0 +1,455 @@
+/*! © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+    İzinsiz kopyalanamaz, çoğaltılamaz, yapay zekâ eğitiminde kullanılamaz. Koşullar: https://msabridogruyol.com/kullanim.html */
+/* Hak Pusulası: kanunların çocuk, genç ve yetişkin için sade anlatımı.
+   Veri: veri/dizin.json (kanunlar, konular), veri/arama.json (arama dizini), veri/<kanun>.json (maddeler).
+   Yönlendirme: #/  #/kanunlar  #/k/<kanun>  #/k/<kanun>/<madde>  #/konular  #/konu/<id>  #/ara?q=  #/hakkinda  #/pdf/<kanun>/<seviye> */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var G = $('gorunum');
+  var SURUM = (function () { var s = document.querySelector('script[src*="hp.js"]'); var m = s && /v=(\w+)/.exec(s.src); return m ? m[1] : '1'; })();
+  var SITE = 'msabridogruyol.com/hak-pusulasi';
+  var ST = { dizin: null, arama: null, kanun: {}, bekleyen: {} };
+  var SEV = { cocuk: { ad: 'Çocuk', yas: '8–12 yaş' }, genc: { ad: 'Genç', yas: '13–17 yaş' }, yetiskin: { ad: 'Yetişkin', yas: '18 yaş ve üzeri' } };
+  var SEV_SIRA = ['cocuk', 'genc', 'yetiskin'];
+  var DURUM = { mulga: 'Yürürlükten kaldırıldı', iptal: 'İptal edildi', kismen_iptal: 'Kısmen iptal edildi', gecici_etkisini_yitirdi: 'Geçici madde, uygulaması bitti' };
+
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function kucuk(s) { return String(s || '').replace(/I/g, 'ı').replace(/İ/g, 'i').toLocaleLowerCase('tr'); }
+  function sade(s) { return kucuk(s).replace(/[âà]/g, 'a').replace(/[îì]/g, 'i').replace(/[ûù]/g, 'u').replace(/[^a-z0-9çğıöşü\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
+  function olay(tur, etiket) { try { if (window.SiteTrack) window.SiteTrack.olay(tur, etiket, location.hash || '#/'); } catch (e) {} }
+  function seviye() { try { return localStorage.getItem('hp-seviye') || 'genc'; } catch (e) { return 'genc'; } }
+  function seviyeYaz(s) { try { localStorage.setItem('hp-seviye', s); } catch (e) {} }
+  function tarihYaz(t) { if (!t) return ''; var d = new Date(t + 'T12:00:00'); return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); }
+
+  function json(yol) {
+    return fetch(yol + '?v=' + SURUM).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); });
+  }
+  function dizin() { return ST.dizin ? Promise.resolve(ST.dizin) : json('veri/dizin.json').then(function (d) { ST.dizin = d; d.byId = {}; d.kanunlar.forEach(function (k) { d.byId[k.id] = k; }); return d; }); }
+  function kanun(kid) {
+    if (ST.kanun[kid]) return Promise.resolve(ST.kanun[kid]);
+    if (ST.bekleyen[kid]) return ST.bekleyen[kid];
+    return (ST.bekleyen[kid] = json('veri/' + kid + '.json').then(function (d) {
+      d.byId = {}; d.maddeler.forEach(function (m, i) { m.i = i; d.byId[m.id] = m; });
+      ST.kanun[kid] = d; delete ST.bekleyen[kid]; return d;
+    }));
+  }
+  function arama() { return ST.arama ? Promise.resolve(ST.arama) : json('veri/arama.json').then(function (a) { ST.arama = a.map(function (x) { return { k: x[0], id: x[1], no: x[2], b: x[3], kv: x[4], s: sade(x[3] + ' ' + x[4]) }; }); return ST.arama; }); }
+
+  /* Madde kimliği ↔ adres: tck-m81 → #/k/tck/m81 */
+  function mLink(id) { var i = id.indexOf('-'); return '#/k/' + id.slice(0, i) + '/' + id.slice(i + 1); }
+  function mNo(m) { return m.tur === 'baslangic' ? 'Başlangıç' : m.tur === 'madde' ? 'Madde ' + m.no : m.no.replace(/^(Geçici|Ek)\s*/, function (x) { return x.trim() + ' Madde '; }).replace(/Madde\s+Madde/, 'Madde'); }
+  function mKisaNo(m) { return m.tur === 'baslangic' ? 'Baş.' : m.tur === 'madde' ? m.no : m.no.replace('Geçici ', 'G.').replace('Ek ', 'Ek '); }
+  function kunye(k) { return (k.no ? k.no + ' sayılı ' : '') + k.ad; }
+  function mulgaMi(m) { return m.yururluk && (m.yururluk.durum === 'mulga' || m.yururluk.durum === 'iptal'); }
+
+  /* Metin içindeki fıkra ve bentleri paragraflara çevirir */
+  function resmiHtml(m, cls) {
+    return (m.metin || []).map(function (f) { var b = /^([a-zçğıöşü]{1,2}|\d{1,2})\)\s/.test(f) && !/^\(\d+\)/.test(f); return '<p' + (b ? ' class="bent"' : '') + '>' + esc(f) + '</p>'; }).join('');
+  }
+
+  var IKON = {
+    kalkan: '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
+    ekran: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M10 9.5l2 2 3-3.5"/>',
+    ev: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9.5 21v-6h5v6"/>',
+    canta: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2M3 13h18"/>',
+    sepet: '<path d="M5 7h14l-1.5 13h-11z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/>',
+    terazi: '<path d="M12 3v17M7.5 20.5h9M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+    anahtar: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
+    kitap: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/>',
+    bilgi: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+    ornek: '<path d="M9 18h6M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/>',
+    neden: '<path d="M12 2l3 6.5 7 1-5 5 1.2 7-6.2-3.3L5.8 21.5 7 14.5l-5-5 7-1z"/>',
+    resmi: '<path d="M7 3h10l4 4v14H7z"/><path d="M17 3v4h4M10 11h8M10 15h8M10 19h5"/><path d="M3 7v14h4"/>'
+  };
+  function ikon(ad, b) { return '<svg viewBox="0 0 24 24" width="' + (b || 24) + '" height="' + (b || 24) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (IKON[ad] || IKON.kitap) + '</svg>'; }
+  var BILGE = '<svg viewBox="0 0 60 64" aria-hidden="true"><ellipse cx="30" cy="38" rx="22" ry="24" fill="#7D1D33"/><path d="M10 22 L14 8 L22 18 Z M50 22 L46 8 L38 18 Z" fill="#7D1D33"/><ellipse cx="30" cy="44" rx="13" ry="15" fill="#FFF3D6"/><circle cx="21" cy="28" r="8" fill="#fff"/><circle cx="39" cy="28" r="8" fill="#fff"/><circle cx="22.5" cy="29" r="3.6" fill="#14183A"/><circle cx="37.5" cy="29" r="3.6" fill="#14183A"/><circle cx="23.6" cy="27.8" r="1.1" fill="#fff"/><circle cx="38.6" cy="27.8" r="1.1" fill="#fff"/><path d="M27 35 L33 35 L30 40 Z" fill="#FFB020"/><path d="M22 48 q2 2 4 0 M28 52 q2 2 4 0 M34 48 q2 2 4 0" stroke="#7D1D33" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M13 58 h8 M39 58 h8" stroke="#FFB020" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  var UYARI_IKON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5v.5"/></svg>';
+  function uyari(d) {
+    return '<p class="hp-uyari" role="note">' + UYARI_IKON + '<span><b>Bilgilendirme amaçlıdır, hukuki danışmanlık değildir.</b> Sade anlatımlar resmî metni anlamayı kolaylaştırmak için yazılmıştır; uyuşmazlık hâlinde resmî metin esastır. Kanun metinleri ' + esc(tarihYaz(d && d.metin_tarihi || '2026-12-02')) + ' tarihinde mevzuat.gov.tr\'de yayımlanan güncel hâline göredir. Kendi durumunuz için bir avukata ya da baroların adli yardım bürolarına danışın.</span></p>';
+  }
+  function yukleniyor(v) { $('yukleyici').hidden = !v; }
+  function baslik(t) { document.title = t ? t + ' | Hak Pusulası' : 'Hak Pusulası | Kanunlar her yaşa sade bir dille'; }
+  function hata(e) { console.error(e); G.innerHTML = '<div class="wrap hp-sayfa"><div class="hp-bos"><h1 class="hp-h2">Sayfa yüklenemedi</h1><p>Bağlantınızı kontrol edip sayfayı yenileyin.</p><p style="margin-top:1rem"><a class="hp-link" href="#/">Ana sayfaya dön</a></p></div></div>'; yukleniyor(false); }
+
+  /* ---------------- Seviye seçici ---------------- */
+  function seviyeKartlari() {
+    var s = seviye(), A = { cocuk: 'Kısa özet ve Bilge\'nin anlattığı bir hikâye.', genc: 'Açıklama, okul ve sosyal medyadan örnek, neden önemli olduğu.', yetiskin: 'Bütün fıkraları kapsayan özet, günlük hayattan örnek ve resmî metin.' };
+    return '<div class="hp-seviyeler" role="group" aria-label="Okuma seviyesi">' + SEV_SIRA.map(function (k) {
+      return '<button type="button" class="hp-sev" data-sev="' + k + '" aria-pressed="' + (s === k) + '"><small>' + SEV[k].yas + '</small><b>' + SEV[k].ad + '</b><span>' + A[k] + '</span></button>';
+    }).join('') + '</div>';
+  }
+  function seviyeSekme(s) {
+    return '<div class="hp-sekme" role="tablist" aria-label="Okuma seviyesi">' + SEV_SIRA.map(function (k) {
+      return '<button type="button" role="tab" data-sev="' + k + '" aria-selected="' + (s === k) + '">' + SEV[k].ad + '</button>';
+    }).join('') + '</div>';
+  }
+  G.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-sev]'); if (!b) return;
+    seviyeYaz(b.dataset.sev); olay('click', 'Seviye: ' + b.dataset.sev); route(true);
+  });
+
+  /* ---------------- Ana sayfa ---------------- */
+  function kanunKart(k) {
+    return '<a class="hp-kanun" href="#/k/' + k.id + '" style="--k:' + esc(k.renk && k.renk.vurgu || '#7D1D33') + '" data-track="Kanun kartı: ' + esc(k.kisa) + '"><small>' + esc(k.no ? k.no + ' sayılı' : '') + '</small><b>' + esc(k.ad) + '</b><span>' + esc(k.aciklama) + '</span><em>' + k.madde + ' madde</em></a>';
+  }
+  function konuKart(t) {
+    return '<a class="hp-konu" href="#/konu/' + t.id + '" data-track="Konu: ' + esc(t.ad) + '"><span class="hp-konu__ico">' + ikon(t.ikon) + '</span><span><b>' + esc(t.ad) + '</b><span>' + esc(t.aciklama) + '</span><small>' + t.maddeler.length + ' madde</small></span></a>';
+  }
+  function anaSayfa(d) {
+    baslik('');
+    G.innerHTML = '<div class="wrap">' +
+      '<section class="hp-giris"><div><p class="status">14 kanun, ' + d.toplam.toLocaleString('tr-TR') + ' madde, 3 seviye</p>' +
+      '<h1>Haklarını <em>sade</em> bir dille öğren.</h1>' +
+      '<p class="hp-alt">Hak Pusulası, Türkiye\'nin temel kanunlarını madde madde anlatır. Her madde çocuk, genç ve yetişkin için ayrı yazıldı; hepsinde günlük hayattan bir örnek ve resmî metin var.</p>' +
+      '<form class="hp-ara" role="search" id="ana-ara"><label class="sr" for="ana-q">Madde ya da konu ara</label><input id="ana-q" type="search" placeholder="Ara: kira artışı, gözaltı, kişisel veri, TCK 81…" autocomplete="off"><button class="btn" type="submit">Ara</button></form></div>' +
+      '<div class="hp-giris__amblem"><img class="acik" src="assets/img/amblem.webp" alt="Hak Pusulası amblemi" width="300" height="300"><img class="koyu" src="assets/img/amblem-beyaz.webp" alt="" width="300" height="300"></div></section>' +
+      '<section class="hp-bolum" aria-labelledby="h-sev"><div class="hp-bolum__bas"><div><h2 class="hp-h2" id="h-sev">Kaç yaşındasın?</h2><p class="hp-alt">Seçtiğin seviye bütün sayfalarda hatırlanır; istediğin zaman değiştirebilirsin.</p></div></div>' + seviyeKartlari() + '</section>' +
+      '<section class="hp-bolum" aria-labelledby="h-konu"><div class="hp-bolum__bas"><div><h2 class="hp-h2" id="h-konu">Hayatın içinden</h2><p class="hp-alt">Kanunun adını bilmen gerekmez; durumunu seç, ilgili maddeler gelsin.</p></div><a class="hp-link" href="#/konular">Bütün konular</a></div><div class="hp-konular">' + d.konular.map(konuKart).join('') + '</div></section>' +
+      '<section class="hp-bolum" aria-labelledby="h-kanun"><div class="hp-bolum__bas"><div><h2 class="hp-h2" id="h-kanun">Kanunlar</h2><p class="hp-alt">Her kanun kendi düzeninde, kısım ve bölümleriyle; istersen PDF olarak indir.</p></div></div><div class="hp-kanunlar">' + d.kanunlar.map(kanunKart).join('') + '</div></section>' +
+      '<section class="hp-bolum">' + uyari(d) + '</section></div>';
+    $('ana-ara').addEventListener('submit', function (e) { e.preventDefault(); location.hash = '#/ara?q=' + encodeURIComponent($('ana-q').value.trim()); });
+  }
+  function kanunlarSayfa(d) {
+    baslik('Kanunlar');
+    G.innerHTML = '<div class="wrap hp-sayfa"><nav class="hp-ust" aria-label="Konum"><a href="#/">Hak Pusulası</a><span aria-hidden="true">/</span><span>Kanunlar</span></nav><h1 class="hp-h1">Kanunlar</h1><p class="hp-alt">14 temel kanunun bütün maddeleri; yürürlükten kaldırılan maddeler de kısa bir notla yerinde duruyor.</p><div class="hp-kanunlar" style="margin-top:1.6rem">' + d.kanunlar.map(kanunKart).join('') + '</div><div class="hp-bolum">' + uyari(d) + '</div></div>';
+  }
+  function konularSayfa(d) {
+    baslik('Hayatın içinden');
+    G.innerHTML = '<div class="wrap hp-sayfa"><nav class="hp-ust" aria-label="Konum"><a href="#/">Hak Pusulası</a><span aria-hidden="true">/</span><span>Hayatın içinden</span></nav><h1 class="hp-h1">Hayatın içinden</h1><p class="hp-alt">Günlük hayatta en sık karşılaşılan durumlar ve ilgili kanun maddeleri.</p><div class="hp-konular" style="margin-top:1.6rem">' + d.konular.map(konuKart).join('') + '</div></div>';
+  }
+
+  /* Seviyeye göre kısa özet (listelerde kullanılır) */
+  function kisaOzet(m, s) {
+    var x = m[s] || m.genc || m.yetiskin || {};
+    var t = x.ozet || x.aciklama || '';
+    return t.length > 230 ? t.slice(0, 225).replace(/\s+\S*$/, '') + '…' : t;
+  }
+
+  function konuSayfa(d, id) {
+    var t = d.konular.filter(function (x) { return x.id === id; })[0];
+    if (!t) return bulunamadi();
+    baslik(t.ad);
+    var kids = []; t.maddeler.forEach(function (mid) { var k = mid.slice(0, mid.indexOf('-')); if (kids.indexOf(k) < 0) kids.push(k); });
+    yukleniyor(true);
+    return Promise.all(kids.map(kanun)).then(function () {
+      var s = seviye();
+      G.innerHTML = '<div class="wrap hp-sayfa"><nav class="hp-ust" aria-label="Konum"><a href="#/">Hak Pusulası</a><span aria-hidden="true">/</span><a href="#/konular">Hayatın içinden</a><span aria-hidden="true">/</span><span>' + esc(t.ad) + '</span></nav>' +
+        '<div class="hp-kbas" style="--k:#7D1D33"><div><h1 class="hp-h1">' + esc(t.ad) + '</h1><p class="hp-alt">' + esc(t.aciklama) + '</p></div><div class="hp-kbas__arac">' + seviyeSekme(s) + '</div></div>' +
+        '<div class="hp-sonuclar" style="margin-top:1.6rem">' + t.maddeler.map(function (mid) {
+          var k = mid.slice(0, mid.indexOf('-')), kd = ST.kanun[k], m = kd.byId[mid]; if (!m) return '';
+          return '<a class="hp-sonuc" href="' + mLink(mid) + '"><small>' + esc(kd.kanun.kisa) + ' · ' + esc(mNo(m)) + '</small><b>' + esc(m.baslik) + '</b><p>' + esc(kisaOzet(m, s)) + '</p></a>';
+        }).join('') + '</div><div class="hp-bolum">' + uyari(d) + '</div></div>';
+      yukleniyor(false);
+    });
+  }
+
+  /* ---------------- Kanun sayfası ---------------- */
+  function agac(ms) {
+    // Maddeleri yapı yoluna (kitap/kısım/bölüm) göre iç içe gruplar; ardışık aynı yol aynı gruba girer
+    var kok = { alt: [], ms: [] };
+    ms.forEach(function (m) {
+      var d = kok;
+      (m.yapi || []).forEach(function (ad) {
+        var son = d.alt[d.alt.length - 1];
+        if (!son || son.ad !== ad) { son = { ad: ad, alt: [], ms: [] }; d.alt.push(son); }
+        d = son;
+      });
+      d.ms.push(m);
+    });
+    return kok;
+  }
+  function grupSay(g) { return g.ms.length + g.alt.reduce(function (a, x) { return a + grupSay(x); }, 0); }
+  function mListe(ms) {
+    return ms.length ? '<div class="hp-mlist">' + ms.map(function (m) {
+      var e = mulgaMi(m) ? '<span class="hp-etiket hp-etiket--mulga">' + DURUM[m.yururluk.durum] + '</span>' : '';
+      return '<a href="' + mLink(m.id) + '"' + (mulgaMi(m) ? ' class="is-mulga"' : '') + '><b>' + esc(mKisaNo(m)) + '</b><span>' + esc(m.baslik || mNo(m)) + '</span>' + e + '</a>';
+    }).join('') + '</div>' : '';
+  }
+  function grupHtml(g, acik) {
+    // Bir grupta önce kendi maddeleri, sonra alt grupları gelir (kanun düzeni böyle)
+    return '<details class="hp-grup"' + (acik ? ' open' : '') + '><summary><span>' + esc(g.ad) + '</span><small>' + grupSay(g) + ' madde</small></summary>' + mListe(g.ms) + g.alt.map(function (x) { return grupHtml(x, false); }).join('') + '</details>';
+  }
+  function kanunSayfa(d, kid) {
+    if (!d.byId[kid]) return bulunamadi();
+    yukleniyor(true);
+    return kanun(kid).then(function (kd) {
+      var k = kd.kanun, s = seviye(), a = agac(kd.maddeler);
+      baslik(k.ad);
+      G.innerHTML = '<div class="wrap hp-sayfa"><nav class="hp-ust" aria-label="Konum"><a href="#/">Hak Pusulası</a><span aria-hidden="true">/</span><a href="#/kanunlar">Kanunlar</a><span aria-hidden="true">/</span><span>' + esc(k.kisa) + '</span></nav>' +
+        '<div class="hp-kbas" style="--k:' + esc(k.renk.vurgu || '#7D1D33') + '"><div><small class="hp-etiket hp-etiket--hp">' + esc(k.no ? k.no + ' sayılı' : '') + ' · ' + kd.maddeler.length + ' madde</small><h1 class="hp-h1" style="margin-top:.6rem">' + esc(k.ad) + '</h1><p class="hp-alt">' + esc(k.aciklama) + ' Resmî metin: ' + esc(tarihYaz(k.metin_tarihi)) + ', <a class="hp-link" href="' + esc(k.kaynak) + '" target="_blank" rel="noopener">mevzuat.gov.tr</a>.</p></div>' +
+        '<div class="hp-kbas__arac">' + seviyeSekme(s) + '<a class="btn btn--sm hp-pdf" href="#/pdf/' + kid + '/' + s + '" data-track="PDF görünümü: ' + esc(k.kisa) + '">' + SEV[s].ad + ' kitabı (PDF)</a></div></div>' +
+        '<div class="hp-icerik">' + mListe(a.ms).replace('class="hp-mlist"', 'class="hp-mlist hp-grup" style="border-top:1px solid var(--rule)"') + a.alt.map(function (g, i) { return grupHtml(g, a.alt.length <= 3 && i === 0); }).join('') + '</div>' +
+        '<div class="hp-bolum">' + uyari(k) + '</div></div>';
+      yukleniyor(false);
+    });
+  }
+
+  /* ---------------- Madde sayfası ---------------- */
+  function seviyeIcerik(m, s) {
+    var x = m[s];
+    if (!x) return '<div class="hp-kart"><p class="hp-sade">' + (mulgaMi(m) ? 'Bu madde artık yürürlükte olmadığı için çocuk seviyesinde anlatılmadı. Genç ya da yetişkin seviyesinde kısa bir açıklama var.' : 'Bu seviye için anlatım bulunmuyor.') + '</p></div>';
+    if (s === 'cocuk') return '<div class="hp-kart hp-cocuk"><h2><i>' + ikon('bilgi', 16) + '</i>Kısaca</h2><p class="hp-sade">' + esc(x.ozet) + '</p>' +
+      (x.hikaye ? '<div class="hp-orn hp-bilge">' + BILGE + '<div><b>Bilge anlatıyor</b><p>' + esc(x.hikaye) + '</p></div></div>' : '') + '</div>';
+    if (s === 'genc') return '<div class="hp-kart"><h2><i>' + ikon('bilgi', 16) + '</i>Bu madde ne diyor?</h2><p class="hp-sade">' + esc(x.aciklama) + '</p>' +
+      (x.ornek ? '<div class="hp-orn"><b>Örnek</b><p>' + esc(x.ornek) + '</p></div>' : '') +
+      (x.neden_onemli ? '<div class="hp-orn" style="background:var(--soft)"><b>Neden önemli?</b><p>' + esc(x.neden_onemli) + '</p></div>' : '') + '</div>';
+    return '<div class="hp-kart"><h2><i>' + ikon('bilgi', 16) + '</i>Sade özet</h2><p class="hp-sade">' + esc(x.ozet) + '</p>' +
+      (x.ornek ? '<div class="hp-orn"><b>Uygulamada</b><p>' + esc(x.ornek) + '</p></div>' : '') + '</div>';
+  }
+  function maddeSayfa(d, kid, mk) {
+    yukleniyor(true);
+    return kanun(kid).then(function (kd) {
+      var m = kd.byId[kid + '-' + mk]; if (!m) return bulunamadi();
+      var k = kd.kanun, s = seviye(), onc = kd.maddeler[m.i - 1], son = kd.maddeler[m.i + 1];
+      baslik(k.kisa + ' ' + mNo(m) + (m.baslik ? ': ' + m.baslik : ''));
+      var aramaIfade = (k.no ? k.no + ' sayılı ' : '') + k.ad + ' ' + (m.tur === 'madde' ? m.no + '. madde' : mNo(m));
+      var ilgili = (m.iliskili || []).map(function (id) {
+        var kk = id.slice(0, id.indexOf('-')), x = ST.kanun[kk] && ST.kanun[kk].byId[id];
+        var ad = x ? x.baslik : ''; var no = x ? mKisaNo(x) : id.slice(id.indexOf('-') + 1).replace(/^m/, '');
+        return '<a href="' + mLink(id) + '"><b>' + esc((kk !== kid && d.byId[kk] ? d.byId[kk].kisa + ' ' : 'Md. ') + no) + '</b><span>' + esc(ad) + '</span></a>';
+      }).join('');
+      var yr = m.yururluk || {};
+      G.innerHTML = '<div class="wrap hp-sayfa"><nav class="hp-ust" aria-label="Konum"><a href="#/">Hak Pusulası</a><span aria-hidden="true">/</span><a href="#/k/' + kid + '">' + esc(k.kisa) + '</a>' + (m.yapi || []).slice(-1).map(function (y) { return '<span aria-hidden="true">/</span><span>' + esc(y) + '</span>'; }).join('') + '</nav>' +
+        '<div class="hp-madde"><article style="--k:' + esc(k.renk.vurgu || '#7D1D33') + '">' +
+        '<header class="hp-mbas"><small>' + esc(k.kisa) + ' · ' + esc(mNo(m)) + '</small><h1>' + esc(m.baslik || mNo(m)) + '</h1><p class="hp-kunye">' + esc(kunye(k)) + ' · ' + esc(mNo(m)) + '</p>' +
+        '<div class="hp-durum">' + (mulgaMi(m) || yr.durum === 'kismen_iptal' || yr.durum === 'gecici_etkisini_yitirdi' ? '<span class="hp-etiket hp-etiket--mulga">' + esc(DURUM[yr.durum]) + '</span>' : '<span class="hp-etiket">Yürürlükte</span>') + (yr.not ? '<span class="hp-kunye">' + esc(yr.not) + '</span>' : '') + '</div></header>' +
+        '<div class="hp-seviye-sec">' + seviyeSekme(s) + '</div>' + seviyeIcerik(m, s) +
+        '<div class="hp-kart"><h2><i>' + ikon('resmi', 16) + '</i>Resmî metin</h2>' + (s === 'yetiskin' ? '<div class="hp-resmi">' + resmiHtml(m) + '</div>' : '<details><summary class="hp-link" style="cursor:pointer">Kanunun kendi metnini göster</summary><div class="hp-resmi" style="margin-top:.8rem">' + resmiHtml(m) + '</div></details>') +
+        (m.metin_not ? '<p class="hp-resmi-not">' + esc(m.metin_not) + '</p>' : '') + (m.degisiklik ? '<p class="hp-resmi-not"><b>Değişiklik:</b> ' + esc(m.degisiklik) + '</p>' : '') + '</div>' +
+        '<nav class="hp-gez" aria-label="Önceki ve sonraki madde">' + (onc ? '<a href="' + mLink(onc.id) + '"><small>Önceki</small><span>' + esc(mKisaNo(onc)) + ' · ' + esc(onc.baslik || '') + '</span></a>' : '<span></span>') + (son ? '<a class="sonraki" href="' + mLink(son.id) + '"><small>Sonraki</small><span>' + esc(mKisaNo(son)) + ' · ' + esc(son.baslik || '') + '</span></a>' : '') + '</nav>' +
+        '<div class="hp-bolum" style="margin-top:1.6rem">' + uyari(k) + '</div></article>' +
+        '<aside class="hp-yan">' +
+        (m.kavramlar && m.kavramlar.length ? '<div class="hp-kart"><h2>Anahtar kavramlar</h2><div class="hp-kavramlar">' + m.kavramlar.map(function (c) { return '<a href="#/ara?q=' + encodeURIComponent(c) + '">' + esc(c) + '</a>'; }).join('') + '</div></div>' : '') +
+        (ilgili ? '<div class="hp-kart"><h2>İlgili maddeler</h2><div class="hp-ilgili" id="ilgili">' + ilgili + '</div></div>' : '') +
+        '<div class="hp-kart"><h2>Kaynak ve yargı kararları</h2><div class="hp-kaynak"><a href="' + esc(k.kaynak) + '" target="_blank" rel="noopener">Resmî metin (mevzuat.gov.tr)</a>' +
+        '<span>Bu maddeyle ilgili mahkeme kararlarını resmî sitelerde arayabilirsiniz:</span>' +
+        '<button type="button" class="hp-kopya" data-kopya="' + esc(aramaIfade) + '" title="Arama ifadesini kopyala">' + esc(aramaIfade) + '<br><small>Kopyalamak için dokunun</small></button>' +
+        '<a href="https://karararama.yargitay.gov.tr/" target="_blank" rel="noopener">Yargıtay Karar Arama</a><a href="https://emsal.uyap.gov.tr/" target="_blank" rel="noopener">UYAP Emsal Karar Arama</a>' +
+        (kid === 'anayasa' ? '<a href="https://kararlarbilgibankasi.anayasa.gov.tr/" target="_blank" rel="noopener">Anayasa Mahkemesi Kararlar Bilgi Bankası</a>' : '') +
+        (kid === 'iyuk' ? '<a href="https://karararama.danistay.gov.tr/" target="_blank" rel="noopener">Danıştay Karar Arama</a>' : '') + '</div></div>' +
+        '<div class="hp-kart"><h2>Bu kanunun kitabı</h2><p style="font-size:.9rem;color:var(--ink-2);margin-bottom:.7rem">' + esc(k.ad) + ', ' + SEV[s].ad.toLocaleLowerCase('tr') + ' seviyesinde; her sayfada amblem ve sayfa numarasıyla.</p><a class="btn btn--sm hp-pdf" href="#/pdf/' + kid + '/' + s + '">PDF olarak indir</a></div>' +
+        '</aside></div></div>';
+      yukleniyor(false);
+      // Başka kanundaki ilgili maddelerin başlıklarını sonradan doldur
+      var eksik = (m.iliskili || []).map(function (id) { return id.slice(0, id.indexOf('-')); }).filter(function (kk, i, a) { return kk !== kid && !ST.kanun[kk] && a.indexOf(kk) === i && d.byId[kk]; });
+      if (eksik.length) Promise.all(eksik.map(kanun)).then(function () { if (location.hash.indexOf('#/k/' + kid + '/' + mk) === 0) maddeSayfa(d, kid, mk); });
+    });
+  }
+  G.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-kopya]'); if (!b) return;
+    var t = b.dataset.kopya, ok = function () { var s = b.querySelector('small'); if (s) { s.textContent = 'Kopyalandı'; setTimeout(function () { s.textContent = 'Kopyalamak için dokunun'; }, 1600); } };
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); olay('click', 'Karar arama ifadesi kopyalandı');
+  });
+
+  /* ---------------- Arama ---------------- */
+  function aramaSayfa(d, q) {
+    baslik('Ara');
+    G.innerHTML = '<div class="wrap hp-sayfa"><nav class="hp-ust" aria-label="Konum"><a href="#/">Hak Pusulası</a><span aria-hidden="true">/</span><span>Ara</span></nav><h1 class="hp-h1">Ara</h1>' +
+      '<form class="hp-ara" role="search" id="ara-f"><label class="sr" for="ara-q">Madde ya da konu ara</label><input id="ara-q" type="search" value="' + esc(q) + '" placeholder="Ara: kira artışı, gözaltı, kişisel veri, TCK 81…" autocomplete="off"><button class="btn" type="submit">Ara</button></form><div id="ara-s" style="margin-top:1.6rem"></div></div>';
+    $('ara-f').addEventListener('submit', function (e) { e.preventDefault(); location.hash = '#/ara?q=' + encodeURIComponent($('ara-q').value.trim()); });
+    if (!q) { $('ara-s').innerHTML = '<p class="hp-alt">Bir kelime yazın ya da "TCK 81", "Anayasa 10" gibi doğrudan bir madde arayın.</p>'; $('ara-q').focus(); return; }
+    $('ara-s').innerHTML = '<p class="hp-alt">Aranıyor…</p>';
+    return arama().then(function (A) {
+      var qs = sade(q), toks = qs.split(' ').filter(Boolean);
+      // "tck 81", "anayasa 10", "iş kanunu 17" gibi doğrudan madde aramaları
+      var m = /^(.*?)\s*(?:md\.?|madde)?\s*(\d+(?:\/[a-z])?)$/.exec(qs), dogru = [];
+      if (m && m[1]) {
+        var ad = m[1].trim();
+        d.kanunlar.forEach(function (k) { if (sade(k.kisa) === ad || sade(k.ad).indexOf(ad) === 0 || k.no === ad) dogru = dogru.concat(A.filter(function (x) { return x.k === k.id && sade(x.no) === m[2]; })); });
+      }
+      var puan = A.map(function (x) {
+        var p = 0; toks.forEach(function (t) { if (t.length < 2) return; var i = x.s.indexOf(t); if (i >= 0) p += (sade(x.b).indexOf(t) >= 0 ? 3 : 1) + (i === 0 || x.s.charAt(i - 1) === ' ' ? 1 : 0); else p -= 2; });
+        if (qs.length > 3 && sade(x.b).indexOf(qs) >= 0) p += 4; return { x: x, p: p };
+      }).filter(function (o) { return o.p > 0; }).sort(function (a, b) { return b.p - a.p; }).slice(0, 80).map(function (o) { return o.x; });
+      var liste = dogru.concat(puan.filter(function (x) { return dogru.indexOf(x) < 0; }));
+      olay('view', 'Arama: ' + q);
+      if (!liste.length) { $('ara-s').innerHTML = '<p class="hp-alt">"' + esc(q) + '" için sonuç bulunamadı. Daha genel bir kelime deneyin ya da <a class="hp-link" href="#/konular">konulara</a> göz atın.</p>'; return; }
+      var vurgula = function (s) { var h = esc(s); toks.forEach(function (t) { if (t.length < 3) return; var re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'); h = h.replace(re, '<mark>$1</mark>'); }); return h; };
+      $('ara-s').innerHTML = '<p class="hp-alt" style="margin-bottom:1rem">' + liste.length + (liste.length >= 80 ? '+' : '') + ' sonuç</p><div class="hp-sonuclar">' + liste.map(function (x) {
+        var k = d.byId[x.k];
+        return '<a class="hp-sonuc" href="' + mLink(x.id) + '"><small>' + esc(k.kisa) + ' · ' + (/^\d/.test(x.no) ? 'Madde ' : '') + esc(x.no) + '</small><b>' + vurgula(x.b || '') + '</b>' + (x.kv ? '<p>' + vurgula(x.kv) + '</p>' : '') + '</a>';
+      }).join('') + '</div>';
+    });
+  }
+
+  /* ---------------- Hakkında ---------------- */
+  function hakkinda(d) {
+    baslik('Hakkında');
+    G.innerHTML = '<div class="wrap hp-sayfa"><nav class="hp-ust" aria-label="Konum"><a href="#/">Hak Pusulası</a><span aria-hidden="true">/</span><span>Hakkında</span></nav><div class="hp-metin"><h1 class="hp-h1">Hak Pusulası hakkında</h1>' +
+      '<p class="hp-alt">Çocuk ve gençlerin haklarını bilmemesinin en büyük nedeni, kanunların sade ve açıklayıcı bir dille anlatılmaması. Hak Pusulası bu boşluğu doldurmak için hazırlandı.</p>' +
+      '<h2>Ne var?</h2><ul><li>' + d.kanunlar.length + ' temel kanunun ' + d.toplam.toLocaleString('tr-TR') + ' maddesi, her biri üç seviyede.</li><li><b>Çocuk</b> (8–12 yaş): iki üç cümlelik özet ve Bilge baykuşun anlattığı kısa bir hikâye.</li><li><b>Genç</b> (13–17 yaş): açıklama, okul ya da sosyal medyadan bir örnek ve maddenin neden önemli olduğu.</li><li><b>Yetişkin</b>: maddenin bütün fıkralarını kapsayan özet, günlük hayattan bir örnek ve resmî metin.</li><li>Her kanun için her seviyede indirilebilir PDF kitap.</li></ul>' +
+      '<h2>Nasıl hazırlandı?</h2><p>Resmî metinler mevzuat.gov.tr\'deki güncel konsolide metinden fıkra fıkra alındı (' + esc(tarihYaz(d.metin_tarihi)) + '). Sade anlatımlar tarafsız bir dille yazıldı: değerlendirme, övgü ya da eleştiri içermez; gerçek kişi, parti ya da dava örneği kullanılmaz; istisnalar ve sınırlamalar atlanmaz. Yürürlükten kaldırılan maddeler numara düzeni bozulmasın diye kısa bir notla yerinde tutuldu.</p>' +
+      '<p>Kanunlar değiştikçe metinler düzenli olarak resmî kaynakla karşılaştırılır ve değişen maddeler güncellenir.</p>' +
+      '<h2>Önemli uyarı</h2><p>Hak Pusulası bir eğitim kaynağıdır; hukuki danışmanlık değildir. Sade anlatımlar resmî metni anlamayı kolaylaştırmak içindir, yorum ya da tavsiye değildir. Bir uyuşmazlıkta resmî metin ve yargı kararları esas alınır. Kendi durumunuz için bir avukata ya da baroların adli yardım bürolarına danışın.</p>' +
+      '<h2>Kullanım</h2><p>Sayfalara bağlantı verebilir, PDF kitapları kişisel ve eğitim amaçlı kullanabilir, okulda paylaşabilirsiniz. Sade metinler ve tasarım Mustafa Sabri Doğruyol\'a aittir; ayrıntılar <a class="hp-link" href="../kullanim.html">kullanım koşullarında</a>.</p></div></div>';
+  }
+
+  function bulunamadi() {
+    baslik('Bulunamadı'); yukleniyor(false);
+    G.innerHTML = '<div class="wrap hp-sayfa"><div class="hp-bos"><h1 class="hp-h2">Aradığınız sayfa bulunamadı</h1><p>Bağlantı eskimiş ya da yanlış yazılmış olabilir.</p><p style="margin-top:1rem"><a class="hp-link" href="#/">Ana sayfaya dön</a> · <a class="hp-link" href="#/ara">Ara</a></p></div></div>';
+  }
+
+  /* ================================================================
+     KİTAP (PDF): tarayıcıda yazdırılarak PDF'e dönüştürülür.
+     Kapak, künye ve okuma rehberi, sayfa numaralı içindekiler, maddeler, arka kapak.
+     Boş ayraç sayfası yok: bölüm başlıkları akışın içinde, sayfa sonları ölçülerek konur.
+     ================================================================ */
+  var MM = 96 / 25.4;
+  function kitapMadde(m, s, k) {
+    var x = m[s] || (s === 'cocuk' ? null : null), h = '<section class="kb-m ' + s + '" data-mid="' + esc(m.id) + '"><div class="mb"><h3><span>' + esc(mNo(m)) + '</span>' + (m.baslik && m.baslik !== mNo(m) ? esc(m.baslik) : '') + '</h3><div class="kk">' + esc(kunye(k)) + ' · ' + esc(mNo(m)) + '</div></div>';
+    if (mulgaMi(m) || (m.yururluk && m.yururluk.durum === 'gecici_etkisini_yitirdi')) h += '<span class="mulga">' + esc(DURUM[m.yururluk.durum]) + '</span>';
+    if (!x && s === 'cocuk') x = null;
+    if (x) {
+      if (s === 'cocuk') h += '<p>' + esc(x.ozet) + '</p>' + (x.hikaye ? '<div class="orn"><div class="etk">Bilge anlatıyor</div><p>' + esc(x.hikaye) + '</p></div>' : '');
+      else if (s === 'genc') h += '<p>' + esc(x.aciklama) + '</p>' + (x.ornek ? '<div class="orn"><div class="etk">Örnek</div><p>' + esc(x.ornek) + '</p></div>' : '') + (x.neden_onemli ? '<div class="etk">Neden önemli?</div><p>' + esc(x.neden_onemli) + '</p>' : '');
+      else h += '<p>' + esc(x.ozet) + '</p>' + (x.ornek ? '<div class="orn"><div class="etk">Uygulamada</div><p>' + esc(x.ornek) + '</p></div>' : '');
+    } else if (m.yururluk && m.yururluk.not) h += '<p>' + esc(m.yururluk.not) + '</p>';
+    if (s === 'yetiskin' && m.metin && m.metin.length) h += '<div class="rm-b">Resmî metin</div><div class="rm">' + resmiHtml(m) + '</div>';
+    return h + '</section>';
+  }
+  function kitapSayfa(d, kid, s) {
+    if (!d.byId[kid] || !SEV[s]) return bulunamadi();
+    yukleniyor(true);
+    return kanun(kid).then(function (kd) {
+      var k = kd.kanun, ms = kd.maddeler, ad = k.ad + ' · ' + SEV[s].ad;
+      // Çocuk kitabında yalnızca çocuk metni olan maddeler (mülgalar dışarıda)
+      if (s === 'cocuk') ms = ms.filter(function (m) { return m.cocuk; });
+      baslik(ad + ' (PDF)');
+      var govde = '', oncekiYol = [], basliklar = [];
+      ms.forEach(function (m) {
+        var yol = m.yapi || [];
+        for (var i = 0; i < yol.length; i++) {
+          if (oncekiYol[i] !== yol[i]) {
+            for (var j = i; j < yol.length; j++) { var bid = 'kb-b' + basliklar.length; basliklar.push({ id: bid, ad: yol[j], d: j + 1 }); govde += '<div class="kb-baslik d' + Math.min(j + 1, 3) + '" id="' + bid + '">' + esc(yol[j]) + '</div>'; }
+            break;
+          }
+        }
+        oncekiYol = yol;
+        govde += kitapMadde(m, s, k);
+      });
+      // İçindekiler çok uzunsa (ör. 3. düzey ayırımlar) yalnızca ilk iki düzey
+      var icList = basliklar.filter(function (b) { return b.d <= (basliklar.length > 70 ? 2 : 3); });
+      var simgeBeyaz = 'assets/img/simge-beyaz.svg', amblemBeyaz = 'assets/img/amblem-beyaz.webp';
+      var yil = new Date().getFullYear();
+      G.innerHTML = '<div class="wrap hp-sayfa"><div class="hp-kitap-arac"><p><b>' + esc(ad) + '</b>: ' + ms.length + ' madde. "PDF olarak kaydet"e basın, yazdırma penceresinde hedef olarak <b>PDF olarak kaydet</b>i seçin. En iyi sonuç Chrome ve Edge\'de alınır.</p><span style="display:flex;gap:.5rem;flex-wrap:wrap"><a class="btn btn--sm" href="#/k/' + kid + '">Kanuna dön</a><button class="btn btn--sm hp-pdf" type="button" id="yazdir" disabled>Hazırlanıyor…</button></span></div>' +
+        '<div class="hp-kitap-kap"><div class="hp-kitap" id="kitap">' +
+        '<section class="kb-kapak"><div><div class="ust">Hak Pusulası · ' + esc(SEV[s].ad) + ' · ' + esc(SEV[s].yas) + '</div></div><img src="' + amblemBeyaz + '" alt=""><div><h1>' + esc(k.ad) + '</h1><div class="sev">' + esc(k.no ? k.no + ' sayılı · ' : '') + ms.length + ' madde</div><p class="alt" style="margin-top:8mm">Kanunlar her yaşa sade bir dille · ' + SITE + '</p></div></section>' +
+        '<section class="kb-kunye"><h2>' + esc(k.ad) + '</h2><div class="alt">' + esc(SEV[s].ad) + ' seviyesi · ' + esc(SEV[s].yas) + '</div><dl>' +
+        '<div><dt>Bu kitaptaki kanun</dt><dd>' + esc(kunye(k)) + '</dd></div>' +
+        '<div><dt>Derleyen</dt><dd>Mustafa Sabri Doğruyol</dd></div>' +
+        '<div><dt>Web</dt><dd>' + SITE + '</dd></div>' +
+        '<div><dt>Metin</dt><dd>Kanun metni, ' + esc(tarihYaz(k.metin_tarihi)) + ' tarihinde mevzuat.gov.tr\'de yayımlanan konsolide metne göredir.</dd></div>' +
+        '<div><dt>Bu kitap nasıl okunur?</dt><dd>' + (s === 'cocuk' ? 'Her maddede önce kısa bir özet, ardından Bilge\'nin anlattığı bir hikâye var. Aklına bir soru gelirse ailene ya da öğretmenine sor.' : s === 'genc' ? 'Her maddede önce maddenin ne dediği, sonra okuldan ya da sosyal medyadan bir örnek ve maddenin neden önemli olduğu anlatılır.' : 'Her maddede bütün fıkraları kapsayan sade özet, "Uygulamada" başlığıyla bir örnek ve resmî metin yer alır.') + ' Yürürlükten kaldırılan maddeler kısa bir notla yerinde bırakılmıştır.</dd></div></dl>' +
+        '<p class="kb-uyari"><b>Bilgilendirme amaçlıdır, hukuki danışmanlık değildir.</b> Sade anlatımlar resmî metni anlamayı kolaylaştırmak için yazılmıştır; uyuşmazlık hâlinde resmî metin esastır. Güncel metin ve bu kitabın son sürümü: ' + SITE + '</p>' +
+        '<p style="margin-top:6mm;font:500 7pt/1.5 \'Plus Jakarta Sans\',sans-serif;color:#8a8fa3">© ' + yil + ' Mustafa Sabri Doğruyol. Sade metinler ve tasarım izinsiz çoğaltılamaz; kişisel ve eğitim amaçlı paylaşılabilir. Kanunların resmî metinleri kamuya açıktır.</p></section>' +
+        (icList.length ? '<section class="kb-ic"><h2 class="kb-h">İçindekiler</h2><ol>' + icList.map(function (b) { return '<li class="d' + Math.min(b.d, 3) + '"><span>' + esc(b.ad) + '</span><span class="l"></span><span class="n" data-ic="' + b.id + '">…</span></li>'; }).join('') + '</ol></section>' : '') +
+        '<div class="kb-govde" id="kb-govde">' + govde + '</div>' +
+        '<section class="kb-kapak kb-arka"><div></div><img src="' + amblemBeyaz + '" alt=""><div><p class="alt">Hak Pusulası, Türkiye\'nin temel kanunlarını çocuk, genç ve yetişkin için sade bir dille anlatır. Bütün kanunlar, güncel metinler ve diğer seviyeler: ' + SITE + '</p></div></section>' +
+        '</div></div></div>';
+      // Sayfa kenarı: üstte kitap adı ve Hak Pusulası, altta amblem + site ve sayfa numarası
+      var st = document.getElementById('kb-sayfa-stil') || document.head.appendChild(Object.assign(document.createElement('style'), { id: 'kb-sayfa-stil' }));
+      st.textContent = '@media print{@page{size:148mm 210mm;margin:17mm 14mm 16mm;' +
+        '@top-left{content:"' + ad.replace(/"/g, '') + '";font:600 6.8pt/1 \'Plus Jakarta Sans\',sans-serif;color:#8a8fa3;vertical-align:bottom;padding-bottom:3mm;border-bottom:.5pt solid #e6c9d0}' +
+        '@top-right{content:"Hak Pusulası";font:800 6.8pt/1 \'Plus Jakarta Sans\',sans-serif;color:#7D1D33;vertical-align:bottom;padding-bottom:3mm;border-bottom:.5pt solid #e6c9d0}' +
+        '@bottom-left{content:"' + SITE + '";font:500 6.6pt/1 \'Plus Jakarta Sans\',sans-serif;color:#8a8fa3;vertical-align:middle;padding-left:7.5mm;background:url(assets/img/simge.svg) no-repeat left center/5.6mm 5.6mm}' +
+        '@bottom-right{content:counter(page);font:700 7.2pt/1 \'Plus Jakarta Sans\',sans-serif;color:#7D1D33;vertical-align:middle}}' +
+        '@page kapak{size:148mm 210mm;margin:0}}';
+      yukleniyor(false);
+      olay('view', 'PDF görünümü: ' + ad);
+      var fontHazir = document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve();
+      return fontHazir.then(function () { return new Promise(function (r) { requestAnimationFrame(function () { setTimeout(r, 60); }); }); }).then(function () {
+        sayfala(); var b = $('yazdir'); if (!b) return;
+        b.disabled = false; b.textContent = 'PDF olarak kaydet';
+        b.addEventListener('click', function () { olay('download', 'PDF: ' + ad); window.print(); });
+      });
+    });
+  }
+  /* Sayfa sonlarını ölçerek koyar ve içindekiler sayfa numaralarını yazar.
+     Kural: madde bölünmez (sayfadan uzunsa bölünebilir); bölüm başlığı sonraki maddeyle birlikte kalır. */
+  function sayfala() {
+    var kitap = $('kitap'); if (!kitap) return;
+    var H = (210 - 17 - 16) * MM * 0.975, gov = $('kb-govde'), ic = kitap.querySelector('.kb-ic');
+    var parcalar = [].slice.call(gov.children);
+    kitap.querySelectorAll('.vk-sb,.uzun').forEach(function (e) { e.classList.remove('vk-sb', 'uzun'); });
+    var top = function (e) { return e.getBoundingClientRect().top; };
+    var yuk = parcalar.map(function (e, i) { var n = parcalar[i + 1]; return (n ? top(n) : e.getBoundingClientRect().bottom + 4) - top(e); });
+    var y = 0, sayfa = 0, basSayfa = {};
+    // Zorunlu sayfa sonunda Chrome öğenin üst boşluğunu korur: yeni sayfa o boşlukla başlar
+    var yeniSayfa = function (e) { e.classList.add('vk-sb'); sayfa++; y = parseFloat(getComputedStyle(e).marginTop) || 0; };
+    for (var i = 0; i < parcalar.length; i++) {
+      var e = parcalar[i], h = yuk[i], baslikMi = e.classList.contains('kb-baslik');
+      if (window.HP_TANI) setTimeout(function (e, s0, y0) { return function () { e.dataset.sp = e.classList.contains('vk-sb') ? s0 + (y0 > 0 ? 1 : 0) : s0; }; }(e, sayfa, y), 0);
+      if (baslikMi) {
+        // Başlık zinciri ve ardından gelen maddenin başı aynı sayfada kalmalı
+        var birim = h, j = i + 1; while (j < parcalar.length && parcalar[j].classList.contains('kb-baslik')) { birim += yuk[j]; j++; }
+        if (j < parcalar.length) birim += Math.min(yuk[j], H * 0.3);
+        if (y > 0 && y + birim > H) yeniSayfa(e);
+        y += h; basSayfa[e.id] = sayfa; continue;
+      }
+      if (y + h <= H) { y += h; continue; }
+      if (h < H * 0.45) { if (y > 0) yeniSayfa(e); y += h; continue; }
+      // Uzun madde: sayfalar arasında bölünür; parçaları (paragraf, örnek kutusu, resmî metin fıkraları) tek tek yerleştirilir
+      e.classList.add('uzun');
+      var atom = [];
+      [].forEach.call(e.children, function (c) { if (c.classList.contains('rm')) [].push.apply(atom, c.children); else atom.push(c); });
+      var mTop = top(e), mBot = e.getBoundingClientRect().bottom + 4;
+      for (var a = 0; a < atom.length; a++) {
+        var c = atom[a], ah = (a + 1 < atom.length ? top(atom[a + 1]) : mBot) - (a ? top(c) : mTop);
+        var yapis = c.classList.contains('mb') || c.classList.contains('etk') || c.classList.contains('rm-b') || c.classList.contains('mulga');
+        var gerek = ah; if (yapis && a + 1 < atom.length) gerek += Math.min((a + 2 < atom.length ? top(atom[a + 2]) : mBot) - top(atom[a + 1]), H * 0.3);
+        if (y > 0 && y + gerek > H) yeniSayfa(a ? c : e);
+        y += ah; if (y > H) { sayfa += Math.floor(y / H); y = y % H; }
+      }
+    }
+    // Önceki sayfalar: kapak (1), künye (1), içindekiler (n)
+    var ky = kitap.querySelector('.kb-kunye');
+    var kunyeSayfa = ky ? Math.max(1, Math.ceil((ky.getBoundingClientRect().height - 2) / H)) : 0;
+    var icSayfa = ic ? Math.max(1, Math.ceil((ic.getBoundingClientRect().height - 2) / H)) : 0;
+    var bas = 1 + kunyeSayfa + icSayfa + 1;
+    kitap.querySelectorAll('[data-ic]').forEach(function (n) { var s = basSayfa[n.dataset.ic]; n.textContent = s == null ? '' : String(bas + s); });
+  }
+
+  /* ---------------- Yönlendirme ---------------- */
+  function route(ayniYer) {
+    var h = location.hash.replace(/^#/, '') || '/', soru = h.indexOf('?'), q = {};
+    if (soru >= 0) { new URLSearchParams(h.slice(soru + 1)).forEach(function (v, k) { q[k] = v; }); h = h.slice(0, soru); }
+    var p = h.split('/').filter(Boolean);
+    document.querySelectorAll('#nav a').forEach(function (a) {
+      var r = a.dataset.route, on = (r === 'ana' && !p.length) || (r === 'kanunlar' && (p[0] === 'kanunlar' || p[0] === 'k')) || (r === 'konular' && (p[0] === 'konular' || p[0] === 'konu')) || r === p[0];
+      a.classList.toggle('is-active', !!on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    });
+    $('nav').classList.remove('is-open'); $('menu').setAttribute('aria-expanded', 'false');
+    var y = ayniYer ? scrollY : 0;
+    yukleniyor(true);
+    dizin().then(function (d) {
+      yukleniyor(false);
+      var r;
+      if (!p.length) r = anaSayfa(d);
+      else if (p[0] === 'kanunlar') r = kanunlarSayfa(d);
+      else if (p[0] === 'konular') r = konularSayfa(d);
+      else if (p[0] === 'konu' && p[1]) r = konuSayfa(d, p[1]);
+      else if (p[0] === 'ara') r = aramaSayfa(d, q.q || '');
+      else if (p[0] === 'hakkinda') r = hakkinda(d);
+      else if (p[0] === 'k' && p[1] && p[2]) r = maddeSayfa(d, p[1], p[2]);
+      else if (p[0] === 'k' && p[1]) r = kanunSayfa(d, p[1]);
+      else if (p[0] === 'pdf' && p[1] && p[2]) r = kitapSayfa(d, p[1], p[2]);
+      else r = bulunamadi();
+      return Promise.resolve(r).then(function () {
+        if (ayniYer) window.scrollTo(0, y); else window.scrollTo(0, 0);
+        if (!ayniYer) olay('view', 'Hak Pusulası: ' + (location.hash || '#/'));
+      });
+    }).catch(hata);
+  }
+  window.addEventListener('hashchange', function () { route(false); });
+
+  /* ---------------- Üst çubuk ---------------- */
+  $('yr').textContent = new Date().getFullYear();
+  $('theme').addEventListener('click', function () {
+    var root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+    root.dataset.theme = dark ? 'light' : 'dark'; try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+  });
+  $('menu').addEventListener('click', function () { var n = $('nav'), o = !n.classList.contains('is-open'); n.classList.toggle('is-open', o); this.setAttribute('aria-expanded', String(o)); });
+  window.HP = { ST: ST, route: route, sayfala: sayfala };
+  route(false);
+})();

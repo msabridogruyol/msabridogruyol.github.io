@@ -1,0 +1,114 @@
+{
+ "anayasa": {
+  "ad": "Bayrak kırmızısı",
+  "vurgu": "#c8102e",
+  "vurgu_koyu_mod": "#df909d",
+  "acik_zemin": "#faedef",
+  "koyu_zemin": "#2d1619",
+  "derin": "#8f0b21"
+ },
+ "tmk": {
+  "ad": "Zeytin",
+  "vurgu": "#55701f",
+  "vurgu_koyu_mod": "#c5df90",
+  "acik_zemin": "#f6faed",
+  "koyu_zemin": "#252d16",
+  "derin": "#314012"
+ },
+ "tbk": {
+  "ad": "Lacivert",
+  "vurgu": "#253a84",
+  "vurgu_koyu_mod": "#90a2df",
+  "acik_zemin": "#edf0fa",
+  "koyu_zemin": "#161b2d",
+  "derin": "#182554"
+ },
+ "tck": {
+  "ad": "Antrasit",
+  "vurgu": "#3a3f47",
+  "vurgu_koyu_mod": "#b0b6bf",
+  "acik_zemin": "#f2f3f5",
+  "koyu_zemin": "#1e2024",
+  "derin": "#1e2125"
+ },
+ "is": {
+  "ad": "Kiremit",
+  "vurgu": "#b4470f",
+  "vurgu_koyu_mod": "#dfab90",
+  "acik_zemin": "#faf1ed",
+  "koyu_zemin": "#2d1d16",
+  "derin": "#7c310a"
+ },
+ "tkhk": {
+  "ad": "Turkuaz",
+  "vurgu": "#0d7680",
+  "vurgu_koyu_mod": "#90d8df",
+  "acik_zemin": "#edf9fa",
+  "koyu_zemin": "#162b2d",
+  "derin": "#074348"
+ },
+ "kvkk": {
+  "ad": "Çivit",
+  "vurgu": "#5338c2",
+  "vurgu_koyu_mod": "#a090df",
+  "acik_zemin": "#f0edfa",
+  "koyu_zemin": "#1a162d",
+  "derin": "#3f2a93"
+ },
+ "kabahatler": {
+  "ad": "Hardal",
+  "vurgu": "#846800",
+  "vurgu_koyu_mod": "#dfce90",
+  "acik_zemin": "#faf7ed",
+  "koyu_zemin": "#2d2816",
+  "derin": "#473800"
+ },
+ "cmk": {
+  "ad": "Çelik mavisi",
+  "vurgu": "#3f5f7f",
+  "vurgu_koyu_mod": "#a0b8d0",
+  "acik_zemin": "#f0f4f7",
+  "koyu_zemin": "#16212c",
+  "derin": "#2b4056"
+ },
+ "hmk": {
+  "ad": "Zümrüt",
+  "vurgu": "#18794e",
+  "vurgu_koyu_mod": "#90dfbc",
+  "acik_zemin": "#edfaf4",
+  "koyu_zemin": "#162d22",
+  "derin": "#0e462d"
+ },
+ "iyuk": {
+  "ad": "Gök mavisi",
+  "vurgu": "#1565a8",
+  "vurgu_koyu_mod": "#90bbdf",
+  "acik_zemin": "#edf4fa",
+  "koyu_zemin": "#16222d",
+  "derin": "#0e4472"
+ },
+ "iik": {
+  "ad": "Kestane",
+  "vurgu": "#7b4b22",
+  "vurgu_koyu_mod": "#dfb590",
+  "acik_zemin": "#faf3ed",
+  "koyu_zemin": "#2d2016",
+  "derin": "#4b2e15"
+ },
+ "ttk": {
+  "ad": "Erguvan",
+  "vurgu": "#8a2b8f",
+  "vurgu_koyu_mod": "#da91de",
+  "acik_zemin": "#f9edfa",
+  "koyu_zemin": "#2c162d",
+  "derin": "#5d1d60"
+ },
+ "ssgss": {
+  "ad": "Fuşya",
+  "vurgu": "#b0206e",
+  "vurgu_koyu_mod": "#df90bb",
+  "acik_zemin": "#faedf4",
+  "koyu_zemin": "#2d1622",
+  "derin": "#7c174e"
+ }
+}

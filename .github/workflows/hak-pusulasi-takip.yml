@@ -1,0 +1,33 @@
+# Hak Pusulası: kanunların güncel metnini mevzuat.gov.tr'den alır, sitedeki metinle madde madde karşılaştırır.
+# Sonuç hak-pusulasi/veri/takip.json'a yazılır; yönetim panelindeki "Hak Pusulası > Mevzuat takibi" bunu gösterir.
+name: Hak Pusulası mevzuat takibi
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 4 * * 1'   # her pazartesi
+
+permissions:
+  contents: write
+
+jobs:
+  takip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+      - run: python hak-pusulasi/araclar/mevzuat_takip.py
+      - run: |
+          cp hak-pusulasi/veri/takip.json hak-pusulasi/veri/takip_taban.json /tmp/
+          git fetch -q origin main && git checkout -q -f -B main origin/main
+          cp /tmp/takip.json /tmp/takip_taban.json hak-pusulasi/veri/
+          git add hak-pusulasi/veri/takip.json hak-pusulasi/veri/takip_taban.json
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Hak Pusulası mevzuat takibi"
+          git push -q origin main

@@ -197,6 +197,13 @@ window.SITE = {
       tags: ["JavaScript", "Supabase", "3B harita"],
       href: "veri-koprusu/",
       cta: { tr: "Paneli aç", en: "Open the dashboard" }
+    },
+    {
+      title: { tr: "Hak Pusulası", en: "Hak Pusulası (Rights Compass)" },
+      desc: { tr: "Anayasa, Türk Medeni Kanunu, Türk Ceza Kanunu, İş Kanunu ve KVKK dahil 14 temel kanunun 5.723 maddesini çocuk, genç ve yetişkin için sade bir dille, örneklerle ve resmî metniyle anlatan eğitim sitesi.", en: "An education site explaining 5,723 articles of 14 core Turkish laws in plain language for children, teens and adults, with examples and the official text." },
+      tags: ["Hukuk okuryazarlığı", "JavaScript", "PDF"],
+      href: "hak-pusulasi/",
+      cta: { tr: "Siteyi aç", en: "Open the site" }
     }
   ],
 
