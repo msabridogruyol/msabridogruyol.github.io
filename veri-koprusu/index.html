@@ -39,7 +39,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="assets/vk.css?v=202612031000">
+<link rel="stylesheet" href="assets/vk.css?v=202612031640">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -510,21 +510,23 @@
   <section class="vk-view" id="vk-analiz" data-view="analiz" aria-labelledby="h-analiz" hidden>
     <div class="wrap">
       <h1 class="vk-h1 vk-h1--sm" id="h-analiz">Analizler</h1>
-      <p class="vk-sub">Bir gösterge seçin; üstteki özet o göstergenin ana bulgularını tek paragrafta verir. Ayrıntılar beş sekmede: bölgeler, eşitsizlik ve yakınsama, coğrafi örüntü, zaman içindeki değişim ve birden çok göstergeyi birlikte kullanan analizler. Grafikler PNG/SVG, veriler CSV olarak indirilebilir.</p>
+      <p class="vk-sub">Bir gösterge seçin; üstteki özet o göstergenin ana bulgularını tek paragrafta verir. Ayrıntılar altı sekmede: bölgeler, eşitsizlik ve yakınsama, coğrafi örüntü, zaman içindeki değişim, göstergeler arası ilişkiler ile endeks ve gruplama. Her sekmenin başındaki bağlantılarla analizlere doğrudan geçebilirsiniz. Grafikler PNG/SVG, veriler CSV olarak indirilebilir.</p>
       <div class="vk-controls panel"><div id="ag-sec"></div><p class="vk-kaynak" id="ag-kaynak"></p></div>
       <section class="panel vk-ozet" id="x-ozet" aria-label="Özet" aria-live="polite"></section>
 
       <div class="vk-atabs">
+        <span class="vk-atabs__g" id="at-g" aria-hidden="true"></span>
         <div class="vk-atabs__list" role="tablist" aria-label="Analiz bölümleri">
           <button type="button" role="tab" id="at-bolge" aria-controls="ap-bolge" data-at="bolge" data-track="Analiz sekmesi: Bölgeler">Bölgeler</button>
-          <button type="button" role="tab" id="at-esit" aria-controls="ap-esit" data-at="esit" data-track="Analiz sekmesi: Eşitsizlik">Eşitsizlik ve yakınsama</button>
+          <button type="button" role="tab" id="at-esit" aria-controls="ap-esit" data-at="esit" data-track="Analiz sekmesi: Eşitsizlik" title="Eşitsizlik ve yakınsama">Eşitsizlik</button>
           <button type="button" role="tab" id="at-mekan" aria-controls="ap-mekan" data-at="mekan" data-track="Analiz sekmesi: Coğrafi">Coğrafi örüntü</button>
           <button type="button" role="tab" id="at-zaman" aria-controls="ap-zaman" data-at="zaman" data-track="Analiz sekmesi: Zaman">Zaman</button>
-          <button type="button" role="tab" id="at-cok" aria-controls="ap-cok" data-at="cok" data-track="Analiz sekmesi: Çok gösterge">Çok gösterge</button>
+          <button type="button" role="tab" id="at-iliski" aria-controls="ap-iliski" data-at="iliski" data-track="Analiz sekmesi: Gösterge ilişkileri">Gösterge ilişkileri</button>
+          <button type="button" role="tab" id="at-endeks" aria-controls="ap-endeks" data-at="endeks" data-track="Analiz sekmesi: Endeks ve gruplama">Endeks ve gruplama</button>
         </div>
         <div class="vk-atabs__arac">
           <div class="vk-seg" id="x-hgor" role="group" aria-label="Harita görünümü"><button type="button" data-h="geo" data-track="Analiz: Harita coğrafi">Harita</button><button type="button" data-h="hex" data-track="Analiz: Harita petek">Petek</button></div>
-          <button class="btn btn--sm" type="button" id="x-paylas" data-track="Analiz: Bağlantı kopyala">Bağlantıyı kopyala</button>
+          <button class="btn btn--sm" type="button" id="x-paylas" data-k="Bağlantı" data-track="Analiz: Bağlantı kopyala">Bağlantıyı kopyala</button>
         </div>
       </div>
 
@@ -536,27 +538,27 @@
       </div>
       <div class="vk-insights" id="ins-bolge"></div>
       <div class="vk-grid2">
-        <article class="panel vk-card">
+        <article class="panel vk-card" id="b-line-card">
           <h3 class="vk-h3" id="b-line-title">Bölgeler zaman içinde</h3>
           <p class="vk-meta" id="b-line-meta"></p>
           <div class="vk-line" id="b-line"></div><div class="vk-keys" id="b-line-keys"></div>
         </article>
-        <article class="panel vk-card">
+        <article class="panel vk-card" id="b-pay-card">
           <h3 class="vk-h3" id="b-pay-title">Türkiye içindeki pay</h3>
           <p class="vk-meta" id="b-pay-meta"></p>
           <div class="vk-line" id="b-pay"></div><div class="vk-keys" id="b-pay-keys"></div>
         </article>
-        <article class="panel vk-card vk-card--wide">
+        <article class="panel vk-card vk-card--wide" id="b-karne-card">
           <h3 class="vk-h3">Bölge karnesi</h3>
           <p class="vk-meta" id="b-karne-meta"></p>
           <div class="vk-tablewrap"><table class="vk-table" id="b-karne"></table></div>
         </article>
-        <article class="panel vk-card">
+        <article class="panel vk-card" id="b-fark-card">
           <h3 class="vk-h3">En yüksek ve en düşük bölge arasındaki fark</h3>
           <p class="vk-meta" id="b-fark-meta"></p>
           <div class="vk-line" id="b-fark"></div><div class="vk-keys" id="b-fark-keys"></div>
         </article>
-        <article class="panel vk-card vk-card--wide">
+        <article class="panel vk-card vk-card--wide" id="b-heat-card">
           <h3 class="vk-h3">Bölgeler hangi alanlarda öne çıkıyor?</h3>
           <p class="vk-meta">Konum katsayısı: bölgenin göstergedeki Türkiye payı, nüfus payına bölünür. 1 nüfusuyla orantılı demektir; 2, nüfusunun iki katı pay alması. Her alt başlıktan öne çıkan göstergelerin son yılı kullanılır; gösterge seçiminden bağımsızdır.</p>
           <div id="b-heat"></div>
@@ -576,20 +578,15 @@
       <div class="vk-apanel" role="tabpanel" id="ap-esit" aria-labelledby="at-esit" data-at="esit" hidden>
       <div class="vk-insights" id="ins-analiz"></div>
       <div class="vk-grid2">
-        <article class="panel vk-card">
+        <article class="panel vk-card" id="a-sigma-card">
           <h2 class="vk-h3">İller arasındaki fark zamanla</h2>
           <p class="vk-meta">Değişim katsayısı: illerin standart sapmasının ortalamaya oranı. Düşüş, illerin birbirine yaklaştığını gösterir.</p>
           <div class="vk-line" id="a-sigma"></div><div class="vk-keys" id="a-sigma-keys"></div>
         </article>
-        <article class="panel vk-card">
+        <article class="panel vk-card" id="a-beta-card">
           <h2 class="vk-h3">Başlangıç değeri düşük iller daha hızlı mı değişiyor?</h2>
           <p class="vk-meta" id="a-beta-meta">Her nokta bir il: başlangıç yılındaki değer ve sonraki yıllık ortalama değişim.</p>
           <div class="vk-scatter" id="a-beta"></div>
-        </article>
-        <article class="panel vk-card">
-          <div class="vk-card__head"><h2 class="vk-h3" id="a-theil-title">Fark gruplar arasında mı, grup içinde mi?</h2><label class="fld-inline vk-inline-sel"><span class="sr">Gruplama</span><select id="a-grp" data-track="Analiz: Gruplama"></select></label></div>
-          <p class="vk-meta" id="a-theil-meta">Theil endeksiyle iller arası eşitsizliğin bölgeler arası ve bölge içi paylara ayrışması.</p>
-          <div id="a-theil"></div>
         </article>
         <article class="panel vk-card" id="x-lorenz-card">
           <h2 class="vk-h3">Eşitsizlik: Lorenz eğrisi ve Gini</h2>
@@ -613,15 +610,23 @@
           <div class="vk-tablewrap" style="max-height:440px;overflow:auto"><table class="vk-table" id="x-proj"></table></div>
         </article>
       </div>
+      <details class="vk-ileri"><summary><span class="vk-ileri__b">İleri analizler</span><span class="vk-ileri__a">Yöntem ayrıntısı yüksek analiz; açıldığında hesaplanır.</span></summary>
+      <div class="vk-grid2">
+        <article class="panel vk-card" id="a-theil-card">
+          <div class="vk-card__head"><h2 class="vk-h3" id="a-theil-title">Fark gruplar arasında mı, grup içinde mi?</h2><label class="fld-inline vk-inline-sel"><span class="sr">Gruplama</span><select id="a-grp" data-track="Analiz: Gruplama"></select></label></div>
+          <p class="vk-meta" id="a-theil-meta">Theil endeksiyle iller arası eşitsizliğin bölgeler arası ve bölge içi paylara ayrışması.</p>
+          <div id="a-theil"></div>
+        </article>
+      </div>
+      </details>
       </div>
 
       <div class="vk-apanel" role="tabpanel" id="ap-mekan" aria-labelledby="at-mekan" data-at="mekan" hidden>
       <div class="vk-grid2">
-        <article class="panel vk-card vk-card--wide" id="x-lisa-card">
-          <div class="vk-card__head"><h2 class="vk-h3">Sıcak ve soğuk noktalar</h2><span><label class="vk-onay" title="81 il ayrı ayrı sınandığında tesadüfen anlamlı çıkan illeri sınırlar"><input type="checkbox" id="x-lisa-fdr" checked data-track="Analiz: LISA FDR"> Çoklu test düzeltmesi</label> <button class="btn btn--sm" type="button" id="x-lisa-csv" data-track="Analiz: LISA CSV">CSV</button></span></div>
-          <p class="vk-meta" id="x-lisa-meta">Yüksek (ya da düşük) değerli illerin komşularıyla birlikte kümelenip kümelenmediği: Moran's I ve yerel (LISA) kümeler, komşu iller ağırlık matrisiyle.</p>
-          <div class="vk-xgrid"><div class="vk-xmap" id="x-lisa-map"></div><div id="x-lisa-yan"></div></div>
-          <div class="vk-sonuc" id="x-lisa-sonuc"></div>
+        <article class="panel vk-card vk-card--wide" id="x-anim-card">
+          <div class="vk-card__head"><h2 class="vk-h3">Yıllar içinde harita</h2><span class="vk-anim__ctl"><button class="btn btn--sm" type="button" id="x-anim-oynat" data-track="Analiz: Harita oynat">Oynat</button><label class="vk-anim__yil"><span class="sr">Yıl</span><input type="range" id="x-anim-yil" min="0" max="0" step="1" value="0"></label><b id="x-anim-etiket"></b></span></div>
+          <p class="vk-meta" id="x-anim-meta"></p>
+          <div class="vk-xgrid"><div class="vk-xmap" id="x-anim-map"></div><div id="x-anim-yan"></div></div>
         </article>
         <article class="panel vk-card vk-card--wide" id="x-bi-card">
           <div class="vk-card__head"><h2 class="vk-h3">İki gösterge tek haritada</h2><span><label class="fld-inline vk-inline-sel"><span>İkinci gösterge</span><select id="x-bi-y" data-track="Analiz: İki değişkenli ikinci"></select></label> <button class="btn btn--sm" type="button" id="x-bi-csv" data-track="Analiz: İki değişkenli CSV">CSV</button></span></div>
@@ -630,15 +635,20 @@
           <div class="vk-sonuc" id="x-bi-sonuc"></div>
         </article>
       </div>
+      <details class="vk-ileri"><summary><span class="vk-ileri__b">İleri analizler</span><span class="vk-ileri__a">Yöntem ayrıntısı yüksek analiz; açıldığında hesaplanır.</span></summary>
+      <div class="vk-grid2">
+        <article class="panel vk-card vk-card--wide" id="x-lisa-card">
+          <div class="vk-card__head"><h2 class="vk-h3">Sıcak ve soğuk noktalar</h2><span><label class="vk-onay" title="81 il ayrı ayrı sınandığında tesadüfen anlamlı çıkan illeri sınırlar"><input type="checkbox" id="x-lisa-fdr" checked data-track="Analiz: LISA FDR"> Çoklu test düzeltmesi</label> <button class="btn btn--sm" type="button" id="x-lisa-csv" data-track="Analiz: LISA CSV">CSV</button></span></div>
+          <p class="vk-meta" id="x-lisa-meta">Yüksek (ya da düşük) değerli illerin komşularıyla birlikte kümelenip kümelenmediği: Moran's I ve yerel (LISA) kümeler, komşu iller ağırlık matrisiyle.</p>
+          <div class="vk-xgrid"><div class="vk-xmap" id="x-lisa-map"></div><div id="x-lisa-yan"></div></div>
+          <div class="vk-sonuc" id="x-lisa-sonuc"></div>
+        </article>
+      </div>
+      </details>
       </div>
 
       <div class="vk-apanel" role="tabpanel" id="ap-zaman" aria-labelledby="at-zaman" data-at="zaman" hidden>
       <div class="vk-grid2">
-        <article class="panel vk-card vk-card--wide" id="x-anim-card">
-          <div class="vk-card__head"><h2 class="vk-h3">Yıllar içinde harita</h2><span class="vk-anim__ctl"><button class="btn btn--sm" type="button" id="x-anim-oynat" data-track="Analiz: Harita oynat">Oynat</button><label class="vk-anim__yil"><span class="sr">Yıl</span><input type="range" id="x-anim-yil" min="0" max="0" step="1" value="0"></label><b id="x-anim-etiket"></b></span></div>
-          <p class="vk-meta" id="x-anim-meta"></p>
-          <div class="vk-xgrid"><div class="vk-xmap" id="x-anim-map"></div><div id="x-anim-yan"></div></div>
-        </article>
         <article class="panel vk-card vk-card--wide" id="x-bump-card">
           <div class="vk-card__head"><h2 class="vk-h3">Sıralama yıllar içinde nasıl değişti?</h2><label class="fld-inline vk-inline-sel"><span>İl vurgula</span><select id="x-bump-il" data-track="Analiz: Sıralama il"></select></label></div>
           <p class="vk-meta" id="x-bump-meta"></p>
@@ -649,7 +659,7 @@
           <p class="vk-meta" id="x-slope-meta"></p>
           <div class="vk-scatter" id="x-slope"></div>
         </article>
-        <article class="panel vk-card">
+        <article class="panel vk-card" id="a-rank-card">
           <h2 class="vk-h3" id="a-rank-title">Sıralamada en çok hareket edenler</h2>
           <p class="vk-meta" id="a-rank-meta"></p>
           <div class="vk-moves" id="a-rank"></div>
@@ -663,25 +673,39 @@
       </div>
       </div>
 
-      <div class="vk-apanel" role="tabpanel" id="ap-cok" aria-labelledby="at-cok" data-at="cok" hidden>
-      <p class="vk-sub">Korelasyon kartı üstte seçili göstergenin ilişkilerini gösterir. Endeks, güvenilirlik, tipoloji ve ikiz il aynı gösterge setini kullanır; listeyi değiştirdiğinizde birlikte yeniden hesaplanır. Yalnızca oran ve ortalama göstergeleri (kişi başı, yüzde, ortalama) kullanılır; ham sayılar büyük illeri öne çıkardığı için listeye alınmaz.</p>
+      <div class="vk-apanel" role="tabpanel" id="ap-iliski" aria-labelledby="at-iliski" data-at="iliski" hidden>
       <article class="panel vk-card" id="x-kor-card">
         <div class="vk-card__head"><h2 class="vk-h3">Göstergeler arası korelasyon</h2><label class="fld-inline vk-inline-sel"><span>Matris teması</span><select id="x-kor-tema" data-track="Analiz: Korelasyon teması"></select></label></div>
         <p class="vk-meta" id="x-kor-meta">Her çiftin ortak son yılında 81 il üzerinden Pearson korelasyonu. Bir satıra ya da hücreye tıklayınca iki gösterge dağılım grafiğinde açılır. İlişki nedensellik göstermez.</p>
         <div class="vk-kor"><div id="x-kor-liste"></div><div><div class="vk-heat" id="a-corr"></div><div class="vk-heat-legend" id="a-corr-legend"></div></div></div>
       </article>
+      <article class="panel vk-card" id="x-bekl-card">
+        <div class="vk-card__head"><h2 class="vk-h3">Beklenen ve gerçekleşen: hangi illerde değer koşullara göre beklenenden yüksek ya da düşük?</h2><button class="btn btn--sm" type="button" id="x-bekl-csv" data-track="Analiz: Beklenen CSV">CSV</button></div>
+        <p class="vk-meta">Hedef gösterge, seçtiğiniz açıklayıcı göstergelerle doğrusal regresyonla tahmin edilir. Gerçek değeri tahminden belirgin yüksek ya da düşük iller, benzer koşullardaki illere göre ayrışanlardır. İlişki nedensellik göstermez.</p>
+        <div class="vk-controls vk-controls--grid" id="x-bekl-ctrl"></div>
+        <div class="vk-xgrid"><div class="vk-xmap" id="x-bekl-map"></div><div id="x-bekl-yan"></div></div>
+        <div class="vk-sonuc" id="x-bekl-sonuc"></div>
+      </article>
+      <details class="vk-ileri"><summary><span class="vk-ileri__b">İleri analizler</span><span class="vk-ileri__a">Yöntem ayrıntısı yüksek analiz; açıldığında hesaplanır.</span></summary>
+      <div class="vk-grid2">
+      <article class="panel vk-card" id="x-lq-card">
+        <div class="vk-card__head"><h2 class="vk-h3">Uzmanlaşma ve büyümenin kaynağı</h2><span><label class="fld-inline vk-inline-sel"><span>Dağılım</span><select id="x-lq-grup" data-track="Analiz: LQ grubu"></select></label> <label class="fld-inline vk-inline-sel"><span>İl</span><select id="x-lq-il" data-track="Analiz: LQ il"></select></label></span></div>
+        <p class="vk-meta" id="x-lq-meta">Bir bütünün parçalarından oluşan gösterge gruplarında (ör. faaliyet alanına göre dernekler, mesleklere göre sanayi çalışanları) uzmanlaşma katsayısı ve değişim-pay (shift-share) ayrıştırması.</p>
+        <div class="vk-grid2 vk-grid2--ic"><div id="x-lq"></div><div id="x-ss"></div></div>
+        <div class="vk-sonuc" id="x-lq-sonuc"></div>
+      </article>
+      </div>
+      </details>
+      </div>
+
+      <div class="vk-apanel" role="tabpanel" id="ap-endeks" aria-labelledby="at-endeks" data-at="endeks" hidden>
+      <p class="vk-sub">Endeks, güvenilirlik, tipoloji ve ikiz il aynı gösterge setini kullanır; listeyi değiştirdiğinizde birlikte yeniden hesaplanır. Yalnızca oran ve ortalama göstergeleri (kişi başı, yüzde, ortalama) kullanılır; ham sayılar büyük illeri öne çıkardığı için listeye alınmaz.</p>
       <article class="panel vk-card" id="x-endeks-card">
         <div class="vk-card__head"><h2 class="vk-h3">Kendi bileşik endeksinizi oluşturun</h2><span><label class="fld-inline vk-inline-sel"><span>Ölçekleme</span><select id="x-yontem" data-track="Analiz: Endeks yöntemi"><option value="mm">En düşük–en yüksek (0–100)</option><option value="z">Standart sapma (z-skor)</option></select></label> <button class="btn btn--sm" type="button" id="x-endeks-csv" data-track="Analiz: Endeks CSV">CSV</button></span></div>
         <p class="vk-meta">Göstergeleri ekleyin ve ağırlık verin. Düşük değerin olumlu kabul edildiği göstergeler (ör. işsizlik) ters çevrilir; kaynakta yönü tanımlı olmayan göstergelerde yönü düğmeyle siz seçin. Her gösterge kendi en son yılıyla kullanılır; bir ilde göstergelerin ağırlıkça %60'ından azı varsa o il hesaplanmaz.</p>
         <div id="x-secim"></div>
         <div class="vk-xgrid"><div class="vk-xmap" id="x-endeks-map"></div><div id="x-endeks-yan"></div></div>
         <div class="vk-sonuc" id="x-endeks-sonuc"></div>
-      </article>
-      <article class="panel vk-card" id="x-guv-card">
-        <div class="vk-card__head"><h2 class="vk-h3">Endeks sıralaması ağırlık seçimine ne kadar bağlı?</h2><button class="btn btn--sm" type="button" id="x-guv-csv" data-track="Analiz: Güvenilirlik CSV">CSV</button></div>
-        <p class="vk-meta" id="x-guv-meta"></p>
-        <div class="vk-scatter" id="x-guv"></div>
-        <div class="vk-sonuc" id="x-guv-sonuc"></div>
       </article>
       <article class="panel vk-card" id="x-tip-card">
         <div class="vk-card__head"><h2 class="vk-h3">İl tipolojisi: benzer profilli il grupları</h2><span><label class="fld-inline vk-inline-sel"><span>Grup sayısı</span><select id="x-k" data-track="Analiz: Tipoloji k"><option>3</option><option selected>4</option><option>5</option><option>6</option></select></label> <button class="btn btn--sm" type="button" id="x-tip-csv" data-track="Analiz: Tipoloji CSV">CSV</button></span></div>
@@ -695,19 +719,16 @@
         <div class="vk-xgrid"><div class="vk-xmap" id="x-ikiz-map"></div><div id="x-ikiz-yan"></div></div>
         <div class="vk-sonuc" id="x-ikiz-sonuc"></div>
       </article>
-      <article class="panel vk-card" id="x-bekl-card">
-        <div class="vk-card__head"><h2 class="vk-h3">Beklenen ve gerçekleşen: hangi illerde değer koşullara göre beklenenden yüksek ya da düşük?</h2><button class="btn btn--sm" type="button" id="x-bekl-csv" data-track="Analiz: Beklenen CSV">CSV</button></div>
-        <p class="vk-meta">Hedef gösterge, seçtiğiniz açıklayıcı göstergelerle doğrusal regresyonla tahmin edilir. Gerçek değeri tahminden belirgin yüksek ya da düşük iller, benzer koşullardaki illere göre ayrışanlardır. İlişki nedensellik göstermez.</p>
-        <div class="vk-controls vk-controls--grid" id="x-bekl-ctrl"></div>
-        <div class="vk-xgrid"><div class="vk-xmap" id="x-bekl-map"></div><div id="x-bekl-yan"></div></div>
-        <div class="vk-sonuc" id="x-bekl-sonuc"></div>
+      <details class="vk-ileri"><summary><span class="vk-ileri__b">İleri analizler</span><span class="vk-ileri__a">Yöntem ayrıntısı yüksek analiz; açıldığında hesaplanır.</span></summary>
+      <div class="vk-grid2">
+      <article class="panel vk-card" id="x-guv-card">
+        <div class="vk-card__head"><h2 class="vk-h3">Endeks sıralaması ağırlık seçimine ne kadar bağlı?</h2><button class="btn btn--sm" type="button" id="x-guv-csv" data-track="Analiz: Güvenilirlik CSV">CSV</button></div>
+        <p class="vk-meta" id="x-guv-meta"></p>
+        <div class="vk-scatter" id="x-guv"></div>
+        <div class="vk-sonuc" id="x-guv-sonuc"></div>
       </article>
-      <article class="panel vk-card" id="x-lq-card">
-        <div class="vk-card__head"><h2 class="vk-h3">Uzmanlaşma ve büyümenin kaynağı</h2><span><label class="fld-inline vk-inline-sel"><span>Dağılım</span><select id="x-lq-grup" data-track="Analiz: LQ grubu"></select></label> <label class="fld-inline vk-inline-sel"><span>İl</span><select id="x-lq-il" data-track="Analiz: LQ il"></select></label></span></div>
-        <p class="vk-meta" id="x-lq-meta">Bir bütünün parçalarından oluşan gösterge gruplarında (ör. faaliyet alanına göre dernekler, mesleklere göre sanayi çalışanları) uzmanlaşma katsayısı ve değişim-pay (shift-share) ayrıştırması.</p>
-        <div class="vk-grid2 vk-grid2--ic"><div id="x-lq"></div><div id="x-ss"></div></div>
-        <div class="vk-sonuc" id="x-lq-sonuc"></div>
-      </article>
+      </div>
+      </details>
       </div>
     </div>
   </section>
@@ -811,7 +832,7 @@
 <script src="../assets/config.js"></script>
 <script src="assets/vk-data.js?v=202612031000"></script>
 <script src="assets/vk-wiki.js?v=202612021300"></script>
-<script src="assets/vk.js?v=202612031330"></script>
+<script src="assets/vk.js?v=202612031640"></script>
 <script src="../assets/tracker.js?v=202611301730"></script>
 </body>
 </html>

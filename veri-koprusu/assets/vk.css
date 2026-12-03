@@ -894,7 +894,48 @@ body.vk::before{content:"";position:fixed;inset:0 0 auto 0;height:6px;background
 .vk-card__arac{display:inline-flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-left:auto}
 .vk-card__arac .vk-dis{margin-left:0}
 .vk-bitanim{margin:.2rem 0 .6rem;line-height:1.5}
-@media (max-width:640px){.vk-atabs{position:static}.vk-atabs__arac{width:100%;justify-content:space-between}}
+/* Analizler: mobilde sekmeler ve seçili gösterge ekranın üstünde kalır */
+.vk-atabs__g{display:none}
+@media (max-width:640px){
+  .vk-atabs{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem .5rem;top:var(--vk-bar-h,64px);margin-left:-.25rem;margin-right:-.25rem;padding:.4rem .45rem;border-radius:12px}
+  .vk-atabs__g{display:block;align-self:center;min-width:0;font:700 .8rem/1.25 var(--sans);color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-left:.2rem}
+  .vk-atabs__arac{width:auto;gap:.3rem;grid-column:2;grid-row:1}
+  #x-paylas{font-size:0}#x-paylas::before{content:attr(data-k);font-size:.72rem}
+  .vk-atabs__arac .btn{padding:.38rem .55rem;font-size:.72rem}
+  .vk-atabs__arac .vk-seg button{padding:.38rem .5rem;font-size:.72rem}
+  .vk-atabs__g{grid-column:1;grid-row:1}
+  .vk-atabs__list{grid-column:1/-1;grid-row:2}
+  .vk-atabs__list [role=tab]{padding:.5rem .7rem;font-size:.84rem}
+  .vk-apanel .vk-card{scroll-margin-top:calc(var(--vk-bar-h,64px) + 110px)}
+}
+/* Analizler: sekme içi atlama menüsü, yöntem satırı, "Nasıl okunur?", ileri analizler */
+.vk-atla{display:flex;flex-wrap:wrap;align-items:center;gap:.35rem;margin:1rem 0 .3rem}
+.vk-atla__b{font:700 .74rem/1 var(--sans);color:var(--ink-2);margin-right:.15rem}
+.vk-atla button{appearance:none;border:1px solid var(--rule);background:var(--surface);color:var(--ink);font:600 .8rem/1.2 var(--sans);padding:.42rem .72rem;border-radius:999px;cursor:pointer}
+.vk-atla button:hover{border-color:var(--acc);color:var(--acc-ink)}
+.vk-atla button.is-ileri{border-style:dashed;color:var(--ink-2)}
+.vk-atla button:focus-visible,.vk-nasil summary:focus-visible,.vk-ileri>summary:focus-visible,.vk-ozet__git:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (max-width:640px){.vk-atla{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-left:-.25rem;margin-right:-.25rem;padding:0 .25rem .2rem}.vk-atla button{white-space:nowrap}.vk-atla__b{white-space:nowrap}}
+.vk-apanel>.vk-atla+.vk-h2,.vk-apanel>.vk-atla+.vk-sub{margin-top:.8rem}
+.vk-apanel .vk-card{scroll-margin-top:150px}
+@media (max-width:1240px) and (min-width:641px){.vk-atabs__list [role=tab]{padding:.6rem .62rem;font-size:.86rem}}
+.vk-apanel .vk-card:focus{outline:none}
+.vk-yontem{margin:-.1rem 0 .35rem;font:600 .74rem/1.35 var(--sans);color:var(--ink-2)}
+.vk-nasil{margin:.15rem 0 .75rem;font-size:.84rem}
+.vk-nasil summary{cursor:pointer;display:inline-block;color:var(--acc-ink);font:700 .8rem/1.2 var(--sans);padding:.2rem 0}
+.vk-nasil dl{margin:.45rem 0 0;padding:.7rem .85rem;background:var(--bg);border-radius:10px;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:.35rem .9rem}
+.vk-nasil dt{font:700 .76rem/1.5 var(--sans);color:var(--ink-2)}
+.vk-nasil dd{margin:0;color:var(--ink);line-height:1.5;max-width:75ch}
+@media (max-width:520px){.vk-nasil dl{grid-template-columns:minmax(0,1fr);gap:.1rem}.vk-nasil dd{margin-bottom:.4rem}}
+.vk-ileri{margin:1.4rem 0 .4rem;border:1px dashed var(--rule);border-radius:14px;padding:0 .9rem}
+.vk-ileri>summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .7rem;padding:.85rem .1rem}
+.vk-ileri>summary::-webkit-details-marker{display:none}
+.vk-ileri>summary::before{content:'+';display:inline-block;width:1rem;font:800 1.05rem/1 var(--sans);color:var(--acc-ink)}
+.vk-ileri[open]>summary::before{content:'−'}
+.vk-ileri__b{font:800 1rem/1.2 var(--sans);color:var(--ink)}
+.vk-ileri__a{font-size:.82rem;color:var(--ink-2)}
+.vk-ileri>.vk-grid2{margin:0 0 .9rem}
+.vk-ozet__git{font:700 .78rem/1 var(--sans);color:var(--acc-ink);white-space:nowrap;margin-left:.1rem}
 .vk-kor>div{min-width:0}
 .vk-xsec{grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr))}
 .vk-card__arac>span{display:contents}

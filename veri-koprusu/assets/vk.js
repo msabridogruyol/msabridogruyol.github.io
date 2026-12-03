@@ -319,6 +319,7 @@
       setMeta((rad || 'Rapor') + ' | Veri Köprüsü', 'Nüfus, eğitim, sağlık, ekonomi, istihdam, konut, ulaşım ve enerji göstergelerinden yıl bazında otomatik hazırlanan yorumlu rapor: il, ilçe, bölge ve Türkiye.');
     } else if (p0 === 'analizler' && ST.has) {
       if (r.q.g && ST.ds.byKod[r.q.g]) ST.ag = r.q.g;
+      if (r.q.t === 'cok') r.q.t = 'endeks'; // eski 'Çok gösterge' bağlantıları
       if (r.q.t && ATABS.indexOf(r.q.t) >= 0) ST.at = r.q.t;
       ST.aq = r.q;
       show('analiz'); setAccent('#2a78d6'); renderAnaliz();
@@ -2730,7 +2731,7 @@
     var tr = ys.map(function (y) { var t = VK.turkiye(ds, g, y); return t ? t.v : null; });
     var nasil = g.toplanabilir ? GR + ' toplamı' : (agirlikli ? 'nüfus ağırlıklı il ortalaması' : 'il ortalaması');
     $('b-sub').textContent = g.ad + (g.birim ? ' (' + g.birim + ')' : '') + ', ' + kat.ad.toLocaleLowerCase('tr') + ' gruplamasıyla. Her ' + GR + ' için değer ' + nasil + ' olarak hesaplanır; illerin en az %80\'inde verisi olmayan yıllar boş bırakılır.' + (fazla ? ' En kalabalık 8 grup gösteriliyor.' : '');
-    $('b-line-title').textContent = (bolgeMi ? 'Bölgeler' : 'Gruplar') + ' zaman içinde';
+    $('b-line-title').textContent = (bolgeMi ? 'Bölgeler' : 'Gruplar') + ' zaman içinde nasıl değişti?';
     $('b-line-meta').textContent = 'Değerler ' + nasil + '.' + (g.toplanabilir ? '' : ' Kesikli çizgi Türkiye.');
     lineChart($('b-line'), $('b-line-keys'), ys, seri.concat(g.toplanabilir ? [] : [{ ad: 'Türkiye', renk: cssv('--ink'), dash: true, vals: tr }]), g);
 
@@ -2739,13 +2740,13 @@
     if (g.toplanabilir) {
       paySeri = seri.map(function (s) { return { ad: s.ad, renk: s.renk, vals: s.vals.map(function (v, i) { var t = seri.reduce(function (a, x) { return x.vals[i] == null ? a : a + x.vals[i]; }, 0); return v == null || !t ? null : v / t * 100; }) }; });
       payG = { ad: 'Pay', birim: '%', ondalik: 1 };
-      $('b-pay-title').textContent = 'Türkiye içindeki pay';
+      $('b-pay-title').textContent = 'Türkiye içindeki paylar nasıl değişti?';
       $('b-pay-meta').textContent = 'Her ' + GRn + ' Türkiye toplamındaki payı (%).';
     } else {
       paySeri = seri.map(function (s) { return { ad: s.ad, renk: s.renk, vals: s.vals.map(function (v, i) { return v == null || !tr[i] ? null : v / tr[i] * 100; }) }; });
       paySeri.push({ ad: 'Türkiye = 100', renk: cssv('--ink'), dash: true, vals: ys.map(function () { return 100; }) });
       payG = { ad: 'Endeks', birim: '', ondalik: 0 };
-      $('b-pay-title').textContent = 'Türkiye ortalamasına göre (Türkiye = 100)';
+      $('b-pay-title').textContent = 'Türkiye ortalamasına göre nerede duruyorlar? (Türkiye = 100)';
       $('b-pay-meta').textContent = '100\'ün üstü Türkiye değerinin üzerinde demektir. Farkın zamanla açılıp kapandığını gösterir.';
     }
     lineChart($('b-pay'), $('b-pay-keys'), ys, paySeri, payG);
@@ -2859,7 +2860,7 @@
     }).join('') + '</ul>';
   }
   /* Analizler sayfası sekmeleri: yalnızca açık sekme hesaplanır; diğerleri açıldığında çizilir */
-  var ATABS = ['bolge', 'esit', 'mekan', 'zaman', 'cok'];
+  var ATABS = ['bolge', 'esit', 'mekan', 'zaman', 'iliski', 'endeks'];
   function analizHash() { var q = { g: ST.ag, t: ST.at }; if (ST.aq && ST.aq.y2) q.y2 = ST.aq.y2; setHash('analizler', q, true); }
   function sekmeGoster(t) {
     ATABS.forEach(function (k) {
@@ -2875,6 +2876,7 @@
       if (odak) $('at-' + t).focus();
       if ((ST.atKey || {})[t] !== analizAnahtar()) renderAnaliz(true);
     };
+    ST.atSec = sec;
     liste.addEventListener('click', function (e) { var b = e.target.closest('[data-at]'); if (b) sec(b.dataset.at); });
     liste.addEventListener('keydown', function (e) {
       var i = ATABS.indexOf(ST.at), k = e.key;
@@ -2883,7 +2885,7 @@
     });
     $('x-paylas').onclick = function () {
       analizHash();
-      var b = this, ok = function () { b.textContent = 'Kopyalandı'; setTimeout(function () { b.textContent = 'Bağlantıyı kopyala'; }, 1800); };
+      var b = this, ok = function () { b.textContent = 'Kopyalandı'; b.dataset.k = 'Kopyalandı'; setTimeout(function () { b.textContent = 'Bağlantıyı kopyala'; b.dataset.k = 'Bağlantı'; }, 1800); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(location.href).then(ok, function () { prompt('Bağlantı:', location.href); });
       else prompt('Bağlantı:', location.href);
       olay('paylas', 'analiz-' + ST.at);
@@ -2901,6 +2903,7 @@
     if (!sekmeDegisti) secici($('ag-sec'), gs, g.kod, function (k) { ST.ag = k; analizHash(); renderAnaliz(); }, 'Analiz göstergesi');
     var col = (ST.temaOf[g.kod] || {}).renk || '#2a78d6'; setAccent(col);
     $('ag-kaynak').innerHTML = kaynakLink(g);
+    $('at-g').textContent = g.ad; $('at-g').title = g.ad;
     ST.atKey = ST.atKey || {}; ST.atKey[ST.at] = analizAnahtar();
     var t = ST.at;
     if (t === 'bolge') renderBolge(g);
@@ -3476,7 +3479,9 @@
     if (!document.body.classList.contains('vk-kent-baski')) return;
     Array.prototype.forEach.call(document.querySelectorAll('.vk-view .kent-belge'), function (b) { if (b.querySelector('.kent-ic') && b.closest('.vk-view').offsetParent !== null) sayfaNumarala(b.parentNode); });
   });
-  window.VKI = { icindekilerKur: icindekilerKur, sayfaNumarala: sayfaNumarala, kapak: kapak, arkaKapak: arkaKapak, tarihUzun: tarihUzun, kaynakBilgi: kaynakBilgi, kaynakLink: kaynakLink, kirilmaNotu: kirilmaNotu, IMZA: IMZA, analizHash: analizHash, yenidenCiz: function () { ST.atKey = {}; renderAnaliz(true); }, logTicks: logTicks, niceTicksF: niceTicks, ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
+  // Yapışkan üst çubuğun yüksekliği (mobilde Analizler sekmeleri bunun altında durur)
+  (function () { var b = document.querySelector('.bar'); if (!b) return; var f = function () { document.documentElement.style.setProperty('--vk-bar-h', b.offsetHeight + 'px'); }; f(); addEventListener('resize', f, { passive: true }); })();
+  window.VKI = { icindekilerKur: icindekilerKur, sayfaNumarala: sayfaNumarala, kapak: kapak, arkaKapak: arkaKapak, tarihUzun: tarihUzun, kaynakBilgi: kaynakBilgi, kaynakLink: kaynakLink, kirilmaNotu: kirilmaNotu, IMZA: IMZA, analizHash: analizHash, analizSekme: function (t) { if (ST.atSec && ATABS.indexOf(t) >= 0) ST.atSec(t); }, yenidenCiz: function () { ST.atKey = {}; renderAnaliz(true); }, logTicks: logTicks, niceTicksF: niceTicks, ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
     niceTicks: niceTicks, download: download, csvCell: csvCell, ilNufusKod: ilNufusKod, bPal: bPal, setHash: setHash, shouldLog: shouldLog, olay: olay,
     hiyerarsi: hiyerarsi, ilSayilar: ilSayilar, loadDetay: loadDetay, loadTarimKat: loadTarimKat, loadTarim: loadTarim, ilceAdi: ilceAdi,
     ilceGeo: ilceGeo, loadPiramit: loadPiramit, piramitSvg: piramitSvg, piramitOzet: piramitOzet };

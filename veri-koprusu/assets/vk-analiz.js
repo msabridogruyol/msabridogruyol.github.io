@@ -115,31 +115,140 @@
 
   /* ---------------------------------------------------------------- giriş: yalnızca açık sekme hesaplanır */
   function dene(f, id) { try { f(); } catch (e) { var el = $(id); if (el) el.innerHTML = '<p class="vk-none">Hesaplanamadı.</p>'; if (window.console) console.warn(e); } }
+  /* ---------------------------------------------------------------- sayfa düzeni: soru başlıkları, yöntem satırı, "Nasıl okunur?",
+     sekme içi atlama menüsü, ileri analizler ve gerektiğinde hesaplama */
+  var SEKME_AD = { bolge: 'Bölgeler', esit: 'Eşitsizlik', mekan: 'Coğrafi örüntü', zaman: 'Zaman', iliski: 'Gösterge ilişkileri', endeks: 'Endeks ve gruplama' };
+  // k: atlama menüsündeki kısa ad, s: soru biçimli başlık (null: başlık başka yerde yazılıyor), y: yöntem,
+  // o: nasıl okunur, m: yöntem ayrıntısı ('META': kartın sabit açıklaması buraya taşınır), l: sınırlama
+  var KART = {
+    'b-line-card': { k: 'Zaman içinde', y: 'Nüfus ağırlıklı grup ortalaması', o: 'Her çizgi bir bölgenin (ya da seçili grubun) yıllara göre değerini gösterir; kesikli çizgi Türkiye değeridir. Çizgiler arasındaki aralığın daralması grupların birbirine yaklaştığını, açılması uzaklaştığını gösterir.', l: 'Grup ortalaması grup içindeki il farklarını göstermez; illerin dağılımı için “Grupların içinde iller nasıl dağılıyor?” kartına bakın.' },
+    'b-pay-card': { k: 'Pay ve endeks', y: 'Türkiye payı ya da Türkiye = 100 endeksi', o: 'Toplanabilir göstergelerde her grubun Türkiye toplamındaki payı, diğer göstergelerde grubun değerinin Türkiye değerine oranı (Türkiye = 100) gösterilir. 100’ün üstü Türkiye değerinin üzerinde, altı altında demektir.', l: 'Pay, grubun büyüklüğünü de yansıtır; nüfusu büyük gruplarda pay da büyüktür.' },
+    'b-karne-card': { k: 'Bölge karnesi', s: 'Bölgeler bu göstergede nerede duruyor?', y: 'Bölge karnesi (ilk ve son yıl sıralaması)', o: 'Tabloda her grubun ilk ve son yıl değeri ile sırası yer alır; oklar sıra değişimini gösterir. Sütun başlığına tıklayarak tabloyu sıralayabilirsiniz.', l: 'Gruplar farklı sayıda il içerir; az ilden oluşan gruplarda değerler yıldan yıla daha fazla oynayabilir.' },
+    'b-fark-card': { k: 'Bölgeler arası fark', s: 'En yüksek ve en düşük bölge arasındaki fark nasıl değişti?', y: 'En yüksek / en düşük grup oranı', o: 'Çizgi, her yıl en yüksek değerli grubun en düşük değerli grubun kaç katı olduğunu gösterir. Çizginin düşmesi aradaki farkın kapandığını gösterir.', l: 'Yalnızca iki uç grubu karşılaştırır; aradaki grupların durumunu yansıtmaz. Uçtaki gruplar yıldan yıla değişebilir.' },
+    'b-heat-card': { k: 'Öne çıkan alanlar', y: 'Konum katsayısı', m: 'META', o: 'Satırlar göstergeleri, sütunlar grupları gösterir. Koyu hücre, grubun o göstergedeki Türkiye payının nüfus payından belirgin biçimde yüksek olduğunu gösterir.', l: 'Konum katsayısı yalnızca payları karşılaştırır; düzey, kalite ya da verimlilik hakkında bilgi vermez.' },
+    'x-dag-card': { k: 'İl dağılımı', y: 'Nokta dağılımı (ortanca ve çeyrekler arası aralık)', o: 'Her nokta bir il, her satır bir gruptur. Koyu çizgi grubun ortancası, gölgeli alan illerin ortadaki yarısıdır. Gölgeli alanın geniş olması grup içindeki farkın büyük olduğunu gösterir.', l: 'Uç değerli tek bir il grubun görünümünü etkileyebilir; noktanın üzerine gelerek hangi il olduğunu görebilirsiniz.' },
+    'a-sigma-card': { k: 'Fark zamanla', s: 'İller arasındaki fark zamanla daralıyor mu?', y: 'Sigma yakınsaması (değişim katsayısı)', m: 'META', o: 'Çizgi, illerin değerlerinin ortalamaya göre ne kadar dağınık olduğunu yıllara göre gösterir. Çizginin düşmesi illerin birbirine yaklaştığını, yükselmesi uzaklaştığını gösterir.', l: 'Ortalaması sıfıra yakın ya da eksi değer alabilen göstergelerde hesaplanmaz.' },
+    'a-beta-card': { k: 'Yetişme eğilimi', y: 'Beta yakınsaması', o: 'Her nokta bir il: yatay eksen başlangıç yılındaki değer, dikey eksen sonraki yıllık ortalama değişimdir. Noktaların sağa doğru aşağı inmesi, başlangıçta değeri düşük olan illerin daha hızlı değiştiğini gösterir.', l: 'Eğilim çizgisi ortalama bir ilişkiyi gösterir; tek tek iller bu eğilimden ayrışabilir. İlişki nedensellik göstermez.' },
+    'a-theil-card': { k: 'Grup içi ve arası', y: 'Theil ayrıştırması', o: 'Toplam eşitsizlik iki parçaya ayrılır: grup ortalamaları arasındaki fark (gruplar arası) ve aynı gruptaki iller arasındaki fark (grup içi). Gruplar arası payın yüksek olması, farkın daha çok gruplar arasında olduğunu gösterir.', l: 'Yalnızca pozitif değerli göstergelerde hesaplanır; sonuç seçilen gruplamaya bağlıdır.' },
+    'x-lorenz-card': { k: 'Lorenz ve Gini', s: 'Değer iller arasında ne kadar eşit dağılıyor?', y: 'Lorenz eğrisi ve Gini katsayısı', o: 'Eğri, en düşük değerli illerden başlayarak toplamın birikimli payını gösterir; köşegene ne kadar yakınsa dağılım o kadar eşittir. Gini katsayısı 0 (tam eşitlik) ile 1 arasında değer alır.', l: 'Ham sayılarda Gini, illerin nüfus büyüklüğündeki farkı da yansıtır; mümkünse kişi başı göstergeleri tercih edin.' },
+    'a-top-card': { k: 'Yoğunlaşma', s: 'Toplamın ne kadarı en büyük illerde?', y: 'Yoğunlaşma oranı (ilk 5 ve ilk 10 il)', m: 'META', o: 'Çizgiler, en büyük 5 ve 10 ilin Türkiye toplamındaki payını yıllara göre gösterir. Payın artması toplamın daha az ilde toplandığını gösterir.', l: 'Yalnızca toplanabilir göstergelerde gösterilir; il nüfuslarındaki değişim de payı etkiler.' },
+    'a-ilce-card': { k: 'İlçeler arası fark', s: 'İl içinde ilçeler arasındaki fark ne kadar?', y: 'İlçe değişim katsayısı ve en büyük ilçenin payı', m: 'META', o: 'Tablo, ilçe verisi olan illerde ilçeler arasındaki dağınıklığı ve en büyük ilçenin il toplamındaki payını gösterir.', l: 'Yalnızca ilçe verisi bulunan göstergelerde hesaplanır; ilçe sayısı az olan illerde ölçüler daha oynaktır.' },
+    'x-proj-card': { k: 'Ulaşma süresi', y: 'Doğrusal eğilim projeksiyonu', o: 'Tablo, Türkiye değerine henüz ulaşmamış illerin son yıllardaki değişim hızı sürerse bu değere kaç yılda ulaşacağını gösterir. Aradaki farkın açıldığı ya da sabit kaldığı illerde süre hesaplanmaz.', l: 'Bir öngörü değil, mevcut hızın sürmesi varsayımıdır; hızdaki küçük değişiklikler süreyi belirgin biçimde değiştirebilir.' },
+    'x-anim-card': { k: 'Yıllar içinde harita', s: 'Harita yıllar içinde nasıl değişti?', y: 'Yıllara göre harita (sabit renk dilimleri)', o: 'Kaydırıcıyla yıl seçin ya da Oynat’a basın. Renk dilimleri bütün yıllar için aynı tutulur; bu nedenle renk değişimi değer değişimini gösterir.', l: 'Parasal göstergelerde değerler nominaldir; zamanla koyulaşma fiyat artışını da yansıtır.' },
+    'x-bi-card': { k: 'İki gösterge', s: 'İki gösterge haritada nerede birlikte yüksek ya da düşük?', y: 'İki değişkenli harita (3×3 dilim)', o: 'Her gösterge illerin üçte birlik dilimlerine ayrılır; renk iki dilimin birleşimidir. Lejanttaki kare, iki göstergenin birlikte hangi dilimde olduğunu gösterir.', l: 'Dilimler illerin sıralamasına göre belirlenir; iki göstergenin birlikte yüksek olması aralarında neden-sonuç ilişkisi olduğunu göstermez.' },
+    'x-lisa-card': { k: 'Sıcak ve soğuk noktalar', s: 'Benzer değerli iller yan yana mı toplanıyor?', y: 'Moran’s I ve yerel kümeler (LISA)', o: 'Renkli iller, değeri komşularıyla birlikte yüksek ya da düşük olan, istatistiksel olarak anlamlı kümeleri gösterir; gri iller anlamlı bir kümeye girmez. Sağdaki grafikte her nokta bir ildir: ilin değeri ve komşularının ortalaması.', l: 'Komşuluk yalnızca ortak sınıra dayanır. Ham sayılarda kümelenme il büyüklüğünü de yansıtır.' },
+    'x-bump-card': { k: 'Sıralama değişimi', y: 'Sıralama çizelgesi', o: 'Her çizgi bir ilin yıllara göre sırasını gösterir. Bir il seçerek çizgisini vurgulayabilirsiniz.', l: 'Sıra, değerler arasındaki farkın büyüklüğünü göstermez; birbirine çok yakın değerler arasında sıra kolayca değişebilir.' },
+    'x-slope-card': { k: 'İlk ve son yıl', s: 'İller ilk yıldan son yıla nasıl değişti?', y: 'Eğim grafiği', o: 'Sol uç ilk yılı, sağ uç son yılı gösterir; çizginin eğimi değişimin yönünü ve büyüklüğünü verir.', l: 'Yalnızca iki yıl karşılaştırılır; aradaki yıllardaki dalgalanmalar görünmez.' },
+    'a-rank-card': { k: 'Sırası değişenler', s: 'Sıralamada en çok hangi iller yer değiştirdi?', y: 'İki yıl arasındaki sıra farkı', o: 'Listeler, iki yıl arasında sırası en çok yükselen ve düşen illeri gösterir; sıralama yönü kart açıklamasında yazılıdır.', l: 'Sıra, değerler arasındaki farkın büyüklüğünü göstermez; birbirine yakın değerlerde küçük değişimler büyük sıra farkı üretebilir.' },
+    'x-sok-card': { k: 'Şok analizi', s: 'Bir olayın öncesinde ve sonrasında ne değişti?', y: 'Olay öncesi ve sonrası karşılaştırması (başlangıç yılı = 100)', o: 'Olaydan etkilenen il grubu ile karşılaştırma grubunun değerleri aynı başlangıç yılına (100) göre izlenir. Olaydan sonra iki çizgi arasındaki açılma, iki grubun farklı seyrettiğini gösterir.', l: 'Aynı dönemde başka gelişmeler de etkili olabilir; ayrışma olayın tek başına etkisi olarak okunmamalıdır.' },
+    'x-kor-card': { k: 'Korelasyon', s: 'Bu gösterge hangi göstergelerle birlikte hareket ediyor?', y: 'Pearson korelasyonu', m: 'META', o: 'Liste, seçili göstergeyle iller genelinde birlikte artan ve ters yönde hareket eden göstergeleri verir. Matriste mavi aynı yönlü, turuncu ters yönlü ilişkiyi gösterir; renk koyulaştıkça ilişki güçlenir. Satıra ya da hücreye tıklayınca iki gösterge dağılım grafiğinde açılır.', l: 'Korelasyon nedensellik göstermez; iki göstergenin il büyüklüğü gibi ortak bir etkene bağlı olması da güçlü korelasyon üretebilir.' },
+    'x-bekl-card': { k: 'Beklenen ve gerçekleşen', s: 'Hangi illerde değer, koşullara göre beklenenden yüksek ya da düşük?', y: 'Çoklu doğrusal regresyon (artık analizi)', m: 'META', o: 'Haritadaki renkler, ilin gerçek değerinin seçilen açıklayıcı göstergelerle yapılan tahminden ne kadar ayrıştığını (standart hata cinsinden) gösterir. Tablolar en çok ayrışan illeri sıralar.', l: 'Model yalnızca seçilen açıklayıcı göstergeleri içerir; ayrışma modelde yer almayan etkenlerden kaynaklanabilir.' },
+    'x-lq-card': { k: 'Uzmanlaşma', s: 'Bir il hangi alanlarda uzmanlaşmış, değişim nereden geliyor?', y: 'Konum katsayısı ve değişim-pay ayrıştırması', o: 'Sol grafik, seçili ilde her kalemin payının Türkiye’deki payına oranını gösterir; 1,25’in üstü belirgin uzmanlaşma sayılır. Sağ grafik ilin toplam değişimini Türkiye geneli büyüme, kalem yapısı ve ile özgü bileşenlere ayırır.', l: 'Yalnızca bir bütünün parçalarından oluşan gösterge gruplarında hesaplanır; ayrıştırma bir hesap özdeşliğidir, nedensellik göstermez.' },
+    'x-endeks-card': { k: 'Bileşik endeks', y: 'Ağırlıklı bileşik endeks (en düşük–en yüksek ya da z-skor ölçekleme)', o: 'Haritada koyu renk yüksek endeks değerini gösterir. Gösterge ekleyip çıkararak ve ağırlıkları değiştirerek sıralamanın nasıl değiştiğini izleyebilirsiniz.', l: 'Endeks, gösterge ve ağırlık seçimine bağlıdır; farklı seçimler farklı sıralamalar üretebilir. Bu duyarlılık “İleri analizler” bölümündeki kartta ölçülür.' },
+    'x-tip-card': { k: 'İl tipolojisi', s: 'Hangi iller benzer profilde gruplanıyor?', y: 'k-ortalamalar kümelemesi', m: 'META', o: 'Her renk bir il grubunu gösterir. Grup sayısını değiştirerek daha ayrıntılı ya da daha genel gruplar elde edebilirsiniz.', l: 'Sonuç grup sayısına ve seçilen göstergelere duyarlıdır; gruplar arasındaki sınır keskin değildir.' },
+    'x-ikiz-card': { k: 'İkiz il', s: 'Seçtiğiniz ile en çok hangi iller benziyor?', y: 'Standartlaştırılmış uzaklığa dayalı benzerlik', o: 'Liste, seçili ile göstergelerde en yakın illeri benzerlik yüzdesiyle sıralar; harita aynı benzerliği renkle gösterir.', l: 'Benzerlik yalnızca seçilen göstergelere dayanır; kapsam dışındaki özellikleri (ör. coğrafya, tarih) yansıtmaz.' },
+    'x-guv-card': { k: 'Ağırlık duyarlılığı', s: 'Endeks sıralaması ağırlık seçimine ne kadar bağlı?', y: 'Duyarlılık analizi (400 rastgele ağırlık senaryosu)', o: 'Her ağırlık yarısına indirilip bir buçuk katına kadar rastgele değiştirilir. Grafik her ilin mevcut sırasını ve senaryolardaki sıra aralığını gösterir; aralığın dar olması sıranın ağırlık seçiminden az etkilendiğini gösterir.', l: 'Yalnızca ağırlıklar değiştirilir; gösterge seçimi ve ölçekleme yöntemi sabit tutulur.' }
+  };
+  var BEK = {}, GOZ = null;
+  function azHareket() { return window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches; }
+  function ileriKapali(card) { var d = card && card.closest('details.vk-ileri'); return d && !d.open; }
+  /* Kart ekrana yaklaşınca (ya da ileri analizler açılınca) hesapla */
+  function tembel(id, f, hata) {
+    var card = $(id);
+    var calis = function () { delete BEK[id]; if (GOZ && card) GOZ.unobserve(card); dene(f, hata); var p = card && card.closest('.vk-apanel'); disaAktarKur(p); atlaKur(p); };
+    if (!card) return dene(f, hata);
+    if (ileriKapali(card)) { BEK[id] = calis; return; }
+    if (!('IntersectionObserver' in window)) return calis();
+    var r = card.getBoundingClientRect();
+    if (r.top < innerHeight + 500 && r.bottom > -500) return calis();
+    if (!GOZ) GOZ = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { var f2 = BEK[e.target.id]; if (f2) f2(); } }); }, { rootMargin: '500px 0px' });
+    BEK[id] = calis; GOZ.observe(card);
+  }
+  function tembelTemizle(pan) {
+    Object.keys(BEK).forEach(function (id) { var c = $(id); if (!c || !pan || pan.contains(c)) { delete BEK[id]; if (GOZ && c) GOZ.unobserve(c); } });
+  }
+  function git(t, id) {
+    if (t && t !== ST.at && I.analizSekme) I.analizSekme(t);
+    var card = $(id); if (!card) return;
+    var d = card.closest('details.vk-ileri'); if (d && !d.open) d.open = true;
+    var ust = function () { var br = document.querySelector('.bar'), at = document.querySelector('.vk-atabs'), h = br ? br.offsetHeight : 0; if (at && getComputedStyle(at).position === 'sticky') h += at.offsetHeight + 8; return h + 12; };
+    var kay = function (yum) { scrollTo({ top: Math.max(0, card.getBoundingClientRect().top + scrollY - ust()), behavior: yum && !azHareket() ? 'smooth' : 'auto' }); };
+    requestAnimationFrame(function () { kay(true); });
+    // geç çizilen kartlar yerleşimi kaydırabilir: bir kez düzelt
+    setTimeout(function () { var r = card.getBoundingClientRect(); if (Math.abs(r.top - ust()) > 40 && innerHeight + scrollY < document.documentElement.scrollHeight - 4) kay(false); if (!card.hasAttribute('tabindex')) card.setAttribute('tabindex', '-1'); card.focus({ preventScroll: true }); }, 700);
+  }
+  function duzenKur() {
+    if (X._duzen) return; X._duzen = true;
+    Object.keys(KART).forEach(function (id) {
+      var K = KART[id], card = $(id); if (!card) return;
+      var h = card.querySelector('h2, h3'); if (!h) return;
+      if (K.s) h.textContent = K.s;
+      var ust = h.closest('.vk-card__head') || h;
+      var yp = document.createElement('p'); yp.className = 'vk-yontem'; yp.textContent = 'Yöntem: ' + K.y;
+      ust.parentNode.insertBefore(yp, ust.nextSibling);
+      var meta = card.querySelector('p.vk-meta'), m = K.m;
+      if (m === 'META') { m = meta ? meta.textContent.trim() : ''; if (meta) { meta.hidden = true; meta.classList.add('vk-meta--tasindi'); } }
+      var det = document.createElement('details'); det.className = 'vk-nasil';
+      det.innerHTML = '<summary>Nasıl okunur?</summary><dl><dt>Okuma</dt><dd>' + esc(K.o) + '</dd>' + (m ? '<dt>Yöntem</dt><dd>' + esc(m) + '</dd>' : '') + '<dt>Sınırlama</dt><dd>' + esc(K.l) + '</dd></dl>';
+      var once = meta && !meta.hidden ? meta : yp;
+      once.parentNode.insertBefore(det, once.nextSibling);
+      det.addEventListener('toggle', function () { if (det.open) I.olay && I.olay('nasil', id); });
+    });
+    document.querySelectorAll('#vk-analiz details.vk-ileri').forEach(function (d) {
+      d.addEventListener('toggle', function () {
+        if (!d.open) return;
+        d.querySelectorAll('.vk-card').forEach(function (c) { var f = BEK[c.id]; if (f) f(); });
+        if (I.olay) I.olay('ileri', X.t);
+      });
+    });
+    $('vk-analiz').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-git]'); if (!b) return;
+      e.preventDefault(); var p = b.dataset.git.split('|'); git(p[0], p[1]);
+    });
+  }
+  function atlaKur(pan) {
+    if (!pan) return;
+    var kartlar = [].filter.call(pan.querySelectorAll('.vk-card[id]'), function (c) { return KART[c.id] && !c.hidden && c.style.display !== 'none'; });
+    var imza = kartlar.map(function (c) { return c.id; }).join(',');
+    var nav = pan.querySelector(':scope > .vk-atla');
+    if (nav && nav._imza === imza) return;
+    if (!nav) { nav = document.createElement('nav'); nav.className = 'vk-atla'; nav.setAttribute('aria-label', (SEKME_AD[pan.dataset.at] || 'Bu sekme') + ': analizlere geç'); pan.insertBefore(nav, pan.firstChild); }
+    nav._imza = imza;
+    nav.innerHTML = '<span class="vk-atla__b">Bu sekmede</span>' + kartlar.map(function (c) {
+      var il = !!c.closest('details.vk-ileri');
+      return '<button type="button" data-git="|' + c.id + '"' + (il ? ' class="is-ileri" title="İleri analizler bölümünde"' : '') + '>' + esc(KART[c.id].k) + '</button>';
+    }).join('');
+  }
+
   function ciz(gs, col, t) {
     if (!ST.map || !ST.ds) return;
     X.g = gs; X.col = col || '#2a78d6'; X.t = t || 'bolge';
-    animDur(); hgorKur();
+    duzenKur(); animDur(); hgorKur();
     var ok = gs.kod + '|' + I.isDark();
     if (X._oz !== ok) { X._oz = ok; dene(ozet, 'x-ozet'); }
-    if (X.t === 'bolge') dene(dagilim, 'x-dag');
-    else if (X.t === 'esit') { dene(lorenz, 'x-lorenz'); dene(projeksiyon, 'x-proj'); }
-    else if (X.t === 'mekan') { dene(lisa, 'x-lisa-map'); dene(ikiDegisken, 'x-bi-map'); }
-    else if (X.t === 'zaman') { dene(anim, 'x-anim-map'); dene(bump, 'x-bump'); dene(egimGrafik, 'x-slope'); dene(sok, 'x-sok'); }
-    else if (X.t === 'cok') {
+    var pan = $('ap-' + X.t);
+    tembelTemizle(pan);
+    if (X.t === 'bolge') tembel('x-dag-card', dagilim, 'x-dag');
+    else if (X.t === 'esit') { tembel('x-lorenz-card', lorenz, 'x-lorenz'); tembel('x-proj-card', projeksiyon, 'x-proj'); }
+    else if (X.t === 'mekan') { tembel('x-anim-card', anim, 'x-anim-map'); tembel('x-bi-card', ikiDegisken, 'x-bi-map'); tembel('x-lisa-card', lisa, 'x-lisa-map'); }
+    else if (X.t === 'zaman') { tembel('x-bump-card', bump, 'x-bump'); tembel('x-slope-card', egimGrafik, 'x-slope'); tembel('x-sok-card', sok, 'x-sok'); }
+    else if (X.t === 'iliski') {
       dene(korelasyon, 'x-kor-liste');
+      tembel('x-bekl-card', function () { if (!X._beklDs || X._beklDs !== ST.ds) { X._beklDs = ST.ds; beklKur(); } bekl(); }, 'x-bekl-sonuc');
+      tembel('x-lq-card', lq, 'x-lq-sonuc');
+    }
+    else if (X.t === 'endeks') {
       var ck = I.isDark() + '|' + X.hgor;
       if (X._cokDs !== ST.ds || X._cokK !== ck) { X._cokDs = ST.ds; X._cokK = ck; cok(); }
-      try { if (!X._beklDs || X._beklDs !== ST.ds) { X._beklDs = ST.ds; beklKur(); } bekl(); } catch (e) { $('x-bekl-sonuc').textContent = 'Hesaplanamadı.'; }
     }
-    disaAktarKur();
-    // vk.js'in sonradan doldurduğu kartlar (ör. ilçe tablosu) için bir kez daha
-    setTimeout(disaAktarKur, 1500);
+    disaAktarKur(pan); atlaKur(pan);
+    // vk.js'in sonradan doldurduğu ya da gizlediği kartlar (ör. ilçe tablosu) için bir kez daha
+    setTimeout(function () { disaAktarKur(pan); atlaKur(pan); }, 1500);
   }
   function cok() {
     secimKur();
     try { endeks(); } catch (e) { $('x-endeks-sonuc').textContent = 'Hesaplanamadı.'; }
     dene(ikiz, 'x-ikiz-map');
-    try { lq(); } catch (e) { $('x-lq-sonuc').textContent = 'Hesaplanamadı.'; }
   }
 
   /* ================================================================ 1. Sıcak/soğuk nokta */
@@ -372,7 +481,7 @@
   /* ================================================================ 6. Bileşik endeks */
   function endeks() {
     var cols = matris(), el = $('x-endeks-map');
-    if (cols.length < 2) { el.innerHTML = '<p class="vk-none">En az iki gösterge seçin (ağırlığı 0 olanlar sayılmaz).</p>'; $('x-endeks-yan').innerHTML = ''; $('x-endeks-sonuc').innerHTML = ''; X.cols = cols; X.skor = null; tipoloji(); dene(guvenilirlik, 'x-guv'); if (X.ikizSet !== 'tum') dene(ikiz, 'x-ikiz-map'); return; }
+    if (cols.length < 2) { el.innerHTML = '<p class="vk-none">En az iki gösterge seçin (ağırlığı 0 olanlar sayılmaz).</p>'; $('x-endeks-yan').innerHTML = ''; $('x-endeks-sonuc').innerHTML = ''; X.cols = cols; X.skor = null; tipoloji(); tembel('x-guv-card', guvenilirlik, 'x-guv'); if (X.ikizSet !== 'tum') dene(ikiz, 'x-ikiz-map'); return; }
     var top = cols.reduce(function (p, c) { return p + c.w; }, 0), skor = new Array(81).fill(null), kapsam = new Array(81).fill(0);
     for (var i = 0; i < 81; i++) {
       var s = 0, w = 0;
@@ -408,9 +517,9 @@
         VK.iller.map(function (il, i) { return i; }).filter(function (i) { return rk.r[i]; }).sort(function (p, q) { return rk.r[p] - rk.r[q]; }).map(function (i) { return [rk.r[i], ilAd(i), +skor[i].toFixed(3)].concat(cols.map(function (c) { return c.a[i]; })).concat(seg ? [segRk.r[i] || ''] : []); }));
     };
     tipoloji();
-    dene(guvenilirlik, 'x-guv');
+    tembel('x-guv-card', guvenilirlik, 'x-guv');
     if (X.ikizSet !== 'tum') dene(ikiz, 'x-ikiz-map');
-    if (X.t === 'cok') disaAktarKur();
+    if (X.t === 'endeks') disaAktarKur($('ap-endeks'));
   }
 
   /* ================================================================ 7. Tipoloji (k-ortalamalar) */
@@ -646,9 +755,10 @@
     var a = VK.values(ds, gg.kod, y), u = I.unit(gg), f = function (v) { return VK.fmt(v, gg) + u; };
     var idx = []; for (var i = 0; i < 81; i++) if (a[i] != null) idx.push(i);
     idx.sort(function (p, q) { return a[q] - a[p]; });
-    var mx = idx[0], mn = idx[idx.length - 1], tr = VK.turkiye(ds, gg, y), cumle = [], kart = [];
+    var mx = idx[0], mn = idx[idx.length - 1], tr = VK.turkiye(ds, gg, y), cumle = [], kart = [], gitL = [], gitE = function (v) { gitL[cumle.length - 1] = v; };
     var kat = a[mn] > 0 ? a[mx] / a[mn] : null;
     cumle.push(y + ' yılında ' + (tr ? 'Türkiye değeri ' + f(tr.v) + '; ' : '') + 'en yüksek değer ' + ilAd(mx) + ' (' + f(a[mx]) + '), en düşük değer ' + ilAd(mn) + ' (' + f(a[mn]) + ')' + (kat && kat >= 1.05 ? '; aradaki fark ' + nf(kat, kat < 10 ? 1 : 0) + ' kat.' : '.'));
+    gitE('bolge|x-dag-card');
     if (tr) kart.push(['Türkiye, ' + y, f(tr.v)]);
     if (kat && kat >= 1.05) kart.push(['En yüksek / en düşük il', nf(kat, kat < 10 ? 1 : 0) + ' kat']);
     var sg = VK.sigma(ds, gg.kod).filter(function (x) { return x.n >= 40; });
@@ -660,6 +770,7 @@
       if (bt && bt.n >= 30 && Math.abs(bt.r) >= 0.2) bs = bt.b < 0 ? '; başlangıç değeri düşük olan illerde değişim daha hızlı oldu' : '; başlangıç değeri yüksek olan illerde değişim daha hızlı oldu';
       var trMetin = trD == null ? '' : trD >= 200 ? 'Türkiye değeri ' + nf(t1.v / t0.v, t1.v / t0.v < 10 ? 1 : 0) + ' katına çıktı' + (/TL|\$|lira|dolar/i.test(gg.birim || '') ? ' (nominal)' : '') + ', ' : 'Türkiye değeri ' + pctf(trD) + ' değişti, ';
       cumle.push(c0.y + '–' + c1.y + ' arasında ' + trMetin + 'iller arası fark ' + yon + ' (değişim katsayısı %' + nf(c0.cv, 1) + ' → %' + nf(c1.cv, 1) + ')' + bs + '.');
+      gitE('esit|a-sigma-card');
       kart.push(['İller arası fark, ' + c0.y + '–' + c1.y, Math.abs(rel) < 3 ? 'Yatay' : rel < 0 ? '↓ Daralıyor' : '↑ Açılıyor']);
     }
     if (!gg.toplanabilir) {
@@ -668,16 +779,17 @@
       if (mo) {
         var anl = mo.p < 0.05 && mo.I > 0, bl = gr.length >= 2 ? ' Ortalaması en yüksek bölge ' + gr[0].ad + ', en düşük ' + gr[gr.length - 1].ad + '.' : '';
         cumle.push((anl ? 'Değerler coğrafi olarak kümeleniyor; komşu iller birbirine benziyor (Moran\'s I = ' + nf(mo.I, 2) + ').' : 'Belirgin bir coğrafi kümelenme yok (Moran\'s I = ' + nf(mo.I, 2) + ').') + bl);
+        gitE('mekan|x-lisa-card');
         kart.push(['Coğrafi kümelenme', anl ? 'Var' : 'Belirgin değil']);
       }
     }
     var mv = VK.rankMoves(ds, gg);
     if (mv && mv.list.length > 20) {
       var o = mv.list.slice().sort(function (p, q) { return q.d - p.d; }), up = o[0], dn = o[o.length - 1];
-      if (up.d > 0 && dn.d < 0) cumle.push(mv.y0 + '–' + mv.y1 + ' sıralamasında en çok yükselen ' + ilAd(up.i) + ' (' + up.r0 + '. sıradan ' + up.r1 + '. sıraya), sırası en çok düşen ' + ilAd(dn.i) + ' (' + dn.r0 + '. sıradan ' + dn.r1 + '. sıraya).');
+      if (up.d > 0 && dn.d < 0) cumle.push(mv.y0 + '–' + mv.y1 + ' sıralamasında en çok yükselen ' + ilAd(up.i) + ' (' + up.r0 + '. sıradan ' + up.r1 + '. sıraya), sırası en çok düşen ' + ilAd(dn.i) + ' (' + dn.r0 + '. sıradan ' + dn.r1 + '. sıraya).'), gitE('zaman|a-rank-card');
     }
     var kir = VK.kirilmalar(ST.ds, gg.kod); if (kir.length) kart.push(['Seri kırılması', kir.map(function (x) { return x.y0 + '→' + x.y1; }).join(', ')]);
-    el.innerHTML = '<div class="vk-ozet__metin"><h2 class="vk-h3">Özet: ' + esc(gg.ad) + '</h2><p>' + esc(cumle.join(' ')) + '</p>' + I.kirilmaNotu(gg) + '</div><dl class="vk-ozet__kart">' + kart.map(function (k) { return '<div><dt>' + esc(k[0]) + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('') + '</dl>';
+    el.innerHTML = '<div class="vk-ozet__metin"><h2 class="vk-h3">Özet: ' + esc(gg.ad) + '</h2><p>' + cumle.map(function (c, k) { var gt = gitL[k]; return esc(c) + (gt ? ' <a href="#" class="vk-ozet__git" data-git="' + gt + '">Ayrıntı: ' + esc(SEKME_AD[gt.split('|')[0]]) + '</a>' : ''); }).join(' ') + '</p>' + I.kirilmaNotu(gg) + '</div><dl class="vk-ozet__kart">' + kart.map(function (k) { return '<div><dt>' + esc(k[0]) + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('') + '</dl>';
   }
 
   /* ================================================================ 11. Gruplar içinde il dağılımı */
@@ -756,7 +868,7 @@
     var gruplar = {}, sira = [];
     ad.forEach(function (x) { if (!gruplar[x.kategori]) { gruplar[x.kategori] = []; sira.push(x.kategori); } gruplar[x.kategori].push(x); });
     sel.innerHTML = sira.map(function (k) { return '<optgroup label="' + esc(k) + '">' + gruplar[k].map(function (x) { return '<option value="' + x.kod + '"' + (x.kod === q ? ' selected' : '') + '>' + esc(x.ad) + '</option>'; }).join('') + '</optgroup>'; }).join('');
-    sel.onchange = function () { X.biY = this.value; ST.aq = ST.aq || {}; ST.aq.y2 = this.value; I.analizHash(); ikiDegisken(); disaAktarKur(); };
+    sel.onchange = function () { X.biY = this.value; ST.aq = ST.aq || {}; ST.aq.y2 = this.value; I.analizHash(); ikiDegisken(); disaAktarKur($('ap-mekan')); };
     var gy = g(q), oy = ortakYil(gx.kod, q, 50), vy;
     if (oy) { vx = { y: oy, v: VK.values(ST.ds, gx.kod, oy) }; vy = { y: oy, v: VK.values(ST.ds, q, oy) }; } else vy = vek(q, 60);
     if (!vy) return bos('İkinci gösterge için en az 60 ilde veri gerekir.');
@@ -1031,8 +1143,8 @@
 
   /* ================================================================ 19. Grafik dışa aktarma (PNG/SVG, imzalı) */
   var STIL = ['fill', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-dasharray', 'stroke-opacity', 'stroke-linecap', 'opacity', 'font-family', 'font-size', 'font-weight', 'text-anchor', 'letter-spacing'];
-  function disaAktarKur() {
-    var pan = $('ap-' + X.t); if (!pan) return;
+  function disaAktarKur(pan) {
+    pan = pan || $('ap-' + X.t); if (!pan) return;
     pan.querySelectorAll('.vk-card').forEach(function (card) {
       if (card._dis || card.hidden || !card.querySelector('svg:not(.vk-bileg)')) return;
       card._dis = true;
@@ -1066,7 +1178,7 @@
     var font = 'font-family="Public Sans, Segoe UI, Helvetica, Arial, sans-serif"';
     var pad = 28, Wt = Math.max(640, Math.ceil(Math.max.apply(null, parca.map(function (p) { return p.w; }))) + pad * 2);
     var h = card.querySelector('.vk-card__head h2, .vk-card__head h3, h2, h3'), bas = h ? h.textContent.trim() : 'Veri Köprüsü';
-    var alt = card.dataset.alt != null ? card.dataset.alt : (card.closest('#ap-cok') ? '' : (X.g ? X.g.ad : ''));
+    var alt = card.dataset.alt != null ? card.dataset.alt : (card.closest('#ap-endeks, #ap-iliski') ? '' : (X.g ? X.g.ad : ''));
     var y = pad, govde = '';
     govde += '<text x="' + pad + '" y="' + (y + 18) + '" ' + font + ' font-size="19" font-weight="700" fill="' + ink + '">' + xmlEsc(bas) + '</text>'; y += 30;
     if (alt.length > 140) alt = alt.slice(0, 139) + '…';
