@@ -5,10 +5,10 @@
      işletim sistemi, tarayıcı, saat dilimi, tıklamalar, sayfada ve bölümlerde geçen süre.
      Bunlar yalnızca sayfa açıkken var olan geçici bir oturum numarasına bağlanır;
      tarayıcıya hiçbir şey yazılmaz.
-   - Rıza ile ek olarak: tarayıcıda saklanan ziyaretçi numarası, şehir düzeyinde konum
-     ve internet sağlayıcısı/kurum (GeoJS servisi üzerinden), ekran çözünürlüğü,
-     cihaz modeli, işletim sistemi ve tarayıcı sürümü, tema, bağlantı türü, diller.
-   - IP adresi hiçbir durumda saklanmaz. */
+   - Rıza ile ek olarak: il/bölge ve ülke düzeyinde yaklaşık konum (GeoJS servisi üzerinden),
+     ekran çözünürlüğü, işletim sistemi ve tarayıcı sürümü, tema, bağlantı türü, diller.
+   - Ziyaretler birbirine bağlanmaz: kalıcı ziyaretçi numarası, internet sağlayıcısı/kurum adı,
+     şehir ve cihaz modeli kaydedilmez (Aralık 2026). IP adresi hiçbir durumda saklanmaz. */
 (function () {
   'use strict';
   var C = window.SUPABASE || {};
@@ -19,11 +19,11 @@
 
   var T = {
     tr: {
-      text: 'Sitede kişisel veri içermeyen anonim istatistikler tutuluyor. İzin verirseniz şehir düzeyinde konum, internet sağlayıcısı, cihaz ayrıntıları ve tekrar ziyaret bilgisi de kaydedilir; IP adresiniz saklanmaz.',
+      text: 'Sitede kişisel veri içermeyen anonim istatistikler tutuluyor. İzin verirseniz il ve ülke düzeyinde yaklaşık konum ile ekran ve tarayıcı ayrıntıları da kaydedilir. Ziyaretleriniz birbirine bağlanmaz, IP adresiniz saklanmaz.',
       more: 'Gizlilik', yes: 'Kabul et', no: 'Reddet', aria: 'Çerez ve istatistik tercihi'
     },
     en: {
-      text: 'This site keeps anonymous statistics without personal data. If you agree, city-level location, internet provider, device details and return-visit information are also recorded; your IP address is not stored.',
+      text: 'This site keeps anonymous statistics without personal data. If you agree, approximate province- and country-level location and screen and browser details are also recorded. Your visits are not linked to each other and your IP address is not stored.',
       more: 'Privacy', yes: 'Accept', no: 'Decline', aria: 'Cookie and statistics preference'
     }
   };
@@ -76,7 +76,7 @@
     var timer = setTimeout(function () { ctrl && ctrl.abort(); }, 2500);
     return fetch('https://get.geojs.io/v1/ip/geo.json', { signal: ctrl && ctrl.signal })
       .then(function (r) { return r.json(); })
-      .then(function (g) { clearTimeout(timer); return { country: g.country || null, region: g.region || null, city: g.city || null, org: (g.organization_name || '').slice(0, 120) || null }; })
+      .then(function (g) { clearTimeout(timer); return { country: g.country || null, region: g.region || null }; })
       .catch(function () { return {}; });
   }
 
@@ -89,15 +89,13 @@
     else if ((m = ua.match(/Mac OS X ([\d_]+)/))) x.os_version = 'macOS ' + m[1].replace(/_/g, '.');
     else if (/Windows NT 10/.test(ua)) x.os_version = 'Windows 10/11';
     if ((m = ua.match(/(Edg|OPR|SamsungBrowser|YaBrowser|Firefox|FxiOS|CriOS|Chrome|Version)\/([\d.]+)/))) x.browser_version = m[2].split('.').slice(0, 2).join('.');
-    if ((m = ua.match(/Android [\d.]+; ([^;)]+)\)/)) && m[1] !== 'K') x.model = m[1].trim();
-    try { x.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'açık'; } catch (e) {}
+        try { x.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'koyu' : 'açık'; } catch (e) {}
     var c = navigator.connection; if (c && c.effectiveType) x.connection = (c.type && c.type !== 'unknown' ? c.type + ', ' : '') + c.effectiveType;
     if (navigator.languages && navigator.languages.length) x.languages = navigator.languages.slice(0, 4).join(', ');
     x.touch = navigator.maxTouchPoints > 0;
     x.pixel_ratio = Math.round((window.devicePixelRatio || 1) * 100) / 100;
     var hi = navigator.userAgentData && navigator.userAgentData.getHighEntropyValues
-      ? navigator.userAgentData.getHighEntropyValues(['model', 'platformVersion']).then(function (h) {
-          if (h.model) x.model = h.model;
+      ? navigator.userAgentData.getHighEntropyValues(['platformVersion']).then(function (h) {
           if (h.platform === 'Windows' && h.platformVersion) x.os_version = parseInt(h.platformVersion, 10) >= 13 ? 'Windows 11' : 'Windows 10';
           else if (h.platformVersion && !x.os_version) x.os_version = (h.platform || '') + ' ' + h.platformVersion.split('.').slice(0, 2).join('.');
           return x;
@@ -105,6 +103,9 @@
       : Promise.resolve(x);
     return hi;
   }
+
+  // Eski sürümün tarayıcıya yazdığı ziyaretçi numarasını ve sayacını sil
+  ls('vid', null); ls('vno', null);
 
   /* ---------- Oturum ---------- */
   var S = { id: uuid(), start: Date.now(), visibleMs: 0, visibleSince: document.visibilityState === 'visible' ? Date.now() : 0, mode: null, ready: null, queue: [], sections: {}, done: false };
@@ -130,19 +131,18 @@
     S.timer = setInterval(function () { if (document.visibilityState === 'visible') { flush(false); touch(false); } }, 10000);
   }
 
-  // Rıza ile: aynı oturumu ziyaretçi numarası ve konumla zenginleştir
+  // Rıza ile: aynı oturumu yaklaşık konum ve ekran/tarayıcı ayrıntılarıyla zenginleştir.
+  // Ziyaretleri birbirine bağlayan kalıcı numara, kurum/İSS adı, şehir ve cihaz modeli gönderilmez.
   function upgrade() {
     if (S.upgraded) return;
     if (!S.ok) { S.wantUpgrade = true; return; }
     S.upgraded = true;
-    var vid = ls('vid'); if (!vid) { vid = uuid(); ls('vid', vid); }
-    var n = (parseInt(ls('vno'), 10) || 0) + 1; ls('vno', String(n));
     Promise.all([geo(), extraInfo()]).then(function (r) {
       var g = r[0], x = r[1];
-      if (g.org) x.org = g.org;
+      delete x.model;
       return post('rpc/upgrade_visit', {
-        p_id: S.id, p_visitor: vid, p_visit_no: n,
-        p_country: g.country || null, p_region: g.region || null, p_city: g.city || null,
+        p_id: S.id, p_visitor: null, p_visit_no: null,
+        p_country: g.country || null, p_region: g.region || null, p_city: null,
         p_screen: (screen.width + 'x' + screen.height).slice(0, 20),
         p_extra: x
       });

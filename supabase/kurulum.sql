@@ -153,15 +153,17 @@ security definer
 set search_path = public
 as $$
   update public.visits
+     -- Aralık 2026: ziyaretleri birbirine bağlayan numara, şehir, kurum/İSS adı ve cihaz modeli
+     -- istemci ne gönderirse göndersin kaydedilmez (p_visitor, p_visit_no, p_city yok sayılır).
      set consent = true,
-         visitor_id = p_visitor,
-         visit_no = case when p_visit_no between 1 and 100000 then p_visit_no end,
+         visitor_id = null,
+         visit_no = null,
          country = left(p_country, 60),
          region = left(p_region, 80),
-         city = left(p_city, 80),
+         city = null,
          screen = left(p_screen, 20),
          extra = case when p_extra is not null and jsonb_typeof(p_extra) = 'object'
-                       and length(p_extra::text) <= 1500 then p_extra else '{}'::jsonb end,
+                       and length(p_extra::text) <= 1500 then p_extra - 'org' - 'model' else '{}'::jsonb end,
          last_seen = now()
    where id = p_id and not consent and started_at > now() - interval '1 day';
 $$;

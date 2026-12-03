@@ -134,7 +134,7 @@
     var n = { tr: 'Türkçe', en: 'İngilizce', de: 'Almanca', fr: 'Fransızca', ru: 'Rusça', ar: 'Arapça', uz: 'Özbekçe', az: 'Azerbaycanca', zh: 'Çince', es: 'İspanyolca', it: 'İtalyanca', nl: 'Felemenkçe', ko: 'Korece', ja: 'Japonca' };
     var b = l.slice(0, 2).toLowerCase(); return n[b] || l;
   }
-  function locKey(v) { return v.city ? v.city + (v.country ? ', ' + v.country : '') : (v.country || (approxCountry(v) ? approxCountry(v) + ' (saat dilimi)' : null)); }
+  function locKey(v) { return v.city || v.region ? (v.city || v.region) + (v.country ? ', ' + v.country : '') : (v.country || (approxCountry(v) ? approxCountry(v) + ' (saat dilimi)' : null)); }
 
   function pad(n) { return n < 10 ? '0' + n : '' + n; }
   function fmtDate(d) { return pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()); }
@@ -187,16 +187,12 @@
 
   function renderAnalytics() {
     var vs = scoped(), full = vs.filter(function (v) { return v.consent; });
-    var uniq = {}; full.forEach(function (v) { if (v.visitor_id) uniq[v.visitor_id] = 1; });
     var durs = vs.map(function (v) { return v.duration_sec; }).filter(function (d) { return d > 0; });
     var avg = durs.length ? durs.reduce(function (a, b) { return a + b; }, 0) / durs.length : 0;
-    var returning = full.filter(function (v) { return v.visit_no > 1; }).length;
     var clicks = 0; vs.forEach(function (v) { (A.byVisit[v.id] || []).forEach(function (e) { if (e.type === 'click') clicks++; }); });
     var kp = [
       ['Ziyaret', nf(vs.length), nf(clicks) + ' tıklama'],
       ['Ortalama süre', fmtDur(avg), durs.length + ' ölçülen oturum'],
-      ['Tekil ziyaretçi', nf(Object.keys(uniq).length), 'İzin verenler arasında'],
-      ['Geri dönen', full.length ? Math.round(returning / full.length * 100) + '%' : '—', 'İzin verenler arasında'],
       ['İzin oranı', vs.length ? Math.round(full.length / vs.length * 100) + '%' : '—', nf(full.length) + ' ziyaret konum paylaştı']
     ];
     // Veri Köprüsü: sayfa görüntüleme ve PDF indirme olayları
@@ -213,7 +209,6 @@
     renderTrend(vs);
     bars('b-city', count(vs, locKey), 'ziyaret');
     bars('b-ref', count(vs, function (v) { return v.utm_source ? 'utm: ' + v.utm_source : (v.referrer ? v.referrer.split('/')[0].replace(/^www\./, '') : 'Doğrudan giriş'); }), 'ziyaret');
-    bars('b-org', count(full, function (v) { return ex(v).org; }), 'ziyaret');
     bars('b-lang', count(vs, function (v) { return v.lang ? langName(v.lang) : null; }), 'ziyaret');
     bars('b-device', count(vs, function (v) { return v.device; }), 'ziyaret');
     bars('b-os', count(vs, function (v) { return v.os; }), 'ziyaret');
@@ -303,10 +298,12 @@
     $('sessions').innerHTML = shown.map(function (v) {
       var evs = A.byVisit[v.id] || [];
       var clicks = evs.filter(function (e) { return e.type === 'click'; }).length;
-      var who = v.consent
+      var who = v.consent && !v.visitor_id ? '<span class="tag">İzinli</span><div class="dim">yaklaşık konum</div>'
+        : v.consent
         ? '<button type="button" class="vlink" data-visitor="' + esc(v.visitor_id) + '">Ziyaretçi ' + esc(shortId(v.visitor_id)) + '</button><div class="dim">' + (v.visit_no > 1 ? v.visit_no + '. ziyaret' : 'İlk ziyaret') + '</div>'
         : '<span class="tag">Anonim</span><div class="dim">konum izni yok</div>';
-      var loc = v.city ? esc(v.city) + '<div class="dim">' + esc([v.region, v.country].filter(Boolean).join(', ')) + '</div>' + (ex(v).org ? '<div class="dim">' + esc(ex(v).org) + '</div>' : '')
+      var loc = !v.city && v.region ? esc(v.region) + '<div class="dim">' + esc(v.country || '') + '</div>'
+        : v.city ? esc(v.city) + '<div class="dim">' + esc([v.region, v.country].filter(Boolean).join(', ')) + '</div>' + (ex(v).org ? '<div class="dim">' + esc(ex(v).org) + '</div>' : '')
         : (v.country ? esc(v.country) : (approxCountry(v) ? esc(approxCountry(v)) + '<div class="dim">saat dilimine göre</div>' : '<span class="dim">—</span>'));
       var page = PAGE_NAMES[v.page] || v.page || '';
       return '<tr class="row" tabindex="0" data-id="' + esc(v.id) + '" aria-expanded="false">' +
