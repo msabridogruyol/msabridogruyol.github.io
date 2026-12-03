@@ -612,7 +612,8 @@
     s += '<g class="vk-grid">' + ticks.map(function (t) { return '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/>'; }).join('') + '</g>';
     s += ticks.map(function (t) { return '<text class="vk-tick" x="' + (m.l - 8) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + VK.fmt(t, g, true) + '</text>'; }).join('');
     var every = Math.ceil(ys.length / 8);
-    s += ys.map(function (y, i) { return i % every && i !== ys.length - 1 ? '' : '<text class="vk-tick" x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + y + '</text>'; }).join('');
+    // son yıl her zaman yazılır; ondan hemen önceki etiket ona çok yakınsa atlanır ("20252026" üst üste binmesi)
+    s += ys.map(function (y, i) { var son = i === ys.length - 1; return (i % every && !son) || (!son && X(ys.length - 1) - X(i) < 34) ? '' : '<text class="vk-tick" x="' + X(i) + '" y="' + (H - 8) + '" text-anchor="middle">' + y + '</text>'; }).join('');
     series.forEach(function (sr) {
       var d = '', pen = false;
       sr.vals.forEach(function (v, i) { if (v == null) { pen = false; return; } d += (pen ? 'L' : 'M') + X(i).toFixed(1) + ',' + Y(v).toFixed(1); pen = true; });
@@ -2639,7 +2640,8 @@
         tot++; var b = (g.yon === 'yuksek_iyi' ? Math.max : Math.min).apply(null, vals);
         vals.forEach(function (v, i) { if (v === b) wins[i]++; });
       }
-      if (!g.toplanabilir) { var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals); if (mn > 0) gaps.push({ g: g, k: mx / mn, y: y, vals: vals }); }
+      // kat farkı yalnızca hiçbir ilde eksi değer almayan göstergelerde anlamlıdır (büyümeye katkı, net göç gibi serilerde sıfıra yakın değerler dev oranlar üretir)
+      if (!g.toplanabilir) { var mn = Math.min.apply(null, vals), mx = Math.max.apply(null, vals), tum = (VK.values(ST.ds, g.kod, y) || []).filter(function (v) { return v != null; }); if (mn > 0 && tum.every(function (v) { return v >= 0; }) && mx / mn <= 50) gaps.push({ g: g, k: mx / mn, y: y, vals: vals }); }
       if (ys.length >= 2) {
         var ch = items.map(function (x) { var a = kVal(x.id, g, ys[0]), c = kVal(x.id, g, y); return yuzdeAnlamli(c, a) ? (c - a) / a * 100 : null; });
         if (ch.some(function (v) { return v != null && v > 1; }) && ch.some(function (v) { return v != null && v < -1; })) trends.push({ g: g, ch: ch, y0: ys[0], y1: y, sp: Math.max.apply(null, ch.filter(function (v) { return v != null; })) - Math.min.apply(null, ch.filter(function (v) { return v != null; })) });
