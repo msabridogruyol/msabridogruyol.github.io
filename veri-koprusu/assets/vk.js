@@ -8,7 +8,13 @@
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function slug(s) { return VK.norm(s).replace(/ /g, '-'); }
-  function cssv(n) { return getComputedStyle(document.body).getPropertyValue(n).trim(); }
+  // CSS değişkeni okuma: getComputedStyle pahalı olduğu için tema ve vurgu rengi değişmedikçe önbellekten
+  var CSSV = {}, CSSV_ANAHTAR = '';
+  function cssv(n) {
+    var a = (document.documentElement.getAttribute('data-theme') || '') + '|' + document.body.style.cssText + '|' + document.documentElement.style.cssText;
+    if (a !== CSSV_ANAHTAR) { CSSV = {}; CSSV_ANAHTAR = a; }
+    return n in CSSV ? CSSV[n] : (CSSV[n] = getComputedStyle(document.body).getPropertyValue(n).trim());
+  }
   function nf(v, d) { return VK.NF({ maximumFractionDigits: d == null ? 1 : d }).format(v); }
   function pctf(p) {
     if (Math.abs(p) < 0.05) return '%0';
@@ -118,12 +124,23 @@
     };
     id = id || 1;
     var tam = function () {
+      // İlk ziyaret hızlandırması: parça satırları her zaman 2–49 ya da 50–97 aralığındadır (VK.parcala). Ana satırı beklemeden
+      // iki aralık da ana satırla aynı anda istenir; ana satır gelince yalnızca listelenen parçalar alınır, eksik kalan olursa tek tek okunur.
+      var tahmin = function (q) { return qs ? fetch(base + q + '&apikey=' + encodeURIComponent(C.key)).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }) : Promise.resolve([]); };   // başarısız olursa yöntem değiştirmez
+      var on = id === 1 ? [tahmin('id,data&id=gte.2&id=lte.49'), tahmin('id,data&id=gte.50&id=lte.97')] : null;
       return al('data,updated_at&id=eq.' + id).then(function (anaT) {
         var rows = JSON.parse(anaT), d = rows[0] && rows[0].data, at = rows[0] && rows[0].updated_at;
         if (!d || !d.parcalar || !d.parcalar.length) { onbellekYaz(id, at, anaT, []); return d; }
-        // Büyük veri birkaç satıra bölünerek saklanır: parçaları paralel oku ve birleştir
-        return Promise.all(d.parcalar.map(function (pid) { return al('id,data&id=eq.' + pid); }))
-          .then(function (ts) { onbellekYaz(id, at, anaT, ts); return VK.birlestir(d, [].concat.apply([], ts.map(function (t) { return JSON.parse(t); }))); });
+        var tekTek = function (pids) { return Promise.all(pids.map(function (pid) { return al('id,data&id=eq.' + pid); })); };
+        var hazir = on ? Promise.all(on).then(function (ab) {
+          var by = {}; ab[0].concat(ab[1]).forEach(function (r) { by[r.id] = r; });
+          var eksik = d.parcalar.filter(function (pid) { return !by[pid]; });
+          return (eksik.length ? tekTek(eksik) : Promise.resolve([])).then(function (ek) {
+            ek.forEach(function (t) { JSON.parse(t).forEach(function (r) { by[r.id] = r; }); });
+            return d.parcalar.map(function (pid) { return JSON.stringify(by[pid] ? [by[pid]] : []); });
+          });
+        }) : tekTek(d.parcalar);
+        return hazir.then(function (ts) { onbellekYaz(id, at, anaT, ts); return VK.birlestir(d, [].concat.apply([], ts.map(function (t) { return JSON.parse(t); }))); });
       });
     };
     // Tarayıcı önbelleği: yalnızca güncelleme zamanını sor; değişmemişse veriyi yeniden indirme
@@ -1557,7 +1574,12 @@
     });
     return best;
   }
+  var NUFUS_ONB = new WeakMap();
   function nufusG(gs) {
+    if (gs && NUFUS_ONB.has(gs)) return NUFUS_ONB.get(gs);
+    var r = nufusG_(gs); if (gs) NUFUS_ONB.set(gs, r); return r;
+  }
+  function nufusG_(gs) {
     var n = function (s) { return VK.norm ? VK.norm(s) : String(s).toLowerCase(); };
     var c = (gs || []).filter(function (g) { return !g.formul; });
     return c.filter(function (g) { return g.kod === 'nufus'; })[0] ||
@@ -2683,7 +2705,8 @@
     if (w && ww.every(function (x) { return x > 0; })) { var sw = ww.reduce(function (a, b) { return a + b; }, 0); return v.reduce(function (a, b, k) { return a + b * ww[k]; }, 0) / sw; }
     return v.reduce(function (a, b) { return a + b; }, 0) / v.length;
   }
-  function ilNufusKod() { var g = nufusG(ST.ds.gostergeler.filter(function (x) { return VK.years(ST.ds, x.kod).length; })); return g ? g.kod : null; }
+  // il nüfus göstergesinin kodu veri seti başına bir kez bulunur (analizde nüfus ağırlığı için her grafikte çağrılıyordu)
+  function ilNufusKod() { if (ST._nkDs === ST.ds) return ST._nk; var g = nufusG(ST.ds.gostergeler.filter(function (x) { return VK.years(ST.ds, x.kod).length; })); ST._nkDs = ST.ds; ST._nk = g ? g.kod : null; return ST._nk; }
   function nufusAgirlik(y) {
     var nk = ilNufusKod(), ys = nk ? VK.years(ST.ds, nk) : []; if (!ys.length) return null;
     var yy = ys.reduce(function (a, b) { return Math.abs(b - y) < Math.abs(a - y) ? b : a; });

@@ -32,6 +32,7 @@
     'kirikkale': 71, 'kirsehir': 40, 'kirklareli': 39, 'canakkale': 17, 'cankiri': 18, 'corum': 19
   };
 
+  var STATS_ONB = new WeakMap();
   var D = {
     iller: [], byKod: {}, bySlug: {}, byNorm: {},
 
@@ -87,6 +88,11 @@
 
     stats: function (arr) {
       if (!arr || !arr.length) return null;
+      // aynı dizi için sonuç önbellekte (veri dizileri değişmez); dönen nesne paylaşıldığı için dondurulur
+      var on = STATS_ONB.get(arr); if (on !== undefined) return on;
+      var s = D._stats(arr); STATS_ONB.set(arr, s ? Object.freeze(s) : s); return s ? STATS_ONB.get(arr) : s;
+    },
+    _stats: function (arr) {
       // Float64Array sayısal sıralama: karşılaştırma işlevli sort'tan belirgin biçimde hızlı
       var v = new Float64Array(arr.length), m = 0;
       for (var i = 0; i < arr.length; i++) { var x = arr[i]; if (x != null && isFinite(x)) v[m++] = x; }
