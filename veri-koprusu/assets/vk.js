@@ -1617,7 +1617,7 @@
   }
   function sayilarCumle(ad, o, kapsam) {
     if (!o.nufus) return '';
-    var s = esc(ad) + ' ' + o.nufus.y + ' yılında ' + VK.fmt(o.nufus.v, { ondalik: 0 }) + ' kişilik nüfusuyla ' + kapsam + ' ' + VK.ek3(o.nufus.r) + ' sırada.';
+    var s = esc(ad) + ' ' + o.nufus.y + ' yılında ' + VK.fmt(o.nufus.v, { ondalik: 0 }) + ' kişilik nüfusuyla ' + kapsam + ' ' + o.nufus.r + '. sırada.';
     if (o.nufus.d != null && isFinite(o.nufus.d)) s += ' ' + o.nufus.y0 + '–' + o.nufus.y + ' arasında nüfus ' + (Math.abs(o.nufus.d) < 0.5 ? 'hemen hemen aynı kaldı' : '%' + nf(Math.abs(o.nufus.d), 1) + (o.nufus.d > 0 ? ' arttı' : ' azaldı')) + '.';
     return s;
   }
