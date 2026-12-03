@@ -712,7 +712,7 @@
    "kaynak_id": "saglik",
    "kaynak": "Sağlık Bakanlığı Sağlık İstatistikleri Yıllığı",
    "url": "https://sbsgm.saglik.gov.tr/TR-93566/saglik-istatistikleri-yilligi.html",
-   "alindi": "2026-12-02T05:37:51Z",
+   "alindi": "2026-12-03T05:14:29Z",
    "durum": "tamam",
    "il_gosterge": 31,
    "ilce_gosterge": 0,
@@ -731,9 +731,9 @@
     "2024: kurum 81 il, ahb_acil 0 il, acil 81 il, kullanim 81 il, yatis 81 il, personel 81 il"
    ],
    "dosya": "saglik.json",
-   "boyut": 94813,
+   "boyut": 94903,
    "ekler": [],
-   "sure_sn": 34
+   "sure_sn": 32
   },
   "ticaret": {
    "kaynak_id": "ticaret",
@@ -807,5 +807,5 @@
    "sure_sn": 4
   }
  },
- "guncelleme": "2026-12-02T09:42:02Z"
+ "guncelleme": "2026-12-03T05:14:29Z"
 }
