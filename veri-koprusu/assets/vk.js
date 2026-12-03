@@ -123,6 +123,8 @@
       }, function (e) { if (qs) { qs = false; return al(q); } throw e; });
     };
     id = id || 1;
+    // yayın tarihi veri setinde yoksa satırın güncellenme zamanı kullanılır (ana sayfadaki "Son güncelleme")
+    var tarihli = function (d, at) { if (d && !d.guncelleme && at) d.guncelleme = at; return d; };
     var tam = function () {
       // İlk ziyaret hızlandırması: parça satırları her zaman 2–49 ya da 50–97 aralığındadır (VK.parcala). Ana satırı beklemeden
       // iki aralık da ana satırla aynı anda istenir; ana satır gelince yalnızca listelenen parçalar alınır, eksik kalan olursa tek tek okunur.
@@ -130,6 +132,7 @@
       var on = id === 1 ? [tahmin('id,data&id=gte.2&id=lte.49'), tahmin('id,data&id=gte.50&id=lte.97')] : null;
       return al('data,updated_at&id=eq.' + id).then(function (anaT) {
         var rows = JSON.parse(anaT), d = rows[0] && rows[0].data, at = rows[0] && rows[0].updated_at;
+        tarihli(d, at);
         if (!d || !d.parcalar || !d.parcalar.length) { onbellekYaz(id, at, anaT, []); return d; }
         var tekTek = function (pids) { return Promise.all(pids.map(function (pid) { return al('id,data&id=eq.' + pid); })); };
         var hazir = on ? Promise.all(on).then(function (ab) {
@@ -148,8 +151,8 @@
       if (!c) return tam();
       return al('updated_at&id=eq.' + id).then(function (t) {
         var rows = JSON.parse(t);
-        return rows[0] && rows[0].updated_at === c.at ? c.d() : tam();
-      }, function () { return c.d(); });
+        return rows[0] && rows[0].updated_at === c.at ? tarihli(c.d(), c.at) : tam();
+      }, function () { return tarihli(c.d(), c.at); });
     });
   }
   /* Veri önbelleği (Cache Storage). Sunucudan gelen metinler olduğu gibi saklanır (yeniden JSON'a çevirme maliyeti yok).
