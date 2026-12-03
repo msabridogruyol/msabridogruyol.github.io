@@ -20,8 +20,11 @@ VERI = os.path.join(KOK, 'veri')
 AYRISTIR = os.path.join(KOK, 'araclar', 'resmi_ayristir.py')
 DN = re.compile(r'\[\d+\]')
 
+GORUNMEZ = re.compile('[\u00ad\u200b\u200c\u200d\ufeff]')
+
 def norm(fikralar):
-    return re.sub(r'\s+', ' ', DN.sub('', ' '.join(fikralar or []))).strip()
+    t = GORUNMEZ.sub('', DN.sub('', ' '.join(fikralar or []))).replace('\u00a0', ' ')
+    return re.sub(r'\s+', ' ', t).strip()
 
 def iz(fikralar):
     return hashlib.sha1(norm(fikralar).encode('utf-8')).hexdigest()[:16]
@@ -29,6 +32,9 @@ def iz(fikralar):
 def iframe_url(kaynak):
     # mevzuat?MevzuatNo=..&MevzuatTur=..&MevzuatTertip=.. → metnin bulunduğu iç çerçeve
     q = kaynak.split('?', 1)[1] if '?' in kaynak else ''
+    if not q:  # ör. "mevzuat.gov.tr (MevzuatNo 2709, Tertip 5) konsolide metin"
+        no = re.search(r'MevzuatNo\D*(\d+)', kaynak); te = re.search(r'Tertip\D*(\d+)', kaynak)
+        if no: q = 'MevzuatNo=%s&MevzuatTur=1&MevzuatTertip=%s' % (no.group(1), te.group(1) if te else '5')
     return 'https://www.mevzuat.gov.tr/anasayfa/MevzuatFihristDetayIframe?' + q
 
 def metinleri_cek(kanunlar):

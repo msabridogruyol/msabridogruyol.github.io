@@ -4,6 +4,11 @@ name: Hak Pusulası mevzuat takibi
 
 on:
   workflow_dispatch:
+    inputs:
+      taban:
+        description: 'Karşılaştırma tabanını bugünkü metinle yenile (sitedeki maddeler güncellendikten sonra)'
+        type: boolean
+        default: false
   schedule:
     - cron: '41 4 * * 1'   # her pazartesi
 
@@ -22,7 +27,7 @@ jobs:
       - run: |
           pip install playwright
           python -m playwright install --with-deps chromium
-      - run: python hak-pusulasi/araclar/mevzuat_takip.py
+      - run: python hak-pusulasi/araclar/mevzuat_takip.py ${{ inputs.taban && '--taban' || '' }}
       - run: |
           cp hak-pusulasi/veri/takip.json hak-pusulasi/veri/takip_taban.json /tmp/
           git fetch -q origin main && git checkout -q -f -B main origin/main
