@@ -817,7 +817,7 @@
      ANALİZ ÖLÇÜLERİ (Analizler sayfası)
      ------------------------------------------------------------------ */
   function clean(arr) { return (arr || []).filter(function (x) { return x != null && isFinite(x); }); }
-  D.cv = function (arr) { var st = D.stats(arr); return st && st.mean ? st.sd / Math.abs(st.mean) * 100 : null; };
+  D.cv = function (arr) { var st = D.stats(arr); if (!st || !(st.mean > 0)) return null; var en = Math.min.apply(null, arr.filter(function (v) { return v != null && isFinite(v); })); if (en < 0) return null; return st.sd / st.mean * 100; };
   D.gini = function (arr) {
     var v = clean(arr).filter(function (x) { return x >= 0; }).sort(function (a, b) { return a - b; }), n = v.length;
     if (n < 2) return null; var s = 0, t = 0;

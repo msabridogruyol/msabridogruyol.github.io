@@ -284,7 +284,7 @@
     var yonlu = gg.yon === 'yuksek_iyi' || gg.yon === 'dusuk_iyi';
     if (!yonlu || ys.length < 4 || gg.toplanabilir) {
       card.hidden = false; el.innerHTML = '';
-      $('x-proj-meta').textContent = !yonlu ? 'Bu göstergede olumlu kabul edilen yön tanımlı değil; yetişme hesaplanmaz.' : gg.toplanabilir ? 'Ham sayılarda Türkiye ortalamasına yetişme anlamlı değil; kişi başı ya da oran göstergesi seçin.' : 'En az dört yıllık veri gerekir.';
+      $('x-proj-meta').textContent = !yonlu ? 'Bu göstergede olumlu kabul edilen yön tanımlı değil; ulaşma süresi hesaplanmaz.' : gg.toplanabilir ? 'Ham sayılarda Türkiye ortalamasına ulaşma süresi anlamlı değil; kişi başı ya da oran göstergesi seçin.' : 'En az dört yıllık veri gerekir.';
       $('x-proj-csv').hidden = true; return;
     }
     $('x-proj-csv').hidden = false;
@@ -306,7 +306,7 @@
     rows.sort(function (p, q) { return (p.yil == null ? 1e9 : p.yil) - (q.yil == null ? 1e9 : q.yil); });
     var yet = rows.filter(function (r) { return r.yil != null; }), yetmez = rows.length - yet.length;
     $('x-proj-meta').textContent = son[0] + '–' + yL + ' arasındaki doğrusal eğilim sürerse, Türkiye değerine henüz ulaşmamış ' + rows.length + ' ilin bu değere kaç yılda ulaşacağı. Türkiye yılda ' + (bTR >= 0 ? '+' : '−') + VK.fmt(Math.abs(bTR), gg) + I.unit(gg) + ' değişiyor. ' + yet.length + ' il aradaki farkı kapatıyor, ' + yetmez + ' ilde fark açılıyor ya da sabit. Bu bir öngörü değil, mevcut hızın sürmesi varsayımıdır.';
-    var fy = function (r) { if (r.yil == null) return '<span class="vk-neg">Yetişmiyor</span>'; if (r.yil > 50) return '50 yıldan fazla'; return '≈ ' + Math.max(yL + 1, Math.ceil(yL + r.yil)) + ' <small>(' + nf(r.yil, r.yil < 10 ? 1 : 0) + ' yıl)</small>'; };
+    var fy = function (r) { if (r.yil == null) return '<span class="vk-neg">Bu eğilimle ulaşmıyor</span>'; if (r.yil > 50) return '50 yıldan fazla'; return '≈ ' + Math.max(yL + 1, Math.ceil(yL + r.yil)) + ' <small>(' + nf(r.yil, r.yil < 10 ? 1 : 0) + ' yıl)</small>'; };
     el.innerHTML = '<thead><tr><th>İl</th><th class="num">' + yL + '</th><th class="num">Türkiye</th><th class="num">İlin yıllık değişimi</th><th class="num">Türkiye\'ye yetişme</th></tr></thead><tbody>' + rows.map(function (r) {
       return '<tr><td>' + ilLink(r.i) + '</td><td class="num">' + VK.fmt(r.v, gg) + '</td><td class="num">' + VK.fmt(tL, gg) + '</td><td class="num">' + (r.b >= 0 ? '+' : '−') + VK.fmt(Math.abs(r.b), gg) + '</td><td class="num">' + fy(r) + '</td></tr>';
     }).join('') + '</tbody>';
@@ -330,7 +330,7 @@
     var liste = X.sec.map(function (s, k) {
       var x = g(s.kod);
       return '<li style="--c:' + temaRenk(s.kod) + '"><span class="vk-xsec__ad"><b>' + esc(x.ad) + '</b><small>' + esc(x.kategori) + (x.yon === 'notr' || !x.yon ? ' · kaynakta yön tanımsız' : '') + ' · ' + sonYil(s.kod, 70) + '</small></span>' +
-        '<button type="button" class="vk-xsec__yon" data-yon="' + k + '" title="İyi yönünü değiştir">' + (yonOf(s) < 0 ? '↓ düşük iyi' : '↑ yüksek iyi') + '</button>' + '<label class="vk-xsec__w"><span class="sr">Ağırlık</span><input type="range" min="0" max="5" step="1" value="' + s.w + '" data-k="' + k + '"><output>' + s.w + '</output></label><button type="button" class="vk-xsec__sil" data-sil="' + k + '" aria-label="' + esc(x.ad) + ' göstergesini çıkar">×</button></li>';
+        '<button type="button" class="vk-xsec__yon" data-yon="' + k + '" title="Olumlu kabul edilen yönü değiştir">' + (yonOf(s) < 0 ? '↓ düşük değer olumlu' : '↑ yüksek değer olumlu') + '</button>' + '<label class="vk-xsec__w"><span class="sr">Ağırlık</span><input type="range" min="0" max="5" step="1" value="' + s.w + '" data-k="' + k + '"><output>' + s.w + '</output></label><button type="button" class="vk-xsec__sil" data-sil="' + k + '" aria-label="' + esc(x.ad) + ' göstergesini çıkar">×</button></li>';
     }).join('');
     el.innerHTML = '<ul class="vk-xsec">' + liste + '</ul><div class="vk-xsec__ekle"><label><span class="sr">Gösterge ekle</span><input type="search" id="x-ara" placeholder="Gösterge ekle: okuma yazma, işsizlik, kişi başı…" autocomplete="off"></label><div class="vk-chips" id="x-oneri"></div><button type="button" class="btn btn--sm" id="x-sifirla">Varsayılana dön</button></div>';
     var ara = $('x-ara'), oneri = $('x-oneri');
@@ -456,7 +456,7 @@
     harita(el, function (i) { return grupOf[i] == null ? null : gr[grupOf[i]].renk; }, function (i) { return '<b>' + esc(ilAd(i)) + '</b>' + (grupOf[i] == null ? '<span>Yeterli veri yok</span>' : '<span>Grup ' + (grupOf[i] + 1) + ': ' + esc(gr[grupOf[i]].ad) + '</span>'); });
     var mx = 2;
     var prof = '<div class="vk-tablewrap"><table class="vk-table vk-xprof"><thead><tr><th>Gösterge</th>' + gr.map(function (x, gi) { return '<th class="num"><i class="vk-xdot" style="background:' + x.renk + '"></i>' + (gi + 1) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-      cols.map(function (cc, j) { return '<tr><td>' + esc(cc.g.ad) + '</td>' + gr.map(function (x) { var v = x.ort[j], t = Math.max(-1, Math.min(1, v / mx)); return '<td class="num" style="background:' + iraksak()(t) + ';color:' + (Math.abs(t) > 0.6 ? '#fff' : 'var(--ink)') + '">' + (v >= 0 ? '+' : '−') + nf(Math.abs(v), 1) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div><p class="vk-meta">Hücreler grubun ortalama z-skorudur ("düşük iyi" olarak işaretlenen göstergeler ters çevrilmiştir): mavi Türkiye ortalamasından iyi, turuncu kötü.</p>';
+      cols.map(function (cc, j) { return '<tr><td>' + esc(cc.g.ad) + '</td>' + gr.map(function (x) { var v = x.ort[j], t = Math.max(-1, Math.min(1, v / mx)); return '<td class="num" style="background:' + iraksak()(t) + ';color:' + (Math.abs(t) > 0.6 ? '#fff' : 'var(--ink)') + '">' + (v >= 0 ? '+' : '−') + nf(Math.abs(v), 1) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div><p class="vk-meta">Hücreler grubun ortalama z-skorudur (düşük değerin olumlu kabul edildiği göstergeler ters çevrilmiştir): mavi, değerin Türkiye ortalamasından olumlu kabul edilen yönde; turuncu ters yönde ayrıştığını gösterir.</p>';
     $('x-tip-yan').innerHTML = lejant(gr.map(function (x, gi) { return [x.renk, (gi + 1) + '. ' + x.ad + ' (' + x.uy.length + ' il)']; })) + prof;
     $('x-tip-sonuc').innerHTML = '<h4>Gruplar</h4><ul>' + gr.map(function (x, gi) { return '<li><b>' + (gi + 1) + '. ' + esc(x.ad) + '</b> — ' + x.uy.map(ilLink).join(', ') + '</li>'; }).join('') + '</ul><p class="vk-meta">Gruplar arası fark toplam değişkenliğin %' + nf(ayr, 0) + '\'ini açıklıyor' + (ayr < 45 ? '; oran düşük, iller arasında keskin ayrım yok, gruplar yaklaşık sınırlar olarak okunmalı.' : '.') + ' Gruplar endeks puanına göre sıralanmıştır. Sonuç, seçilen göstergelere ve grup sayısına bağlıdır.</p>';
     $('x-tip-csv').onclick = function () { csv('veri-koprusu-il-tipolojisi.csv', ['İl', 'Grup', 'Grup adı'].concat(cols.map(function (cc) { return cc.g.ad + ' (z)'; })), ids.map(function (ii) { return [ilAd(ii), grupOf[ii] + 1, gr[grupOf[ii]].ad].concat(cols.map(function (cc) { return cc.z[ii] == null ? '' : +cc.z[ii].toFixed(3); })); })); };
@@ -825,7 +825,7 @@
   }
 
   /* ================================================================ 14. Sıralama grafiği (yıllar boyunca) */
-  function renkYon(yukari) { var dk = I.isDark(); return yukari ? (dk ? '#4cc38a' : '#1d8f5a') : (dk ? '#f0915f' : '#c4561f'); }
+  function renkYon(yukari) { var dk = I.isDark(); return yukari ? (dk ? '#8fbaf3' : '#1d5fb3') : (dk ? '#f3b27a' : '#c0640f'); }
   function bump() {
     var gg = X.g, el = $('x-bump'), sel = $('x-bump-il');
     var ys = VK.years(ST.ds, gg.kod).filter(function (y) { var a = VK.values(ST.ds, gg.kod, y); return a && a.filter(function (v) { return v != null; }).length >= 60; }).slice(-12);
@@ -859,7 +859,7 @@
     s += etik.map(function (o) { return '<text x="' + (PX(son) + 8).toFixed(1) + '" y="' + (o.y + 4).toFixed(1) + '" font-size="12" font-weight="600" fill="' + o.c + '">' + esc(o.t) + '</text>'; }).join('');
     el.innerHTML = s + '</svg>';
     el.onclick = function (ev) { var p = ev.target.closest('path[data-i]'); if (!p) return; X.bumpIl = +p.dataset.i === X.bumpIl ? null : +p.dataset.i; bump(); };
-    $('x-bump-meta').textContent = ys[0] + '–' + ys[son] + ', her yıl verisi olan iller arasında sıra. ' + (gg.yon === 'dusuk_iyi' ? 'Düşük değer 1. sırada.' : gg.yon === 'yuksek_iyi' ? 'Yüksek değer 1. sırada.' : 'Büyükten küçüğe sıralı.') + ' Yeşil: en çok yükselen 3 il, turuncu: en çok gerileyen 3 il. Bir çizgiye tıklayarak ya da listeden seçerek il vurgulayın.';
+    $('x-bump-meta').textContent = ys[0] + '–' + ys[son] + ', her yıl verisi olan iller arasında sıra. ' + (gg.yon === 'dusuk_iyi' ? 'Düşük değer 1. sırada.' : gg.yon === 'yuksek_iyi' ? 'Yüksek değer 1. sırada.' : 'Büyükten küçüğe sıralı.') + ' Mavi: sırası en çok yükselen 3 il, turuncu: sırası en çok düşen 3 il. Bir çizgiye tıklayarak ya da listeden seçerek il vurgulayın.';
   }
 
   /* ================================================================ 15. İlk ve son yıl: 81 il ortalamasına göre konum */

@@ -39,7 +39,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="assets/vk.css?v=202612022000">
+<link rel="stylesheet" href="assets/vk.css?v=202612030900">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -582,7 +582,7 @@
           <div class="vk-line" id="a-sigma"></div><div class="vk-keys" id="a-sigma-keys"></div>
         </article>
         <article class="panel vk-card">
-          <h2 class="vk-h3">Geride olan iller yetişiyor mu?</h2>
+          <h2 class="vk-h3">Başlangıç değeri düşük iller daha hızlı mı değişiyor?</h2>
           <p class="vk-meta" id="a-beta-meta">Her nokta bir il: başlangıç yılındaki değer ve sonraki yıllık ortalama değişim.</p>
           <div class="vk-scatter" id="a-beta"></div>
         </article>
@@ -672,7 +672,7 @@
       </article>
       <article class="panel vk-card" id="x-endeks-card">
         <div class="vk-card__head"><h2 class="vk-h3">Kendi bileşik endeksinizi oluşturun</h2><span><label class="fld-inline vk-inline-sel"><span>Ölçekleme</span><select id="x-yontem" data-track="Analiz: Endeks yöntemi"><option value="mm">En düşük–en yüksek (0–100)</option><option value="z">Standart sapma (z-skor)</option></select></label> <button class="btn btn--sm" type="button" id="x-endeks-csv" data-track="Analiz: Endeks CSV">CSV</button></span></div>
-        <p class="vk-meta">Göstergeleri ekleyin ve ağırlık verin. "Düşük iyi" göstergeler (ör. işsizlik) ters çevrilir; kaynakta yönü tanımlı olmayan göstergelerde yönü düğmeyle siz seçin. Her gösterge kendi en son yılıyla kullanılır; bir ilde göstergelerin ağırlıkça %60'ından azı varsa o il hesaplanmaz.</p>
+        <p class="vk-meta">Göstergeleri ekleyin ve ağırlık verin. Düşük değerin olumlu kabul edildiği göstergeler (ör. işsizlik) ters çevrilir; kaynakta yönü tanımlı olmayan göstergelerde yönü düğmeyle siz seçin. Her gösterge kendi en son yılıyla kullanılır; bir ilde göstergelerin ağırlıkça %60'ından azı varsa o il hesaplanmaz.</p>
         <div id="x-secim"></div>
         <div class="vk-xgrid"><div class="vk-xmap" id="x-endeks-map"></div><div id="x-endeks-yan"></div></div>
         <div class="vk-sonuc" id="x-endeks-sonuc"></div>
@@ -696,7 +696,7 @@
         <div class="vk-sonuc" id="x-ikiz-sonuc"></div>
       </article>
       <article class="panel vk-card" id="x-bekl-card">
-        <div class="vk-card__head"><h2 class="vk-h3">Beklenen ve gerçekleşen: hangi iller koşullarına göre iyi ya da kötü?</h2><button class="btn btn--sm" type="button" id="x-bekl-csv" data-track="Analiz: Beklenen CSV">CSV</button></div>
+        <div class="vk-card__head"><h2 class="vk-h3">Beklenen ve gerçekleşen: hangi illerde değer koşullara göre beklenenden yüksek ya da düşük?</h2><button class="btn btn--sm" type="button" id="x-bekl-csv" data-track="Analiz: Beklenen CSV">CSV</button></div>
         <p class="vk-meta">Hedef gösterge, seçtiğiniz açıklayıcı göstergelerle doğrusal regresyonla tahmin edilir. Gerçek değeri tahminden belirgin yüksek ya da düşük iller, benzer koşullardaki illere göre ayrışanlardır. İlişki nedensellik göstermez.</p>
         <div class="vk-controls vk-controls--grid" id="x-bekl-ctrl"></div>
         <div class="vk-xgrid"><div class="vk-xmap" id="x-bekl-map"></div><div id="x-bekl-yan"></div></div>
@@ -811,7 +811,7 @@
 <script src="../assets/config.js"></script>
 <script src="assets/vk-data.js?v=202612021000"></script>
 <script src="assets/vk-wiki.js?v=202612021300"></script>
-<script src="assets/vk.js?v=202612022000"></script>
+<script src="assets/vk.js?v=202612030900"></script>
 <script src="../assets/tracker.js?v=202611301730"></script>
 </body>
 </html>

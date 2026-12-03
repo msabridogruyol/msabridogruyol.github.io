@@ -170,7 +170,7 @@
   }
 
   /* ---------------------------------------------------------- görseller (SVG) */
-  var BORDO = '#7D1D33', GRI = '#8a8f9c', YESIL = '#1f8a5b', KIRMIZI = '#c0392b';
+  var BORDO = '#7D1D33', GRI = '#8a8f9c', YESIL = '#1d5fb3', KIRMIZI = '#c0640f';
   function tonlar(renk) { return [0.14, 0.32, 0.52, 0.74, 0.95].map(function (t) { return I.mixHex('#f4f5f7', renk, t); }); }
   function esikler(a) {
     var v = a.filter(function (x) { return x != null; }).sort(function (p, q) { return p - q; }); if (!v.length) return [];
@@ -550,7 +550,7 @@
   }
   function temaGorsel(t, gs) {
     var h = '', kr = L.tur === 'turkiye' ? '' : karne(gs, t.renk), ad = L.ad(U);
-    if (kr) h += sekil('Grafik', ad + ', ' + t.ad + ' göstergelerinde ' + L.ustAd + ' ile karşılaştırma (' + L.ustAd + ' = 100)', kr, 'Son yıl değerleri. Yönü tanımlı göstergelerde yeşil, değerin ' + L.ustAd + ' değerinden olumlu kabul edilen yönde (yüksek ya da düşük) ayrıştığını, kırmızı ters yönde ayrıştığını gösterir.', kaynaklarYaz(gs.filter(function (g) { return !g.toplanabilir; })));
+    if (kr) h += sekil('Grafik', ad + ', ' + t.ad + ' göstergelerinde ' + L.ustAd + ' ile karşılaştırma (' + L.ustAd + ' = 100)', kr, 'Son yıl değerleri. Yönü tanımlı göstergelerde mavi, değerin ' + L.ustAd + ' değerinden olumlu kabul edilen yönde (yüksek ya da düşük) ayrıştığını, turuncu ters yönde ayrıştığını gösterir.', kaynaklarYaz(gs.filter(function (g) { return !g.toplanabilir; })));
     var g = haritaGostergesi(gs), s = g && seri(g), o = s && s[s.length - 1];
     if (!o) return h ? '<div class="kent-tema__gorsel kent-tema__gorsel--tek">' + h + '</div>' : '';
     if (L.tur === 'ilce') {
@@ -872,10 +872,12 @@
       b.ts.forEach(function (t) {
         var gs = sec(t); if (!gs.length) return;
         icler.push(t.ad);
-        h += '<section class="kent-tema" style="--c:' + t.renk + '">' + (t.tek ? '' : '<h3>' + (i + 1) + '.' + icler.length + '. ' + esc(t.ad) + '</h3>') + (t.aciklama ? '<p class="kent-tema__ac">' + esc(t.aciklama) + '</p>' : '');
-        h += temaGorsel(t, gs);
+        // bir bölümün bütün alt başlıkları (tablo, grafik, harita) bölümün rengini kullanır: bölüm içinde tek renk
+        var tb = Object.assign({}, t, { renk: bRenk });
+        h += '<section class="kent-tema" style="--c:' + bRenk + '">' + (t.tek ? '' : '<h3>' + (i + 1) + '.' + icler.length + '. ' + esc(t.ad) + '</h3>') + (t.aciklama ? '<p class="kent-tema__ac">' + esc(t.aciklama) + '</p>' : '');
+        h += temaGorsel(tb, gs);
         if (L.tur === 'il' && /tarım/i.test(t.ad)) h += '<div data-ek="tarim"></div>';
-        h += gs.map(function (g) { return blok(g, t.renk); }).join('') + '</section>';
+        h += gs.map(function (g) { return blok(g, bRenk); }).join('') + '</section>';
       });
       bolIc.push({ i: i, ad: b.ad, ts: icler });
       return icler.length || i === 0 ? h + '</section>' : '';
