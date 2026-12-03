@@ -1,3 +1,2 @@
-# Bu dosya değişince "Veri topla" çalışır. Satır: virgüllü kaynak listesi (boş = hepsi). # ile başlayan satırlar yok sayılır.
-# 2026-12-02 12:50 hayvan sayıları yıl sonu değeri
-tuik_medas,tuik_cip
+# Sağlık verisini yeniden topla (gösterge açıklamaları güncellendi)
+saglik
