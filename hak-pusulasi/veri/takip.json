@@ -1,131 +1,145 @@
 {
- "tarih": "2026-12-03T18:29:14+00:00",
+ "tarih": "2026-12-03T18:31:25+00:00",
  "kanunlar": [
   {
    "id": "anayasa",
    "ad": "Türkiye Cumhuriyeti Anayasası",
    "kaynak": "mevzuat.gov.tr (MevzuatNo 2709, Tertip 5) konsolide metin",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 198,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   },
   {
    "id": "kvkk",
    "ad": "Kişisel Verilerin Korunması Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6698&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 36,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   },
   {
    "id": "tkhk",
    "ad": "Tüketicinin Korunması Hakkında Kanun",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6502&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 95,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   },
   {
    "id": "is",
    "ad": "İş Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4857&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 137,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   },
   {
    "id": "tmk",
    "ad": "Türk Medeni Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=4721&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 1031,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   },
   {
    "id": "tck",
    "ad": "Türk Ceza Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5237&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 349,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   },
   {
    "id": "kabahatler",
    "ad": "Kabahatler Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5326&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 53,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   },
   {
    "id": "cmk",
    "ad": "Ceza Muhakemesi Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 349,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   },
   {
    "id": "tbk",
    "ad": "Türk Borçlar Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6098&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 649,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   },
   {
    "id": "ssgss",
    "ad": "Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 244,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   },
   {
    "id": "hmk",
    "ad": "Hukuk Muhakemeleri Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6100&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 459,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   },
   {
    "id": "iyuk",
    "ad": "İdari Yargılama Usulü Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2577&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 82,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   },
   {
    "id": "iik",
    "ad": "İcra ve İflas Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=2004&MevzuatTur=1&MevzuatTertip=3",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 478,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   },
   {
    "id": "ttk",
    "ad": "Türk Ticaret Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "taban_olusturuldu",
+   "durum": "guncel",
    "madde_resmi": 1551,
    "degisen": [],
-   "yeni": []
+   "yeni": [],
+   "kaldirilan": []
   }
  ]
 }
