@@ -5,7 +5,7 @@
    Kütüphaneler (jsPDF, AutoTable, yazı tipi) yalnızca ilk rapor istendiğinde yüklenir.
 
    Model:
-   { tur, ad, alt, yatay, ozet: [[etiket, değer, not]], notlar: [metin], dosya,
+   { tur, ad, alt, yatay, renk, donem, kapakHarita: {src,w,h}, amblem (PNG data URL), ozet: [[etiket, değer, not]], notlar: [metin], dosya,
      tablolar: [{ baslik, aciklama, kolonlar: [{ b, hiza: 'sol'|'orta', gen, spark }],
                   satirlar: [ { grup: 'Başlık', renk, duzey: 1|2 } | { h: [hücre…], iyi: [sütun…], spark: [değerler] } ] }] }
    Hücre metninde "\n" ikinci satırı (gri, küçük) ayırır. */
@@ -55,8 +55,44 @@
       doc.text('Sayfa ' + no + (top ? ' / ' + top : ''), W - K, H - 7.5, { align: 'right' });
     }
 
-    // Kapak bloğu
+    var KN = [20, 26, 51], RENK = rgb(M.renk || BORDO), IC = [];   // IC: içindekiler kayıtları {b, s, d}
+    function sayfaNo() { return doc.internal.getCurrentPageInfo().pageNumber; }
+    function icEkle(b, d) { if (b && !IC.some(function (x) { return x.b === b && x.d === d; })) IC.push({ b: b, s: sayfaNo(), d: d || 1 }); }
+    function zemin() { doc.setFillColor.apply(doc, KN); doc.rect(0, 0, W, H, 'F'); doc.setFillColor.apply(doc, RENK); doc.rect(0, 0, 5, H, 'F'); }
+    function marka(x, y, boy) {
+      if (M.amblem) { try { doc.addImage(M.amblem, 'PNG', x, y, boy, boy); } catch (e) { /* amblem çizilemezse yalnız yazı */ } }
+    }
+
+    // Ön kapak
+    zemin();
+    marka(K + 4, 16, 14);
+    doc.setTextColor(255, 255, 255); doc.setFont('PJS', 'bold'); doc.setFontSize(13); doc.text('Veri Köprüsü', K + 21, 22.4);
+    doc.setFont('PJS', 'normal'); doc.setFontSize(8.5); doc.setTextColor(196, 202, 222); doc.text('Türkiye\'nin 81 ili için açık veri', K + 21, 27.4);
+    doc.setFont('PJS', 'bold'); doc.setFontSize(8.5); doc.setTextColor(255, 255, 255); doc.text(M.tur.toLocaleUpperCase('tr'), W - K, 22.4, { align: 'right' });
+    var ky = 40, alt0 = H - (M.yatay ? 82 : 112);   // başlık bloğu sayfanın alt kısmına oturur, harita aradaki boşluğun ortasına
+    if (M.kapakHarita) {
+      var hw = W - 2 * K - 8, hh = hw * M.kapakHarita.h / M.kapakHarita.w, sinir = alt0 - 14 - 36; if (hh > sinir) { hh = sinir; hw = hh * M.kapakHarita.w / M.kapakHarita.h; }
+      ky = Math.max(alt0, 36 + hh + 14);
+      try { doc.addImage(M.kapakHarita.src, 'PNG', (W - hw) / 2 + 2, 36 + (ky - 14 - 36 - hh) / 2, hw, hh); } catch (e) { /* harita çizilemezse boş */ }
+    } else ky = alt0;
+    doc.setFont('PJS', 'bold'); doc.setFontSize(9.5); doc.setTextColor.apply(doc, acik(RENK, 0.45)); doc.text(M.tur.toLocaleUpperCase('tr'), K + 4, ky); ky += 12;
+    doc.setTextColor(255, 255, 255); doc.setFontSize(M.ad.length > 28 ? 26 : 34);
+    var kb = doc.splitTextToSize(M.ad, W - 2 * K - 8); doc.text(kb, K + 4, ky); ky += kb.length * (M.ad.length > 28 ? 10.5 : 13) - 2;
+    if (M.alt) { doc.setFont('PJS', 'normal'); doc.setFontSize(10.5); doc.setTextColor(196, 202, 222); var ka = doc.splitTextToSize(M.alt, W - 2 * K - 8); doc.text(ka, K + 4, ky + 4); ky += ka.length * 5 + 4; }
+    var bilgi = [['Hazırlanma tarihi', tarih()], ['Hazırlayan', SAHIP]];
+    if (M.donem) bilgi.unshift(['Dönem', M.donem]);
+    var bw = (W - 2 * K - 8) / bilgi.length;
+    doc.setDrawColor(70, 80, 120); doc.setLineWidth(0.3); doc.line(K + 4, H - 44, W - K, H - 44);
+    bilgi.forEach(function (b, i) {
+      doc.setFont('PJS', 'normal'); doc.setFontSize(7.5); doc.setTextColor(160, 168, 196); doc.text(b[0], K + 4 + i * bw, H - 37);
+      doc.setFont('PJS', 'bold'); doc.setFontSize(10); doc.setTextColor(255, 255, 255); doc.text(doc.splitTextToSize(String(b[1]), bw - 4)[0], K + 4 + i * bw, H - 31.5);
+    });
+    doc.setFont('PJS', 'normal'); doc.setFontSize(8); doc.setTextColor(160, 168, 196); doc.text(SITE + '/veri-koprusu', K + 4, H - 14);
+
+    // İlk içerik sayfası
+    doc.addPage();
     ust();
+    icEkle('Özet', 1);
     var y = 24;
     doc.setTextColor.apply(doc, BORDO); doc.setFont('PJS', 'bold'); doc.setFontSize(9); doc.text(M.tur.toLocaleUpperCase('tr'), K, y);
     y += 9; doc.setTextColor.apply(doc, MUREKKEP); doc.setFontSize(22);
@@ -81,6 +117,7 @@
     (M.tablolar || []).forEach(function (T, ti) {
       y += 4;
       if (y > H - 50) { doc.addPage(); ust(); y = 22; }
+      icEkle(T.baslik, 1);
       doc.setFont('PJS', 'bold'); doc.setFontSize(12); doc.setTextColor.apply(doc, MUREKKEP); doc.text(T.baslik, K, y + 3); y += 6;
       if (T.aciklama) { doc.setFont('PJS', 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, GRI); var s = doc.splitTextToSize(T.aciklama, W - 2 * K); doc.text(s, K, y + 2.5); y += s.length * 3.8 + 1; }
       var ncol = T.kolonlar.length, body = [], meta = [];
@@ -116,7 +153,8 @@
         willDrawCell: function (d) { if (d.section === 'body' && d.cell._iki) d.cell.text = []; },
         didDrawCell: function (d) {
           if (d.section !== 'body') return;
-          var m = meta[d.row.index]; if (!m || m.grup) return;
+          var m = meta[d.row.index]; if (m && m.grup && m.duzey !== 2 && d.column.index === 0) { icEkle(String(d.cell.raw && d.cell.raw.content || ''), 2); return; }
+          if (!m || m.grup) return;
           var c = d.cell, kol = T.kolonlar[d.column.index], cx = kol.hiza === 'sol' ? c.x + c.padding('left') : c.x + c.width / 2, al = kol.hiza === 'sol' ? 'left' : 'center';
           if (c._iki) {
             doc.setFont('PJS', d.column.index > 0 ? 'bold' : 'normal'); doc.setFontSize(8.2); doc.setTextColor.apply(doc, m.iyi && m.iyi.indexOf(d.column.index) >= 0 ? YESIL : MUREKKEP);
@@ -145,8 +183,38 @@
     doc.setFont('PJS', 'normal'); doc.setFontSize(7.6); doc.setTextColor.apply(doc, GRI);
     var kay = doc.splitTextToSize('Kaynak: ' + (M.kaynak || 'TÜİK ve ilgili kamu kurumları') + '. Değerler Veri Köprüsü\'nde yayımlanan son verilerdir; her göstergenin yılı yanında belirtilmiştir. Çevrim içi sürüm: ' + (M.url || SITE + '/veri-koprusu'), W - 2 * K);
     doc.text(kay, K, y + 6);
+    // Arka kapak
+    doc.addPage(); zemin();
+    var ay = H * 0.3;
+    marka(W / 2 - 13, ay - 34, 26);
+    doc.setTextColor(255, 255, 255); doc.setFont('PJS', 'bold'); doc.setFontSize(22); doc.text('Veri Köprüsü', W / 2, ay, { align: 'center' });
+    doc.setFont('PJS', 'normal'); doc.setFontSize(10); doc.setTextColor(196, 202, 222);
+    var sl = doc.splitTextToSize('Türkiye\'nin 81 ili, 973 ilçesi ve 7 bölgesi için açık kamu verilerini tek panelde buluşturan bağımsız veri platformu.', W - 70); doc.text(sl, W / 2, ay + 9, { align: 'center' }); ay += 9 + sl.length * 5 + 14;
+    doc.setFont('PJS', 'bold'); doc.setFontSize(11); doc.setTextColor(255, 255, 255); doc.text('Bu rapor hakkında', K + 14, ay); ay += 7;
+    doc.setFont('PJS', 'normal'); doc.setFontSize(9); doc.setTextColor(206, 211, 228);
+    [M.tur + ': ' + M.ad + (M.alt ? ' (' + M.alt + ')' : '') + '. Bu rapor, Veri Köprüsü\'nde yayımlanan son verilerle ' + tarih() + ' tarihinde otomatik olarak hazırlanmıştır.',
+     'Veriler ' + (M.kaynak || 'TÜİK ve ilgili kamu kurumlarının') + ' yayımladığı istatistiklerden derlenmiştir; her göstergenin yılı tabloda belirtilmiştir. Değerler resmî kaynakların yerine geçmez; güncel değer için ilgili kurumun yayınına başvurulmalıdır.',
+     'Çevrim içi sürüm: ' + (M.url || SITE + '/veri-koprusu')].forEach(function (t) { var a = doc.splitTextToSize(t, W - 2 * K - 28); doc.text(a, K + 14, ay); ay += a.length * 4.6 + 4; });
+    doc.setFontSize(8); doc.setTextColor(160, 168, 196);
+    doc.text('© ' + new Date().getFullYear() + ' ' + SAHIP + ' · Tüm hakları saklıdır · ' + SITE, W / 2, H - 14, { align: 'center' });
+
+    // İçindekiler (ön kapaktan sonra): kayıtlar sayfası bir kaydırılır
+    doc.insertPage(2); ust();
+    var iy = 30, satH = 6.4, sigar = Math.floor((H - 30 - 22) / satH);
+    if (IC.length > sigar) { IC = IC.filter(function (x) { return x.d === 1; }).concat(IC.filter(function (x) { return x.d === 2; })).slice(0, sigar).sort(function (a, b) { return a.s - b.s; }); }
+    doc.setFont('PJS', 'bold'); doc.setFontSize(18); doc.setTextColor.apply(doc, MUREKKEP); doc.text('İçindekiler', K, iy); iy += 11;
+    IC.forEach(function (x) {
+      var s = x.s + 1, gx = x.d === 2 ? K + 6 : K;
+      doc.setFont('PJS', x.d === 1 ? 'bold' : 'normal'); doc.setFontSize(x.d === 1 ? 10.5 : 9.5); doc.setTextColor.apply(doc, x.d === 1 ? MUREKKEP : GRI);
+      var b = doc.splitTextToSize(x.b, W - 2 * K - 30)[0]; doc.text(b, gx, iy);
+      var bx = gx + doc.getTextWidth(b) + 2, sx = W - K - 10; doc.setDrawColor.apply(doc, CIZGI); doc.setLineDashPattern([0.4, 1.2], 0); doc.setLineWidth(0.3); if (sx > bx) doc.line(bx, iy - 0.6, sx, iy - 0.6); doc.setLineDashPattern([], 0);
+      doc.text(String(s), W - K, iy, { align: 'right' });
+      doc.link(gx, iy - 4.5, W - K - gx, 6, { pageNumber: s });
+      iy += satH;
+    });
+
     var top = doc.internal.getNumberOfPages();
-    for (var p = 1; p <= top; p++) { doc.setPage(p); alt(p, top); }
+    for (var p = 2; p < top; p++) { doc.setPage(p); alt(p, top); }
     return doc;
   }
 
