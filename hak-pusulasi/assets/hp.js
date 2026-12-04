@@ -202,6 +202,7 @@
       '<p class="hp-alt">Türkiye\'nin temel kanunlarını madde madde anlatır. Her madde çocuk, genç ve yetişkin için ayrı yazıldı; hepsinde günlük hayattan bir örnek ve resmî metin var.</p>' +
       '<form class="hp-ara" role="search" id="ana-ara"><label class="sr" for="ana-q">Madde ya da konu ara</label><input id="ana-q" type="search" placeholder="Ara: kira artışı, gözaltı, kişisel veri, TCK 81…" autocomplete="off"><button class="btn" type="submit">Ara</button></form></div>' +
       '<dl class="hp-olgular"><div><dt>Kanun</dt><dd>' + d.kanunlar.length + '</dd></div><div><dt>Madde</dt><dd>' + d.toplam.toLocaleString('tr-TR') + '</dd></div><div><dt>Okuma seviyesi</dt><dd>3</dd></div><div><dt>Resmî metin</dt><dd>' + tarihTR(d.metin_tarihi) + '</dd></div></dl></section>' +
+      '<a class="hp-rcagri" href="#/rehber"><span class="hp-rcagri__ico" aria-hidden="true">' + ikon('kalkan', 30) + '</span><span><b>Başına bir şey mi geldi?</b><span>Durumunu seç; hakların neler, ne yapabilirsin, kime başvurabilirsin, adım adım göstereyim.</span></span><span class="hp-rcagri__ok" aria-hidden="true">Rehberi aç →</span></a>' +
       '<section class="hp-bolum" aria-labelledby="h-sev"><div class="hp-bolum__bas"><div><h2 class="hp-h2" id="h-sev">Kaç yaşındasın?</h2><p class="hp-alt">Seçtiğin seviye bütün sayfalarda hatırlanır; istediğin zaman değiştirebilirsin.</p></div></div>' + seviyeKartlari() + '</section>' +
       '<section class="hp-bolum" aria-labelledby="h-konu"><div class="hp-bolum__bas"><div><h2 class="hp-h2" id="h-konu">Hayatın içinden</h2><p class="hp-alt">Kanunun adını bilmen gerekmez; durumunu seç, ilgili maddeler gelsin.</p></div><a class="hp-link" href="#/konular">Bütün konular</a></div><div class="hp-konular">' + d.konular.map(konuKart).join('') + '</div></section>' +
       '<section class="hp-bolum" aria-labelledby="h-kanun"><div class="hp-bolum__bas"><div><h2 class="hp-h2" id="h-kanun">Kanunlar</h2><p class="hp-alt">Her kanun kendi düzeninde, kısım ve bölümleriyle; istersen PDF olarak indir.</p></div></div><div class="hp-kanunlar">' + d.kanunlar.map(kanunKart).join('') + '</div></section>' +
@@ -394,6 +395,48 @@
     var t = b.dataset.kopya, ok = function () { var s = b.querySelector('small'); if (s) { s.textContent = 'Kopyalandı'; setTimeout(function () { s.textContent = 'Kopyalamak için dokunun'; }, 1600); } };
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); olay('click', 'Karar arama ifadesi kopyalandı');
   });
+
+  /* ---------------- Rehber: durumunu seç, ne yapabileceğini öğren ---------------- */
+  var KONU_RENK = { okul: '#2E8B3E', internet: '#5338C2', aile: '#C8102E', calisma: '#B4470F', alisveris: '#0D7680', polis: '#3F5F7F', kira: '#7B4B22' };
+  function rehberVeri() { return ST.rehber ? Promise.resolve(ST.rehber) : json('veri/rehber.json').then(function (r) { return (ST.rehber = r); }); }
+  function rehberSayfa(d, kz, dz) {
+    yukleniyor(true);
+    return Promise.all([rehberVeri(), arama(), sozluk()]).then(function (r) {
+      var R = r[0], A = {}; r[1].forEach(function (x) { A[x.id] = x; }); TERIM_SAYFA = {};
+      var konu = kz && R.konular.filter(function (k) { return k.id === kz; })[0], dur = konu && dz && konu.durumlar.filter(function (x) { return x.id === dz; })[0];
+      baslik('Rehber' + (konu ? ': ' + konu.ad : ''));
+      var adim = dur ? 3 : konu ? 2 : 1;
+      var ust = '<nav class="hp-ust" aria-label="Konum"><a href="#/">Hak Pusulası</a><span aria-hidden="true">/</span>' + (konu ? '<a href="#/rehber">Rehber</a><span aria-hidden="true">/</span>' + (dur ? '<a href="#/rehber/' + konu.id + '">' + esc(konu.ad) + '</a>' : '<span>' + esc(konu.ad) + '</span>') : '<span>Rehber</span>') + '</nav>';
+      var adimlar = '<ol class="hp-adimlar" aria-label="Adımlar">' + ['Konunu seç', 'Durumunu seç', 'Ne yapabilirsin?'].map(function (t, i) { return '<li class="' + (i + 1 < adim ? 'bitti' : i + 1 === adim ? 'simdi' : '') + '"' + (i + 1 === adim ? ' aria-current="step"' : '') + '><span>' + (i + 1) + '</span>' + t + '</li>'; }).join('') + '</ol>';
+      var ic;
+      if (!konu) {
+        ic = '<h1 class="hp-h1">Başına ne geldi?</h1><p class="hp-alt">Konunu seç, sonra durumunu. Hangi hakların olduğunu, ne yapabileceğini ve kime başvurabileceğini göstereyim.</p>' +
+          '<div class="hp-rkonular">' + R.konular.map(function (k) { return '<a class="hp-rkonu" href="#/rehber/' + k.id + '" style="--r:' + (KONU_RENK[k.id] || '#7D1D33') + '"><span class="hp-rkonu__ico">' + ikon(k.ikon, 26) + '</span><b>' + esc(k.ad) + '</b><small>' + k.durumlar.length + ' durum</small></a>'; }).join('') + '</div>';
+      } else if (!dur) {
+        ic = '<h1 class="hp-h1">' + esc(konu.ad) + '</h1><p class="hp-alt">Sana en yakın durumu seç.</p><div class="hp-rdurumlar" style="--r:' + (KONU_RENK[konu.id] || '#7D1D33') + '">' +
+          konu.durumlar.map(function (x) { return '<a class="hp-rdurum" href="#/rehber/' + konu.id + '/' + x.id + '"><span>' + esc(x.soru) + '</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>'; }).join('') +
+          '</div><p class="hp-rgeri"><a class="hp-link" href="#/rehber">← Başka bir konu seç</a></p>';
+      } else {
+        var acil = dur.yerler.indexOf('112') >= 0;
+        ic = '<div class="hp-rsonuc" style="--r:' + (KONU_RENK[konu.id] || '#7D1D33') + '">' +
+          (acil ? '<p class="hp-racil"><b>Acil bir tehlike varsa</b> hemen <a href="tel:112">112</a>\'yi ara.</p>' : '') +
+          '<h1 class="hp-h1">' + esc(dur.soru) + '</h1><div class="hp-rizgara"><div class="hp-rana">' +
+          '<section class="hp-rkart"><h2>Hakların</h2><p class="hp-rozet">' + terimli(dur.ozet) + '</p></section>' +
+          '<section class="hp-rkart"><h2>Ne yapabilirsin?</h2><ol class="hp-radim">' + dur.adim.map(function (t) { return '<li>' + terimli(t) + '</li>'; }).join('') + '</ol></section>' +
+          '<section class="hp-rkart"><h2>Kanun ne diyor?</h2><p class="hp-alt" style="margin-bottom:.8rem">Bu durumla ilgili maddeler; her birini kendi seviyende sade dille okuyabilirsin.</p><div class="hp-ilgili">' + dur.maddeler.map(function (id) { var x = A[id]; var kk = id.slice(0, id.indexOf('-'));
+            return '<a href="' + mLink(id) + '"><b>' + esc((d.byId[kk] ? d.byId[kk].kisa : kk) + ' ' + (x ? x.no : '')) + '</b><span>' + esc(x ? x.b : '') + '</span></a>'; }).join('') + '</div></section>' +
+          '</div><aside class="hp-ryan">' +
+          '<section class="hp-rkart hp-rkart--yer"><h2>Kime başvurabilirsin?</h2><div class="hp-ryerler">' + dur.yerler.map(function (y) { var Y = R.yerler[y]; if (!Y) return ''; var h = Y.tel ? 'tel:' + Y.tel : Y.url;
+            return (h ? '<a class="hp-ryer" href="' + esc(h) + '"' + (Y.url ? ' target="_blank" rel="noopener"' : '') + '>' : '<div class="hp-ryer">') + (Y.tel ? '<span class="hp-ryer__tel">' + esc(Y.tel) + '</span>' : '') + '<b>' + esc(Y.ad) + '</b><span>' + esc(Y.not) + '</span>' + (h ? '</a>' : '</div>'); }).join('') + '</div></section>' +
+          '</aside></div>' +
+          '<p class="hp-rgeri"><a class="hp-link" href="#/rehber/' + konu.id + '">← ' + esc(konu.ad) + ': başka bir durum</a></p>' +
+          '<div class="hp-bolum" style="margin-top:1.2rem">' + uyari(d) + '</div></div>';
+        olay('view', 'Rehber: ' + konu.id + '/' + dur.id);
+      }
+      G.innerHTML = '<div class="wrap hp-sayfa hp-rehber">' + ust + adimlar + ic + '</div>';
+      yukleniyor(false);
+    });
+  }
 
   /* Anladım! */
   G.addEventListener('click', function (e) {
@@ -606,6 +649,7 @@
       else if (p[0] === 'kanunlar') r = kanunlarSayfa(d);
       else if (p[0] === 'konular') r = konularSayfa(d);
       else if (p[0] === 'konu' && p[1]) r = konuSayfa(d, p[1]);
+      else if (p[0] === 'rehber') r = rehberSayfa(d, p[1], p[2]);
       else if (p[0] === 'ara') r = aramaSayfa(d, q.q || '');
       else if (p[0] === 'hakkinda') r = hakkinda(d);
       else if (p[0] === 'k' && p[1] && p[2]) r = maddeSayfa(d, p[1], p[2]);
