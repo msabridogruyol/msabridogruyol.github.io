@@ -36,7 +36,7 @@
       h_ventures: 'Arkhedemia ve Arkhebook', sub_ventures: 'Kurucu ortağı olduğum dergi ve onun için geliştirdiğim okuma uygulaması.',
       h_pubs: 'Yayınlar', scholar: 'Google Scholar profili', author_page: 'Arkhedemia yazar sayfası',
       h_projects: 'Projeler',
-      h_research: 'Araştırma projeleri',
+      h_research: 'Araştırma projeleri', sub_projects: 'Kendi geliştirdiğim açık erişimli siteler ve analiz araçları.', h_tools_apps: 'Analiz araçları',
       h_contact: 'İletişim', sub_contact: 'Veri analizi, ekonometrik modelleme ya da İK analitiği üzerine iş birliği için yazabilirsiniz.',
       c_mail: 'E-posta', c_scholar: 'Akademik profil', back_top: 'Başa dön', privacy: 'Gizlilik', terms: 'Kullanım ve telif', rights: 'Tüm hakları saklıdır.', admin: 'Yönetici',
       f_all: 'Tümü', f_article: 'Makale', f_paper: 'Çalışma makalesi', f_thesis: 'Tez',
@@ -55,7 +55,7 @@
       h_ventures: 'Arkhedemia and Arkhebook', sub_ventures: 'The journal I co-founded, and the reading app I built for it.',
       h_pubs: 'Publications', scholar: 'Google Scholar profile', author_page: 'Arkhedemia author page',
       h_projects: 'Projects',
-      h_research: 'Research projects',
+      h_research: 'Research projects', sub_projects: 'Open-access sites and analysis tools I have built.', h_tools_apps: 'Analysis tools',
       h_contact: 'Contact', sub_contact: 'Write to me about data analysis, econometric modelling or HR analytics collaborations.',
       c_mail: 'Email', c_scholar: 'Academic profile', back_top: 'Back to top', privacy: 'Privacy', terms: 'Terms & copyright', rights: 'All rights reserved.', admin: 'Admin',
       f_all: 'All', f_article: 'Article', f_paper: 'Working paper', f_thesis: 'Thesis',
@@ -134,10 +134,24 @@
 
     renderPubs();
 
-    $('projects').innerHTML = S.projects.map(function (p) {
-      return '<article class="proj"><h3>' + esc(t(p.title)) + '</h3><p>' + esc(t(p.desc)) + '</p>' +
-        '<div class="tags">' + p.tags.map(function (g) { return '<span>' + esc(g) + '</span>'; }).join('') + '</div>' +
-        '<a class="btn btn--sm" href="' + p.href + '"' + ext(p.href) + '>' + esc(t(p.cta)) + '</a></article>';
+    var IKON = {
+      zaman: '<path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/>',
+      dagilim: '<path d="M4 20V10M9 20V5M14 20v-8M19 20v-4"/><path d="M3 20h18"/>'
+    };
+    var tags = function (p) { return '<div class="tags">' + p.tags.map(function (g) { return '<span>' + esc(g) + '</span>'; }).join('') + '</div>'; };
+    $('projects-featured').innerHTML = S.projects.filter(function (p) { return p.featured; }).map(function (p) {
+      return '<article class="vitrin vitrin--' + p.key + '">' +
+        '<a class="vitrin__amblem" href="' + p.href + '" tabindex="-1" aria-hidden="true">' +
+          '<img class="vitrin__acik" src="' + p.logo + '" alt="" width="200" height="200" loading="lazy">' +
+          '<img class="vitrin__koyu" src="' + p.logoDark + '" alt="" width="200" height="200" loading="lazy"></a>' +
+        '<div class="vitrin__govde"><h3>' + esc(t(p.title)) + '</h3><p>' + esc(t(p.desc)) + '</p>' +
+        '<dl class="vitrin__rakam">' + p.facts.map(function (f) { return '<div><dt>' + esc(f.v) + '</dt><dd>' + esc(t(f.l)) + '</dd></div>'; }).join('') + '</dl>' +
+        '<a class="btn btn--solid" href="' + p.href + '">' + esc(t(p.cta)) + '</a></div></article>';
+    }).join('');
+    $('projects').innerHTML = S.projects.filter(function (p) { return !p.featured; }).map(function (p) {
+      return '<article class="proj"><span class="proj__ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (IKON[p.icon] || '') + '</svg></span>' +
+        '<div class="proj__govde"><h3>' + esc(t(p.title)) + '</h3><p>' + esc(t(p.desc)) + '</p>' + tags(p) +
+        '<a class="btn btn--sm" href="' + p.href + '"' + ext(p.href) + '>' + esc(t(p.cta)) + '</a></div></article>';
     }).join('');
     $('research').innerHTML = S.research.map(function (r) {
       return '<li><span class="c">' + esc(r.code) + '</span><div><strong>' + esc(t(r.title)) + '</strong><span class="m">' + esc(t(r.meta)) + '</span></div></li>';

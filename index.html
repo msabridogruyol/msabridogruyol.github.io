@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=202612040745">
+<link rel="stylesheet" href="assets/site.css?v=202612040800">
 <script>
   // Tema, ilk boyamadan önce uygulanır (yanıp sönmeyi önler)
   (function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
@@ -140,16 +140,14 @@
       <div class="sec__head"><h2 id="h-about" class="h2" data-i18n="h_about">Hakkımda</h2></div>
       <div class="cols">
         <div class="panel prose" id="about-text"></div>
-        <div class="panels">
-          <div class="panel">
-            <h3 class="h3" data-i18n="h_tools">Araçlar</h3>
-            <dl class="tools" id="tools"></dl>
-          </div>
-          <div class="panel">
-            <h3 class="h3" data-i18n="h_edu">Eğitim</h3>
-            <ol class="edu" id="edu"></ol>
-          </div>
+        <div class="panel">
+          <h3 class="h3" data-i18n="h_tools">Araçlar</h3>
+          <dl class="tools" id="tools"></dl>
         </div>
+      </div>
+      <div class="panel panel--edu">
+        <h3 class="h3" data-i18n="h_edu">Eğitim</h3>
+        <ol class="edu edu--yatay" id="edu"></ol>
       </div>
     </div>
   </section>
@@ -209,7 +207,9 @@
     <div class="wrap">
       <div class="sec__head">
         <h2 id="h-projects" class="h2" data-i18n="h_projects">Projeler</h2>
+        <p class="sec__sub" data-i18n="sub_projects">Kendi geliştirdiğim açık erişimli siteler ve analiz araçları.</p>
       </div>
+      <div class="vitrinler" id="projects-featured"></div>
       <div class="projects" id="projects"></div>
       <div class="panel" style="margin-top:var(--gap)">
         <h3 class="h3" data-i18n="h_research">Araştırma projeleri</h3>
@@ -254,8 +254,8 @@
 
 <noscript><p class="noscript">Bu sayfanın içeriği JavaScript ile yüklenir. Özgeçmiş için <a href="cv.pdf">cv.pdf</a> dosyasını açabilirsiniz.</p></noscript>
 <script src="assets/config.js"></script>
-<script src="data.js"></script>
-<script src="assets/site.js"></script>
+<script src="data.js?v=202612040800"></script>
+<script src="assets/site.js?v=202612040800"></script>
 <script src="assets/tracker.js?v=202612032010"></script>
 </body>
 </html>

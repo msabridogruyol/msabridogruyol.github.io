@@ -178,6 +178,33 @@ window.SITE = {
   /* Çalışan uygulamalar ve açık projeler */
   projects: [
     {
+      featured: true, key: "hp",
+      title: { tr: "Hak Pusulası", en: "Hak Pusulası (Rights Compass)" },
+      desc: { tr: "Anayasa, Türk Medeni Kanunu, Türk Ceza Kanunu, İş Kanunu ve KVKK dahil 14 temel kanunu çocuk, genç ve yetişkin için sade bir dille, örneklerle ve resmî metniyle anlatan eğitim sitesi.", en: "An education site explaining 14 core Turkish laws in plain language for children, teens and adults, with examples and the official text." },
+      facts: [
+        { v: "14", l: { tr: "kanun", en: "laws" } },
+        { v: "5.723", l: { tr: "madde", en: "articles" } },
+        { v: "3", l: { tr: "okuma seviyesi", en: "reading levels" } }
+      ],
+      logo: "hak-pusulasi/assets/img/amblem.webp", logoDark: "hak-pusulasi/assets/img/amblem-beyaz.webp",
+      href: "hak-pusulasi/",
+      cta: { tr: "Siteyi aç", en: "Open the site" }
+    },
+    {
+      featured: true, key: "vk",
+      title: { tr: "Veri Köprüsü", en: "Veri Köprüsü (Data Bridge)" },
+      desc: { tr: "81 il için açık kamu verilerini temalara ayrılmış haritalar, il ve ilçe profilleri, göstergeler arası ilişkiler ve dünya karşılaştırmasıyla sunan veri paneli.", en: "An open-data panel for Turkey's 81 provinces: themed maps, province and district profiles, indicator relationships and world comparisons." },
+      facts: [
+        { v: "81", l: { tr: "il profili", en: "province profiles" } },
+        { v: "3B", l: { tr: "harita", en: "map" } },
+        { v: "PDF", l: { tr: "il raporu", en: "province reports" } }
+      ],
+      logo: "veri-koprusu/assets/img/amblem.webp", logoDark: "veri-koprusu/assets/img/amblem-beyaz.webp",
+      href: "veri-koprusu/",
+      cta: { tr: "Paneli aç", en: "Open the dashboard" }
+    },
+    {
+      icon: "zaman",
       title: { tr: "Ekonometrik Test Paketi", en: "Econometric Test Suite" },
       desc: { tr: "Durağanlık, nedensellik, eşbütünleşme ve tahmin modellerini, sonuçları otomatik yorumlayarak tek arayüzde sunan web uygulaması.", en: "A web app that runs stationarity, causality, cointegration and forecasting tests in one interface and interprets the results automatically." },
       tags: ["Python", "Streamlit"],
@@ -185,25 +212,12 @@ window.SITE = {
       cta: { tr: "Uygulamayı aç", en: "Open the app" }
     },
     {
+      icon: "dagilim",
       title: { tr: "İstatistik Analiz Paketi", en: "Statistics Toolkit" },
       desc: { tr: "Tanımlayıcı istatistik, hipotez testleri, regresyon ve dağılım tanıları için web uygulaması.", en: "A web app for descriptive statistics, hypothesis tests, regression and distribution diagnostics." },
       tags: ["Python", "Streamlit"],
       href: "https://draxywkhqpb6kfs5nhmwgm.streamlit.app/",
       cta: { tr: "Uygulamayı aç", en: "Open the app" }
-    },
-    {
-      title: { tr: "Veri Köprüsü", en: "Veri Köprüsü (Data Bridge)" },
-      desc: { tr: "81 il için açık kamu verilerini temalara ayrılmış haritalar, il profilleri, göstergeler arası ilişkiler ve dünya karşılaştırmasıyla sunan veri paneli.", en: "An open-data panel for Turkey's 81 provinces: themed maps, province profiles, indicator relationships and world comparisons." },
-      tags: ["JavaScript", "Supabase", "3B harita"],
-      href: "veri-koprusu/",
-      cta: { tr: "Paneli aç", en: "Open the dashboard" }
-    },
-    {
-      title: { tr: "Hak Pusulası", en: "Hak Pusulası (Rights Compass)" },
-      desc: { tr: "Anayasa, Türk Medeni Kanunu, Türk Ceza Kanunu, İş Kanunu ve KVKK dahil 14 temel kanunun 5.723 maddesini çocuk, genç ve yetişkin için sade bir dille, örneklerle ve resmî metniyle anlatan eğitim sitesi.", en: "An education site explaining 5,723 articles of 14 core Turkish laws in plain language for children, teens and adults, with examples and the official text." },
-      tags: ["Hukuk okuryazarlığı", "JavaScript", "PDF"],
-      href: "hak-pusulasi/",
-      cta: { tr: "Siteyi aç", en: "Open the site" }
     }
   ],
 
