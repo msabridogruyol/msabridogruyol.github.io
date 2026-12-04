@@ -117,6 +117,8 @@
   }
 
   var IKON = {
+    para: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/>',
+    bina: '<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10"/><path d="M2 10h20L12 3z"/>',
     kalkan: '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
     ekran: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M10 9.5l2 2 3-3.5"/>',
     ev: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9.5 21v-6h5v6"/>',
@@ -409,7 +411,7 @@
   });
 
   /* ---------------- Rehber: durumunu seç, ne yapabileceğini öğren ---------------- */
-  var KONU_RENK = { okul: '#2E8B3E', internet: '#5338C2', aile: '#C8102E', calisma: '#B4470F', alisveris: '#0D7680', polis: '#3F5F7F', kira: '#7B4B22' };
+  var KONU_RENK = { borc: '#846800', devlet: '#1565A8', okul: '#2E8B3E', internet: '#5338C2', aile: '#C8102E', calisma: '#B4470F', alisveris: '#0D7680', polis: '#3F5F7F', kira: '#7B4B22' };
   function rehberVeri() { return ST.rehber ? Promise.resolve(ST.rehber) : json('veri/rehber.json').then(function (r) { return (ST.rehber = r); }); }
   function rehberSayfa(d, kz, dz) {
     yukleniyor(true);
@@ -423,7 +425,7 @@
       var ic;
       if (!konu) {
         ic = '<h1 class="hp-h1">Başına ne geldi?</h1><p class="hp-alt">Konunu seç, sonra durumunu. Hangi hakların olduğunu, ne yapabileceğini ve kime başvurabileceğini göstereyim.</p><p class="hp-racil hp-racil--yumusak"><b>Acil ve tehlikeli bir durumdaysan</b> hemen <a href="tel:112">112</a>\'yi ara. Bu rehber genel bilgi verir, avukat yerine geçmez.</p>' +
-          '<div class="hp-rkonular">' + R.konular.map(function (k) { return '<a class="hp-rkonu" href="#/rehber/' + k.id + '" style="--r:' + (KONU_RENK[k.id] || '#7D1D33') + '"><span class="hp-rkonu__ico">' + ikon(k.ikon, 26) + '</span><b>' + esc(k.ad) + '</b><small>' + k.durumlar.length + ' durum</small></a>'; }).join('') + '</div>';
+          '<div class="hp-rkonular' + (R.konular.length % 3 === 0 && R.konular.length % 4 !== 0 ? ' hp-rkonular--3' : '') + '">' + R.konular.map(function (k) { return '<a class="hp-rkonu" href="#/rehber/' + k.id + '" style="--r:' + (KONU_RENK[k.id] || '#7D1D33') + '"><span class="hp-rkonu__ico">' + ikon(k.ikon, 26) + '</span><b>' + esc(k.ad) + '</b><small>' + k.durumlar.length + ' durum</small></a>'; }).join('') + '</div>';
       } else if (!dur) {
         ic = '<h1 class="hp-h1">' + esc(konu.ad) + '</h1><p class="hp-alt">Sana en yakın durumu seç.</p><div class="hp-rdurumlar" style="--r:' + (KONU_RENK[konu.id] || '#7D1D33') + '">' +
           konu.durumlar.map(function (x) { return '<a class="hp-rdurum" href="#/rehber/' + konu.id + '/' + x.id + '"><span>' + esc(x.soru) + '</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>'; }).join('') +
@@ -435,11 +437,14 @@
           '<h1 class="hp-h1">' + esc(dur.soru) + '</h1><div class="hp-rizgara"><div class="hp-rana">' +
           '<section class="hp-rkart"><h2>Hakların</h2><p class="hp-rozet">' + terimli(dur.ozet) + '</p></section>' +
           '<section class="hp-rkart"><h2>Ne yapabilirsin?</h2><ol class="hp-radim">' + dur.adim.map(function (t) { return '<li>' + terimli(t) + '</li>'; }).join('') + '</ol></section>' +
+          (dur.belgeler && dur.belgeler.length ? '<section class="hp-rkart"><h2>Hazırlaman gerekenler</h2><ul class="hp-rbelge">' + dur.belgeler.map(function (t) { return '<li>' + terimli(t) + '</li>'; }).join('') + '</ul></section>' : '') +
           '<section class="hp-rkart"><h2>Kanun ne diyor?</h2><p class="hp-alt" style="margin-bottom:.8rem">Bu durumla ilgili maddeler; her birini kendi seviyende sade dille okuyabilirsin.</p><div class="hp-ilgili">' + dur.maddeler.map(function (id) { var x = A[id]; var kk = id.slice(0, id.indexOf('-'));
             return '<a href="' + mLink(id) + '"><b>' + esc((d.byId[kk] ? d.byId[kk].kisa : kk) + ' ' + (x ? x.no : '')) + '</b><span>' + esc(x ? x.b : '') + '</span></a>'; }).join('') + '</div></section>' +
           '</div><aside class="hp-ryan">' +
           '<section class="hp-rkart hp-rkart--yer"><h2>Kime başvurabilirsin?</h2><div class="hp-ryerler">' + dur.yerler.map(function (y) { var Y = R.yerler[y]; if (!Y) return ''; var h = Y.tel ? 'tel:' + Y.tel : Y.url;
             return (h ? '<a class="hp-ryer" href="' + esc(h) + '"' + (Y.url ? ' target="_blank" rel="noopener"' : '') + '>' : '<div class="hp-ryer">') + (Y.tel ? '<span class="hp-ryer__tel">' + esc(Y.tel) + '</span>' : '') + '<b>' + esc(Y.ad) + '</b><span>' + esc(Y.not) + '</span>' + (h ? '</a>' : '</div>'); }).join('') + '</div></section>' +
+          (dur.sureler && dur.sureler.length ? '<section class="hp-rkart hp-rkart--sure"><h2>Bilmen gereken süreler</h2><ul class="hp-rsure">' + dur.sureler.map(function (x) { var mm = A[x.m], kk = x.m.slice(0, x.m.indexOf('-'));
+            return '<li><b>' + esc(x.t) + '</b><span>' + esc(x.s) + '</span><a href="' + mLink(x.m) + '">' + esc((d.byId[kk] ? d.byId[kk].kisa : kk) + ' ' + (mm ? mm.no : '')) + '</a></li>'; }).join('') + '</ul><p class="hp-rsure__not">Süreler kanundaki genel kuraldır; özel durumlarda farklı olabilir. Süre kaçırmamak için erken davran.</p></section>' : '') +
           '</aside></div>' +
           '<p class="hp-rnot">Bu sayfa herkes için hazırlanmış genel bilgidir; senin durumunla ilgili bir sonuç vaat etmez. Kişisel durumun için bir avukata ya da baronun adli yardım bürosuna danış. ' +
           '<span>Son kontrol: ' + esc(tarihYaz(R.kontrol)) + ' · <a href="mailto:info@msabridogruyol.com?subject=' + encodeURIComponent('Hak Pusulası rehber: ' + dur.soru) + '">Hata bildir</a></span></p>' +
