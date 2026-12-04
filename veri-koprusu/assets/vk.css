@@ -1432,3 +1432,10 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 .vk-denge__iki.tek{grid-template-columns:minmax(0,1fr)}
 .vk-denge__sut{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
 .vk-denge__sut > .vk-card,.vk-grid2.vk-denge > .vk-card{margin:0}
+/* Gösterge ilişkileri: liste iki sütunda, ısı haritası altında (yan yana dururken listenin yanı boş kalıyordu) */
+.vk-kor{grid-template-columns:minmax(0,1fr)!important}
+#x-kor-liste{columns:2 340px;column-gap:1.6rem}
+#x-kor-liste > h3{break-after:avoid;break-inside:avoid}
+#x-kor-liste .vk-kor__l li{break-inside:avoid}
+/* Harita + yan bilgi: yan bilgi harita boyunun ortasında */
+.vk-xgrid{align-items:center}

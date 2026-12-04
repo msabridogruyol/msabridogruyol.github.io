@@ -24,20 +24,22 @@
     g._kartlar.forEach(function (k, i) {
       if (k.hidden || !k.offsetParent && getComputedStyle(k).display === 'none') { plan.push({ gizli: k }); imza.push('g' + i); return; }
       if (dar || k.classList.contains('vk-card--wide')) { seg = null; plan.push({ genis: k }); imza.push('w' + i); return; }
-      if (!seg) { seg = { a: [], b: [], ha: 0, hb: 0 }; plan.push({ iki: seg }); imza.push('|'); }
-      var h = k.offsetHeight || 0;
-      if (seg.ha <= seg.hb) { seg.a.push(k); seg.ha += h; imza.push('a' + i); } else { seg.b.push(k); seg.hb += h; imza.push('b' + i); }
+      if (!seg) { seg = { l: [] }; plan.push({ iki: seg }); }
+      seg.l.push(k);
     });
-    // ince ayar: bir sütunun son kartı öbür sütuna geçince fark azalıyorsa geçir (en fazla iki tur)
+    // her iki sütunlu bölümde en dengeli yerleşim: bütün olasılıklar denenir (kart sayısı az), sütun içi sıra korunur
     plan.forEach(function (p) {
-      if (!p.iki) return; var S = p.iki;
-      for (var tur = 0; tur < 2; tur++) {
-        var uzun = S.ha > S.hb ? 'a' : 'b', kisa = uzun === 'a' ? 'b' : 'a', l = S[uzun]; if (l.length < 2) break;
-        var k = l[l.length - 1], h = k.offsetHeight || 0, fark = Math.abs(S.ha - S.hb), yeni = Math.abs((S['h' + uzun] - h) - (S['h' + kisa] + h));
-        if (yeni >= fark) break;
-        l.pop(); S[kisa].push(k); S['h' + uzun] -= h; S['h' + kisa] += h;
+      if (!p.iki) return; var l = p.iki.l, h = l.map(function (k) { return k.offsetHeight || 0; }), n = l.length, en = null;
+      for (var m = 0; m < (1 << n); m++) {
+        if (m & 1) continue;   // ilk kart hep sol sütunda
+        var ha = 0, hb = 0;
+        for (var i = 0; i < n; i++) { if (m & (1 << i)) hb += h[i]; else ha += h[i]; }
+        var skor = Math.max(ha, hb) * 1000 + Math.abs(ha - hb) / 10 + (hb > ha ? 1 : 0);
+        if (!en || skor < en.s) en = { s: skor, m: m };
       }
-      imza.push(S.a.length + '/' + S.b.length + ':' + S.a.concat(S.b).map(function (k) { return g._kartlar.indexOf(k); }).join('.'));
+      p.iki.a = []; p.iki.b = [];
+      l.forEach(function (k, i) { (en.m & (1 << i) ? p.iki.b : p.iki.a).push(k); });
+      imza.push('|' + en.m + ':' + l.map(function (k) { return g._kartlar.indexOf(k); }).join('.'));
     });
     var s = imza.join(',');
     if (s === g._imza) return;
