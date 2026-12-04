@@ -48,7 +48,7 @@
   }
   // sayı türündeki göstergelerde ondalık basamak belirtilmemişse tam sayı yazılır
   function gF(g) { return g.ondalik == null && g.toplanabilir ? Object.assign({}, g, { ondalik: 0 }) : g; }
-  function f(v, g) { if (v != null && Math.abs(v) >= 1e6) return VK.okunur(v); var t = VK.fmt(v, gF(g)); return /^-0([,.]0+)?$/.test(t) ? t.slice(1) : t; }
+  function f(v, g) { if (v != null && Math.abs(v) >= 1e6 && !(g && /^\s*(bin|milyon|milyar)\b/i.test(g.birim || ''))) return VK.okunur(v); var t = VK.fmt(v, gF(g)); return /^-0([,.]0+)?$/.test(t) ? t.slice(1) : t; }
   // cümle içinde birim küçük harfle yazılır ("684 kişi"); kısaltmalar (TL, MW, GSYH) olduğu gibi kalır
   function fb(v, g) { return v == null ? '—' : g.birim === '%' ? '%' + f(v, g) : /^(sıra|kademe)$/i.test(g.birim || '') ? f(v, g) + '. ' + g.birim.toLocaleLowerCase('tr') : f(v, g) + (g.birim && !/^(endeks|skor|oran|değer)$/i.test(g.birim) ? ' ' + kucuk(g.birim) : ''); }
   // Raporda kullanılan kaynaklar: sonda bağlantılarıyla listelenir

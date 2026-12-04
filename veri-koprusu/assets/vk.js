@@ -1102,11 +1102,18 @@
       var sec = [];
       t.altlar.forEach(function (a) { a.gs.forEach(function (g) {
         var ys = VK.years(ds, g.kod).filter(function (y) { var a2 = VK.values(ds, g.kod, y); return a2 && a2[idx] != null; });
-        if (ys.length >= 5) sec.push({ g: g, ys: ys, p: (g.kod === ilNufusKod() ? 10 : 0) + (g.yon && g.yon !== 'notr' ? 3 : 0) + (g.toplanabilir ? 0 : 1) + Math.min(ys.length, 15) / 15 - (/ – /.test(g.ad) ? 1 : 0) });
+        if (ys.length < 5) return;
+        var sonDeg = ys.slice(-3).map(function (y) { return VK.values(ds, g.kod, y)[idx]; });
+        if (sonDeg.every(function (x) { return !x; })) return;   // son yıllarda hep sıfır: tabloda bilgi vermez
+        sec.push({ g: g, ys: ys, p: (g.kod === ilNufusKod() ? 10 : 0) + (g.yon && g.yon !== 'notr' ? 3 : 0) + (g.toplanabilir ? 0 : 1) + Math.min(ys.length, 15) / 15 -
+          (/ – /.test(g.ad) ? 1 : 0) - (/\((4a|4b|4c|dosya|haksahibi|tarım|tarim)/i.test(g.ad) ? 2 : 0) });
       }); });
-      sec.sort(function (a, b) { return b.p - a.p; }).slice(0, 2).forEach(function (o) { o.t = t; adaylar.push(o); son = Math.max(son, o.ys[o.ys.length - 1]); });
+      sec.sort(function (a, b) { return b.p - a.p; }).slice(0, 2).forEach(function (o) { o.t = t; adaylar.push(o); });
     });
     if (!adaylar.length) return null;
+    // tablonun son yılı: seçilen göstergelerin en az yarısında verisi olan en son yıl
+    var sayac = {}; adaylar.forEach(function (o) { o.ys.forEach(function (y) { sayac[y] = (sayac[y] || 0) + 1; }); });
+    Object.keys(sayac).forEach(function (y) { if (sayac[y] >= adaylar.length / 2) son = Math.max(son, +y); });
     var yillar = []; for (var y = son - 5; y <= son; y++) yillar.push(y);
     var satirlar = [], tOnce = null;
     adaylar.forEach(function (o) {

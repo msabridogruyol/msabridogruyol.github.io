@@ -151,6 +151,7 @@
     fmt: function (v, g, compact) {
       if (v == null || !isFinite(v)) return '—';
       var d = g && g.ondalik != null ? +g.ondalik : (Math.abs(v) < 10 ? 2 : Math.abs(v) < 1000 ? 1 : 0);
+      if (compact && g && /^\s*(bin|milyon|milyar)\b/i.test(g.birim || '')) compact = false;   // birim zaten "bin ..." ise "bin bin" yazılmasın
       if (compact && Math.abs(v) >= 1e9) return NF({ maximumFractionDigits: Math.abs(v) >= 1e10 ? 1 : 2 }).format(v / 1e9) + ' milyar';
       if (compact && Math.abs(v) >= 1e6) return NF({ maximumFractionDigits: Math.abs(v) >= 1e7 ? 1 : 2 }).format(v / 1e6) + ' milyon';
       if (compact && Math.abs(v) >= 1e4) return NF({ maximumFractionDigits: 1 }).format(v / 1e3) + ' bin';
