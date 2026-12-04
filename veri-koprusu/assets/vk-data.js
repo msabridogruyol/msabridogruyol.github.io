@@ -138,10 +138,21 @@
       return { r: sxy / Math.sqrt(sxx * syy), n: n, b: sxy / sxx, a: my - (sxy / sxx) * mx };
     },
 
+    /* Büyük sayıları okunur yazar: 1.111.111 → "1,11 milyon", 58.848 → "58,8 bin"; birim verilirse sona eklenir */
+    okunur: function (v, birim, ondalik) {
+      if (v == null || !isFinite(v)) return '—';
+      var a = Math.abs(v), t;
+      if (a >= 1e9) t = NF({ maximumFractionDigits: a >= 1e10 ? 1 : 2 }).format(v / 1e9) + ' milyar';
+      else if (a >= 1e6) t = NF({ maximumFractionDigits: a >= 1e7 ? 1 : 2 }).format(v / 1e6) + ' milyon';
+      else if (a >= 1e4) t = NF({ maximumFractionDigits: a >= 1e5 ? 0 : 1 }).format(v / 1e3) + ' bin';
+      else t = NF({ maximumFractionDigits: ondalik != null ? ondalik : (a < 10 ? 2 : a < 1000 ? 1 : 0) }).format(v);
+      return t + (birim ? ' ' + birim : '');
+    },
     fmt: function (v, g, compact) {
       if (v == null || !isFinite(v)) return '—';
       var d = g && g.ondalik != null ? +g.ondalik : (Math.abs(v) < 10 ? 2 : Math.abs(v) < 1000 ? 1 : 0);
-      if (compact && Math.abs(v) >= 1e6) return NF({ maximumFractionDigits: 1 }).format(v / 1e6) + ' mn';
+      if (compact && Math.abs(v) >= 1e9) return NF({ maximumFractionDigits: Math.abs(v) >= 1e10 ? 1 : 2 }).format(v / 1e9) + ' milyar';
+      if (compact && Math.abs(v) >= 1e6) return NF({ maximumFractionDigits: Math.abs(v) >= 1e7 ? 1 : 2 }).format(v / 1e6) + ' milyon';
       if (compact && Math.abs(v) >= 1e4) return NF({ maximumFractionDigits: 1 }).format(v / 1e3) + ' bin';
       return NF({ minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
     }

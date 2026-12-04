@@ -15,7 +15,10 @@
      ===================================================================== */
   var sess = null;
   try { sess = JSON.parse(sessionStorage.getItem('adm_sess') || 'null'); } catch (e) {}
-  function saveSess(s) { sess = s; try { if (s) sessionStorage.setItem('adm_sess', JSON.stringify(s)); else sessionStorage.removeItem('adm_sess'); } catch (e) {} }
+  function saveSess(s) { sess = s; try { if (s) sessionStorage.setItem('adm_sess', JSON.stringify(s)); else sessionStorage.removeItem('adm_sess'); } catch (e) {}
+    // Pasif proje sitelerinin bu tarayıcıda önizlenebilmesi için işaret (yalnız görüntüleme; yetki vermez)
+    try { if (s) localStorage.setItem('adm_onizleme', String(Date.now() + 12 * 3600e3)); else localStorage.removeItem('adm_onizleme'); } catch (e) {} }
+  if (sess) { try { localStorage.setItem('adm_onizleme', String(Date.now() + 12 * 3600e3)); } catch (e) {} }
 
   function authReq(grant, body) {
     return fetch(BASE + '/auth/v1/token?grant_type=' + grant, {
@@ -447,7 +450,9 @@
       blank: function () { return { years: '', degree: { tr: '', en: '' }, school: { tr: '', en: '' } }; },
       summary: function (x) { return (x.degree && x.degree.tr) || 'Yeni eğitim'; }, meta: function (x) { return x.years; } },
     { key: 'projects', title: 'Projeler', list: true,
+      desc: 'Durumu "Pasif" olan proje ana sayfada, üst menüde ve projeler bölümünde gösterilmez; Hak Pusulası ve Veri Köprüsü pasifken kendi adreslerinde ziyaretçiye "şu anda yayında değil" notu çıkar (yönetici girişi yapılmış tarayıcıda site açık kalır). Değişiklik yayınlandıktan sonra geçerli olur.',
       fields: [
+        { k: 'durum', l: 'Durum', t: 'select', opts: [['aktif', 'Aktif (sitede görünür)'], ['pasif', 'Pasif (sitede gizli)']] },
         { k: 'title', l: 'Proje adı', t: I18N, full: true },
         { k: 'desc', l: 'Açıklama', t: AREA, full: true },
         { k: 'href', l: 'Link', t: 'url', full: true },
@@ -455,7 +460,7 @@
         { k: 'tags', l: 'Etiketler', t: 'tags', hint: 'Virgülle ayırın: Python, Streamlit' }
       ],
       blank: function () { return { title: { tr: '', en: '' }, desc: { tr: '', en: '' }, tags: [], href: '', cta: { tr: 'Uygulamayı aç', en: 'Open the app' } }; },
-      summary: function (x) { return (x.title && x.title.tr) || 'Yeni proje'; } },
+      summary: function (x) { return ((x.title && x.title.tr) || 'Yeni proje') + (x.durum === 'pasif' ? ' (pasif)' : ''); } },
     { key: 'research', title: 'Araştırma projeleri', list: true,
       fields: [
         { k: 'code', l: 'Program (ör. TÜBİTAK 1001)', t: 'text' },

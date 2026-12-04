@@ -94,7 +94,7 @@
     $('menu').setAttribute('aria-label', u.menu);
     $('plot').setAttribute('aria-label', u.plot_aria);
 
-    var kanit = [[S.publications.length, u.k_pub], [S.research.length, u.k_tub], [S.projects.filter(function (p) { return p.featured; }).length, u.k_plat]];
+    var kanit = [[S.publications.length, u.k_pub], [S.research.length, u.k_tub], [S.projects.filter(function (p) { return p.featured && p.durum !== 'pasif'; }).length, u.k_plat]];
     $('hero-kanit').innerHTML = kanit.map(function (k) { return '<div><dt>' + k[0] + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('');
     $('about-text').innerHTML = S.about.paragraphs.map(function (p) { return '<p>' + esc(t(p)) + '</p>'; }).join('');
     $('tools').innerHTML = S.about.toolGroups.map(function (g) {
@@ -141,7 +141,13 @@
       dagilim: '<path d="M4 20V10M9 20V5M14 20v-8M19 20v-4"/><path d="M3 20h18"/>'
     };
     var tags = function (p) { return '<div class="tags">' + p.tags.map(function (g) { return '<span>' + esc(g) + '</span>'; }).join('') + '</div>'; };
-    $('projects-featured').innerHTML = S.projects.filter(function (p) { return p.featured; }).map(function (p) {
+    var aktif = S.projects.filter(function (p) { return p.durum !== 'pasif'; });
+    // pasif projelerin üst menü bağlantıları da gizlenir
+    Array.prototype.forEach.call(document.querySelectorAll('.nav a[href]'), function (a) {
+      var h = a.getAttribute('href'), pasif = S.projects.some(function (p) { return p.durum === 'pasif' && p.href && p.href === h; });
+      a.hidden = pasif;
+    });
+    $('projects-featured').innerHTML = aktif.filter(function (p) { return p.featured; }).map(function (p) {
       return '<article class="vitrin vitrin--' + p.key + '">' +
         '<a class="vitrin__amblem" href="' + p.href + '" tabindex="-1" aria-hidden="true">' +
           '<img class="vitrin__acik" src="' + p.logo + '" alt="" width="200" height="200" loading="lazy">' +
@@ -150,7 +156,7 @@
         '<dl class="vitrin__rakam">' + p.facts.map(function (f) { return '<div><dt>' + esc(f.v) + '</dt><dd>' + esc(t(f.l)) + '</dd></div>'; }).join('') + '</dl>' +
         '<a class="btn btn--solid" href="' + p.href + '">' + esc(t(p.cta)) + '</a></div></article>';
     }).join('');
-    $('projects').innerHTML = S.projects.filter(function (p) { return !p.featured; }).map(function (p) {
+    $('projects').innerHTML = aktif.filter(function (p) { return !p.featured; }).map(function (p) {
       return '<article class="proj"><span class="proj__ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + (IKON[p.icon] || '') + '</svg></span>' +
         '<div class="proj__govde"><h3>' + esc(t(p.title)) + '</h3><p>' + esc(t(p.desc)) + '</p>' + tags(p) +
         '<a class="btn btn--sm" href="' + p.href + '"' + ext(p.href) + '>' + esc(t(p.cta)) + '</a></div></article>';

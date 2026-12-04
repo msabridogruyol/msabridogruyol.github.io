@@ -402,3 +402,4 @@ ul,ol{margin:0;padding:0;list-style:none}
 .foot__links{display:flex;gap:1.25rem;align-items:center}
 .foot__admin{font-size:.78rem;opacity:.55}
 .foot__admin:hover{opacity:1}
+.nav a[hidden]{display:none!important}

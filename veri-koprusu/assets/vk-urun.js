@@ -26,7 +26,7 @@
   function slugU(s) { return VK.norm(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
   function ds() { return I.ST.ds; }
   function ilAd(i) { return VK.iller[i].ad; }
-  function ton(v, b) { b = b || 'ton'; return v >= 1e6 ? nf(v / 1e6, 2) + ' milyon ' + b : v >= 1e4 ? nf(v / 1e3, 0) + ' bin ' + b : nf(v, 0) + ' ' + b; }
+  function ton(v, b) { return VK.okunur(v, b || 'ton', 0); }
   function pay(v, t) { return t ? '%' + nf(v / t * 100, v / t < 0.01 ? 2 : 1) : '—'; }
 
   /* ---------------------------------------------------------- ürün listesi */
@@ -134,7 +134,7 @@
       var y = 3 + i * sat, w = Math.max(1.5, r.v / mx * (W - sol - sag));
       return '<text class="a" x="' + (sol - 8) + '" y="' + (y + 14) + '" text-anchor="end">' + esc(r.ad.length > 30 ? r.ad.slice(0, 29) + '…' : r.ad) + '</text>' +
         '<rect x="' + sol + '" y="' + (y + 3) + '" width="' + w.toFixed(1) + '" height="' + (sat - 7) + '" rx="3" fill="' + renk + '"/>' +
-        '<text class="d" x="' + (sol + w + 6).toFixed(1) + '" y="' + (y + 14) + '">' + nf(r.v, 0) + (toplam ? ' (' + pay(r.v, toplam) + ')' : '') + '</text>';
+        '<text class="d" x="' + (sol + w + 6).toFixed(1) + '" y="' + (y + 14) + '">' + VK.okunur(r.v) + (toplam ? ' (' + pay(r.v, toplam) + ')' : '') + '</text>';
     }).join('') + '</svg>';
   }
   function cizgi(s, renk, B) {
@@ -142,12 +142,12 @@
     var W = 560, H = 220, m = { l: 62, r: 60, t: 12, b: 26 }, vs = s.map(function (o) { return o.v; });
     var mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs), pad = (mx - mn) * 0.12 || mx * 0.1, lo = Math.max(0, mn - pad);
     var tk = I.niceTicks(lo, mx + pad, 4); lo = tk[0]; var hi = tk[tk.length - 1];
-    var kisa = function (t) { return t >= 1e6 ? nf(t / 1e6, t >= 1e7 ? 0 : 2) + ' mn' : t >= 1e3 ? nf(t / 1e3, 0) + ' bin' : nf(t, 0); };
+    var kisa = function (t) { return t >= 1e6 ? nf(t / 1e6, t >= 1e7 ? 0 : 2) + ' milyon' : t >= 1e3 ? nf(t / 1e3, 0) + ' bin' : nf(t, 0); };
     var X = function (y) { return m.l + (y - s[0].y) / (s[s.length - 1].y - s[0].y) * (W - m.l - m.r); }, Y = function (v) { return m.t + (1 - (v - lo) / (hi - lo)) * (H - m.t - m.b); };
     var d = s.map(function (o, i) { return (i ? 'L' : 'M') + X(o.y).toFixed(1) + ',' + Y(o.v).toFixed(1); }).join('');
     var her = Math.ceil(s.length / 8), sonX = X(s[s.length - 1].y);
     return '<svg class="kent-cizgi" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Türkiye üretimi">' +
-      tk.map(function (t) { return '<line class="iz" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/><text class="e" x="' + (m.l - 7) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + (t >= 1e6 ? nf(t / 1e6, 1) + ' mn' : t >= 1e3 ? nf(t / 1e3, 0) + ' bin' : nf(t, 0)) + '</text>'; }).join('') +
+      tk.map(function (t) { return '<line class="iz" x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + Y(t) + '" y2="' + Y(t) + '"/><text class="e" x="' + (m.l - 7) + '" y="' + (Y(t) + 4) + '" text-anchor="end">' + (t >= 1e6 ? nf(t / 1e6, 1) + ' milyon' : t >= 1e3 ? nf(t / 1e3, 0) + ' bin' : nf(t, 0)) + '</text>'; }).join('') +
       s.map(function (o, i) { var son = i === s.length - 1; return (i % her && !son) || (!son && sonX - X(o.y) < 30) ? '' : '<text class="e" x="' + X(o.y) + '" y="' + (H - 7) + '" text-anchor="middle">' + o.y + '</text>'; }).join('') +
       '<path d="M' + X(s[0].y) + ',' + Y(lo) + d.slice(1).replace(/^/, 'L') + 'L' + sonX + ',' + Y(lo) + 'Z" fill="' + renk + '" opacity=".12"/>' +
       '<path d="' + d + '" fill="none" stroke="' + renk + '" stroke-width="2.6"/>' +
@@ -188,7 +188,7 @@
       var tablo = '<div class="kent-tablo-kay"><table class="kent-tablo"><thead><tr><th>Sıra</th><th>İl</th><th>' + (H ? 'Sayı' : 'Üretim') + ' (' + B + ', ' + il.y + ')</th><th>Türkiye içindeki pay</th>' + (a5 ? '<th>' + y5 + '–' + il.y + ' değişim</th>' : '') + '</tr></thead><tbody>' +
         sirali.slice(0, 25).map(function (r, k) {
           var d = a5 && a5[r.i] ? (r.v - a5[r.i]) / a5[r.i] * 100 : null;
-          return '<tr><td>' + (k + 1) + '</td><td><a href="#/il/' + VK.iller[r.i].slug + '">' + esc(ilAd(r.i)) + '</a></td><td><b>' + nf(r.v, 0) + '</b></td><td>' + pay(r.v, top) + '</td>' + (a5 ? '<td>' + (d == null ? '—' : (d > 0 ? '+' : '') + nf(d, 0) + '%') + '</td>' : '') + '</tr>';
+          return '<tr><td>' + (k + 1) + '</td><td><a href="#/il/' + VK.iller[r.i].slug + '">' + esc(ilAd(r.i)) + '</a></td><td><b title="' + nf(r.v, 0) + ' ' + esc(B) + '">' + VK.okunur(r.v) + '</b></td><td>' + pay(r.v, top) + '</td>' + (a5 ? '<td>' + (d == null ? '—' : (d > 0 ? '+' : '') + nf(d, 0) + '%') + '</td>' : '') + '</tr>';
         }).join('') + '</tbody></table></div>' + (sirali.length > 25 ? '<p class="kent-kaynak">İlk 25 il gösterilmiştir; üretim yapan il sayısı ' + n + '.</p>' : '');
       var benzer = l.filter(function (x) { return x.grup === u.grup && x !== u; });
       var h = '<div class="kent-arac"><a class="btn btn--sm" href="#/urunler">← Bütün ürünler</a><label class="fld-inline"><span>Ürün</span><select id="urun-sec">' +

@@ -1095,6 +1095,31 @@
     return { baslik: 'Artış ve azalış eğilimleri (son 10 yıl)', aciklama: 'Yıllık ortalama değişim, dönemdeki bütün yıllara uydurulan eğilim çizgisinden hesaplanır. "Dalgalı" yıllar arasında düzensiz seyreden, eğilimi zayıf göstergeleri işaretler. Mavi, yönü tanımlı göstergelerde olumlu kabul edilen yöndeki değişimi; turuncu ters yöndeki değişimi gösterir.',
       kolonlar: [{ b: 'Gösterge', hiza: 'sol' }, { b: 'Dönem', gen: 20 }, { b: 'İlk → son', gen: 34 }, { b: 'Yıllık değişim', gen: 22 }, { b: kiyasAd + ' (yıllık)', gen: 24 }, { b: 'Eğilim', gen: 20, spark: true }], satirlar: satirlar };
   }
+  /* İl raporu: temel göstergelerin son 6 yıldaki değerleri (her temadan en fazla 2 gösterge) */
+  function zamanTablo(idx) {
+    var ds = ST.ds, son = 0, adaylar = [];
+    hiyerarsi(ds.gostergeler.filter(function (g) { return !/_sira$|_kademe$/.test(g.kod); })).forEach(function (t) {
+      var sec = [];
+      t.altlar.forEach(function (a) { a.gs.forEach(function (g) {
+        var ys = VK.years(ds, g.kod).filter(function (y) { var a2 = VK.values(ds, g.kod, y); return a2 && a2[idx] != null; });
+        if (ys.length >= 5) sec.push({ g: g, ys: ys, p: (g.kod === ilNufusKod() ? 10 : 0) + (g.yon && g.yon !== 'notr' ? 3 : 0) + (g.toplanabilir ? 0 : 1) + Math.min(ys.length, 15) / 15 - (/ – /.test(g.ad) ? 1 : 0) });
+      }); });
+      sec.sort(function (a, b) { return b.p - a.p; }).slice(0, 2).forEach(function (o) { o.t = t; adaylar.push(o); son = Math.max(son, o.ys[o.ys.length - 1]); });
+    });
+    if (!adaylar.length) return null;
+    var yillar = []; for (var y = son - 5; y <= son; y++) yillar.push(y);
+    var satirlar = [], tOnce = null;
+    adaylar.forEach(function (o) {
+      var g = o.g, v = yillar.map(function (y) { var a = VK.values(ds, g.kod, y); return a ? a[idx] : null; });
+      if (v.filter(function (x) { return x != null; }).length < 3) return;
+      if (o.t !== tOnce) { satirlar.push({ grup: o.t.ad, renk: o.t.renk, duzey: 1 }); tOnce = o.t; }
+      var ilk = null, sonv = null, yi = null, ys2 = null; v.forEach(function (x, i) { if (x != null) { if (ilk == null) { ilk = x; yi = yillar[i]; } sonv = x; ys2 = yillar[i]; } });
+      satirlar.push({ h: [hucre(g.ad, g.birim || '')].concat(v.map(function (x) { return x == null ? '—' : VK.fmt(x, g, true); }), [ilk != null && yi !== ys2 ? hucre(farkMetin(sonv, ilk, g), yi + '–' + ys2) : '—']), spark: v });
+    });
+    if (!satirlar.length) return null;
+    return { baslik: 'Yıllara göre temel göstergeler (' + yillar[0] + '–' + son + ')', aciklama: 'Her temadan en fazla iki gösterge, ilin ' + yillar[0] + '–' + son + ' dönemindeki değerleriyle. Büyük sayılar "bin", "milyon" ve "milyar" olarak kısaltılmıştır (ör. 1,11 milyon = 1.110.000). "—" o yıl veri bulunmadığını gösterir.',
+      kolonlar: [{ b: 'Gösterge', hiza: 'sol' }].concat(yillar.map(function (y) { return { b: String(y), gen: 17 }; }), [{ b: 'Değişim', gen: 22 }]), satirlar: satirlar };
+  }
   function raporIl(idx) {
     var ds = ST.ds, il = VK.iller[idx], o = ilSayilar(idx);
     var satirlar = pdfGrupla(ds.gostergeler, function (g) {
@@ -1113,6 +1138,7 @@
       tablolar: [{ baslik: 'Göstergeler', kolonlar: [{ b: 'Gösterge', hiza: 'sol' }, { b: 'Yıl', gen: 12 }, { b: 'Değer', gen: 26 }, { b: 'Türkiye\'de sıra', gen: 22 }, { b: 'Türkiye', gen: 28 }, { b: 'Değişim', gen: 22 }, { b: 'Eğilim', gen: 20, spark: true }], satirlar: satirlar }] };
     var eg = egilimTablo(egilimListe(ds.gostergeler.filter(function (g) { return !g.turetilmis || g.yon; }), function (g) { return ilSeries(g, idx); }, function (g) { return trSeries(g); }, 10), 'Türkiye');
     if (eg) M.tablolar.unshift(eg);
+    var zt = zamanTablo(idx); if (zt) M.tablolar.unshift(zt);
     // Tarım ve hayvancılık ayrıntısı (varsa)
     return Promise.all([loadTarimKat(), loadTarim(il.kod)]).then(function (r) {
       var t = tarimTablo(r[0], r[1] && r[1].il, r[1] && r[1].yil); if (t) M.tablolar.push(t); return M;
@@ -1126,7 +1152,7 @@
     sira.forEach(function (gr) {
       var g = rows.filter(function (r) { return r.x.g === gr; }).sort(function (a, b) { return b.v - a.v; }); if (!g.length) return;
       if (gr === 'BD' || (gr === 'A' && rows.some(function (r) { return r.x.g === 'TR' || r.x.g === 'BD'; }))) { /* aynı grup başlığı altında devam */ } else satirlar.push({ grup: kat.gruplar[gr], renk: '#6b8e23', duzey: 1 });
-      g.slice(0, gr === 'A' ? 15 : 40).forEach(function (r) { satirlar.push({ h: [r.x.a, nf(r.v, 0), r.x.b] }); });
+      g.slice(0, gr === 'A' ? 15 : 40).forEach(function (r) { satirlar.push({ h: [r.x.a, r.v >= 1e4 ? hucre(VK.okunur(r.v), nf(r.v, 0)) : nf(r.v, 0), r.x.b] }); });
     });
     return { baslik: 'Tarım ve hayvancılık ayrıntısı (' + yil + ')', aciklama: 'TÜİK hayvancılık, bitkisel üretim ve tarımsal alet-makine istatistikleri (MEDAS). Ürünler üretim miktarına göre sıralıdır.', kolonlar: [{ b: 'Kalem', hiza: 'sol' }, { b: 'Değer', gen: 34 }, { b: 'Birim', gen: 22 }], satirlar: satirlar };
   }
