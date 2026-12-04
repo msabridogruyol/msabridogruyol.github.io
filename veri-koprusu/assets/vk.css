@@ -1409,3 +1409,20 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 @keyframes vk-nokta{0%,70%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
 .vk .vk-spark circle{transform-box:fill-box;transform-origin:center}
 @media (prefers-reduced-motion:reduce){.vk .vk-tcard,.vk .vk-tcard *,.vk .vk-tcard::before{transition:none!important;animation:none!important}.vk .vk-tcard:hover{transform:none}}
+/* İlçe ayrıntısı olan iller: arama ve bölge süzgeci */
+.vk-dfiltre{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;margin-top:1rem}
+.vk-dfiltre input{flex:0 1 260px;min-width:180px;border:1px solid var(--rule);border-radius:8px;padding:.6rem .85rem;font:500 .95rem/1.2 var(--sans);background:var(--surface);color:var(--ink)}
+.vk-dfiltre input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.vk-dbolge{display:flex;flex-wrap:wrap;gap:.35rem}
+.vk-dbolge button{border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:8px;padding:.5rem .75rem;font:600 .86rem/1 var(--sans);cursor:pointer;transition:border-color .15s,background .15s}
+.vk-dbolge button:hover{border-color:var(--acc)}
+.vk-dbolge button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+.vk-dcard[hidden]{display:none}
+.vk-dbos{margin-top:1rem;color:var(--ink-2)}
+.vk-dmore{display:flex;justify-content:center;margin-top:1rem}
+.vk-dmore .btn[hidden]{display:none}
+/* kartlar: üzerine gelince */
+.vk .vk-dcard{transition:transform .2s ease,border-color .2s,box-shadow .2s}
+.vk .vk-dcard path{transition:fill .25s}
+.vk .vk-dcard:hover path.on{fill:var(--acc)}
+.vk .vk-dcard .link{transition:letter-spacing .2s}

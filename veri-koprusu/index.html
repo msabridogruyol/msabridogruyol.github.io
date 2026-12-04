@@ -39,7 +39,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../assets/site.css">
-<link rel="stylesheet" href="assets/vk.css?v=202612041630">
+<link rel="stylesheet" href="assets/vk.css?v=202612041645">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -144,7 +144,14 @@
       <div id="detay-wrap" hidden>
         <h2 class="vk-h2">İlçe ve köy ayrıntısı olan iller</h2>
         <p class="vk-sub">Bu illerde ilçe göstergeleri ve köy bilgileri de var.</p>
+        <div class="vk-dfiltre" role="search">
+          <label class="sr" for="detay-q">İl ara</label>
+          <input id="detay-q" type="search" placeholder="İl ara…" autocomplete="off">
+          <div class="vk-dbolge" id="detay-bolge" role="group" aria-label="Bölgeye göre süz"></div>
+        </div>
         <div class="vk-dcards" id="detay-cards"></div>
+        <p class="vk-dbos" id="detay-bos" hidden>Bu aramaya uyan il yok.</p>
+        <div class="vk-dmore"><button class="btn" type="button" id="detay-more" hidden></button></div>
       </div>
 
       <h2 class="vk-h2">Öne çıkanlar</h2>
@@ -832,7 +839,7 @@
 <script src="../assets/config.js"></script>
 <script src="assets/vk-data.js?v=202612031000"></script>
 <script src="assets/vk-wiki.js?v=202612021300"></script>
-<script src="assets/vk.js?v=202612041630"></script>
+<script src="assets/vk.js?v=202612041645"></script>
 <script src="assets/vk-asistan.js?v=202612041405"></script>
 <script src="../assets/tracker.js?v=202612032010"></script>
 </body>

@@ -192,6 +192,39 @@
       caches.open(ONB).then(function (c) { return c.put(onbellekAnahtar(id), new Response(govde, { headers: { 'Content-Type': 'application/json' } })); }).catch(function () { /* kota ya da gizli mod */ });
     } catch (e) { /* */ }
   }
+  /* İlçe ayrıntısı olan iller: arama, bölge süzgeci, ilk 3 satır + "daha fazla" */
+  var DF = { q: '', b: '', acik: false };
+  function detayFiltreKur(dk) {
+    var bolgeler = [];
+    dk.forEach(function (k) { var b = VK.byKod[+k].bolge; if (b && bolgeler.indexOf(b) < 0) bolgeler.push(b); });
+    bolgeler.sort(function (a, b) { return a.localeCompare(b, 'tr'); });
+    $('detay-bolge').innerHTML = ['', ].concat(bolgeler).map(function (b) { return '<button type="button" data-b="' + esc(b) + '" aria-pressed="' + (DF.b === b) + '">' + (b ? esc(b) : 'Tümü') + '</button>'; }).join('');
+    if (!DF.kuruldu) {
+      DF.kuruldu = 1;
+      $('detay-q').addEventListener('input', function () { DF.q = VK.norm(this.value); DF.acik = false; detayFiltre(); });
+      $('detay-bolge').addEventListener('click', function (e) {
+        var b = e.target.closest('button'); if (!b) return; DF.b = b.dataset.b; DF.acik = false;
+        this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); detayFiltre();
+      });
+      $('detay-more').addEventListener('click', function () { DF.acik = !DF.acik; detayFiltre(); if (!DF.acik) $('detay-wrap').scrollIntoView({ block: 'start' }); });
+      addEventListener('resize', function () { if (!$('detay-wrap').hidden) detayFiltre(); });
+    }
+    detayFiltre();
+  }
+  function detayFiltre() {
+    var el = $('detay-cards'), kart = [].slice.call(el.children), uyan = kart.filter(function (a) {
+      return (!DF.b || a.dataset.bolge === DF.b) && (!DF.q || a.dataset.ad.indexOf(DF.q) >= 0);
+    });
+    var kol = Math.max(1, (getComputedStyle(el).gridTemplateColumns || '').split(' ').filter(Boolean).length), sinir = kol * 3;
+    kart.forEach(function (a) { a.hidden = true; });
+    uyan.forEach(function (a, i) { a.hidden = !DF.acik && i >= sinir; });
+    $('detay-bos').hidden = uyan.length > 0;
+    var btn = $('detay-more'), kalan = uyan.length - sinir;
+    btn.hidden = kalan <= 0;
+    btn.textContent = DF.acik ? 'Daha az göster' : 'Daha fazla göster (' + kalan + ' il daha)';
+    btn.setAttribute('aria-expanded', String(DF.acik));
+  }
+
   function fileJson(p) { return fetch(p).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }); }
   function loadData() {
     if (DEMO) return fileJson('ornek-veri.json');
@@ -678,9 +711,10 @@
     $('detay-wrap').hidden = !dk.length;
     $('detay-cards').innerHTML = dk.map(function (k) {
       var il = VK.byKod[+k], d = ds.detay[k];
-      return '<a class="vk-dcard" href="#/il/' + il.slug + '?ilce=1" data-track="İlçe ayrıntısı: ' + esc(il.ad) + '"><svg viewBox="' + ST.map.viewBox + '" aria-hidden="true">' + ST.map.iller.map(function (x) { return '<path d="' + x.d + '"' + (x.kod === il.kod ? ' class="on"' : '') + '/>'; }).join('') + '</svg>' +
+      return '<a class="vk-dcard" href="#/il/' + il.slug + '?ilce=1" data-ad="' + esc(VK.norm(il.ad)) + '" data-bolge="' + esc(il.bolge || '') + '" data-track="İlçe ayrıntısı: ' + esc(il.ad) + '"><svg viewBox="' + ST.map.viewBox + '" aria-hidden="true">' + ST.map.iller.map(function (x) { return '<path d="' + x.d + '"' + (x.kod === il.kod ? ' class="on"' : '') + '/>'; }).join('') + '</svg>' +
         '<div><h3>' + esc(il.ad) + '</h3><p>' + (d.ilce || 0) + ' ilçe' + (d.koy ? ', ' + nf(d.koy, 0) + ' köy' : '') + (d.yillar ? '. ' + d.yillar[0] + (d.yillar[1] !== d.yillar[0] ? '–' + d.yillar[1] : '') : '') + '</p><span class="link">İlçeleri aç</span></div></a>';
     }).join('');
+    detayFiltreKur(dk);
     // Bulgular tüm göstergeleri tarar: kartlar ekrana geldikten sonra hesapla
     $('ins-genel').setAttribute('aria-busy', 'true');
     var bulgu = function () { if (ST.ds !== ds) return; renderInsights($('ins-genel'), VK.insights(ds, null).slice(0, 6), null); $('ins-genel').removeAttribute('aria-busy'); };
