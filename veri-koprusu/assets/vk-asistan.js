@@ -26,7 +26,7 @@
     zengin: 'kisi basina gelir', gelir: 'gelir', refah: 'gelir', maas: 'ucret', ucret: 'ucret', ihracat: 'ihracat', ithalat: 'ithalat',
     ogretmen: 'ogretmen', ogrenci: 'ogrenci', okul: 'okul', universite: 'yuksekogretim', mezun: 'mezun', bebek: 'bebek', dogum: 'dogum', dogurganlik: 'dogurganlik',
     yasli: 'yas', genc: 'yas', yas: 'yas', goc: 'goc', kaza: 'kaza', trafik: 'trafik', arac: 'arac', otomobil: 'otomobil', sinema: 'sinema', muze: 'muze',
-    kutuphane: 'kutuphane', elektrik: 'elektrik', su: 'su', konut: 'konut', ev: 'konut', kira: 'kira', turist: 'turist', otel: 'konaklama', tarim: 'tarim',
+    kutuphane: 'kutuphane', elektrik: 'elektrik', su: 'su', konut: 'konut', ev: 'konut', kira: 'kira', turist: 'turizm konaklama yatak', otel: 'konaklama', tarim: 'tarim',
     bugday: 'bugday', hayvan: 'hayvan', mevduat: 'mevduat', kredi: 'kredi', banka: 'banka', vergi: 'vergi', evlilik: 'evlenme', bosanma: 'bosanma', olum: 'olum'
   };
   var UST = /\b(en (cok|fazla|yuksek|buyuk|iyi|kalabalik|zengin)|ilk \d+|en basta|lider)\b/;
@@ -47,6 +47,7 @@
     YER.sort(function (a, b) { return b.k.length - a.k.length; });
     return YER;
   }
+  var EK = {}; 'da de ta te dan den tan ten in un nin nun yin yun a e ya ye i u yi yu daki deki taki teki li lu dir dur ile yla yle la le nda nde ndan nden ndaki ndeki nin nun'.split(' ').forEach(function (e) { EK[e] = 1; });
   function yerleriBul(kel) {
     var bulunan = [], kullan = {};
     // iki kelimelik adlar için bitişik deneme ("afyon karahisar", "sanli urfa")
@@ -56,7 +57,7 @@
       aday.forEach(function (a) {
         if (kullan[a.i] || (a.iki && kullan[a.i + 1])) return;
         var w = a.w;
-        if (w === y.k || (w.indexOf(y.k) === 0 && y.k.length >= 4 && w.length - y.k.length <= 5)) {
+        if (w === y.k || (w.indexOf(y.k) === 0 && y.k.length >= 3 && EK[w.slice(y.k.length)])) {
           if (bulunan.some(function (b) { return b.ad === y.ad && b.t === y.t; })) return;
           if (y.t === 'ilce' && bulunan.some(function (b) { return b.t === 'il' && n(b.ad).replace(/ /g, '') === y.k; })) return;
           bulunan.push(y); kullan[a.i] = 1; if (a.iki) kullan[a.i + 1] = 1;
@@ -84,7 +85,33 @@
     });
     return GD;
   }
+  var KISAYOL = [
+    { k: 'nufus nufusu nufusa insan kalabalik yasayan', kod: function () { return window.VKI && VKI.ilNufusKod ? VKI.ilNufusKod() : null; } },
+    { k: 'hekim doktor hekimler doktorlar', re: /bin kisi basina dusen toplam hekim/ },
+    { k: 'gelir zengin refah gsyh hasila milli', re: /^kisi basina bolgesel gayrisafi yurt ici hasila$/ },
+    { k: 'turist turizm', re: /^turizm belgeli tesislerde yatak/ },
+    { k: 'sinema', re: /^sinema seyirci sayisi$/ },
+    { k: 'okuma yazma okuryazar okumayazma', re: /^okuma yazma bilmeyen sayisi$/ },
+    { k: 'issizlik issiz', re: /^issizlik orani$/ }
+  ];
+  function kisayol(kel) {
+    var anlamli = kel.filter(function (w) { return !DOLGU_S[w] && !GENEL[w] && w.length > 1 && !/^\d+$/.test(w); });
+    if (!anlamli.length) return null;
+    for (var i = 0; i < KISAYOL.length; i++) {
+      var ks = KISAYOL[i].k.split(' ');
+      if (!anlamli.every(function (w) { return ks.some(function (x) { return w === x || w.indexOf(x) === 0; }); })) continue;
+      var kod = KISAYOL[i].kod && KISAYOL[i].kod(), re = KISAYOL[i].re;
+      var o = gostergeDizin().filter(function (x) { return kod ? x.g.kod === kod : re.test(n(x.ad)); })[0];
+      if (o) return o;
+    }
+    return null;
+  }
   function gostergeBul(kel) {
+    var ks = kisayol(kel);
+    if (ks) { var dig = gostergeBulKural(kel).filter(function (x) { return x !== ks; }); return [ks].concat(dig).slice(0, 4); }
+    return gostergeBulKural(kel);
+  }
+  function gostergeBulKural(kel) {
     var ara = [];
     kel.forEach(function (w) { if (DOLGU_S[w] || w.length < 2 || /^\d+$/.test(w)) return; ara.push(w); if (ES[w]) ES[w].split(' ').forEach(function (x) { ara.push(x); }); else Object.keys(ES).forEach(function (k) { if (k.length >= 4 && w.indexOf(k) === 0) ES[k].split(' ').forEach(function (x) { ara.push(x); }); }); });
     if (!ara.length) return [];
