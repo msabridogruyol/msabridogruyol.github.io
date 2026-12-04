@@ -162,7 +162,8 @@
     return '<a class="hp-kanun" href="#/k/' + k.id + '" style="--k:' + esc(k.renk && k.renk.vurgu || '#7D1D33') + '" data-track="Kanun kartı: ' + esc(k.kisa) + '"><small>' + esc(k.no ? k.no + ' sayılı' : '') + '</small><b>' + esc(k.ad) + '</b><span>' + esc(k.aciklama) + '</span><em>' + k.madde + ' madde</em></a>';
   }
   function konuKart(t) {
-    return '<a class="hp-konu" href="#/konu/' + t.id + '" data-track="Konu: ' + esc(t.ad) + '"><span class="hp-konu__ico">' + ikon(t.ikon) + '</span><span><b>' + esc(t.ad) + '</b><span>' + esc(t.aciklama) + '</span><small>' + t.maddeler.length + ' madde</small></span></a>';
+    var renk = { haklarim: '#7D1D33', internet: '#5338C2', aile: '#C8102E', calisma: '#B4470F', alisveris: '#0D7680', polis: '#3F5F7F', kira: '#7B4B22' }[t.id] || '#7D1D33';
+    return '<a class="hp-konu" href="#/konu/' + t.id + '" style="--r:' + renk + '" data-track="Konu: ' + esc(t.ad) + '"><span class="hp-konu__ico">' + ikon(t.ikon, 26) + '</span><span class="hp-konu__m"><b>' + esc(t.ad) + '</b><span>' + esc(t.aciklama) + '</span></span><small><span>' + t.maddeler.length + ' madde</span><i aria-hidden="true">→</i></small></a>';
   }
   function tarihTR(t) { try { return new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return t; } }
   /* Kanun sekmeleri (Veri Köprüsü'ndeki tema sekmeleri gibi) ve üst şerit rengi */
