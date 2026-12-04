@@ -392,7 +392,7 @@
         '<div class="hp-kart"><h2><i>' + ikon('resmi', 16) + '</i>Resmî metin</h2>' + (s === 'yetiskin' ? '<div class="hp-resmi">' + resmiHtml(m) + '</div>' : '<details><summary class="hp-link" style="cursor:pointer">Kanunun kendi metnini göster</summary><div class="hp-resmi" style="margin-top:.8rem">' + resmiHtml(m) + '</div></details>') +
         (m.metin_not ? '<p class="hp-resmi-not">' + esc(m.metin_not) + '</p>' : '') + (m.degisiklik ? '<p class="hp-resmi-not"><b>Değişiklik:</b> ' + esc(m.degisiklik) + '</p>' : '') + '</div>' +
         '<nav class="hp-gez" aria-label="Önceki ve sonraki madde">' + (onc ? '<a href="' + mLink(onc.id) + '"><small>Önceki</small><span>' + esc(mKisaNo(onc)) + ' · ' + esc(onc.baslik || '') + '</span></a>' : '<span></span>') + (son ? '<a class="sonraki" href="' + mLink(son.id) + '"><small>Sonraki</small><span>' + esc(mKisaNo(son)) + ' · ' + esc(son.baslik || '') + '</span></a>' : '') + '</nav>' +
-        '<p class="hp-mhata">' + (tk.tarih ? 'Resmî metinle son otomatik karşılaştırma: ' + esc(tarihYaz(tk.tarih)) + ' · ' : '') + '<a href="mailto:info@msabridogruyol.com?subject=' + encodeURIComponent('Hak Pusulası hata bildirimi: ' + k.kisa + ' ' + mNo(m)) + '">Bu sayfada hata mı var? Bildir</a></p>' +
+        '<p class="hp-mhata">' + (tk.tarih ? 'Resmî metinle son otomatik karşılaştırma: ' + esc(tarihYaz(tk.tarih)) + ' · ' : '') + '<button type="button" class="hp-hata-ac" data-hata="' + esc(k.kisa + ' ' + mNo(m)) + '">Bu sayfada hata mı var? Bildir</button></p>' +
         '<div class="hp-bolum" style="margin-top:1.6rem">' + uyari(k) + '</div></article>' +
         '<aside class="hp-yan">' +
         (m.kavramlar && m.kavramlar.length ? '<div class="hp-kart"><h2>Anahtar kavramlar</h2><div class="hp-kavramlar">' + m.kavramlar.map(function (c) { return '<a href="#/ara?q=' + encodeURIComponent(c) + '">' + esc(c) + '</a>'; }).join('') + '</div></div>' : '') +
@@ -452,7 +452,7 @@
             return (h ? '<a class="hp-ryer" href="' + esc(h) + '"' + (Y.url ? ' target="_blank" rel="noopener"' : '') + '>' : '<div class="hp-ryer">') + (Y.tel ? '<span class="hp-ryer__tel">' + esc(Y.tel) + '</span>' : '') + '<b>' + esc(Y.ad) + '</b><span>' + esc(Y.not) + '</span>' + (h ? '</a>' : '</div>'); }).join('') + '</div></section>' +
           '</aside></div>' +
           '<p class="hp-rnot">Bu sayfa herkes için aynı genel bilgiyi verir; kimsenin durumu hakkında değerlendirme yapmaz ve sonuç vaat etmez. ' +
-          '<span>Son kontrol: ' + esc(tarihYaz(R.kontrol)) + ' · <a href="mailto:info@msabridogruyol.com?subject=' + encodeURIComponent('Hak Pusulası rehber: ' + dur.soru) + '">Hata bildir</a></span></p>' +
+          '<span>Son kontrol: ' + esc(tarihYaz(R.kontrol)) + ' · <button type="button" class="hp-hata-ac" data-hata="' + esc('Rehber: ' + dur.soru) + '">Hata bildir</button></span></p>' +
           '<p class="hp-rgeri"><a class="hp-link" href="#/rehber/' + konu.id + '">← ' + esc(konu.ad) + ': başka bir durum</a></p>' +
           '<div class="hp-bolum" style="margin-top:1.2rem">' + uyari(d) + '</div></div>';
         olay('view', 'Rehber sonucu');
@@ -461,6 +461,44 @@
       yukleniyor(false);
     });
   }
+
+  /* Hata bildirimi: yönetim panelindeki listeye düşer (Supabase, ziyaretçiye yalnızca ekleme izni) */
+  var HATA_TUR = [['icerik', 'Anlatımda hata var'], ['guncel', 'Bilgi eskimiş ya da kanun değişmiş'], ['yazim', 'Yazım ya da dil hatası'], ['teknik', 'Sayfa düzgün çalışmıyor'], ['diger', 'Diğer']];
+  function hataFormu(konu, odak) {
+    var C = window.SUPABASE || {}, dlg = document.createElement('div');
+    dlg.className = 'hp-hata'; dlg.setAttribute('role', 'dialog'); dlg.setAttribute('aria-modal', 'true'); dlg.setAttribute('aria-labelledby', 'hata-b');
+    dlg.innerHTML = '<form class="hp-hata__k"><button type="button" class="hp-hata__x" aria-label="Kapat">×</button><h2 id="hata-b">Hata bildir</h2>' +
+      '<p class="hp-hata__konu">' + esc(konu) + '</p>' +
+      '<label>Ne tür bir hata?<select name="tur">' + HATA_TUR.map(function (t) { return '<option value="' + t[0] + '">' + t[1] + '</option>'; }).join('') + '</select></label>' +
+      '<label>Hatayı kısaca anlat<textarea name="mesaj" rows="5" minlength="5" maxlength="2000" required placeholder="Örn. İkinci cümlede süre 15 gün yazıyor, resmî metinde 30 gün."></textarea></label>' +
+      '<input type="text" name="web" class="hp-hata__tuzak" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<p class="hp-hata__not">Bu form yalnızca sitedeki hataları bildirmek içindir; kişisel sorulara cevap verilmez. <b>Adını, iletişim bilgini ya da kendi durumunu yazma.</b> Bildirimde yalnızca yazdığın metin, sayfa ve tarih saklanır.</p>' +
+      '<p class="hp-hata__durum" role="status" aria-live="polite"></p><div class="hp-hata__d"><button type="button" class="btn hp-hata__iptal">Vazgeç</button><button type="submit" class="btn btn--solid">Gönder</button></div></form>';
+    document.body.appendChild(dlg);
+    var f = dlg.querySelector('form'), dur = dlg.querySelector('.hp-hata__durum');
+    var tus = function (e) { if (e.key === 'Escape') kapat(); };
+    var kapat = function () { dlg.remove(); document.removeEventListener('keydown', tus); if (odak) odak.focus(); };
+    document.addEventListener('keydown', tus);
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) kapat(); });
+    dlg.querySelector('.hp-hata__x').onclick = kapat; dlg.querySelector('.hp-hata__iptal').onclick = kapat;
+    f.mesaj.focus();
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (f.web.value) { kapat(); return; }
+      var msg = f.mesaj.value.trim(); if (msg.length < 5) { dur.textContent = 'Lütfen hatayı birkaç kelimeyle anlat.'; return; }
+      if (!C.url || !C.key) { dur.textContent = 'Bildirim şu anda gönderilemiyor; lütfen daha sonra tekrar dene.'; return; }
+      var btn = f.querySelector('[type=submit]'); btn.disabled = true; dur.textContent = 'Gönderiliyor…';
+      fetch(C.url.replace(/\/$/, '') + '/rest/v1/hata_bildirimleri', { method: 'POST', headers: { apikey: C.key, Authorization: 'Bearer ' + C.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({ proje: 'hp', sayfa: gizle(location.hash || '#/').slice(0, 300), konu: String(konu).slice(0, 200), tur: f.tur.value, mesaj: msg.slice(0, 2000) }) })
+        .then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          f.innerHTML = '<h2>Teşekkürler</h2><p>Bildirimin alındı; incelenip gerekirse düzeltilecek.</p><div class="hp-hata__d"><button type="button" class="btn btn--solid">Kapat</button></div>';
+          var k = f.querySelector('button'); k.onclick = kapat; k.focus(); olay('click', 'Hata bildirimi gönderildi');
+        })
+        .catch(function () { btn.disabled = false; dur.textContent = 'Bildirim gönderilemedi. Bağlantını kontrol edip tekrar dene.'; });
+    });
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest('.hp-hata-ac'); if (b) { e.preventDefault(); hataFormu(b.dataset.hata || 'Genel', b); } });
 
   /* Anladım! */
   G.addEventListener('click', function (e) {
@@ -523,7 +561,7 @@
       '<h2>Ne var?</h2><ul><li>' + d.kanunlar.length + ' temel kanunun ' + d.toplam.toLocaleString('tr-TR') + ' maddesi, her biri üç seviyede.</li><li><b>Çocuk</b> (8–12 yaş): iki üç cümlelik özet ve Bilge baykuşun anlattığı kısa bir hikâye.</li><li><b>Genç</b> (13–17 yaş): açıklama, okul ya da sosyal medyadan bir örnek ve maddenin neden önemli olduğu.</li><li><b>Yetişkin</b>: maddenin bütün fıkralarını kapsayan özet, günlük hayattan bir örnek ve resmî metin.</li><li>Her kanun için her seviyede indirilebilir PDF kitap.</li></ul>' +
       '<h2>Nasıl hazırlandı?</h2><p>Resmî metinler mevzuat.gov.tr\'deki güncel konsolide metinden fıkra fıkra alındı (' + esc(tarihYaz(d.metin_tarihi)) + '). Sade anlatımlar tarafsız bir dille yazıldı: değerlendirme, övgü ya da eleştiri içermez; gerçek kişi, parti ya da dava örneği kullanılmaz; istisnalar ve sınırlamalar atlanmaz. Yürürlükten kaldırılan maddeler numara düzeni bozulmasın diye kısa bir notla yerinde tutuldu.</p>' +
       '<p>Metinler her hafta otomatik olarak mevzuat.gov.tr ile karşılaştırılır. Resmî metni değişen bir madde tespit edilirse, sade anlatım güncellenene kadar o maddenin sayfasında bir uyarı gösterilir.</p>' +
-      '<p>Sade anlatımlar, sözlük ve rehber resmî metne dayanılarak hazırlanmış ve resmî metinle karşılaştırılarak kontrol edilmiştir; her biri ayrı ayrı bir hukukçu incelemesinden geçmemiştir. Hata ya da eskimiş bir bilgi görürseniz <a class="hp-link" href="mailto:info@msabridogruyol.com?subject=Hak%20Pusulas%C4%B1%20hata%20bildirimi">bildirin</a>; en kısa sürede düzeltilir.</p>' +
+      '<p>Sade anlatımlar, sözlük ve rehber resmî metne dayanılarak hazırlanmış ve resmî metinle karşılaştırılarak kontrol edilmiştir; her biri ayrı ayrı bir hukukçu incelemesinden geçmemiştir. Hata ya da eskimiş bir bilgi görürseniz <button type="button" class="hp-hata-ac" data-hata="Genel">bildirin</button>; en kısa sürede düzeltilir.</p>' +
       '<h2>Rehber ve sözlük</h2><p><b>Rehber</b>, sık karşılaşılan durumlarda kanunun genel kuralını, ilgili maddeleri ve destek alınabilecek resmî kurumları gösterir. Ne yapılması gerektiğini söylemez. Herkese aynı bilgiyi verir; kişiye özel değerlendirme yapmaz ve sonuç vaat etmez. <b>Sözlük</b>, metinlerdeki zor kelimelerin sade karşılığını verir. Rehberde seçtiğiniz konu ve durum hiçbir yere kaydedilmez.</p>' +
       '<h2>Önemli uyarı</h2><p>Hak Pusulası bir eğitim kaynağıdır; hukuki danışmanlık değildir. Sade anlatımlar resmî metni anlamayı kolaylaştırmak içindir, yorum ya da tavsiye değildir. Bir uyuşmazlıkta resmî metin ve yargı kararları esas alınır. Kendi durumunuz için bir avukata ya da baroların adli yardım bürolarına danışın.</p>' +
       '<h2>Kullanım</h2><p>Sayfalara bağlantı verebilir, PDF kitapları kişisel ve eğitim amaçlı kullanabilir, okulda paylaşabilirsiniz. Sade metinler ve tasarım Mustafa Sabri Doğruyol\'a aittir; ayrıntılar <a class="hp-link" href="../kullanim.html">kullanım koşullarında</a>.</p></div></div>';

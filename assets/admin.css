@@ -195,3 +195,11 @@
 .tag--ok{background:#DDF3E4;color:#14532D}
 .tag--bad{background:#FBE0E3;color:#8A1C2B}
 .tag--warn{background:#FCEFD5;color:#7A4A0B}
+/* Hak Pusulası: hata bildirimleri */
+.hp-hk-bas{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.hp-hb{border-top:1px solid var(--rule);padding:.9rem 0}
+.hp-hb__ust{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.hp-hb__m{margin:.5rem 0 .6rem;white-space:pre-wrap;line-height:1.55}
+.hp-hb__alt{display:grid;gap:.5rem}
+.hp-hb__alt textarea{width:100%;border:1px solid var(--rule);border-radius:10px;padding:.5rem .65rem;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}
+.hp-hb__sil{color:#8A1C2B}

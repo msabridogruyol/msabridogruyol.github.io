@@ -631,3 +631,33 @@ body.sev-cocuk .hp-rehber{font-family:var(--yuvarlak)}
 .hp-mhata a{color:var(--hp-ink);font-weight:700}
 .hp-ckisa--sakin ul.hp-ckisa__l li::before{background:var(--cocuk,#2E8B3E);background-image:none;width:.55rem;height:.55rem;top:.62em;left:.45rem;opacity:.7}
 .hp-ckisa--sakin .hp-ckisa__balon{box-shadow:none}
+/* Hata bildirimi formu */
+.hp-hata-ac{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--hp-ink);font-weight:700;text-decoration:underline;cursor:pointer}
+.hp-hata{position:fixed;inset:0;z-index:150;background:rgba(17,21,31,.45);display:grid;place-items:center;padding:1rem}
+.hp-hata__k{position:relative;width:min(480px,100%);max-height:calc(100vh - 2rem);overflow:auto;background:var(--surface);color:var(--ink);border-radius:18px;padding:1.4rem 1.4rem 1.2rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);font-family:var(--sans)}
+.hp-hata__k h2{font:800 1.3rem/1.2 var(--sans);margin:0 0 .3rem}
+.hp-hata__konu{font-size:.88rem;color:var(--ink-2);margin:0 0 1rem}
+.hp-hata__k label{display:block;font:700 .9rem/1.3 var(--sans);margin-bottom:.9rem}
+.hp-hata__k select,.hp-hata__k textarea{display:block;width:100%;margin-top:.4rem;border:1px solid var(--rule);border-radius:10px;padding:.65rem .75rem;font:500 .95rem/1.5 var(--sans);background:var(--bg);color:var(--ink)}
+.hp-hata__k textarea{resize:vertical}
+.hp-hata__tuzak{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.hp-hata__not{font-size:.82rem;line-height:1.5;color:var(--ink-2);background:var(--soft);border-radius:10px;padding:.65rem .8rem;margin:0 0 .8rem}
+.hp-hata__durum{min-height:1.2em;font-size:.88rem;font-weight:600;color:var(--hp-ink);margin:0 0 .6rem}
+.hp-hata__d{display:flex;justify-content:flex-end;gap:.5rem}
+.hp-hata__d .btn{min-height:44px;padding:0 1.1rem;font-size:.95rem}
+.hp-hata__x{position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font:700 1.2rem/1 var(--sans);cursor:pointer}
+/* Hata bildirimi formu */
+.hp-hata-ac{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--hp-ink);font-weight:700;text-decoration:underline;cursor:pointer}
+.hp-hata{position:fixed;inset:0;z-index:150;background:rgba(17,21,31,.45);display:grid;place-items:center;padding:1rem}
+.hp-hata__k{position:relative;width:min(480px,100%);max-height:calc(100vh - 2rem);overflow:auto;background:var(--surface);color:var(--ink);border-radius:18px;padding:1.4rem 1.4rem 1.2rem;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);font-family:var(--sans)}
+.hp-hata__k h2{font:800 1.3rem/1.2 var(--sans);margin:0 0 .3rem}
+.hp-hata__konu{font-size:.88rem;color:var(--ink-2);margin:0 0 1rem}
+.hp-hata__k label{display:block;font:700 .9rem/1.3 var(--sans);margin-bottom:.9rem}
+.hp-hata__k select,.hp-hata__k textarea{display:block;width:100%;margin-top:.4rem;border:1px solid var(--rule);border-radius:10px;padding:.65rem .75rem;font:500 .95rem/1.5 var(--sans);background:var(--bg);color:var(--ink)}
+.hp-hata__k textarea{resize:vertical}
+.hp-hata__tuzak{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.hp-hata__not{font-size:.82rem;line-height:1.5;color:var(--ink-2);background:var(--soft);border-radius:10px;padding:.65rem .8rem;margin:0 0 .8rem}
+.hp-hata__durum{min-height:1.2em;font-size:.88rem;font-weight:600;color:var(--hp-ink);margin:0 0 .6rem}
+.hp-hata__d{display:flex;justify-content:flex-end;gap:.5rem}
+.hp-hata__d .btn{min-height:44px;padding:0 1.1rem;font-size:.95rem}
+.hp-hata__x{position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font:700 1.2rem/1 var(--sans);cursor:pointer}

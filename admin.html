@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=202611300835">
-<link rel="stylesheet" href="assets/admin.css?v=202612032140">
+<link rel="stylesheet" href="assets/admin.css?v=202612041610">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body class="adm">
@@ -169,6 +169,12 @@
       </div>
     </div>
     <div class="kpis" id="hp-kpis"></div>
+    <article class="panel card" id="hp-hata-kart">
+      <div class="hp-hk-bas"><h3 class="card__h">Hata bildirimleri</h3>
+        <div class="seg" id="hp-hata-f" role="group" aria-label="Duruma göre süz"><button type="button" data-d="yeni" aria-pressed="true">Yeni</button><button type="button" data-d="inceleniyor">İnceleniyor</button><button type="button" data-d="duzeltildi">Düzeltildi</button><button type="button" data-d="gecersiz">Geçersiz</button><button type="button" data-d="">Tümü</button></div></div>
+      <p class="muted small">Ziyaretçilerin Hak Pusulası sayfalarından gönderdiği hata bildirimleri. Bildirimde ad, e-posta ya da IP yoktur; yalnızca metin, sayfa ve tarih saklanır. Düzelttiğiniz bildirimi “Düzeltildi” olarak işaretleyin; bu kayıt, hataların zamanında düzeltildiğinin kanıtıdır.</p>
+      <div id="hp-hata-liste"><p class="muted small">Yükleniyor…</p></div>
+    </article>
     <article class="panel card">
       <h3 class="card__h">Mevzuat takibi</h3>
       <p class="muted small">Her pazartesi kanunların güncel metni mevzuat.gov.tr'den alınır ve sitedeki resmî metinle madde madde karşılaştırılır. Değişen maddelerde sade metinlerin de güncellenmesi gerekir. Takibi beklemeden çalıştırmak için yukarıdaki düğmeyle GitHub'da "Run workflow"a basın. Değişen maddeleri sitede güncelledikten sonra aynı ekranda "Karşılaştırma tabanını yenile" kutusunu işaretleyip çalıştırın; böylece o maddeler bir sonraki takipte tekrar listelenmez.</p>
@@ -285,6 +291,6 @@
 <script src="veri-koprusu/assets/vk-data.js?v=202612021000"></script>
 <script src="assets/admin.js?v=202612032140"></script>
 <script src="assets/admin-vk.js?v=202612011700"></script>
-<script src="assets/admin-hp.js?v=202612032140"></script>
+<script src="assets/admin-hp.js?v=202612041610"></script>
 </body>
 </html>

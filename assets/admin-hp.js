@@ -35,7 +35,9 @@
     var son = tk && tk.tarih ? new Date(tk.tarih).toLocaleString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : 'henüz çalışmadı';
     $('hp-status').textContent = dz.kanunlar.length + ' kanun, ' + nf(dz.toplam) + ' madde · resmî metin tarihi ' + new Date(dz.metin_tarihi + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) + ' · son takip: ' + son;
     var kp = [['Kanun', dz.kanunlar.length, 'Her biri 3 seviyede'], ['Madde', nf(dz.toplam), 'Hayatın içinden: ' + dz.konular.length + ' konu'], ['Güncellenecek madde', degisen + yeni + kaldirilan, degisen + ' değişen, ' + yeni + ' yeni, ' + kaldirilan + ' kaldırılan'], ['Son takip', tk && tk.tarih ? new Date(tk.tarih).toLocaleDateString('tr-TR') : '—', alinamayan ? alinamayan + ' kanunun metni alınamadı' : 'Bütün kanunlar okundu']];
-    $('hp-kpis').innerHTML = kp.map(function (k) { return '<div class="kpi"><p class="kpi__l">' + k[0] + '</p><p class="kpi__v">' + esc(k[1]) + '</p><p class="kpi__s">' + esc(k[2]) + '</p></div>'; }).join('');
+    kp.splice(2, 0, ['Yeni hata bildirimi', '…', 'Aşağıdaki listede']);
+    $('hp-kpis').innerHTML = kp.map(function (k, i) { return '<div class="kpi"' + (i === 2 ? ' data-hb="1"' : '') + '><p class="kpi__l">' + k[0] + '</p><p class="kpi__v">' + esc(k[1]) + '</p><p class="kpi__s">' + esc(k[2]) + '</p></div>'; }).join('');
+    hataCiz();
     $('hp-kanunlar').querySelector('tbody').innerHTML = dz.kanunlar.map(function (k) {
       var t = byId[k.id] || {}, d = DURUM[t.durum] || ['Henüz karşılaştırılmadı', 'warn'];
       return '<tr><td><a href="hak-pusulasi/#/k/' + k.id + '" target="_blank" rel="noopener">' + esc(k.ad) + '</a> <span class="muted small">' + esc(k.no ? k.no + ' sayılı' : '') + '</span></td><td class="num">' + nf(k.madde) + '</td><td><span class="tag tag--' + d[1] + '">' + d[0] + '</span></td><td class="num">' + ((t.degisen || []).length || '—') + '</td><td class="num">' + ((t.yeni || []).length || '—') + '</td><td class="num">' + ((t.kaldirilan || []).length || '—') + '</td></tr>';
@@ -50,8 +52,55 @@
     $('hp-degisen').innerHTML = liste.join('');
   }
 
+  /* ---------- Hata bildirimleri ---------- */
+  var HB = { d: 'yeni', l: [] };
+  var TUR = { icerik: 'Anlatımda hata', guncel: 'Eskimiş bilgi', yazim: 'Yazım', teknik: 'Teknik', diger: 'Diğer' };
+  var DURUM_AD = { yeni: ['Yeni', 'bad'], inceleniyor: ['İnceleniyor', 'warn'], duzeltildi: ['Düzeltildi', 'ok'], gecersiz: ['Geçersiz', ''] };
+  function hataYukle() {
+    if (!window.ADM) return;
+    ADM.api('hata_bildirimleri?select=*&order=created_at.desc&limit=500').then(function (r) { return r.json(); }).then(function (l) { HB.l = l || []; hataCiz(); })
+      .catch(function (e) {
+        $('hp-hata-liste').innerHTML = '<p class="small">Bildirimler okunamadı (' + esc(e.message) + '). Tablo henüz kurulmadıysa Supabase SQL Editor\'de <code>supabase/hata-bildirimleri.sql</code> dosyasını bir kez çalıştırın.</p>';
+      });
+  }
+  function hataCiz() {
+    var yeni = HB.l.filter(function (x) { return x.durum === 'yeni'; }).length;
+    var t = $('tab-hp'); if (t) t.textContent = 'Hak Pusulası' + (yeni ? ' (' + yeni + ')' : '');
+    var k = $('hp-kpis').querySelector('[data-hb]'); if (k) k.querySelector('.kpi__v').textContent = yeni;
+    var l = HB.l.filter(function (x) { return !HB.d || x.durum === HB.d; });
+    $('hp-hata-liste').innerHTML = l.length ? l.map(function (x) {
+      var d = DURUM_AD[x.durum] || [x.durum, ''];
+      return '<div class="hp-hb" data-id="' + esc(x.id) + '"><div class="hp-hb__ust"><span class="tag tag--' + d[1] + '">' + d[0] + '</span><b>' + esc(x.konu || '—') + '</b><span class="muted small">' + esc(TUR[x.tur] || x.tur) + ' · ' + esc(new Date(x.created_at).toLocaleString('tr-TR', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' })) + '</span>' +
+        (x.sayfa ? '<a class="small" href="hak-pusulasi/' + esc(x.sayfa) + '" target="_blank" rel="noopener">Sayfayı aç</a>' : '') + '</div>' +
+        '<p class="hp-hb__m">' + esc(x.mesaj) + '</p>' +
+        '<div class="hp-hb__alt"><textarea rows="2" maxlength="2000" placeholder="Yönetici notu (ne düzeltildi?)">' + esc(x.yonetici_notu || '') + '</textarea>' +
+        '<div class="vkadm-acts">' + ['inceleniyor', 'duzeltildi', 'gecersiz'].filter(function (s) { return s !== x.durum; }).map(function (s) { return '<button class="btn btn--sm" type="button" data-durum="' + s + '">' + DURUM_AD[s][0] + '</button>'; }).join('') +
+        '<button class="btn btn--sm" type="button" data-not="1">Notu kaydet</button><button class="btn btn--sm hp-hb__sil" type="button" data-sil="1">Sil</button></div></div>' +
+        (x.cozuldu_at ? '<p class="muted small">Sonuçlandırıldı: ' + esc(new Date(x.cozuldu_at).toLocaleString('tr-TR')) + '</p>' : '') + '</div>';
+    }).join('') : '<p class="muted small">' + (HB.d ? 'Bu durumda bildirim yok.' : 'Henüz bildirim yok.') + '</p>';
+  }
+  function hataGuncelle(id, veri) {
+    return ADM.api('hata_bildirimleri?id=eq.' + encodeURIComponent(id), { method: 'PATCH', body: veri, headers: { Prefer: 'return=minimal' } })
+      .then(function () { HB.l.forEach(function (x) { if (x.id === id) Object.assign(x, veri); }); hataCiz(); if (ADM.toast) ADM.toast('Kaydedildi'); })
+      .catch(function (e) { if (ADM.toast) ADM.toast('Kaydedilemedi: ' + e.message); });
+  }
+  $('hp-hata-f').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    HB.d = b.dataset.d; this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); hataCiz();
+  });
+  $('hp-hata-liste').addEventListener('click', function (e) {
+    var kart = e.target.closest('.hp-hb'); if (!kart) return; var id = kart.dataset.id, not = kart.querySelector('textarea').value.trim();
+    var b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.durum) { var son = b.dataset.durum === 'duzeltildi' || b.dataset.durum === 'gecersiz'; hataGuncelle(id, { durum: b.dataset.durum, yonetici_notu: not || null, cozuldu_at: son ? new Date().toISOString() : null }); }
+    else if (b.dataset.not) hataGuncelle(id, { yonetici_notu: not || null });
+    else if (b.dataset.sil && confirm('Bu bildirim kalıcı olarak silinsin mi?')) {
+      ADM.api('hata_bildirimleri?id=eq.' + encodeURIComponent(id), { method: 'DELETE', headers: { Prefer: 'return=minimal' } })
+        .then(function () { HB.l = HB.l.filter(function (x) { return x.id !== id; }); hataCiz(); });
+    }
+  });
+
   function open() {
-    if (acildi) return; acildi = true;
+    if (acildi) return; acildi = true; hataYukle();
     Promise.all([json('hak-pusulasi/veri/dizin.json'), json('hak-pusulasi/veri/takip.json').catch(function () { return null; })])
       .then(function (r) { goster(r[0], r[1]); })
       .catch(function (e) { acildi = false; $('hp-status').textContent = 'Hak Pusulası verisi okunamadı (' + e.message + ').'; });
