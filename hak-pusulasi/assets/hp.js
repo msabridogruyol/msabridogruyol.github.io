@@ -10,7 +10,12 @@
   var SURUM = (function () { var s = document.querySelector('script[src*="hp.js"]'); var m = s && /v=(\w+)/.exec(s.src); return m ? m[1] : '1'; })();
   var SITE = 'msabridogruyol.com/hak-pusulasi';
   var ST = { dizin: null, arama: null, kanun: {}, bekleyen: {} };
-  var SEV = { cocuk: { ad: 'Çocuk', yas: '8–12 yaş' }, genc: { ad: 'Genç', yas: '13–17 yaş' }, yetiskin: { ad: 'Yetişkin', yas: '18 yaş ve üzeri' } };
+  var SEV = {
+    cocuk: { ad: 'Çocuk', yas: '8–12 yaş', ikon: '<circle cx="12" cy="12" r="9"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0"/><path d="M9 9.5h.01M15 9.5h.01"/>' },
+    genc: { ad: 'Genç', yas: '13–17 yaş', ikon: '<rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="M9 7h6M9 10.5h4"/>' },
+    yetiskin: { ad: 'Yetişkin', yas: '18 yaş ve üzeri', ikon: '<path d="M12 3v18M7 21h10"/><path d="M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>' }
+  };
+  function sevIkon(k) { return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SEV[k].ikon + '</svg>'; }
   var SEV_SIRA = ['cocuk', 'genc', 'yetiskin'];
   var DURUM = { mulga: 'Yürürlükten kaldırıldı', iptal: 'İptal edildi', kismen_iptal: 'Kısmen iptal edildi', gecici_etkisini_yitirdi: 'Geçici madde, uygulaması bitti' };
 
@@ -76,12 +81,12 @@
   function seviyeKartlari() {
     var s = seviye(), A = { cocuk: 'Kısa özet ve Bilge\'nin anlattığı bir hikâye.', genc: 'Açıklama, okul ve sosyal medyadan örnek, neden önemli olduğu.', yetiskin: 'Bütün fıkraları kapsayan özet, günlük hayattan örnek ve resmî metin.' };
     return '<div class="hp-seviyeler" role="group" aria-label="Okuma seviyesi">' + SEV_SIRA.map(function (k) {
-      return '<button type="button" class="hp-sev" data-sev="' + k + '" aria-pressed="' + (s === k) + '"><small>' + SEV[k].yas + '</small><b>' + SEV[k].ad + '</b><span>' + A[k] + '</span></button>';
+      return '<button type="button" class="hp-sev hp-sev--' + k + '" data-sev="' + k + '" aria-pressed="' + (s === k) + '"><span class="hp-sev__ust"><span class="hp-sev__ico">' + sevIkon(k) + '</span><span><small>' + SEV[k].yas + '</small><b>' + SEV[k].ad + '</b></span></span><span class="hp-sev__d">' + A[k] + '</span><span class="hp-sev__durum">' + (s === k ? 'Seçili seviye' : 'Bu seviyeyi seç') + '</span></button>';
     }).join('') + '</div>';
   }
   function seviyeSekme(s) {
     return '<div class="hp-sekme" role="tablist" aria-label="Okuma seviyesi">' + SEV_SIRA.map(function (k) {
-      return '<button type="button" role="tab" data-sev="' + k + '" aria-selected="' + (s === k) + '">' + SEV[k].ad + '</button>';
+      return '<button type="button" role="tab" class="hp-sev--' + k + '" data-sev="' + k + '" aria-selected="' + (s === k) + '">' + SEV[k].ad + '</button>';
     }).join('') + '</div>';
   }
   G.addEventListener('click', function (e) {
@@ -96,14 +101,36 @@
   function konuKart(t) {
     return '<a class="hp-konu" href="#/konu/' + t.id + '" data-track="Konu: ' + esc(t.ad) + '"><span class="hp-konu__ico">' + ikon(t.ikon) + '</span><span><b>' + esc(t.ad) + '</b><span>' + esc(t.aciklama) + '</span><small>' + t.maddeler.length + ' madde</small></span></a>';
   }
+  function tarihTR(t) { try { return new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return t; } }
+  /* Kanun sekmeleri (Veri Köprüsü'ndeki tema sekmeleri gibi) ve üst şerit rengi */
+  var sekmeKur = false;
+  function sekmeler(d, kid) {
+    var n = $('sekmeler'); if (!n) return;
+    if (!sekmeKur) {
+      n.innerHTML = d.kanunlar.map(function (k) {
+        var r = k.renk || {};
+        return '<a class="hp-ktab" href="#/k/' + k.id + '" data-kid="' + k.id + '" style="--c:' + esc(r.vurgu || '#7D1D33') + ';--c-koyu:' + esc(r.vurgu_koyu_mod || r.vurgu || '#F08A9C') + '" data-track="Sekme: ' + esc(k.kisa) + '"><span class="hp-ktab__ico" aria-hidden="true">' + esc(k.no || '§') + '</span>' + esc(k.kisa) + '</a>';
+      }).join('');
+      sekmeKur = true;
+    }
+    var akt = null;
+    n.querySelectorAll('.hp-ktab').forEach(function (a) { var on = a.dataset.kid === kid; if (on) { a.setAttribute('aria-current', 'page'); akt = a; } else a.removeAttribute('aria-current'); });
+    var k = kid && d.kanunlar.filter(function (x) { return x.id === kid; })[0];
+    var r = k && k.renk, bs = document.body.style;
+    document.body.classList.toggle('hp-kanun-mod', !!r);
+    [['--k-vurgu', r && r.vurgu], ['--k-koyu', r && (r.vurgu_koyu_mod || r.vurgu)], ['--k-zemin', r && r.acik_zemin], ['--k-zemin-koyu', r && r.koyu_zemin], ['--k-derin', r && (r.derin || r.vurgu)]]
+      .forEach(function (x) { if (x[1]) bs.setProperty(x[0], x[1]); else bs.removeProperty(x[0]); });
+    if (akt) { var ar = akt.getBoundingClientRect(), nr = n.getBoundingClientRect(); if (ar.left < nr.left || ar.right > nr.right) n.scrollLeft += ar.left - nr.left - 40; }
+  }
   function anaSayfa(d) {
     baslik('');
     G.innerHTML = '<div class="wrap">' +
-      '<section class="hp-giris"><div><p class="status">14 kanun, ' + d.toplam.toLocaleString('tr-TR') + ' madde, 3 seviye</p>' +
-      '<h1>Haklarını <em>sade</em> bir dille öğren.</h1>' +
-      '<p class="hp-alt">Hak Pusulası, Türkiye\'nin temel kanunlarını madde madde anlatır. Her madde çocuk, genç ve yetişkin için ayrı yazıldı; hepsinde günlük hayattan bir örnek ve resmî metin var.</p>' +
+      '<section class="hp-giris"><div class="hp-giris__txt"><div class="hp-marka">' +
+        '<img class="acik" src="assets/img/amblem.webp" alt="" width="240" height="240"><img class="koyu" src="assets/img/amblem-beyaz.webp" alt="" width="240" height="240">' +
+        '<div><p class="status">Haklarını sade bir dille öğren</p><h1>Hak Pusulası</h1></div></div>' +
+      '<p class="hp-alt">Türkiye\'nin temel kanunlarını madde madde anlatır. Her madde çocuk, genç ve yetişkin için ayrı yazıldı; hepsinde günlük hayattan bir örnek ve resmî metin var.</p>' +
       '<form class="hp-ara" role="search" id="ana-ara"><label class="sr" for="ana-q">Madde ya da konu ara</label><input id="ana-q" type="search" placeholder="Ara: kira artışı, gözaltı, kişisel veri, TCK 81…" autocomplete="off"><button class="btn" type="submit">Ara</button></form></div>' +
-      '<div class="hp-giris__amblem"><img class="acik" src="assets/img/amblem.webp" alt="Hak Pusulası amblemi" width="300" height="300"><img class="koyu" src="assets/img/amblem-beyaz.webp" alt="" width="300" height="300"></div></section>' +
+      '<dl class="hp-olgular"><div><dt>Kanun</dt><dd>' + d.kanunlar.length + '</dd></div><div><dt>Madde</dt><dd>' + d.toplam.toLocaleString('tr-TR') + '</dd></div><div><dt>Okuma seviyesi</dt><dd>3</dd></div><div><dt>Resmî metin</dt><dd>' + tarihTR(d.metin_tarihi) + '</dd></div></dl></section>' +
       '<section class="hp-bolum" aria-labelledby="h-sev"><div class="hp-bolum__bas"><div><h2 class="hp-h2" id="h-sev">Kaç yaşındasın?</h2><p class="hp-alt">Seçtiğin seviye bütün sayfalarda hatırlanır; istediğin zaman değiştirebilirsin.</p></div></div>' + seviyeKartlari() + '</section>' +
       '<section class="hp-bolum" aria-labelledby="h-konu"><div class="hp-bolum__bas"><div><h2 class="hp-h2" id="h-konu">Hayatın içinden</h2><p class="hp-alt">Kanunun adını bilmen gerekmez; durumunu seç, ilgili maddeler gelsin.</p></div><a class="hp-link" href="#/konular">Bütün konular</a></div><div class="hp-konular">' + d.konular.map(konuKart).join('') + '</div></section>' +
       '<section class="hp-bolum" aria-labelledby="h-kanun"><div class="hp-bolum__bas"><div><h2 class="hp-h2" id="h-kanun">Kanunlar</h2><p class="hp-alt">Her kanun kendi düzeninde, kısım ve bölümleriyle; istersen PDF olarak indir.</p></div></div><div class="hp-kanunlar">' + d.kanunlar.map(kanunKart).join('') + '</div></section>' +
@@ -424,6 +451,7 @@
     yukleniyor(true);
     dizin().then(function (d) {
       yukleniyor(false);
+      sekmeler(d, p[0] === 'k' || p[0] === 'pdf' ? p[1] : null);
       var r;
       if (!p.length) r = anaSayfa(d);
       else if (p[0] === 'kanunlar') r = kanunlarSayfa(d);

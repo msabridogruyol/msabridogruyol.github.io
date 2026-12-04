@@ -29,7 +29,7 @@
     tr: {
       skip: 'İçeriğe geç', nav_about: 'Hakkımda', nav_exp: 'Deneyim', nav_ventures: 'Arkhedemia & Arkhebook',
       nav_pubs: 'Yayınlar', nav_projects: 'Projeler', nav_contact: 'İletişim', nav_vk: 'Veri Köprüsü', nav_hp: 'Hak Pusulası',
-      cta_pubs: 'Yayınlarım', cta_projects: 'Projelerim', cta_cv: "CV'yi indir (PDF)", cta_cv_short: "CV'yi indir", cta_mail: 'E-posta gönder',
+      cta_pubs: 'Yayınlarım', cta_projects: 'Projelerim', k_pub: 'yayın ve çalışma makalesi', k_tub: 'TÜBİTAK projesinde bursiyer', k_plat: 'açık erişimli platform', cta_cv: "CV'yi indir (PDF)", cta_cv_short: "CV'yi indir", cta_mail: 'E-posta gönder',
       band_kicker: 'Son yayın', band_all: 'Tüm yayınlar', band_read: 'Makaleyi oku', h_tools: 'Araçlar',
       h_about: 'Hakkımda', h_methods: 'Çalıştığım yöntemler', h_edu: 'Eğitim',
       h_exp: 'Deneyim', h_corporate: "Kigılı'da kurduğum sistemlerden bazıları", h_community: 'Topluluk ve gönüllülük',
@@ -48,7 +48,7 @@
     en: {
       skip: 'Skip to content', nav_about: 'About', nav_exp: 'Experience', nav_ventures: 'Arkhedemia & Arkhebook',
       nav_pubs: 'Publications', nav_projects: 'Projects', nav_contact: 'Contact', nav_vk: 'Veri Köprüsü', nav_hp: 'Hak Pusulası',
-      cta_pubs: 'Publications', cta_projects: 'Projects', cta_cv: 'Download CV (PDF)', cta_cv_short: 'Download CV', cta_mail: 'Send an email',
+      cta_pubs: 'Publications', cta_projects: 'Projects', k_pub: 'publications and working papers', k_tub: 'TÜBİTAK projects as scholar', k_plat: 'open-access platforms', cta_cv: 'Download CV (PDF)', cta_cv_short: 'Download CV', cta_mail: 'Send an email',
       band_kicker: 'Latest publication', band_all: 'All publications', band_read: 'Read the article', h_tools: 'Tools',
       h_about: 'About', h_methods: 'Methods I work with', h_edu: 'Education',
       h_exp: 'Experience', h_corporate: 'Some of the systems I built at Kigılı', h_community: 'Community and volunteering',
@@ -94,6 +94,8 @@
     $('menu').setAttribute('aria-label', u.menu);
     $('plot').setAttribute('aria-label', u.plot_aria);
 
+    var kanit = [[S.publications.length, u.k_pub], [S.research.length, u.k_tub], [S.projects.filter(function (p) { return p.featured; }).length, u.k_plat]];
+    $('hero-kanit').innerHTML = kanit.map(function (k) { return '<div><dt>' + k[0] + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('');
     $('about-text').innerHTML = S.about.paragraphs.map(function (p) { return '<p>' + esc(t(p)) + '</p>'; }).join('');
     $('tools').innerHTML = S.about.toolGroups.map(function (g) {
       return '<div><dt>' + esc(t(g.label)) + '</dt><dd>' + g.items.map(esc).join(', ') + '</dd></div>';

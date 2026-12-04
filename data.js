@@ -21,10 +21,14 @@ window.SITE = {
 
   hero: {
     status: { tr: "Kigılı'da İK ve veri analitiği", en: "HR and data analytics at Kigılı" },
-    role: { tr: "Veri analisti ve ekonometrist", en: "Data analyst and econometrician" },
+    role: { tr: "Veri analitiği, ekonometri ve karar destek sistemleri", en: "Data analytics, econometrics and decision support" },
     lead: {
-      tr: "Kigılı İnsan Kaynakları'nda İK ve satış analitiği altyapısı kuruyorum. Ekonometrik modelleme üzerine akademik çalışmalar yürütüyorum; Arkhedemia Dergisi'nin kurucu ortağıyım ve Arkhebook uygulamasını geliştirdim.",
-      en: "I build HR and sales analytics infrastructure at Kigılı Human Resources. I do academic research in econometric modelling, co-founded Arkhedemia Journal and developed the Arkhebook app."
+      tr: "Kurumların dağınık verisini, yönetimin her gün kullandığı karar sistemlerine dönüştürüyorum.",
+      en: "I turn scattered organisational data into decision systems that management uses every day."
+    },
+    detail: {
+      tr: "Performans ve ücret modellerinden yönetim panellerine, ekonometrik tahminden açık veri platformlarına kadar sahada kurduğum sistemleri akademik yöntemle destekliyorum.",
+      en: "From performance and pay models to management dashboards, from econometric forecasting to open-data platforms, I back the systems I build in the field with academic method."
     }
   },
 
