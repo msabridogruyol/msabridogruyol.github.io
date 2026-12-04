@@ -22,7 +22,9 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function kucuk(s) { return String(s || '').replace(/I/g, 'ı').replace(/İ/g, 'i').toLocaleLowerCase('tr'); }
   function sade(s) { return kucuk(s).replace(/[âà]/g, 'a').replace(/[îì]/g, 'i').replace(/[ûù]/g, 'u').replace(/[^a-z0-9çğıöşü\s]/g, ' ').replace(/\s+/g, ' ').trim(); }
-  function olay(tur, etiket) { try { if (window.SiteTrack) window.SiteTrack.olay(tur, etiket, location.hash || '#/'); } catch (e) {} }
+  // Rehberde seçilen konu ve durum (ör. aile içi şiddet) hassas bilgi sayılabilir: istatistiğe yalnızca "rehber" yazılır
+  function gizle(t) { return String(t || '').replace(/#\/rehber\/[^\s]*/g, '#/rehber'); }
+  function olay(tur, etiket) { try { if (window.SiteTrack) window.SiteTrack.olay(tur, gizle(etiket), gizle(location.hash || '#/')); } catch (e) {} }
   function seviye() { try { return localStorage.getItem('hp-seviye') || 'genc'; } catch (e) { return 'genc'; } }
   function seviyeYaz(s) { try { localStorage.setItem('hp-seviye', s); } catch (e) {} }
   function tarihYaz(t) { if (!t) return ''; var d = new Date(t + 'T12:00:00'); return d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); }
@@ -431,7 +433,7 @@
           '</aside></div>' +
           '<p class="hp-rgeri"><a class="hp-link" href="#/rehber/' + konu.id + '">← ' + esc(konu.ad) + ': başka bir durum</a></p>' +
           '<div class="hp-bolum" style="margin-top:1.2rem">' + uyari(d) + '</div></div>';
-        olay('view', 'Rehber: ' + konu.id + '/' + dur.id);
+        olay('view', 'Rehber sonucu');
       }
       G.innerHTML = '<div class="wrap hp-sayfa hp-rehber">' + ust + adimlar + ic + '</div>';
       yukleniyor(false);
