@@ -4,7 +4,7 @@
    "kaynak_id": "sgk",
    "kaynak": "SGK Veri Uygulaması",
    "url": "https://veri.sgk.gov.tr",
-   "alindi": "2026-12-02T05:28:35Z",
+   "alindi": "2026-12-04T07:14:15Z",
    "durum": "kismi",
    "il_gosterge": 74,
    "ilce_gosterge": 0,
@@ -16,15 +16,10 @@
     "3 kategori, yıllar 2009–2026",
     "Stajyer ve Kursiyerler (4a): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 36. il 2014: 143 → 25 → 189",
     "Diğer Sigortalılar (4a): 2009→2010 arasında değerler topluca 0.0571 katına değişiyor; birim ya da sütun kayması olabilir",
-    "Diğer Sigortalılar (4c): 2009 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "Diğer Sigortalılar (4c): 2010 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "Diğer Sigortalılar (4c): 2011 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "Diğer Sigortalılar (4c): 2012 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "Diğer Sigortalılar (4c): 2013 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2010 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2011 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2012 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2013 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Diğer Sigortalılar (4c): 2014 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Diğer Sigortalılar (4c): 2015 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2017 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2018 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
     "İsteğe Bağlı Sigortalı (4b) (Tarım): 2019 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
     "İsteğe Bağlı Sigortalı (4b) (Tarım): 2020 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
     "İsteğe Bağlı Sigortalı (4b) (Tarım): 2021 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
@@ -32,18 +27,20 @@
     "İsteğe Bağlı Sigortalı (4b) (Tarım): 2023 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
     "İsteğe Bağlı Sigortalı (4b) (Tarım): 2024 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
     "İsteğe Bağlı Sigortalı (4b) (Tarım): 2025 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "İsteğe Bağlı Sigortalı (4b) (Tarım): son verisi 2015 yılına ait; güncelliğini yitirmiş seri alınmadı."
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): son verisi 2016 yılına ait; güncelliğini yitirmiş seri alınmadı.",
+    "\"Toplam Aktif Sigortalı (4b) (Tarım)\" ile \"Zorunlu Sigortalı (4b) (Tarım)\" 2025 yılında il il aynı değerlere sahip; kaynakta sütunlar karışmış olabilir",
+    "\"İsteğe Bağlı Sigortalı (4b)\" ile \"İsteğe Bağlı Sigortalı (4b) (Tarım Hariç)\" 2025 yılında il il aynı değerlere sahip; kaynakta sütunlar karışmış olabilir"
    ],
    "dosya": "sgk.json",
-   "boyut": 523823,
+   "boyut": 524794,
    "ekler": [],
-   "sure_sn": 1723
+   "sure_sn": 1681
   },
   "tuik_sdmx": {
    "kaynak_id": "tuik_sdmx",
    "kaynak": "TÜİK Veri Portalı",
    "url": "https://veriportali.tuik.gov.tr/tr/bulk-download",
-   "alindi": "2026-12-02T05:12:00Z",
+   "alindi": "2026-12-04T06:58:33Z",
    "durum": "tamam",
    "il_gosterge": 142,
    "ilce_gosterge": 4,
@@ -52,7 +49,7 @@
     "2025"
    ],
    "mesajlar": [
-    "Portalda 542 veri seti var; 59 tanesi katalogda tanımlı, 0 tanesi otomatik taranıyor.",
+    "Portalda 541 veri seti var; 59 tanesi katalogda tanımlı, 13 tanesi otomatik taranıyor.",
     "Atık hizmeti verilen belediye sayısı: ad düzeltildi: Belediye atık hizmeti → Atık hizmeti verilen belediye sayısı",
     "Atık hizmeti verilen belediye sayısı: sayı (toplanabilir) olarak işaretlendi (elle)",
     "Belediye atık yönetimi – Atık Hizmeti Veren Belediye Sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
@@ -74,18 +71,18 @@
     "Medeni duruma göre nüfus – Bilinmeyen: il düzeyinde yeterli veri yok, alınmadı."
    ],
    "dosya": "tuik_sdmx.json",
-   "boyut": 1166429,
+   "boyut": 1166630,
    "ekler": [
     "tuik_sdmx_piramit.json",
     "tuik_sdmx_tarama.json"
    ],
-   "sure_sn": 657
+   "sure_sn": 912
   },
   "tuik_cip": {
    "kaynak_id": "tuik_cip",
    "kaynak": "TÜİK Coğrafi İstatistik Portalı",
    "url": "https://cip.tuik.gov.tr",
-   "alindi": "2026-12-02T09:38:23Z",
+   "alindi": "2026-12-04T06:45:20Z",
    "durum": "tamam",
    "il_gosterge": 77,
    "ilce_gosterge": 7,
@@ -118,13 +115,13 @@
    "dosya": "tuik_cip.json",
    "boyut": 2329721,
    "ekler": [],
-   "sure_sn": 38
+   "sure_sn": 119
   },
   "bddk": {
    "kaynak_id": "bddk",
    "kaynak": "BDDK FinTürk",
    "url": "https://www.bddk.org.tr/BultenFinturk",
-   "alindi": "2026-12-02T05:00:44Z",
+   "alindi": "2026-12-04T06:44:35Z",
    "durum": "tamam",
    "il_gosterge": 76,
    "ilce_gosterge": 0,
@@ -157,13 +154,13 @@
    "dosya": "bddk.json",
    "boyut": 732634,
    "ekler": [],
-   "sure_sn": 74
+   "sure_sn": 75
   },
   "yok": {
    "kaynak_id": "yok",
    "kaynak": "YÖK Yükseköğretim İstatistikleri",
    "url": "https://istatistik.yok.gov.tr/",
-   "alindi": "2026-12-02T05:02:56Z",
+   "alindi": "2026-12-04T06:46:43Z",
    "durum": "kismi",
    "il_gosterge": 13,
    "ilce_gosterge": 11,
@@ -194,13 +191,13 @@
    "ekler": [
     "yok_ilce_universiteler.json"
    ],
-   "sure_sn": 188
+   "sure_sn": 185
   },
   "iskur": {
    "kaynak_id": "iskur",
    "kaynak": "İŞKUR İstatistik Yıllıkları",
    "url": "https://www.iskur.gov.tr/kurumsal/istatistikler/istatistik-yilliklari/",
-   "alindi": "2026-12-02T05:01:57Z",
+   "alindi": "2026-12-04T06:46:27Z",
    "durum": "tamam",
    "il_gosterge": 8,
    "ilce_gosterge": 0,
@@ -214,13 +211,13 @@
    "dosya": "iskur.json",
    "boyut": 42511,
    "ekler": [],
-   "sure_sn": 148
+   "sure_sn": 180
   },
   "ktb": {
    "kaynak_id": "ktb",
    "kaynak": "Kültür ve Turizm Bakanlığı Konaklama İstatistikleri",
    "url": "https://yigm.ktb.gov.tr/TR-201120/konaklama-istatistikleri.html",
-   "alindi": "2026-12-02T04:59:43Z",
+   "alindi": "2026-12-04T06:43:33Z",
    "durum": "tamam",
    "il_gosterge": 6,
    "ilce_gosterge": 4,
@@ -232,13 +229,13 @@
    "dosya": "ktb.json",
    "boyut": 49359,
    "ekler": [],
-   "sure_sn": 9
+   "sure_sn": 8
   },
   "tim": {
    "kaynak_id": "tim",
    "kaynak": "TİM İhracat Rakamları",
    "url": "https://tim.org.tr/tr/ihracat-rakamlari",
-   "alindi": "2026-12-02T04:59:45Z",
+   "alindi": "2026-12-04T06:43:42Z",
    "durum": "tamam",
    "il_gosterge": 1,
    "ilce_gosterge": 0,
@@ -247,7 +244,7 @@
     "2025"
    ],
    "mesajlar": [
-    "2026 yılı henüz tamamlanmadı (son dosya: 10. ay); yalnızca tam yıllar alındı."
+    "2026 yılı henüz tamamlanmadı (son dosya: 11. ay); yalnızca tam yıllar alındı."
    ],
    "dosya": "tim.json",
    "boyut": 7636,
@@ -258,7 +255,7 @@
    "kaynak_id": "tobb",
    "kaynak": "TOBB Kurulan/Kapanan Şirket İstatistikleri",
    "url": "https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/KurulanKapananSirketistatistikleri.php",
-   "alindi": "2026-12-02T05:00:42Z",
+   "alindi": "2026-12-04T06:46:53Z",
    "durum": "tamam",
    "il_gosterge": 6,
    "ilce_gosterge": 0,
@@ -273,13 +270,13 @@
    "dosya": "tobb.json",
    "boyut": 24646,
    "ekler": [],
-   "sure_sn": 55
+   "sure_sn": 32
   },
   "meb": {
    "kaynak_id": "meb",
    "kaynak": "MEB Milli Eğitim İstatistikleri",
    "url": "https://istatistik.meb.gov.tr",
-   "alindi": "2026-12-02T05:01:04Z",
+   "alindi": "2026-12-04T06:45:00Z",
    "durum": "tamam",
    "il_gosterge": 20,
    "ilce_gosterge": 0,
@@ -293,13 +290,13 @@
    "dosya": "meb.json",
    "boyut": 139064,
    "ekler": [],
-   "sure_sn": 95
+   "sure_sn": 98
   },
   "afad": {
    "kaynak_id": "afad",
    "kaynak": "AFAD Deprem Kataloğu",
    "url": "https://deprem.afad.gov.tr/event-instrumental",
-   "alindi": "2026-12-02T05:26:17Z",
+   "alindi": "2026-12-04T07:07:40Z",
    "durum": "tamam",
    "il_gosterge": 2,
    "ilce_gosterge": 1,
@@ -313,13 +310,13 @@
    "dosya": "afad.json",
    "boyut": 27339,
    "ekler": [],
-   "sure_sn": 1605
+   "sure_sn": 1457
   },
   "tuik_medas": {
    "kaynak_id": "tuik_medas",
    "kaynak": "TÜİK Tarım İstatistikleri (MEDAS)",
    "url": "https://biruni.tuik.gov.tr/medas/",
-   "alindi": "2026-12-02T09:42:02Z",
+   "alindi": "2026-12-04T07:10:30Z",
    "durum": "tamam",
    "il_gosterge": 64,
    "ilce_gosterge": 58,
@@ -435,7 +432,7 @@
     "tuik_medas_tarim_80.json",
     "tuik_medas_tarim_81.json"
    ],
-   "sure_sn": 260
+   "sure_sn": 1629
   },
   "derbis": {
    "kaynak_id": "derbis",
@@ -483,7 +480,7 @@
    "kaynak_id": "tuik_db",
    "kaynak": "TÜİK Dağıtım Yönetim Sistemi (Veri Portalı tabloları)",
    "url": "https://databrowser2.tuik.gov.tr",
-   "alindi": "2026-12-02T05:30:58Z",
+   "alindi": "2026-12-04T07:19:05Z",
    "durum": "tamam",
    "il_gosterge": 89,
    "ilce_gosterge": 4,
@@ -492,7 +489,7 @@
     "2025"
    ],
    "mesajlar": [
-    "Veri Portalı'nda toplu indirmeye kapalı 201 tablo taranıyor.",
+    "Veri Portalı'nda toplu indirmeye kapalı 200 tablo taranıyor.",
     "Bölgesel gayrisafi yurt içi hasıla (cari fiyatlarla): sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
     "Bölgesel gayrisafi yurt içi hasıla (zincirlenmiş hacim endeksine göre) – Zincirlenmiş hacim: sayı (toplanabilir) olarak işaretlendi (elle)",
     "Büyüklük Grubuna Göre Girişim Sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
@@ -514,17 +511,17 @@
     "İl ve Evlilik Süresine Göre Boşanmalar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)"
    ],
    "dosya": "tuik_db.json",
-   "boyut": 1350474,
+   "boyut": 1350402,
    "ekler": [
     "tuik_db_tarama.json"
    ],
-   "sure_sn": 1891
+   "sure_sn": 2142
   },
   "vgm": {
    "kaynak_id": "vgm",
    "kaynak": "Vakıflar Genel Müdürlüğü Yeni Vakıf İstatistikleri",
    "url": "https://www.vgm.gov.tr/vakif-islemleri/vakif-istatistikleri/yeni-vakiflar",
-   "alindi": "2026-12-02T05:00:16Z",
+   "alindi": "2026-12-04T06:43:31Z",
    "durum": "tamam",
    "il_gosterge": 1,
    "ilce_gosterge": 1,
@@ -545,7 +542,7 @@
    "kaynak_id": "muhasebat",
    "kaynak": "Muhasebat Mahalli İdareler Bütçe İstatistikleri",
    "url": "https://muhasebat.hmb.gov.tr/mahalli-idareler-alt-sektoru-mali-istatistikleri",
-   "alindi": "2026-12-02T05:02:53Z",
+   "alindi": "2026-12-04T06:47:25Z",
    "durum": "kismi",
    "il_gosterge": 12,
    "ilce_gosterge": 0,
@@ -564,13 +561,13 @@
    "dosya": "muhasebat.json",
    "boyut": 159501,
    "ekler": [],
-   "sure_sn": 201
+   "sure_sn": 236
   },
   "mgm": {
    "kaynak_id": "mgm",
    "kaynak": "MGM İl İklim İstatistikleri",
    "url": "https://www.mgm.gov.tr/veridegerlendirme/il-ve-ilceler-istatistik.aspx",
-   "alindi": "2026-12-02T05:01:06Z",
+   "alindi": "2026-12-04T06:45:12Z",
    "durum": "tamam",
    "il_gosterge": 8,
    "ilce_gosterge": 0,
@@ -584,13 +581,13 @@
    "dosya": "mgm.json",
    "boyut": 7447,
    "ekler": [],
-   "sure_sn": 98
+   "sure_sn": 109
   },
   "tobb_kapasite": {
    "kaynak_id": "tobb_kapasite",
    "kaynak": "TOBB Sanayi Kapasite Raporu İstatistikleri",
    "url": "https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/sanayi-kapasite-raporu-istatistikleri.php",
-   "alindi": "2026-12-02T05:00:35Z",
+   "alindi": "2026-12-04T06:44:11Z",
    "durum": "tamam",
    "il_gosterge": 9,
    "ilce_gosterge": 0,
@@ -604,13 +601,13 @@
    "dosya": "tobb_kapasite.json",
    "boyut": 57354,
    "ekler": [],
-   "sure_sn": 53
+   "sure_sn": 31
   },
   "oranlar": {
    "kaynak_id": "oranlar",
    "kaynak": "Nüfusa oranlanmış göstergeler (türetilmiş)",
    "url": "https://data.tuik.gov.tr",
-   "alindi": "2026-12-02T05:38:41Z",
+   "alindi": "2026-12-04T06:43:27Z",
    "durum": "tamam",
    "il_gosterge": 36,
    "ilce_gosterge": 1,
@@ -630,7 +627,7 @@
    "kaynak_id": "ogm",
    "kaynak": "Ormancılık İstatistikleri (Tarım ve Orman Bakanlığı)",
    "url": "https://istatistik.tarimorman.gov.tr/Sayfa/Detay/2363",
-   "alindi": "2026-12-02T05:00:33Z",
+   "alindi": "2026-12-04T06:43:48Z",
    "durum": "tamam",
    "il_gosterge": 9,
    "ilce_gosterge": 0,
@@ -659,7 +656,7 @@
    "kaynak_id": "dhmi",
    "kaynak": "DHMİ Havalimanı İstatistikleri",
    "url": "https://www.dhmi.gov.tr/Sayfalar/Istatistikler.aspx",
-   "alindi": "2026-12-02T05:00:02Z",
+   "alindi": "2026-12-04T06:44:06Z",
    "durum": "kismi",
    "il_gosterge": 3,
    "ilce_gosterge": 0,
@@ -675,13 +672,13 @@
    "dosya": "dhmi.json",
    "boyut": 20588,
    "ekler": [],
-   "sure_sn": 27
+   "sure_sn": 33
   },
   "epdk": {
    "kaynak_id": "epdk",
    "kaynak": "EPDK Piyasa Gelişim Raporları (elektrik ve doğal gaz)",
    "url": "https://www.epdk.gov.tr/Detay/Icerik/3-0-24-3/elektrikyillik-sektor-raporu",
-   "alindi": "2026-12-02T05:08:07Z",
+   "alindi": "2026-12-04T06:54:31Z",
    "durum": "tamam",
    "il_gosterge": 19,
    "ilce_gosterge": 0,
@@ -699,7 +696,7 @@
    "dosya": "epdk.json",
    "boyut": 93522,
    "ekler": [],
-   "sure_sn": 517
+   "sure_sn": 647
   },
   "hava": {
    "kaynak_id": "hava",
@@ -712,7 +709,7 @@
    "kaynak_id": "saglik",
    "kaynak": "Sağlık Bakanlığı Sağlık İstatistikleri Yıllığı",
    "url": "https://sbsgm.saglik.gov.tr/TR-93566/saglik-istatistikleri-yilligi.html",
-   "alindi": "2026-12-03T05:14:29Z",
+   "alindi": "2026-12-04T06:44:11Z",
    "durum": "tamam",
    "il_gosterge": 31,
    "ilce_gosterge": 0,
@@ -733,7 +730,7 @@
    "dosya": "saglik.json",
    "boyut": 94903,
    "ekler": [],
-   "sure_sn": 32
+   "sure_sn": 31
   },
   "ticaret": {
    "kaynak_id": "ticaret",
@@ -751,13 +748,15 @@
    "dosya": "ticaret.json",
    "boyut": 2959,
    "ekler": [],
-   "sure_sn": 11
+   "sure_sn": 11,
+   "son_deneme": "2026-12-04T06:44:03Z",
+   "son_hata": "Sayfada \"Faaliyet İllerine Göre İstatistik Tabloları\" dosyası bulunamadı."
   },
   "tuik_bulten": {
    "kaynak_id": "tuik_bulten",
    "kaynak": "TÜİK Haber Bültenleri İl Tabloları",
    "url": "https://veriportali.tuik.gov.tr",
-   "alindi": "2026-12-02T05:04:44Z",
+   "alindi": "2026-12-04T06:49:12Z",
    "durum": "kismi",
    "il_gosterge": 18,
    "ilce_gosterge": 0,
@@ -782,13 +781,13 @@
    "dosya": "tuik_bulten.json",
    "boyut": 45500,
    "ekler": [],
-   "sure_sn": 286
+   "sure_sn": 309
   },
   "turkpatent": {
    "kaynak_id": "turkpatent",
    "kaynak": "TÜRKPATENT Sınai Mülkiyet İstatistikleri",
    "url": "https://www.turkpatent.gov.tr/istatistikler",
-   "alindi": "2026-12-02T04:59:56Z",
+   "alindi": "2026-12-04T06:43:27Z",
    "durum": "tamam",
    "il_gosterge": 8,
    "ilce_gosterge": 0,
@@ -804,8 +803,8 @@
    "dosya": "turkpatent.json",
    "boyut": 51866,
    "ekler": [],
-   "sure_sn": 4
+   "sure_sn": 5
   }
  },
- "guncelleme": "2026-12-03T05:14:29Z"
+ "guncelleme": "2026-12-04T07:19:06Z"
 }
