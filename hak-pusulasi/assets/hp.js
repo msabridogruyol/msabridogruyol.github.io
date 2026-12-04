@@ -263,7 +263,7 @@
         if (qs.length > 3 && sade(x.b).indexOf(qs) >= 0) p += 4; return { x: x, p: p };
       }).filter(function (o) { return o.p > 0; }).sort(function (a, b) { return b.p - a.p; }).slice(0, 80).map(function (o) { return o.x; });
       var liste = dogru.concat(puan.filter(function (x) { return dogru.indexOf(x) < 0; }));
-      olay('view', 'Arama: ' + q);
+      olay('view', 'Arama yapıldı');
       if (!liste.length) { $('ara-s').innerHTML = '<p class="hp-alt">"' + esc(q) + '" için sonuç bulunamadı. Daha genel bir kelime deneyin ya da <a class="hp-link" href="#/konular">konulara</a> göz atın.</p>'; return; }
       var vurgula = function (s) { var h = esc(s); toks.forEach(function (t) { if (t.length < 3) return; var re = new RegExp('(' + t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi'); h = h.replace(re, '<mark>$1</mark>'); }); return h; };
       $('ara-s').innerHTML = '<p class="hp-alt" style="margin-bottom:1rem">' + liste.length + (liste.length >= 80 ? '+' : '') + ' sonuç</p><div class="hp-sonuclar">' + liste.map(function (x) {
