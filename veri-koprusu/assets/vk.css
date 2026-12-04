@@ -1341,3 +1341,53 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 /* Performans: il ve ilçe profilindeki uzun tema kartları ekranda görünene kadar yerleşim hesabına girmez (sayfa açılışında ~10 bin öğe) */
 #il-themes > *, #ilcep-themes > *, #ilce-themes > *{content-visibility:auto;contain-intrinsic-size:auto 1400px}
 @media print{ #il-themes > *, #ilcep-themes > *, #ilce-themes > *{content-visibility:visible} }
+
+/* =====================================================================
+   VERİ ASİSTANI (yapay zekâsız, kural tabanlı)
+   ===================================================================== */
+.vka-ac{position:fixed;right:clamp(.8rem,2vw,1.4rem);bottom:clamp(.8rem,2vw,1.4rem);z-index:70;display:inline-flex;align-items:center;gap:.5rem;height:52px;padding:0 1.15rem 0 1rem;border:0;border-radius:999px;background:var(--navy);color:#fff;font:800 .95rem/1 var(--sans);cursor:pointer;box-shadow:0 12px 28px -10px rgba(17,21,31,.55);transition:transform .15s}
+.vka-ac:hover{transform:translateY(-2px)}
+.vka-ac[aria-expanded="true"]{opacity:0;pointer-events:none}
+.vka{position:fixed;right:clamp(.8rem,2vw,1.4rem);bottom:clamp(.8rem,2vw,1.4rem);z-index:80;width:min(430px,calc(100vw - 1.6rem));height:min(640px,calc(100vh - 6rem));display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--rule);border-radius:18px;box-shadow:0 24px 60px -20px rgba(17,21,31,.45);overflow:hidden}
+.vka[hidden]{display:none}
+.vka__bas{display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;padding:1rem 1.1rem .85rem;border-bottom:1px solid var(--rule);background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 9%,var(--surface)),var(--surface))}
+.vka__bas b{display:block;font:800 1.08rem/1.2 var(--sans)}
+.vka__bas small{display:block;margin-top:.25rem;font-size:.78rem;line-height:1.35;color:var(--ink-2)}
+.vka__x{flex:none;width:34px;height:34px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font:700 1.2rem/1 var(--sans);cursor:pointer}
+.vka__akis{flex:1;overflow-y:auto;padding:1rem 1.1rem;display:flex;flex-direction:column;gap:.7rem}
+.vka-s{align-self:flex-end;max-width:85%;background:var(--navy);color:#fff;padding:.6rem .85rem;border-radius:16px 16px 4px 16px;font-size:.95rem;line-height:1.45}
+.vka-c{align-self:stretch;background:var(--soft);border-radius:4px 16px 16px 16px;padding:.85rem .95rem;font-size:.93rem;line-height:1.55}
+.vka-c p+p,.vka-c p+ol,.vka-c ol+p,.vka-c svg+p,.vka-c p+ul{margin-top:.5rem}
+.vka-ana{font-size:1rem}
+.vka-etiket{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .6rem}
+.vka-etiket span{display:inline-flex;align-items:center;gap:.3rem;background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:.22rem .55rem .22rem .3rem;font:600 .74rem/1.2 var(--sans)}
+.vka-etiket i{font-style:normal;background:var(--acc);color:#fff;border-radius:999px;padding:.12rem .4rem;font-weight:700}
+.vka-ornekler{display:flex;flex-direction:column;align-items:flex-start;gap:.4rem;margin-top:.7rem}
+.vka-ornekler button,.vka-diger button{border:1px solid var(--rule);background:var(--surface);color:var(--ink);border-radius:999px;padding:.45rem .75rem;font:600 .85rem/1.3 var(--sans);text-align:left;cursor:pointer}
+.vka-ornekler button:hover,.vka-diger button:hover{border-color:var(--acc)}
+.vka-diger{font-size:.82rem;color:var(--ink-2)}
+.vka-diger button{margin:.3rem .3rem 0 0;font-size:.8rem;padding:.3rem .6rem}
+.vka-cubuk{list-style:none;margin:.5rem 0 0;padding:0;display:grid;gap:.25rem}
+.vka-cubuk a{display:grid;grid-template-columns:7.2rem 1fr auto;align-items:center;gap:.5rem;color:inherit;text-decoration:none;padding:.15rem .2rem;border-radius:6px}
+.vka-cubuk a:hover{background:var(--surface)}
+.vka-cubuk__ad{font-weight:700;font-size:.85rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.vka-cubuk__bar{height:10px;background:color-mix(in srgb,var(--rule) 70%,transparent);border-radius:999px;overflow:hidden}
+.vka-cubuk__bar i{display:block;height:100%;background:var(--acc);border-radius:999px}
+.vka-cubuk__d{font:700 .82rem/1 var(--sans);font-variant-numeric:tabular-nums}
+.vka-cizgi{width:100%;height:auto;margin-top:.5rem;overflow:visible}
+.vka-cizgi__l{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linejoin:round}
+.vka-cizgi__a{fill:color-mix(in srgb,var(--acc) 14%,transparent)}
+.vka-cizgi circle{fill:var(--acc)}
+.vka-cizgi text{font:600 10px var(--sans);fill:var(--ink-2)}
+.vka-ozet{margin:.4rem 0 0;padding-left:1.1rem}
+.vka-ozet li+li{margin-top:.25rem}
+.vka-kaynak{font-size:.75rem;color:var(--ink-2);border-top:1px solid var(--rule);padding-top:.45rem;margin-top:.65rem!important}
+.vka-link{display:flex;flex-wrap:wrap;gap:.4rem}
+.vka-link a{font:700 .82rem/1 var(--sans);color:var(--acc-ink,var(--acc));background:var(--surface);border:1px solid var(--rule);border-radius:999px;padding:.45rem .7rem;text-decoration:none}
+.vka-link a:hover{border-color:var(--acc)}
+.vka__form{display:flex;gap:.45rem;padding:.75rem;border-top:1px solid var(--rule);background:var(--surface)}
+.vka__form input{flex:1;min-width:0;border:1px solid var(--rule);border-radius:999px;padding:.7rem 1rem;font:500 .95rem/1.2 var(--sans);background:var(--bg);color:var(--ink)}
+.vka__form input:focus{outline:2px solid var(--acc);outline-offset:1px}
+.vka__form button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer}
+@media (max-width:720px){.vka{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0}.vka-ac span{display:none}.vka-ac{width:52px;padding:0;justify-content:center}}
+@media print{.vka,.vka-ac{display:none!important}}
