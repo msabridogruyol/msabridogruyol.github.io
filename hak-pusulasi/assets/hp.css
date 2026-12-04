@@ -618,3 +618,16 @@ body.sev-cocuk .hp-rehber{font-family:var(--yuvarlak)}
 @media (min-width:901px){.hp-rkonular--3>*,.hp-rkonular--3>*~*{grid-column:span 4!important}}
 .hp-rozet__not{margin-top:.7rem;font-size:.84rem;color:var(--ink-2);line-height:1.5}
 .hp-rgenel{background:var(--surface);border:1px solid var(--rule);border-left:5px solid var(--hp);border-radius:12px;padding:.75rem 1rem;margin:0 0 1rem;font-size:.93rem;line-height:1.5}
+/* Hassas konular: sakin anlatım ve destek kutusu */
+.hp-ckisa--sakin .hp-ckisa__bilge svg{animation:none}
+.hp-sakin-hikaye{background:var(--surface);border:1px solid var(--rule);border-radius:16px;padding:1.1rem 1.25rem;margin:0 0 1rem}
+.hp-sakin-hikaye p{font:600 1.08rem/1.65 var(--yuvarlak,var(--sans))}
+.hp-destek{display:block;background:#EAF3FF;color:#0F2E57;border:1px solid #BCD6F5;border-left:5px solid #1565A8;border-radius:14px;padding:.9rem 1.1rem;margin:0 0 1.2rem;line-height:1.55;font-size:.98rem}
+.hp-destek a{color:#0F2E57;font-weight:800}
+:root[data-theme="dark"] .hp-destek{background:#16263F;color:#D7E6FA;border-color:#2B4266}:root[data-theme="dark"] .hp-destek a{color:#D7E6FA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hp-destek{background:#16263F;color:#D7E6FA;border-color:#2B4266}:root:not([data-theme="light"]) .hp-destek a{color:#D7E6FA}}
+.hp-gkart .hp-destek{margin:1rem 0 0}
+.hp-mhata{margin-top:1.2rem;font-size:.84rem;color:var(--ink-2)}
+.hp-mhata a{color:var(--hp-ink);font-weight:700}
+.hp-ckisa--sakin ul.hp-ckisa__l li::before{background:var(--cocuk,#2E8B3E);background-image:none;width:.55rem;height:.55rem;top:.62em;left:.45rem;opacity:.7}
+.hp-ckisa--sakin .hp-ckisa__balon{box-shadow:none}

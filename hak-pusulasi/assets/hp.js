@@ -346,18 +346,25 @@
       '<span class="hp-yildizlar" aria-live="polite"><b id="yildiz-say">' + say + '</b> yıldız topladın</span></div>';
   }
   function anladimlar() { try { return JSON.parse(localStorage.getItem('hp-anladim') || '[]'); } catch (e) { return []; } }
+  var HASSAS = /(öldür|intihar|cinsel|istismar|taciz|saldırı|yaralama|işkence|eziyet|uyuşturucu|uyarıcı madde|terör|silah|patlayıcı|kaçırıl|kaçırma|alıkoy|fuhuş|müstehcen|soykırım|insanlığa karşı|insan ticaret|göçmen kaçakçı|organ veya doku|organ ticaret|çocuk düşür|kötü muamele|tehdit|yağma|zehir|ölüme|cenin|kan davası|reşit olmayan)/;
+  function hassasMi(m) { return HASSAS.test(kucuk((m.baslik || '') + ' ' + (m.kavramlar || []).join(' '))); }
+  function destekKutusu() {
+    return '<aside class="hp-destek" role="note"><b>Yalnız değilsin.</b> Sana ya da bir arkadaşına böyle bir şey oluyorsa güvendiğin bir yetişkine anlat. Acil bir tehlikede <a href="tel:112">112</a>\'yi, destek için ücretsiz ve 7/24 açık <a href="tel:183">ALO 183</a>\'ü arayabilirsin.</aside>';
+  }
   function seviyeIcerik(m, s, kid) {
     var x = m[s];
     if (!x) return '<div class="hp-kart"><p class="hp-sade">' + (mulgaMi(m) ? 'Bu madde artık yürürlükte olmadığı için çocuk seviyesinde anlatılmadı. Genç ya da yetişkin seviyesinde kısa bir açıklama var.' : 'Bu seviye için anlatım bulunmuyor.') + '</p></div>';
-    if (s === 'cocuk') return '<section class="hp-ckisa"><div class="hp-ckisa__bilge">' + BILGE + '</div><div class="hp-ckisa__balon"><b>Kısaca</b>' + liste(x.ozet, 'hp-ckisa__l') + '</div></section>' +
-      (x.hikaye ? cizgiRoman(x.hikaye, kid) : '') + eylemler(m);
+    var hs = hassasMi(m);
+    if (s === 'cocuk') return '<section class="hp-ckisa' + (hs ? ' hp-ckisa--sakin' : '') + '"><div class="hp-ckisa__bilge">' + BILGE + '</div><div class="hp-ckisa__balon"><b>Kısaca</b>' + liste(x.ozet, 'hp-ckisa__l') + '</div></section>' +
+      (x.hikaye ? (hs ? '<section class="hp-sakin-hikaye"><h2 class="hp-cbas"><span class="hp-cbas__ico">' + ikon('kitap', 18) + '</span>Bilge anlatıyor</h2><p>' + terimli(x.hikaye) + '</p></section>' : cizgiRoman(x.hikaye, kid)) : '') +
+      (hs ? destekKutusu() : eylemler(m));
     if (s === 'genc') {
       var c = cumleler(x.aciklama), ilk = c.shift() || '';
       return '<article class="hp-gkart">' +
         '<section class="hp-gbol"><h2 class="hp-gbas"><span>' + ikon('bilgi', 16) + '</span>Bu madde ne diyor?</h2><p class="hp-gkart__ilk">' + terimli(ilk) + '</p>' + (c.length ? liste(c.join(' '), 'hp-gkart__d hp-gkart__l') : '') + '</section>' +
         (x.ornek ? '<section class="hp-gbol"><h2 class="hp-gbas"><span>' + ikon('kitap', 16) + '</span>Örnek</h2><p class="hp-gkart__d hp-gkart__orn">' + terimli(x.ornek) + '</p></section>' : '') +
         (x.neden_onemli ? '<section class="hp-gbol"><h2 class="hp-gbas"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>Neden önemli?</h2><p class="hp-gkart__d">' + terimli(x.neden_onemli) + '</p></section>' : '') +
-        '<footer class="hp-gkart__alt">' + (m.kavramlar && m.kavramlar.length ? '<div class="hp-etiketler">' + m.kavramlar.map(function (k) { return '<a href="#/ara?q=' + encodeURIComponent(k) + '">#' + esc(k) + '</a>'; }).join('') + '</div>' : '<span></span>') + eylemler(m) + '</footer></article>';
+        (hs ? destekKutusu() : '') + '<footer class="hp-gkart__alt">' + (m.kavramlar && m.kavramlar.length ? '<div class="hp-etiketler">' + m.kavramlar.map(function (k) { return '<a href="#/ara?q=' + encodeURIComponent(k) + '">#' + esc(k) + '</a>'; }).join('') + '</div>' : '<span></span>') + (hs ? '' : eylemler(m)) + '</footer></article>';
     }
     return '<div class="hp-kart"><h2><i>' + ikon('bilgi', 16) + '</i>Sade özet</h2><p class="hp-sade">' + terimli(x.ozet) + '</p>' +
       (x.ornek ? '<div class="hp-orn"><b>Uygulamada</b><p>' + terimli(x.ornek) + '</p></div>' : '') + '</div>';
@@ -385,6 +392,7 @@
         '<div class="hp-kart"><h2><i>' + ikon('resmi', 16) + '</i>Resmî metin</h2>' + (s === 'yetiskin' ? '<div class="hp-resmi">' + resmiHtml(m) + '</div>' : '<details><summary class="hp-link" style="cursor:pointer">Kanunun kendi metnini göster</summary><div class="hp-resmi" style="margin-top:.8rem">' + resmiHtml(m) + '</div></details>') +
         (m.metin_not ? '<p class="hp-resmi-not">' + esc(m.metin_not) + '</p>' : '') + (m.degisiklik ? '<p class="hp-resmi-not"><b>Değişiklik:</b> ' + esc(m.degisiklik) + '</p>' : '') + '</div>' +
         '<nav class="hp-gez" aria-label="Önceki ve sonraki madde">' + (onc ? '<a href="' + mLink(onc.id) + '"><small>Önceki</small><span>' + esc(mKisaNo(onc)) + ' · ' + esc(onc.baslik || '') + '</span></a>' : '<span></span>') + (son ? '<a class="sonraki" href="' + mLink(son.id) + '"><small>Sonraki</small><span>' + esc(mKisaNo(son)) + ' · ' + esc(son.baslik || '') + '</span></a>' : '') + '</nav>' +
+        '<p class="hp-mhata">' + (tk.tarih ? 'Resmî metinle son otomatik karşılaştırma: ' + esc(tarihYaz(tk.tarih)) + ' · ' : '') + '<a href="mailto:info@msabridogruyol.com?subject=' + encodeURIComponent('Hak Pusulası hata bildirimi: ' + k.kisa + ' ' + mNo(m)) + '">Bu sayfada hata mı var? Bildir</a></p>' +
         '<div class="hp-bolum" style="margin-top:1.6rem">' + uyari(k) + '</div></article>' +
         '<aside class="hp-yan">' +
         (m.kavramlar && m.kavramlar.length ? '<div class="hp-kart"><h2>Anahtar kavramlar</h2><div class="hp-kavramlar">' + m.kavramlar.map(function (c) { return '<a href="#/ara?q=' + encodeURIComponent(c) + '">' + esc(c) + '</a>'; }).join('') + '</div></div>' : '') +
