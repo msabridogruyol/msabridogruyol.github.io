@@ -681,3 +681,13 @@ body.sev-cocuk .hp-rehber{font-family:var(--yuvarlak)}
 .hp-rbilgi li::before{content:"";position:absolute;left:0;top:1.05em;width:.45rem;height:.45rem;border-radius:2px;background:var(--r)}
 .hp-rbilgi a{font:700 .78rem/1 var(--sans);color:var(--hp-ink);white-space:nowrap}
 @media (max-width:640px){.hp-rbilgi li{grid-template-columns:1fr}}
+/* Tarih rozeti: sağ üstte, her zaman görünür */
+.hp-tarih{display:inline-flex;flex-wrap:wrap;gap:.35rem;margin:0}
+.hp-tarih span{display:inline-flex;flex-direction:column;gap:.15rem;background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:.4rem .65rem;font:700 .82rem/1.15 var(--sans);color:var(--ink);white-space:nowrap}
+.hp-tarih b{font:700 .68rem/1 var(--sans);color:var(--ink-2);text-transform:none}
+.hp-mbas{position:relative}
+.hp-mbas > .hp-tarih{position:absolute;top:1rem;right:1rem;z-index:1}
+.hp-mbas{padding-right:clamp(1.3rem,22vw,15.5rem)}
+.hp-rbaslik{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.hp-rbaslik .hp-h1{flex:1 1 30rem}
+@media (max-width:720px){.hp-mbas{padding-right:1.3rem}.hp-mbas > .hp-tarih{position:static;grid-column:1/-1;order:-1;margin-bottom:.6rem}}

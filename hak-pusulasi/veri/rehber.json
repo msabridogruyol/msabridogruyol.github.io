@@ -96,6 +96,10 @@
    "ad": "Sosyal Güvenlik Kurumu (ALO 170)",
    "not": "Sigorta, iş kazası bildirimi ve sağlık sigortası işlemleri için.",
    "tel": "170"
+  },
+  "muhtar": {
+   "ad": "Muhtarlık ya da karakol",
+   "not": "Kayıp eşya bulunduğunda sahibine ulaşılamıyorsa bildirim yapılan yerler."
   }
  },
  "konular": [
@@ -150,6 +154,87 @@
      ],
      "yerler": [
       "ogretmen",
+      "183"
+     ]
+    },
+    {
+     "id": "okulfoto",
+     "soru": "Okulda fotoğrafım ya da bilgilerim iznim olmadan paylaşıldı",
+     "ozet": "Kanuna göre kişisel veriler, kural olarak kişinin açık rızası olmadan işlenemez. Fotoğraf, ad ve iletişim bilgileri de kişisel veridir.",
+     "bilgiler": [
+      {
+       "t": "Kişisel veriler hukuka ve dürüstlük kurallarına uygun, belirli ve meşru amaçlar için ve bu amaçla sınırlı olarak işlenmelidir.",
+       "m": "kvkk-m4"
+      },
+      {
+       "t": "Kanunda sayılan bazı durumlarda açık rıza aranmadan veri işlenebilir.",
+       "m": "kvkk-m5"
+      }
+     ],
+     "belgeler": [
+      "Paylaşımın ekran görüntüsü"
+     ],
+     "maddeler": [
+      "kvkk-m4",
+      "kvkk-m5",
+      "kvkk-m11",
+      "anayasa-m20"
+     ],
+     "yerler": [
+      "ogretmen",
+      "yetiskin",
+      "kvkk"
+     ]
+    },
+    {
+     "id": "esya",
+     "soru": "Okulda eşyam çalındı ya da kasten zarar verildi",
+     "ozet": "Kanuna göre başkasına ait bir malı izinsiz almak hırsızlık, başkasının malını bozmak ya da kullanılamaz hâle getirmek mala zarar verme suçudur. Kusurlu ve hukuka aykırı bir davranışla başkasına zarar veren, bu zararı gidermekle yükümlüdür.",
+     "maddeler": [
+      "tck-m141",
+      "tck-m151",
+      "tbk-m49"
+     ],
+     "yerler": [
+      "ogretmen",
+      "yetiskin",
+      "polis"
+     ]
+    },
+    {
+     "id": "kucuksozlesme",
+     "soru": "18 yaşından küçüğüm; tek başıma sözleşme imzalayabilir miyim?",
+     "ozet": "Kanuna göre erginlik 18 yaşın doldurulmasıyla başlar. Ayırt etme gücüne sahip küçükler, yasal temsilcilerinin (genellikle anne ve baba) rızası olmadıkça kendi işlemleriyle borç altına giremez.",
+     "bilgiler": [
+      {
+       "t": "Karşılıksız kazanmada, örneğin bir hediye almakta, yasal temsilcinin rızası gerekmez.",
+       "m": "tmk-m16"
+      },
+      {
+       "t": "Evlenme kişiyi ergin kılar.",
+       "m": "tmk-m11"
+      }
+     ],
+     "maddeler": [
+      "tmk-m11",
+      "tmk-m16"
+     ],
+     "yerler": [
+      "yetiskin",
+      "175"
+     ]
+    },
+    {
+     "id": "arkadas",
+     "soru": "Bir arkadaşım kendine zarar vermekten bahsediyor",
+     "ozet": "Bu, yalnız taşıman gereken bir sır değil. Hemen güvendiğin bir yetişkine, öğretmenine ya da okulun rehber öğretmenine anlat. Acil bir tehlike varsa 112'yi ara. Anayasa herkesin yaşama hakkını korur.",
+     "maddeler": [
+      "anayasa-m17"
+     ],
+     "yerler": [
+      "112",
+      "ogretmen",
+      "yetiskin",
       "183"
      ]
     }
@@ -728,6 +813,32 @@
      "yerler": [
       "baro"
      ]
+    },
+    {
+     "id": "tanik",
+     "soru": "Bir olaya tanık oldum, ifade vermem isteniyor",
+     "ozet": "Kanuna göre tanıklar mahkemeye çağrı kâğıdıyla çağrılır ve çağrı kâğıdında gelmemenin sonuçları bildirilir. Şüphelinin ya da sanığın eşi, nişanlısı ve yakın akrabaları tanıklıktan çekinebilir.",
+     "maddeler": [
+      "cmk-m43",
+      "cmk-m45"
+     ],
+     "yerler": [
+      "baro"
+     ]
+    },
+    {
+     "id": "cocuksorusturma",
+     "soru": "18 yaşından küçüğüm ve hakkımda soruşturma var",
+     "ozet": "Kanuna göre 18 yaşından küçük şüpheli ya da sanığa, istemi aranmaksızın avukat (müdafi) görevlendirilir. Fiili işlediği sırada 12 yaşını doldurmamış çocukların ceza sorumluluğu yoktur; daha büyük çocuklar için yaşa göre farklı kurallar uygulanır.",
+     "maddeler": [
+      "cmk-m150",
+      "tck-m31",
+      "anayasa-m41"
+     ],
+     "yerler": [
+      "baro",
+      "yetiskin"
+     ]
     }
    ]
   },
@@ -1004,6 +1115,33 @@
       "baro",
       "cimer"
      ]
+    },
+    {
+     "id": "bulunti",
+     "soru": "Yolda kayıp bir eşya buldum",
+     "ozet": "Kanuna göre kaybedilmiş bir şeyi bulan kişi, sahibine; sahibini bilmiyorsa kolluk kuvvetlerine ya da köylerde muhtara bildirmekle yükümlüdür. Değerli eşyalarda her hâlde kolluğa ya da muhtara bildirim gerekir.",
+     "maddeler": [
+      "tmk-m769"
+     ],
+     "yerler": [
+      "muhtar"
+     ]
+    },
+    {
+     "id": "hayvan",
+     "soru": "Bir hayvan bana ya da eşyama zarar verdi",
+     "ozet": "Kanuna göre bir hayvanın bakımını ve yönetimini üstlenen kişi, hayvanın verdiği zararı gidermekle yükümlüdür; gerekli özeni gösterdiğini ispat ederse sorumlu olmaz.",
+     "belgeler": [
+      "Zararın fotoğrafları",
+      "Varsa doktor raporu"
+     ],
+     "maddeler": [
+      "tbk-m67"
+     ],
+     "yerler": [
+      "112",
+      "baro"
+     ]
     }
    ]
   },
@@ -1050,6 +1188,37 @@
      "ozet": "Para, altın, değerli taş, antika gibi kıymetli şeyler hariç olmak üzere; borçlu ve aynı çatı altında yaşayan aile bireylerinin kişisel eşyası ile ailenin ortak kullandığı ev eşyası haczedilemez. Mesleğini sürdürmek için gerekli eşyalar da korunur.",
      "maddeler": [
       "iik-m82"
+     ],
+     "yerler": [
+      "baro"
+     ]
+    },
+    {
+     "id": "kefil",
+     "soru": "Birine kefil oldum, borçlu ödemiyor",
+     "ozet": "Kanuna göre kefalet sözleşmesi yazılı yapılmadıkça ve kefilin sorumlu olacağı en yüksek miktar ile kefalet tarihi yazılmadıkça geçerli olmaz. Kefaletin türüne göre alacaklının kefile ne zaman başvurabileceği değişir.",
+     "bilgiler": [
+      {
+       "t": "Adi kefalette alacaklı, kural olarak önce borçluya başvurmadan kefili takip edemez.",
+       "m": "tbk-m585"
+      },
+      {
+       "t": "Müteselsil kefalette alacaklı, borçlu gecikmişse ve ihtar sonuçsuz kalmışsa ya da ödeme gücü açıkça yoksa doğrudan kefili takip edebilir.",
+       "m": "tbk-m586"
+      },
+      {
+       "t": "Evli kişi, kural olarak eşinin yazılı rızasıyla kefil olabilir.",
+       "m": "tbk-m584"
+      }
+     ],
+     "belgeler": [
+      "Kefalet sözleşmesi"
+     ],
+     "maddeler": [
+      "tbk-m583",
+      "tbk-m584",
+      "tbk-m585",
+      "tbk-m586"
      ],
      "yerler": [
       "baro"
@@ -1103,6 +1272,17 @@
      ],
      "yerler": [
       "112",
+      "cimer"
+     ]
+    },
+    {
+     "id": "dilekce",
+     "soru": "Bir konuda resmî kuruma şikâyette bulunmak ya da dilekçe vermek istiyorum",
+     "ozet": "Anayasa'ya göre vatandaşlar, kendileriyle ya da kamuyla ilgili dilek ve şikâyetleri hakkında yetkili makamlara ve Türkiye Büyük Millet Meclisine yazıyla başvurma hakkına sahiptir; başvurunun sonucu dilekçe sahibine yazılı olarak bildirilir. Herkes bilgi edinme ve kamu denetçisine başvurma hakkına da sahiptir.",
+     "maddeler": [
+      "anayasa-m74"
+     ],
+     "yerler": [
       "cimer"
      ]
     }
