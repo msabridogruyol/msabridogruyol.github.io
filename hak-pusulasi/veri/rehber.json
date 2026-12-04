@@ -100,6 +100,10 @@
   "muhtar": {
    "ad": "Muhtarlık ya da karakol",
    "not": "Kayıp eşya bulunduğunda sahibine ulaşılamıyorsa bildirim yapılan yerler."
+  },
+  "kades": {
+   "ad": "KADES uygulaması",
+   "not": "Emniyet Genel Müdürlüğünün şiddet anında tek dokunuşla polise ihbar sağlayan ücretsiz uygulaması."
   }
  },
  "konular": [
@@ -364,6 +368,42 @@
       "baro",
       "polis"
      ]
+    },
+    {
+     "id": "sahtehesap",
+     "soru": "Biri benim adıma sahte bir hesap açtı",
+     "ozet": "Kanuna göre hukuka aykırı olarak kişilik hakkına saldırılan kişi, hâkimden korunmasını isteyebilir. Fotoğraf ve ad gibi kişisel veriler, kural olarak kişinin açık rızası olmadan işlenemez.",
+     "belgeler": [
+      "Sahte hesabın ekran görüntüleri ve bağlantısı"
+     ],
+     "maddeler": [
+      "tmk-m24",
+      "kvkk-m5",
+      "tck-m134"
+     ],
+     "yerler": [
+      "platform",
+      "yetiskin",
+      "polis"
+     ]
+    },
+    {
+     "id": "oyunharcama",
+     "soru": "Oyunda ya da uygulamada izinsiz para harcandı (18 yaş altı)",
+     "ozet": "Kanuna göre ayırt etme gücüne sahip küçükler, yasal temsilcilerinin rızası olmadıkça kendi işlemleriyle borç altına giremez. Erginlik 18 yaşın doldurulmasıyla başlar.",
+     "belgeler": [
+      "Ödeme kayıtları ve faturalar",
+      "Hesap bilgileri"
+     ],
+     "maddeler": [
+      "tmk-m16",
+      "tmk-m11"
+     ],
+     "yerler": [
+      "banka",
+      "175",
+      "yetiskin"
+     ]
     }
    ]
   },
@@ -446,6 +486,47 @@
       "ogretmen",
       "baro",
       "183"
+     ]
+    },
+    {
+     "id": "esiddet",
+     "soru": "Eşim bana şiddet uyguluyor",
+     "ozet": "Kanuna göre birine kasten fiziksel zarar vermek ve eziyet etmek suçtur. Ortak hayat nedeniyle kişiliği, ekonomik güvenliği ya da ailenin huzuru ciddi biçimde tehlikeye düşen eşin ayrı yaşama hakkı vardır.",
+     "bilgiler": [
+      {
+       "t": "Birlikte yaşamaya ara verilmesi haklı bir sebebe dayanıyorsa hâkim, eşlerden birinin istemi üzerine parasal katkı ve diğer konularda önlem alır.",
+       "m": "tmk-m197"
+      }
+     ],
+     "maddeler": [
+      "tck-m86",
+      "tck-m96",
+      "tmk-m197"
+     ],
+     "yerler": [
+      "112",
+      "183",
+      "kades",
+      "baro"
+     ]
+    },
+    {
+     "id": "nisan",
+     "soru": "Nişanım bozuldu, hediyeler ne olacak?",
+     "ozet": "Kanuna göre nişanlılık evlenme vaadiyle olur ama evlenmeye zorlamak için dava hakkı vermez. Nişan evlenme dışındaki bir sebeple sona ererse, alışılmışın dışındaki hediyeler verenler tarafından geri istenebilir.",
+     "bilgiler": [
+      {
+       "t": "Nişanlanma, yasal temsilcilerinin rızası olmadıkça küçüğü bağlamaz.",
+       "m": "tmk-m118"
+      }
+     ],
+     "maddeler": [
+      "tmk-m118",
+      "tmk-m119",
+      "tmk-m122"
+     ],
+     "yerler": [
+      "baro"
      ]
     }
    ]
@@ -743,6 +824,47 @@
       "175",
       "hakem"
      ]
+    },
+    {
+     "id": "satmiyor",
+     "soru": "Rafta duran ürünü bana satmak istemiyorlar",
+     "ozet": "Kanuna göre vitrinde, rafta, internette ya da açıkça görülebilir bir yerde sergilenen ürünün, satılık olmadığı yazılmadıkça satışından kaçınılamaz. Hizmet vermekten de haklı bir sebep olmadan kaçınılamaz.",
+     "maddeler": [
+      "tkhk-m6"
+     ],
+     "yerler": [
+      "175",
+      "hakem"
+     ]
+    },
+    {
+     "id": "taksit",
+     "soru": "Taksitle ürün aldım, sözleşmem var mı?",
+     "ozet": "Kanuna göre taksitle satış sözleşmesi yazılı olarak kurulmadıkça geçerli olmaz. Geçerli sözleşme yapmamış satıcı, sonradan sözleşmenin geçersizliğini tüketicinin aleyhine ileri süremez.",
+     "belgeler": [
+      "Sözleşme ve ödeme planı",
+      "Fatura"
+     ],
+     "maddeler": [
+      "tkhk-m17"
+     ],
+     "yerler": [
+      "175",
+      "hakem"
+     ]
+    },
+    {
+     "id": "reklam",
+     "soru": "Reklamda gördüğümle aldığım ürün farklı",
+     "ozet": "Kanuna göre ticari reklamlar doğru ve dürüst olmalı; tüketiciyi aldatıcı ya da yanıltıcı olmamalıdır. Ayıplı mal hükümleri ayrıca uygulanabilir.",
+     "maddeler": [
+      "tkhk-m61",
+      "tkhk-m8"
+     ],
+     "yerler": [
+      "175",
+      "hakem"
+     ]
     }
    ]
   },
@@ -937,6 +1059,48 @@
       "baro",
       "arabulucu"
      ]
+    },
+    {
+     "id": "gecodeme",
+     "soru": "Kirayı geç ödedim, ev sahibi ne yapabilir?",
+     "ozet": "Kanuna göre kiracı muaccel kira bedelini ödemezse ev sahibi yazılı olarak süre verip bu sürede ödenmezse sözleşmeyi feshedeceğini bildirebilir. Konut ve çatılı işyeri kiralarında bu süre en az otuz gündür ve yazılı bildirimin ertesi gününden başlar.",
+     "maddeler": [
+      "tbk-m315"
+     ],
+     "yerler": [
+      "arabulucu",
+      "baro"
+     ]
+    },
+    {
+     "id": "altkira",
+     "soru": "Kiraladığım evi başkasına kiralayabilir miyim?",
+     "ozet": "Kanuna göre konut ve çatılı işyeri kiralarında kiracı, ev sahibinin yazılı rızası olmadıkça evi başkasına kiralayamaz ve kullanım hakkını devredemez.",
+     "maddeler": [
+      "tbk-m322"
+     ],
+     "yerler": [
+      "baro"
+     ]
+    },
+    {
+     "id": "giderler",
+     "soru": "Isınma, su, elektrik ve diğer giderleri kim öder?",
+     "ozet": "Kanuna göre konut ve çatılı işyeri kiralarında, sözleşmede aksi yazmıyorsa ya da aksine yerel âdet yoksa ısıtma, aydınlatma ve su gibi kullanma giderlerini kiracı öder. Kiralananla ilgili zorunlu sigorta, vergi ve benzeri yükümlülükler ise, aksi kararlaştırılmadıkça ev sahibine aittir.",
+     "bilgiler": [
+      {
+       "t": "Giderlere katlanan taraf, istenirse giderleri ispat eden belgelerin örneğini diğer tarafa vermek zorundadır.",
+       "m": "tbk-m341"
+      }
+     ],
+     "maddeler": [
+      "tbk-m341",
+      "tbk-m302",
+      "tbk-m303"
+     ],
+     "yerler": [
+      "arabulucu"
+     ]
     }
    ]
   },
@@ -1062,6 +1226,40 @@
       "tapu",
       "noter"
      ]
+    },
+    {
+     "id": "ortaklik",
+     "soru": "Mirasçılar anlaşamıyor, miras nasıl paylaşılır?",
+     "ozet": "Kanuna göre birden çok mirasçı varsa, paylaşmaya kadar mirasçılar arasında bir miras ortaklığı oluşur ve mirasa elbirliğiyle sahip olurlar. Her mirasçı, kural olarak her zaman mirasın paylaşılmasını isteyebilir.",
+     "bilgiler": [
+      {
+       "t": "Mirasçılar, terekedeki malların aynen, bu mümkün değilse satış yoluyla paylaştırılmasını sulh mahkemesinden isteyebilir.",
+       "m": "tmk-m642"
+      }
+     ],
+     "maddeler": [
+      "tmk-m640",
+      "tmk-m642"
+     ],
+     "yerler": [
+      "sulh",
+      "noter",
+      "baro"
+     ]
+    },
+    {
+     "id": "saklipay",
+     "soru": "Vasiyette bana pay bırakılmamış",
+     "ozet": "Kanuna göre çocuklar, anne-baba ve eş gibi bazı yasal mirasçıların saklı payı vardır. Saklı paylarının karşılığını alamayan mirasçılar, mirasbırakanın tasarruf edebileceği kısmı aşan tasarrufların indirilmesini (tenkis) dava edebilir.",
+     "maddeler": [
+      "tmk-m505",
+      "tmk-m506",
+      "tmk-m560"
+     ],
+     "yerler": [
+      "baro",
+      "sulh"
+     ]
     }
    ]
   },
@@ -1140,6 +1338,19 @@
      ],
      "yerler": [
       "112",
+      "baro"
+     ]
+    },
+    {
+     "id": "sinir",
+     "soru": "Komşumun yaptıkları evimi ya da bahçemi olumsuz etkiliyor",
+     "ozet": "Kanuna göre herkes taşınmazını kullanırken komşularını olumsuz etkileyecek taşkınlıktan kaçınmakla yükümlüdür. Taşınmazın durumuna ve yerel âdete göre komşular arasında hoş görülebilecek dereceyi aşan duman, koku, toz, gürültü ya da sarsıntı ile rahatsızlık vermek yasaktır.",
+     "maddeler": [
+      "tmk-m737"
+     ],
+     "yerler": [
+      "zabita",
+      "arabulucu",
       "baro"
      ]
     }
@@ -1223,6 +1434,24 @@
      "yerler": [
       "baro"
      ]
+    },
+    {
+     "id": "zamanasimi",
+     "soru": "Çok eski bir borç benden isteniyor",
+     "ozet": "Kanuna göre aksine bir hüküm yoksa her alacak on yıllık zamanaşımına tabidir. Kira bedelleri, faizler ve ücret gibi dönemsel ödemeler ile bazı başka alacaklar için zamanaşımı beş yıldır.",
+     "bilgiler": [
+      {
+       "t": "Zamanaşımının dolup dolmadığı; sürenin ne zaman başladığına, kesilip kesilmediğine ve alacağın türüne göre değişir. Bunu ancak bir avukat ya da mahkeme değerlendirebilir.",
+       "m": "tbk-m146"
+      }
+     ],
+     "maddeler": [
+      "tbk-m146",
+      "tbk-m147"
+     ],
+     "yerler": [
+      "baro"
+     ]
     }
    ]
   },
@@ -1281,6 +1510,31 @@
      "ozet": "Anayasa'ya göre vatandaşlar, kendileriyle ya da kamuyla ilgili dilek ve şikâyetleri hakkında yetkili makamlara ve Türkiye Büyük Millet Meclisine yazıyla başvurma hakkına sahiptir; başvurunun sonucu dilekçe sahibine yazılı olarak bildirilir. Herkes bilgi edinme ve kamu denetçisine başvurma hakkına da sahiptir.",
      "maddeler": [
       "anayasa-m74"
+     ],
+     "yerler": [
+      "cimer"
+     ]
+    },
+    {
+     "id": "yabanci",
+     "soru": "Türkiye'de yaşayan bir yabancıyım, haklarım neler?",
+     "ozet": "Anayasa'ya göre temel hak ve hürriyetler yabancılar için ancak milletlerarası hukuka uygun olarak kanunla sınırlanabilir. Kanun önünde eşitlik ilkesi herkes içindir.",
+     "maddeler": [
+      "anayasa-m16",
+      "anayasa-m10",
+      "anayasa-m74"
+     ],
+     "yerler": [
+      "baro",
+      "cimer"
+     ]
+    },
+    {
+     "id": "secim",
+     "soru": "Seçimlerde oy kullanma ve aday olma hakkım var mı?",
+     "ozet": "Anayasa'ya göre vatandaşlar, kanunda gösterilen şartlara uygun olarak seçme, seçilme, siyasi faaliyette bulunma ve halkoylamasına katılma hakkına sahiptir.",
+     "maddeler": [
+      "anayasa-m67"
      ],
      "yerler": [
       "cimer"
