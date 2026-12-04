@@ -1426,3 +1426,9 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 .vk .vk-dcard path{transition:fill .25s}
 .vk .vk-dcard:hover path.on{fill:var(--acc)}
 .vk .vk-dcard .link{transition:letter-spacing .2s}
+/* Analiz kartları: dengeli iki sütun (vk-denge.js) */
+#vk-analiz .vk-grid2.vk-denge{display:flex;flex-direction:column;align-items:stretch;gap:var(--gap)}
+.vk-denge__iki{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);align-items:start}
+.vk-denge__iki.tek{grid-template-columns:minmax(0,1fr)}
+.vk-denge__sut{display:flex;flex-direction:column;gap:var(--gap);min-width:0}
+.vk-denge__sut > .vk-card,.vk-grid2.vk-denge > .vk-card{margin:0}
