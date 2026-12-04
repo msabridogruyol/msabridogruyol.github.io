@@ -611,7 +611,7 @@
     var d = pts.map(function (p, k) { return (k ? 'L' : 'M') + X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join('');
     var a = d + 'L' + X(pts[pts.length - 1][0]).toFixed(1) + ',' + h + 'L' + X(pts[0][0]).toFixed(1) + ',' + h + 'Z';
     var last = pts[pts.length - 1];
-    return '<svg class="vk-spark" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" style="--c:' + color + '" aria-hidden="true"><path class="a" d="' + a + '"/><path class="l" d="' + d + '" vector-effect="non-scaling-stroke"/><circle cx="' + X(last[0]).toFixed(1) + '" cy="' + Y(last[1]).toFixed(1) + '" r="3"/></svg>';
+    return '<svg class="vk-spark" viewBox="0 0 ' + w + ' ' + h + '" preserveAspectRatio="none" style="--c:' + color + '" aria-hidden="true"><path class="a" d="' + a + '"/><path class="l" d="' + d + '" pathLength="1" vector-effect="non-scaling-stroke"/><circle cx="' + X(last[0]).toFixed(1) + '" cy="' + Y(last[1]).toFixed(1) + '" r="3"/></svg>';
   }
   function trSeries(g) {
     var ys = VK.years(ST.ds, g.kod);

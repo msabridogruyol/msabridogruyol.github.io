@@ -1391,3 +1391,21 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 .vka__form button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;cursor:pointer}
 @media (max-width:720px){.vka{right:0;bottom:0;width:100vw;height:100dvh;border-radius:0}.vka-ac span{display:none}.vka-ac{width:52px;padding:0;justify-content:center}}
 @media print{.vka,.vka-ac{display:none!important}}
+
+/* Tema kartları: üzerine gelince hareket (Hak Pusulası kartlarıyla aynı dil) */
+.vk .vk-tcard{transition:transform .2s ease,border-color .2s,box-shadow .2s,background .2s}
+.vk .vk-tcard::before{display:block;right:-46px;top:-46px;bottom:auto;opacity:.06;transition:transform .35s ease,opacity .35s}
+.vk .vk-tcard:hover,.vk .vk-tcard:focus-visible{transform:translateY(-3px);border-color:var(--c);background:color-mix(in srgb,var(--c) 3%,var(--surface));box-shadow:0 16px 30px -20px var(--c)}
+.vk .vk-tcard:hover::before{transform:scale(1.4);opacity:.1}
+.vk .vk-tcard__ico{transition:transform .25s ease}
+.vk .vk-tcard:hover .vk-tcard__ico{transform:rotate(-6deg) scale(1.08)}
+.vk .vk-tcard h3{transition:color .2s}
+.vk .vk-tcard:hover h3{color:color-mix(in srgb,var(--c) 75%,var(--ink))}
+.vk .vk-tcard:hover .vk-spark .l{animation:vk-ciz .9s ease-out both}
+.vk .vk-tcard:hover .vk-spark .a{animation:vk-dol .9s ease-out both}
+.vk .vk-tcard:hover .vk-spark circle{animation:vk-nokta .9s ease-out both}
+@keyframes vk-ciz{from{stroke-dasharray:1;stroke-dashoffset:1}to{stroke-dasharray:1;stroke-dashoffset:0}}
+@keyframes vk-dol{from{opacity:0}}
+@keyframes vk-nokta{0%,70%{transform:scale(0);opacity:0}100%{transform:scale(1);opacity:1}}
+.vk .vk-spark circle{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.vk .vk-tcard,.vk .vk-tcard *,.vk .vk-tcard::before{transition:none!important;animation:none!important}.vk .vk-tcard:hover{transform:none}}
