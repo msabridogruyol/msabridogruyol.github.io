@@ -39,6 +39,59 @@
       ST.kanun[kid] = d; delete ST.bekleyen[kid]; return d;
     }));
   }
+  /* Sözlük: zor kelimeler tıklanınca sade açıklama */
+  var HARF = 'a-zçğıöşüâîû';
+  function sozluk() {
+    if (ST.sozluk) return Promise.resolve(ST.sozluk);
+    return json('veri/sozluk.json').then(function (l) {
+      l.forEach(function (e) {
+        var p = e.k.map(function (x) { return rxKac(x) + '[' + HARF + ']*'; }).concat(e.e.map(function (x) { return rxKac(x) + '(?![' + HARF + '])'; }));
+        e.rx = new RegExp('(^|[^' + HARF + '])(' + p.join('|') + ')', 'g');
+      });
+      return (ST.sozluk = l);
+    }).catch(function () { return (ST.sozluk = []); });
+  }
+  function rxKac(x) { return x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
+  function kucukTR(t) { return t.replace(/I/g, 'ı').replace(/İ/g, 'i').toLowerCase(); }
+  var TERIM_SAYFA = {};
+  function terimli(t) {
+    t = String(t || ''); var l = ST.sozluk; if (!l || !l.length) return esc(t);
+    var low = kucukTR(t), aday = [];
+    if (low.length !== t.length) return esc(t);
+    l.forEach(function (e, i) {
+      if (TERIM_SAYFA[i]) return; e.rx.lastIndex = 0; var m = e.rx.exec(low);
+      if (m) aday.push({ s: m.index + m[1].length, e: m.index + m[0].length, i: i });
+    });
+    aday.sort(function (a, b) { return a.s - b.s || (b.e - b.s) - (a.e - a.s); });
+    var out = '', son = 0;
+    aday.forEach(function (a) {
+      if (a.s < son || TERIM_SAYFA[a.i]) return;
+      TERIM_SAYFA[a.i] = 1;
+      out += esc(t.slice(son, a.s)) + '<button type="button" class="hp-terim" data-terim="' + a.i + '" aria-expanded="false">' + esc(t.slice(a.s, a.e)) + '</button>';
+      son = a.e;
+    });
+    return out + esc(t.slice(son));
+  }
+  var terimPop = null;
+  function terimKapat() { if (terimPop) { terimPop.remove(); terimPop = null; document.querySelectorAll('.hp-terim[aria-expanded="true"]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); }); } }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.hp-terim');
+    if (!b) { if (terimPop && !e.target.closest('.hp-terim-pop')) terimKapat(); return; }
+    var acik = b.getAttribute('aria-expanded') === 'true'; terimKapat(); if (acik) return;
+    var t = ST.sozluk[+b.dataset.terim]; if (!t) return;
+    terimPop = document.createElement('div'); terimPop.className = 'hp-terim-pop'; terimPop.setAttribute('role', 'dialog'); terimPop.setAttribute('aria-label', t.t);
+    terimPop.innerHTML = '<button type="button" class="hp-terim-pop__x" aria-label="Kapat">×</button><b>' + esc(t.t) + '</b><p>' + esc(t.a) + '</p><a href="#/ara?q=' + encodeURIComponent(t.t) + '">Bu kelimenin geçtiği maddeler</a>';
+    document.body.appendChild(terimPop); b.setAttribute('aria-expanded', 'true');
+    var r = b.getBoundingClientRect(), w = terimPop.offsetWidth, x = Math.min(Math.max(12, r.left + r.width / 2 - w / 2), innerWidth - w - 12);
+    var y = r.bottom + 10; if (y + terimPop.offsetHeight > innerHeight - 10 && r.top > terimPop.offsetHeight + 20) { y = r.top - terimPop.offsetHeight - 10; terimPop.classList.add('ust'); }
+    terimPop.style.left = (x + scrollX) + 'px'; terimPop.style.top = (y + scrollY) + 'px';
+    terimPop.style.setProperty('--ok', (r.left + r.width / 2 - x) + 'px');
+    terimPop.querySelector('.hp-terim-pop__x').addEventListener('click', terimKapat);
+    olay('click', 'Sözlük: ' + t.t);
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') terimKapat(); });
+  addEventListener('hashchange', terimKapat);
+
   function arama() { return ST.arama ? Promise.resolve(ST.arama) : json('veri/arama.json').then(function (a) { ST.arama = a.map(function (x) { return { k: x[0], id: x[1], no: x[2], b: x[3], kv: x[4], s: sade(x[3] + ' ' + x[4]) }; }); return ST.arama; }); }
 
   /* Madde kimliği ↔ adres: tck-m81 → #/k/tck/m81 */
@@ -237,7 +290,7 @@
     cumleler(t).forEach(function (c) { c.split(/;\s+/).forEach(function (p) { p = p.trim(); if (!p) return; p = p.charAt(0).toLocaleUpperCase('tr') + p.slice(1); if (!/[.!?…]$/.test(p)) p += '.'; out.push(p); }); });
     return out;
   }
-  function liste(t, cls) { var l = maddeler(t); return l.length > 1 ? '<ul class="' + cls + '">' + l.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' : '<p class="' + cls + '">' + esc(t) + '</p>'; }
+  function liste(t, cls) { var l = maddeler(t); return l.length > 1 ? '<ul class="' + cls + '">' + l.map(function (x) { return '<li>' + terimli(x) + '</li>'; }).join('') + '</ul>' : '<p class="' + cls + '">' + terimli(t) + '</p>'; }
   function cumleler(t) { return String(t || '').replace(/\s+/g, ' ').trim().replace(/([.!?…])\s+(?=[A-ZÇĞİÖŞÜ"“(])/g, '$1\u0001').split('\u0001').filter(Boolean); }
   var ISIM_DEGIL = /^(Türkiye|Anayasa|Cumhuriyet|Bilge|Kanun|Devlet|Meclis|Türk|Avrupa|İstanbul|Ankara|Birleşik|Krallık|Cumhurbaşkanı|Bakanlık|Mahkeme|Yargıtay|Danıştay|Hakim|Hâkim|Savcı|Polis|Allah|Tanrı|İnternet|Instagram|Okul|Belediye|Sosyal|Genel|Kurul|Millet|Ulus|Atatürk)$/;
   function isimBul(t) {
@@ -270,7 +323,7 @@
       if (!ad && !son) ad = adlar[j % Math.max(1, adlar.length)] || null;
       var kisi = son ? '<span class="hp-bilge-av">' + BILGE + '</span>' : cocukAvatar(ad || ('k' + kid + j));
       return '<li class="hp-roman__p" style="--i:' + j + '"><span class="hp-roman__no" aria-hidden="true">' + (j + 1) + '</span><span class="hp-roman__dekor" aria-hidden="true">' + kanunIkon(kid) + '</span>' +
-        '<div class="hp-roman__kisi">' + kisi + (son ? '<b>Bilge</b>' : ad ? '<b>' + esc(ad) + '</b>' : '') + '</div><p class="hp-roman__m">' + esc(t) + '</p></li>';
+        '<div class="hp-roman__kisi">' + kisi + (son ? '<b>Bilge</b>' : ad ? '<b>' + esc(ad) + '</b>' : '') + '</div><p class="hp-roman__m">' + terimli(t) + '</p></li>';
     }).join('') + '</ol></section>';
   }
   function eylemler(m) {
@@ -287,17 +340,18 @@
     if (s === 'genc') {
       var c = cumleler(x.aciklama), ilk = c.shift() || '';
       return '<article class="hp-gkart">' +
-        '<section class="hp-gbol"><h2 class="hp-gbas"><span>' + ikon('bilgi', 16) + '</span>Bu madde ne diyor?</h2><p class="hp-gkart__ilk">' + esc(ilk) + '</p>' + (c.length ? liste(c.join(' '), 'hp-gkart__d hp-gkart__l') : '') + '</section>' +
-        (x.ornek ? '<section class="hp-gbol"><h2 class="hp-gbas"><span>' + ikon('kitap', 16) + '</span>Örnek</h2><p class="hp-gkart__d hp-gkart__orn">' + esc(x.ornek) + '</p></section>' : '') +
-        (x.neden_onemli ? '<section class="hp-gbol"><h2 class="hp-gbas"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>Neden önemli?</h2><p class="hp-gkart__d">' + esc(x.neden_onemli) + '</p></section>' : '') +
+        '<section class="hp-gbol"><h2 class="hp-gbas"><span>' + ikon('bilgi', 16) + '</span>Bu madde ne diyor?</h2><p class="hp-gkart__ilk">' + terimli(ilk) + '</p>' + (c.length ? liste(c.join(' '), 'hp-gkart__d hp-gkart__l') : '') + '</section>' +
+        (x.ornek ? '<section class="hp-gbol"><h2 class="hp-gbas"><span>' + ikon('kitap', 16) + '</span>Örnek</h2><p class="hp-gkart__d hp-gkart__orn">' + terimli(x.ornek) + '</p></section>' : '') +
+        (x.neden_onemli ? '<section class="hp-gbol"><h2 class="hp-gbas"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>Neden önemli?</h2><p class="hp-gkart__d">' + terimli(x.neden_onemli) + '</p></section>' : '') +
         '<footer class="hp-gkart__alt">' + (m.kavramlar && m.kavramlar.length ? '<div class="hp-etiketler">' + m.kavramlar.map(function (k) { return '<a href="#/ara?q=' + encodeURIComponent(k) + '">#' + esc(k) + '</a>'; }).join('') + '</div>' : '<span></span>') + eylemler(m) + '</footer></article>';
     }
-    return '<div class="hp-kart"><h2><i>' + ikon('bilgi', 16) + '</i>Sade özet</h2><p class="hp-sade">' + esc(x.ozet) + '</p>' +
-      (x.ornek ? '<div class="hp-orn"><b>Uygulamada</b><p>' + esc(x.ornek) + '</p></div>' : '') + '</div>';
+    return '<div class="hp-kart"><h2><i>' + ikon('bilgi', 16) + '</i>Sade özet</h2><p class="hp-sade">' + terimli(x.ozet) + '</p>' +
+      (x.ornek ? '<div class="hp-orn"><b>Uygulamada</b><p>' + terimli(x.ornek) + '</p></div>' : '') + '</div>';
   }
   function maddeSayfa(d, kid, mk) {
     yukleniyor(true);
-    return kanun(kid).then(function (kd) {
+    return Promise.all([kanun(kid), sozluk()]).then(function (r) {
+      var kd = r[0]; TERIM_SAYFA = {};
       var m = kd.byId[kid + '-' + mk]; if (!m) return bulunamadi();
       var k = kd.kanun, s = seviye(), onc = kd.maddeler[m.i - 1], son = kd.maddeler[m.i + 1];
       baslik(k.kisa + ' ' + mNo(m) + (m.baslik ? ': ' + m.baslik : ''));

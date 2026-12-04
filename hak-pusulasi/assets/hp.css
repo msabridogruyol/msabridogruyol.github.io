@@ -489,3 +489,22 @@ p.hp-ckisa__l{font:700 clamp(1.15rem,2vw,1.35rem)/1.55 var(--yuvarlak)}
 ul.hp-gkart__l{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.45rem}
 ul.hp-gkart__l li{position:relative;padding-left:1.2rem;color:var(--ink-2)}
 ul.hp-gkart__l li::before{content:"";position:absolute;left:0;top:.68em;width:.45rem;height:.45rem;border-radius:2px;background:var(--hp-ink)}
+
+/* Sözlük: zor kelime ve açıklama kutusu */
+.hp-terim{appearance:none;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;cursor:help;text-decoration:underline dotted 2px;text-decoration-color:var(--hp-ink);text-underline-offset:.22em;border-radius:4px;transition:background .15s}
+.hp-terim:hover,.hp-terim[aria-expanded="true"]{background:var(--hp-soft);text-decoration-style:solid}
+body.sev-cocuk .hp-terim{text-decoration-color:var(--cocuk);background:color-mix(in srgb,var(--cocuk) 10%,transparent);padding:0 .12em}
+body.sev-cocuk .hp-terim[aria-expanded="true"]{background:var(--cocuk-soft)}
+.hp-terim-pop{position:absolute;z-index:120;width:min(340px,calc(100vw - 24px));background:var(--surface);color:var(--ink);border:1px solid var(--rule);border-radius:16px;padding:1rem 1.1rem .95rem;box-shadow:0 18px 40px -14px rgba(17,21,31,.35);animation:hp-pop-ac .18s ease both;font-family:var(--sans)}
+.hp-terim-pop::before{content:"";position:absolute;top:-7px;left:calc(var(--ok,50%) - 7px);width:12px;height:12px;background:var(--surface);border-left:1px solid var(--rule);border-top:1px solid var(--rule);transform:rotate(45deg)}
+.hp-terim-pop.ust::before{top:auto;bottom:-7px;transform:rotate(225deg)}
+.hp-terim-pop b{display:block;font:800 1.05rem/1.2 var(--sans);color:var(--hp-ink);margin:0 1.6rem .4rem 0}
+.hp-terim-pop p{font-size:.98rem;line-height:1.55;margin:0 0 .6rem}
+.hp-terim-pop a{font:700 .84rem/1.2 var(--sans);color:var(--hp-ink)}
+.hp-terim-pop__x{position:absolute;top:.45rem;right:.5rem;width:30px;height:30px;border:0;border-radius:50%;background:var(--soft);color:var(--ink-2);font:700 1.1rem/1 var(--sans);cursor:pointer}
+body.sev-cocuk .hp-terim-pop{border:3px solid var(--cocuk);border-radius:20px}
+body.sev-cocuk .hp-terim-pop b{color:var(--cocuk);font-family:var(--baslik);font-size:1.2rem}
+body.sev-cocuk .hp-terim-pop p{font-family:var(--yuvarlak);font-weight:700;font-size:1.02rem}
+@keyframes hp-pop-ac{from{opacity:0;transform:translateY(-4px)}}
+@media (prefers-reduced-motion:reduce){.hp-terim-pop{animation:none}}
+@media print{.hp-terim{text-decoration:none;background:none}}

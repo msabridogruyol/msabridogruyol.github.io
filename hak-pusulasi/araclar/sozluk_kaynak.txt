@@ -1,0 +1,238 @@
+# Hak Pusulası sözlüğü
+# Biçim: Terim | kökler (virgülle; kelimenin başı bu köklerden biriyle başlarsa eşleşir) | sade açıklama
+# Kökler küçük harfle yazılır. "=" ile başlayan kök yalnızca tam kelimeyle eşleşir.
+Taht | =taht,=tahtı,=tahta,tahtın,tahttan | Kral ya da padişahın oturduğu özel koltuk. Mecaz olarak "ülkeyi yönetme makamı" anlamında kullanılır: "tahta geçmek" yönetimi devralmak demektir.
+Hükümdar | hükümdar | Bir ülkeyi tek başına yöneten kral, kraliçe, padişah gibi kişi.
+Monarşi | monarşi | Devletin başında, makamı aileden aileye geçen bir hükümdarın (kral, padişah) bulunduğu yönetim biçimi.
+Cumhuriyet | cumhuriyet | Ülkeyi yönetecek kişilerin halk tarafından belirli süreler için seçildiği yönetim biçimi.
+Egemenlik | egemenli | Bir ülkede son sözü söyleme ve yönetme yetkisi. Türkiye'de egemenlik kayıtsız şartsız milletindir.
+Anayasa | anayasa | Devletin nasıl yönetileceğini ve herkesin temel haklarını düzenleyen en üstteki kanun. Diğer bütün kanunlar ona uymak zorundadır.
+Kanun | kanun,=yasa,yasanın,yasayı,yasada,yasalar | Meclisin kabul ettiği, herkesin uymak zorunda olduğu yazılı kurallar. Yasa da denir.
+Yönetmelik | yönetmeli | Bir kanunun nasıl uygulanacağını ayrıntılı olarak anlatan, bakanlık ya da kurumların çıkardığı kurallar.
+Meclis | meclis | Türkiye Büyük Millet Meclisi: halkın seçtiği milletvekillerinden oluşan ve kanunları yapan kurum.
+Milletvekili | milletvekil | Halkın seçimle Meclis'e gönderdiği ve kanunları yapan temsilci.
+Cumhurbaşkanı | cumhurbaşkan | Halkın seçtiği devlet başkanı. Türkiye'de aynı zamanda yürütmenin, yani hükümetin de başıdır.
+Yasama | yasama | Kanun yapma yetkisi. Türkiye'de bu yetki Meclis'indir.
+Yürütme | yürütme | Kanunları uygulayan ve ülkeyi günlük olarak yöneten güç: Cumhurbaşkanı ve bakanlar.
+Yargı | =yargı,yargının,yargıya,yargıda,yargısal | Anlaşmazlıkları ve suçları çözen bağımsız mahkemeler sistemi.
+Yargıtay | yargıtay | Ceza ve hukuk davalarında verilen kararları son kez inceleyen en yüksek mahkeme.
+Danıştay | danıştay | Devlet kurumlarıyla ilgili davalarda (idari davalar) en yüksek mahkeme.
+Anayasa Mahkemesi | anayasa mahkemesi | Kanunların Anayasa'ya uygun olup olmadığını denetleyen ve bireysel başvuruları inceleyen mahkeme.
+Mahkeme | mahkeme | Anlaşmazlıkların ve suçların hâkim tarafından karara bağlandığı resmî kurum.
+Hâkim | hâkim,hakim | Mahkemede davayı dinleyip karar veren, bağımsız görevli. Yargıç da denir.
+Savcı | savcı | Suç olduğunu öğrendiğinde araştırma yapan ve gerekirse suçluyu mahkemeye götüren (dava açan) görevli.
+Avukat | avukat | İnsanlara hukuki konularda yardım eden ve mahkemede onları temsil eden meslek sahibi.
+Baro | =baro,barolar,baroya,baroların,barosu | Avukatların meslek kuruluşu. Parası olmayanlara ücretsiz avukat (adli yardım) sağlar.
+Adli yardım | adli yardım | Avukat ya da mahkeme masraflarını karşılayamayanlara devletin ve baroların sağladığı ücretsiz destek.
+Dava | =dava,davalar,davayı,davada,davası,davanın,davaya,davadan,davaları,davasında,davalarda | Bir anlaşmazlığın çözülmesi için mahkemeye başvurulması.
+Davacı | davacı | Mahkemeye başvurup dava açan taraf.
+Davalı | davalı | Hakkında dava açılan taraf.
+Duruşma | duruşma | Tarafların ve hâkimin mahkeme salonunda bir araya gelip davayı konuştuğu oturum.
+Dilekçe | dilekçe | Bir kuruma ya da mahkemeye derdini ve isteğini anlatmak için yazılan resmî yazı.
+Tanık | tanık | Bir olayı gören ya da bilen ve bunu mahkemede anlatan kişi. Şahit de denir.
+Delil | delil | Bir şeyin doğru olduğunu gösteren kanıt: belge, fotoğraf, tanık sözü gibi.
+İspat | ispat | Bir iddianın doğru olduğunu kanıtlarla göstermek.
+Bilirkişi | bilirkişi | Hâkimin bilmediği teknik bir konuda (tıp, muhasebe, inşaat gibi) mahkemeye rapor veren uzman.
+Yemin | yemin | Söylediğinin doğru olduğuna dair mahkemede resmî söz vermek.
+İstinaf | istinaf | İlk mahkemenin kararına itiraz edildiğinde davayı yeniden inceleyen üst mahkeme aşaması.
+Temyiz | temyiz | Bir kararın doğru olup olmadığının en yüksek mahkemeye (Yargıtay ya da Danıştay) inceletilmesi.
+Kesinleşmek | kesinleş | Bir kararın artık itiraz edilemez hâle gelmesi.
+Hüküm | =hüküm,hükmü,hükmün,hükme,hükmüne,hükümler,hükümleri | Mahkemenin verdiği karar ya da bir kanundaki kural.
+Uyuşmazlık | uyuşmazlı | İki taraf arasında çözülmesi gereken anlaşmazlık.
+Hakem | =hakem,hakemler,hakeme,hakemin | Taraflar anlaşırsa mahkeme yerine anlaşmazlığı çözen, tarafların seçtiği kişi.
+Tahkim | tahkim | Anlaşmazlığın mahkeme yerine tarafların seçtiği hakemlerce çözülmesi.
+Arabuluculuk | arabulucu | Tarafların, tarafsız bir uzmanın yardımıyla mahkemeye gitmeden anlaşmaya çalışması.
+Zamanaşımı | zamanaşım | Kanunun tanıdığı süre geçince bir hakkın mahkemede istenemez ya da bir suçun cezalandırılamaz hâle gelmesi.
+Hak düşürücü süre | hak düşürücü | Bu süre içinde kullanılmayan hakkın tamamen ortadan kalktığı süre.
+Tebligat | tebligat,tebliğ | Mahkeme ya da resmî kurum yazılarının ilgili kişiye resmî yoldan ulaştırılması.
+Tazminat | tazminat | Birine verilen zararın karşılığı olarak ödenen para.
+Manevi tazminat | manevi tazminat | Üzüntü, korku ya da onur kırılması gibi maddi olmayan zararlar için ödenen para.
+Kusur | =kusur,kusuru,kusurlu,kusursuz,kusurunu,kusurla | Bir zararın oluşmasında kişinin dikkatsizliği ya da kasıtlı davranışı.
+Kasıt | =kasıt,kasten,kasıtlı,kastı | Bir şeyi bilerek ve isteyerek yapmak.
+Taksir | taksir | Bir sonucu istemeden, ama dikkatsizlik ya da özensizlik yüzünden yol açmak.
+Suç | =suç,suçu,suçun,suçlar,suçları,suçtur,suçlu,suçun | Kanunun yasakladığı ve karşılığında ceza öngördüğü davranış.
+Kabahat | kabahat | Suçtan daha hafif, genellikle para cezasıyla karşılanan kural ihlali: trafik kuralına uymamak, gürültü yapmak gibi.
+İdari para cezası | idari para cezası | Kabahatler için mahkeme yerine polis, belediye gibi kurumların verdiği para cezası.
+Ceza | =ceza,cezası,cezalar,cezaya,cezayı,cezanın | Suç işleyene kanuna göre verilen yaptırım: hapis ya da para cezası gibi.
+Hapis | hapis,hapsi | Suç işleyen kişinin belirli süre cezaevinde tutulması.
+Müebbet | müebbet | Ömür boyu süren. "Müebbet hapis" kişinin hayatı boyunca verilebilecek hapis cezasıdır.
+Ağırlaştırılmış müebbet | ağırlaştırılmış | En ağır hapis cezası: ömür boyu ve daha sıkı kurallarla çekilir.
+Adli para cezası | adli para cezası | Mahkemenin suç karşılığında verdiği para cezası.
+Sanık | sanık | Hakkında ceza davası açılmış, suç işlediği iddia edilen kişi.
+Şüpheli | şüpheli | Suç araştırması sırasında suç işlediğinden şüphelenilen kişi. Dava açılınca "sanık" olur.
+Mağdur | mağdur | Suçtan doğrudan zarar gören kişi.
+Müşteki | müşteki | Şikâyette bulunan kişi.
+Şikâyet | şikâyet,şikayet | Bir suçu ya da haksızlığı yetkililere bildirip işlem yapılmasını istemek.
+Soruşturma | soruşturma | Bir suç olduğu öğrenildiğinde savcının delil topladığı araştırma aşaması.
+Kovuşturma | kovuşturma | Savcı dava açtıktan sonra mahkemede yürüyen yargılama aşaması.
+İddianame | iddianame | Savcının, sanığın hangi suçu işlediğini anlatarak mahkemeye sunduğu dava belgesi.
+Gözaltı | gözaltı | Şüphelinin, hâkim önüne çıkarılmadan önce kısa süre polis ya da jandarmada tutulması.
+Tutuklama | tutukla,tutuklu | Yargılama bitmeden önce şüphelinin ya da sanığın hâkim kararıyla cezaevinde tutulması.
+Adli kontrol | adli kontrol | Tutuklamak yerine uygulanan önlemler: yurt dışına çıkmama, karakola imza verme gibi.
+Kolluk | kolluk | Polis, jandarma gibi güvenliği sağlayan ve suçla ilgili ilk işlemleri yapan görevliler.
+Beraat | beraat | Sanığın suçsuz bulunup serbest bırakılması.
+Hükmün açıklanmasının geri bırakılması | geri bırakılması | Belirli şartlarda mahkemenin kararı açıklamayıp kişiyi bir süre denetimde tutması; süre sorunsuz geçerse dava düşer.
+Erteleme | ertele | Bir cezanın hemen uygulanmayıp belirli bir süre bekletilmesi; kişi bu sürede yeni suç işlemezse ceza çekilmez.
+Meşru müdafaa | meşru müdafaa | Kendini ya da başkasını haksız bir saldırıdan korumak için yapılan ve cezalandırılmayan karşı koyma.
+Velayet | velayet | Anne ve babanın, 18 yaşından küçük çocuğun bakımı, eğitimi ve işleri hakkında karar verme yetkisi.
+Vesayet | vesayet | Velayeti olmayan çocuk ya da kendi işlerini göremeyen yetişkin için mahkemenin bir koruyucu (vasi) atadığı düzen.
+Vasi | =vasi,vasinin,vasiye,vasisi | Mahkemenin, korunması gereken bir kişinin işlerini yürütmek için atadığı kişi.
+Kayyım | kayyım,kayyum | Belirli bir işi ya da malı yönetmek için mahkemenin geçici olarak atadığı kişi.
+Kısıtlı | kısıtlı,kısıtlan | Mahkeme kararıyla bazı hukuki işlemleri tek başına yapamayan ve bir vasinin koruması altına alınan kişi.
+Ayırt etme gücü | ayırt etme | Kişinin yaptığı şeyin anlamını ve sonuçlarını anlayabilme yeteneği.
+Ergin | =ergin,erginlik | Hukuken yetişkin sayılan, yani 18 yaşını doldurmuş kişi.
+Nafaka | nafaka | Boşanmadan sonra ya da çocuk için, geçimini sağlamak üzere düzenli olarak ödenen para.
+Boşanma | boşan | Evliliğin mahkeme kararıyla sona ermesi.
+Nişanlanma | nişan | Evlenme sözü vermek. Nişan, evlenmeye zorlama hakkı vermez.
+Mal rejimi | mal rejimi | Evli çiftlerin evlilik süresince edindikleri malların nasıl paylaşılacağını belirleyen kurallar.
+Edinilmiş mal | edinilmiş | Evlilik sırasında çalışarak ya da birlikte kazanılan mallar; boşanırken eşler arasında paylaşılır.
+Miras | miras | Ölen kişinin bıraktığı mallar, paralar ve borçlar.
+Mirasçı | mirasçı | Ölen kişinin mirasını alan kişi. Varis de denir.
+Mirasbırakan | mirasbırakan | Ölümüyle mirası geride bırakan kişi.
+Saklı pay | saklı pay | Mirasta bazı yakınlara (çocuk, eş, anne-baba) mutlaka bırakılması gereken ve vasiyetle elinden alınamayan pay.
+Vasiyet | vasiyet | Kişinin, öldükten sonra mallarının ne olacağını önceden yazdığı istek.
+Mirasın reddi | reddi | Mirasçının mirası, özellikle borçlarıyla birlikte, kabul etmeyeceğini resmî olarak bildirmesi.
+Evlat edinme | evlat edin | Kan bağı olmayan bir çocuğun mahkeme kararıyla hukuken kişinin çocuğu sayılması.
+Soybağı | soybağı | Çocuk ile anne-babası arasındaki hukuki bağ.
+Nüfus | =nüfus,nüfusa,nüfusu | Nüfus kayıtları: kişinin doğum, evlilik, ölüm gibi bilgilerinin devlette tutulduğu resmî kayıt.
+Yerleşim yeri | yerleşim yeri | Kişinin sürekli kalmak niyetiyle oturduğu yer. Eski adı ikametgâhtır.
+Kişilik hakkı | kişilik hak | Kişinin adı, onuru, özel hayatı, görüntüsü gibi kendisine ait değerleri koruyan haklar.
+Tüzel kişi | tüzel kişi | İnsan olmadığı hâlde hak ve borç sahibi olabilen kuruluş: şirket, dernek, vakıf gibi.
+Gerçek kişi | gerçek kişi | Hukukta insanlar için kullanılan ad; şirket gibi tüzel kişilerden ayırmak için.
+Dernek | dernek | Aynı amaç için bir araya gelen kişilerin kar amacı gütmeden kurduğu topluluk.
+Vakıf | =vakıf,vakfı,vakfın,vakıflar | Belirli bir amaca (eğitim, sağlık gibi) sürekli hizmet etmesi için mal ayrılarak kurulan kuruluş.
+Taşınmaz | taşınmaz | Yerinden taşınamayan mal: arsa, ev, tarla gibi.
+Taşınır | =taşınır,taşınırlar | Yerinden taşınabilen mal: araba, telefon, eşya gibi.
+Mülkiyet | mülkiyet | Bir şeyin sahibi olmak ve onu kullanma, satma, kiraya verme hakkı.
+Malik | =malik,maliki,malike,malikin,malikler | Bir malın sahibi.
+Zilyetlik | zilyet | Bir şeyi fiilen elinde bulundurmak; sahibi olmasan da kullanıyor olmak (örneğin kiracının evi kullanması).
+Tapu | =tapu,tapuya,tapuda,tapusu,tapunun | Bir taşınmazın kime ait olduğunu gösteren resmî kayıt ve belge.
+Tescil | tescil | Bir bilginin resmî bir sicile (tapu, ticaret sicili gibi) kaydedilmesi.
+Sicil | =sicil,sicile,sicilde,sicili,sicilin | Bilgilerin resmî olarak kaydedildiği defter ya da sistem.
+İpotek | ipotek | Borç ödenmezse alacaklının satıp parasını alabilmesi için bir ev ya da arsa üzerine konulan güvence.
+Rehin | =rehin,rehni,rehinli,rehnin | Borç ödenmezse satılıp parası alacaklıya verilmek üzere güvence olarak gösterilen mal.
+İrtifak hakkı | irtifak | Başkasının taşınmazından belirli bir şekilde yararlanma hakkı: arazisinden geçme gibi.
+İntifa hakkı | intifa | Bir malın sahibi olmadan onu kullanma ve gelirini alma hakkı.
+Kat mülkiyeti | kat mülkiyeti | Bir apartmanda her dairenin ayrı ayrı sahibine ait olmasını sağlayan düzen.
+Sözleşme | sözleşme | İki ya da daha fazla kişinin birbirine karşı ne yapacaklarını kararlaştırdıkları anlaşma.
+İcap | =icap,icabı | Sözleşme yapmak için karşı tarafa yapılan teklif.
+Kabul | =kabul | Teklifi onaylamak; icap ile kabul birleşince sözleşme kurulur.
+Borçlu | borçlu | Birine para ödemek ya da bir şey yapmak zorunda olan kişi.
+Alacaklı | alacaklı | Başkasından para ya da bir şey almaya hakkı olan kişi.
+Alacak | =alacak,alacağı,alacağın,alacaklar,alacağını | Birinden almaya hakkın olan para ya da şey.
+Temerrüt | temerrüt | Borcunu zamanında ödememek ya da yapmamak. Gecikme anlamına gelir.
+Faiz | =faiz,faizi,faizle,faizin | Borç verilen ya da geç ödenen para için ek olarak ödenen tutar.
+Muaccel | muaccel | Ödeme zamanı gelmiş, hemen istenebilecek borç.
+Vade | =vade,vadesi,vadeli,vadede | Bir borcun ödenmesi gereken tarih.
+Kefil | kefil | Borçlu ödemezse borcu ödemeyi üstlenen kişi.
+Kefalet | kefalet | Başkasının borcunu, o ödemezse ödemeyi taahhüt etme sözleşmesi.
+Müteselsil | müteselsil | Birden fazla borçludan her birinin, borcun tamamından sorumlu olması.
+Teminat | teminat | Bir borcun ödeneceğine güvence olarak verilen para, mal ya da belge.
+Takas | =takas | İki kişinin birbirine olan borçlarını karşılıklı olarak düşmesi.
+İbra | =ibra,ibraname | Alacaklının, borçluyu borcundan kurtardığını bildirmesi.
+Ayıp | =ayıp,ayıplı,ayıbı,ayıpları | Satılan ya da yapılan bir şeydeki kusur, eksiklik veya bozukluk.
+Cayma hakkı | cayma | İnternetten ya da uzaktan alışverişte, gerekçe göstermeden belirli süre içinde vazgeçme hakkı (genellikle 14 gün).
+Garanti | garanti | Satıcının ya da üreticinin, ürün belirli süre içinde bozulursa ücretsiz tamir ya da değişim sözü.
+Tüketici | tüketici | Ürün ya da hizmeti kişisel kullanımı için satın alan kişi.
+Tüketici hakem heyeti | hakem heyeti | Belirli tutarın altındaki tüketici şikâyetlerine ücretsiz bakan resmî kurul.
+Kira | =kira,kirası,kiraya,kiranın,kirayı | Bir evi ya da malı kullanmak için sahibine düzenli ödenen bedel.
+Kiracı | kiracı | Bir evi ya da malı kira karşılığında kullanan kişi.
+Kiraya veren | kiraya veren | Evini ya da malını kiraya veren kişi; ev sahibi.
+Tahliye | tahliye | Kiracının evi boşaltması ya da tutuklunun cezaevinden çıkarılması.
+Depozito | depozito,güvence bedeli | Kiracının ev sahibine güvence olarak verdiği ve sözleşme bitince geri alınan para.
+Fesih | =fesih,feshi,feshedil,feshede,feshet | Bir sözleşmeyi tek taraflı olarak sona erdirmek.
+Haklı neden | haklı neden | Sözleşmeyi beklemeden sona erdirmeye izin veren ciddi sebep.
+İhbar | ihbar | Önceden haber verme. İş sözleşmesinde işten ayrılmadan önce verilen bildirim süresi.
+Kıdem tazminatı | kıdem | Belirli bir süre çalışan işçiye, şartlar oluşunca işten ayrılırken çalıştığı her yıl için ödenen para.
+İşveren | işveren | İşçi çalıştıran kişi ya da şirket.
+İşçi | =işçi,işçiler,işçinin,işçiye,işçiyi | Bir iş sözleşmesiyle, ücret karşılığında başkası için çalışan kişi.
+Asgari ücret | asgari ücret | Bir işçiye ödenebilecek en düşük aylık ücret; devlet her yıl belirler.
+Fazla çalışma | fazla çalışma | Haftalık 45 saati aşan çalışma; daha yüksek ücretle ödenir. Mesai de denir.
+Yıllık izin | yıllık izin | İşçinin her yıl ücretini alarak dinlenmek için kullandığı izin.
+Sendika | sendika | İşçilerin haklarını korumak için bir araya gelerek kurdukları örgüt.
+Toplu iş sözleşmesi | toplu iş | Sendika ile işveren arasında, işçilerin ücret ve çalışma şartları için yapılan sözleşme.
+Prim | =prim,primi,primler,primleri | Sigortaya düzenli olarak ödenen para.
+Sigortalı | sigortalı | Sosyal güvenlik sistemine kayıtlı ve prim ödenen kişi.
+Emeklilik | emekli | Belirli yaş ve çalışma süresini doldurunca çalışmayı bırakıp düzenli aylık almak.
+İş kazası | iş kazası | İşyerinde ya da iş nedeniyle yaşanan ve çalışana zarar veren kaza.
+Meslek hastalığı | meslek hastalığı | Yapılan işin özelliği nedeniyle zamanla ortaya çıkan hastalık.
+Kişisel veri | kişisel veri | Adın, telefon numaran, fotoğrafın gibi seni tanımlamaya yarayan her türlü bilgi.
+Özel nitelikli kişisel veri | özel nitelikli | Sağlık, din, biyometrik bilgiler gibi açığa çıkarsa kişiye daha çok zarar verebilecek hassas veriler.
+Açık rıza | açık rıza | Bir konuda bilgilendirildikten sonra, kendi isteğinle ve açıkça verilen onay.
+Veri sorumlusu | veri sorumlusu | Kişisel verilerin neden ve nasıl işleneceğine karar veren kişi ya da kurum.
+Aydınlatma yükümlülüğü | aydınlatma | Verileri toplayanın, kişiye hangi verinin neden toplandığını anlatma zorunluluğu.
+Anonim | =anonim | Kimin olduğu belli olmayan. "Anonim şirket" ise sermayesi paylara bölünmüş şirket türüdür.
+Anonim şirket | anonim şirket | Sermayesi paylara bölünmüş, ortakların yalnızca koydukları sermaye kadar sorumlu olduğu şirket türü (A.Ş.).
+Limited şirket | limited | Ortakların koydukları sermaye kadar sorumlu olduğu, genellikle daha küçük şirket türü (Ltd. Şti.).
+Sermaye | sermaye | Bir şirketi kurmak ve yürütmek için ortakların koyduğu para ya da mal.
+Pay | =pay,payı,paylar,payları,payını,paya | Bir şeyin, örneğin bir şirketin ya da mirasın, kişiye düşen kısmı.
+Ortak | =ortak,ortaklar,ortağı,ortağın,ortakları,ortaklık | Bir şirkete sermaye koyan ve onun sahiplerinden biri olan kişi.
+Tacir | tacir | Ticari bir işletmeyi kendi adına işleten kişi; tüccar.
+Ticaret sicili | ticaret sicili | Şirketlerin ve tacirlerin bilgilerinin kaydedildiği resmî sicil.
+Kıymetli evrak | kıymetli evrak | Çek, senet, poliçe gibi, içindeki hak ancak belgeyle birlikte kullanılabilen değerli kâğıtlar.
+Çek | =çek,çeki,çekin,çekler | Bankadaki hesaptan belirli bir paranın ödenmesi için bankaya verilen yazılı emir.
+Senet | =senet,senedi,senedin,senetler | Borcun ödeneceğine dair imzalı yazılı belge.
+Poliçe | poliçe | Bir kişinin başka birine, üçüncü bir kişiye belirli bir parayı ödemesini emrettiği kıymetli belge. Sigortada ise sigorta sözleşmesinin belgesidir.
+Konkordato | konkordato | Borçlarını ödeyemeyen bir işletmenin, mahkeme gözetiminde alacaklılarıyla anlaşarak borçlarını yeniden düzenlemesi.
+İcra | =icra,icraya,icrada,icranın | Ödenmeyen bir alacağın devlet gücüyle, icra dairesi aracılığıyla zorla tahsil edilmesi.
+İcra dairesi | icra dairesi,icra müdürlüğü | Alacakların zorla tahsil edildiği resmî daire.
+Ödeme emri | ödeme emri | İcra dairesinin borçluya gönderdiği, borcu ödemesini ya da itiraz etmesini isteyen yazı.
+Haciz | haciz,haczedil,haczi | Borcu ödenmeyen kişinin mallarına, satılmak üzere devlet tarafından el konulması.
+İflas | iflas | Borçlarını ödeyemeyen bir tacirin ya da şirketin bütün mallarının alacaklılar için satılması süreci.
+Tasfiye | tasfiye | Kapanan bir şirketin ya da iflas eden kişinin mallarının satılıp borçlarının ödenmesi işlemi.
+Kamulaştırma | kamulaştırma | Devletin, kamu yararı için bir taşınmazı bedelini ödeyerek sahibinden alması.
+İdare | =idare,idarenin,idareye,idari,idarî | Devletin kurum ve kuruluşları: bakanlıklar, belediyeler, valilikler gibi.
+İdari dava | idari dava,iptal davası | Devlet kurumlarının bir işlemine karşı idare mahkemesinde açılan dava.
+Yürütmenin durdurulması | yürütmenin durdurulması | Dava bitene kadar bir idari işlemin uygulanmasının mahkemece geçici olarak durdurulması.
+Kamu | =kamu,kamunun,kamuya | Toplumun bütünü ya da devlet. "Kamu yararı" herkesin yararı demektir.
+Memur | =memur,memurlar,memuru,memura,memurun | Devlet kurumlarında sürekli görev yapan çalışan.
+Belediye | belediye | Bir şehrin ya da ilçenin yol, su, temizlik gibi yerel hizmetlerini yürüten kurum.
+Sosyal güvenlik | sosyal güvenlik | Hastalık, kaza, yaşlılık, işsizlik gibi durumlarda devletin kişiye sağladığı güvence.
+Genel sağlık sigortası | genel sağlık sigortası | Kişinin sağlık giderlerinin devlet sigortası tarafından karşılandığı sistem.
+Vekâlet | vekâlet,vekalet | Bir kişinin başka birine kendi adına iş yapma yetkisi vermesi.
+Vekil | =vekil,vekili,vekile,vekilin | Başkası adına iş yapma yetkisi verilen kişi. Avukat da müvekkilinin vekilidir.
+Müvekkil | müvekkil | Avukata işini veren kişi.
+Noter | noter | Belgeleri ve sözleşmeleri resmî olarak onaylayan, devlet adına çalışan görevli.
+Harç | =harç,harcı,harçlar | Mahkeme ya da tapu gibi resmî işlemler için devlete ödenen ücret.
+Mülga | mülga | Yürürlükten kaldırılmış; artık uygulanmayan.
+Yürürlük | yürürlü | Bir kanunun ya da kuralın geçerli olup uygulanması.
+Mevzuat | mevzuat | Yürürlükteki kanun, yönetmelik gibi bütün yazılı kuralların toplamı.
+Resmî Gazete | resmî gazete,resmi gazete | Yeni kanunların ve resmî kararların yayımlandığı devlet gazetesi; yayımlanan kural o gün ya da belirtilen tarihte yürürlüğe girer.
+İçtihat | içtihat | Yüksek mahkemelerin benzer konularda verdiği ve yol gösteren kararlar.
+Emsal karar | emsal | Benzer davalarda örnek alınan mahkeme kararı.
+Ayrımcılık | ayrımcı | İnsanlara dil, din, cinsiyet, ırk gibi nedenlerle farklı ve haksız davranmak.
+Eşitlik ilkesi | eşitlik | Herkesin kanun önünde eşit olması; kimseye ayrıcalık tanınmaması.
+Ayrıcalık | ayrıcalı | Bazı kişilere başkalarına tanınmayan özel hak tanınması.
+Laiklik | laik | Devletin bütün dinlere eşit uzaklıkta durması ve din kurallarına göre yönetilmemesi.
+Hukuk devleti | hukuk devleti | Devletin de kanunlara bağlı olduğu ve yaptıklarının mahkemede denetlenebildiği devlet.
+Temel hak | temel hak | Yaşam, özgürlük, eşitlik gibi her insanın doğuştan sahip olduğu ve Anayasa'nın koruduğu haklar.
+Olağanüstü hâl | olağanüstü hal,olağanüstü hâl | Savaş, büyük afet gibi durumlarda bazı hakların geçici olarak sınırlanabildiği özel yönetim dönemi.
+Bireysel başvuru | bireysel başvuru | Anayasa'daki temel hakları ihlal edilen kişinin Anayasa Mahkemesi'ne başvurabilmesi.
+Seçme ve seçilme | seçilme | Seçimlerde oy kullanma (seçme) ve aday olup seçilebilme hakkı.
+Referandum | referandum | Önemli bir konunun, örneğin Anayasa değişikliğinin, doğrudan halkın oyuna sunulması.
+Vatandaşlık | vatandaş | Bir kişinin bir devlete hukuki bağı; vatandaşlar o devletin hak ve görevlerine sahiptir.
+Bakanlık | bakanlı | Devletin belirli bir alandaki (eğitim, sağlık gibi) işlerini yürüten kurumu.
+Vergi | =vergi,vergisi,vergiler,vergileri | Devletin, kamu hizmetlerini karşılamak için kişilerden ve şirketlerden aldığı para.
+Navlun | navlun | Bir yükün gemiyle ya da başka araçla taşınması için ödenen ücret.
+Konişmento | konişmento | Gemiyle taşınan yükün teslim alındığını gösteren ve yükü temsil eden belge.
+Donatan | donatan | Gemiyi kendi adına deniz ticaretinde kullanan gemi sahibi.
+Acente | acente | Bir şirket adına sürekli olarak iş bağlayan ya da aracılık eden bağımsız temsilci.
+Komisyoncu | komisyoncu | Başkası hesabına, kendi adına alım satım yapıp karşılığında ücret (komisyon) alan kişi.
+Aleyhine | aleyh | Birinin zararına, ona karşı.
+Lehine | =lehine,lehe,lehte | Birinin yararına.
+Mütalaa | mütalaa | Bir konuda yetkili birinin, örneğin savcının, verdiği görüş.
+Feragat | feragat | Bir haktan kendi isteğiyle vazgeçmek.
+Muvafakat | muvafakat | Bir işleme izin vermek, onay vermek.
+Taahhüt | taahhüt | Bir şeyi yapacağına resmî olarak söz vermek, üstlenmek.
+Rücu | =rücu | Başkası yerine ödeme yapan kişinin, bu parayı asıl sorumludan geri istemesi.
+Hakkaniyet | hakkaniyet | Kanunun açıkça çözmediği durumda, somut olaya uygun adil çözüm.
+İyiniyet | iyiniyet,iyi niyet | Bir işlemi dürüstçe ve bir hileyi bilmeden yapmak.
+Tedbir | =tedbir,tedbiri,tedbirler,tedbirleri | Bir zararı önlemek için alınan önlem. Mahkemenin dava bitene kadar verdiği geçici koruma kararı da tedbirdir.
+İhtiyati tedbir | ihtiyati tedbir | Dava bitene kadar bir hakkın zarar görmemesi için mahkemenin verdiği geçici koruma kararı.
+İhtiyati haciz | ihtiyati haciz | Alacak tahsil edilmeden borçlunun mallarını kaçırmasını önlemek için önceden konulan geçici haciz.
+Yaptırım | yaptırım | Bir kurala uyulmamasının sonucu: ceza, tazminat, geçersizlik gibi.
+Hükümsüz | hükümsüz,geçersiz | Hukuken hiç sonuç doğurmayan.
+Butlan | butlan | Bir işlemin baştan beri geçersiz sayılması.
+Mehil | mehil,mühlet | Bir şeyin yapılması için verilen ek süre.
+Kanun yolu | kanun yolu | Bir mahkeme kararına karşı üst mahkemeye başvurma imkânı: istinaf ve temyiz gibi.
+Padişah | padişah | Osmanlı Devleti'nde ülkeyi yöneten hükümdar. Makam babadan oğula ya da aile içinde geçerdi.
