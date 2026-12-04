@@ -691,3 +691,10 @@ body.sev-cocuk .hp-rehber{font-family:var(--yuvarlak)}
 .hp-rbaslik{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
 .hp-rbaslik .hp-h1{flex:1 1 30rem}
 @media (max-width:720px){.hp-mbas{padding-right:1.3rem}.hp-mbas > .hp-tarih{position:static;grid-column:1/-1;order:-1;margin-bottom:.6rem}}
+
+.hp-guncel{margin:1.2rem 0;padding:1rem 1.1rem;border:1px solid var(--line,#d9d4cc);border-left:4px solid #6b7c93;border-radius:10px;background:color-mix(in srgb,#6b7c93 6%,transparent)}
+.hp-guncel h2{font-size:1rem;margin:0 0 .25rem}
+.hp-guncel__alt{font-size:.8rem;color:var(--ink-2);margin:0 0 .6rem}
+.hp-guncel ul{margin:0;padding:0;list-style:none}
+.hp-guncel li{margin:.4rem 0;line-height:1.55;font-size:.92rem}
+.hp-guncel small{display:block;color:var(--ink-2);font-size:.78rem}
