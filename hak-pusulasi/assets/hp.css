@@ -661,3 +661,18 @@ body.sev-cocuk .hp-rehber{font-family:var(--yuvarlak)}
 .hp-hata__d{display:flex;justify-content:flex-end;gap:.5rem}
 .hp-hata__d .btn{min-height:44px;padding:0 1.1rem;font-size:.95rem}
 .hp-hata__x{position:absolute;top:.7rem;right:.7rem;width:34px;height:34px;border:0;border-radius:50%;background:var(--soft);color:var(--ink);font:700 1.2rem/1 var(--sans);cursor:pointer}
+/* Kanun kartları: üzerine gelince hareket */
+.hp-kanun{overflow:hidden;padding-right:4.2rem;transition:transform .2s ease,border-color .2s,box-shadow .2s,background .2s}
+.hp-kanun::before{transition:width .2s ease}
+.hp-kanun::after{content:"";position:absolute;right:-46px;bottom:-46px;width:130px;height:130px;border-radius:50%;background:var(--k,var(--hp));opacity:.06;transition:transform .35s ease,opacity .35s}
+.hp-kanun:hover,.hp-kanun:focus-visible{transform:translateY(-3px);border-color:var(--k,var(--hp));box-shadow:0 16px 30px -20px var(--k,var(--hp));background:color-mix(in srgb,var(--k,var(--hp)) 3%,var(--surface))}
+.hp-kanun:hover::before,.hp-kanun:focus-visible::before{width:8px}
+.hp-kanun:hover::after{transform:scale(1.35);opacity:.1}
+.hp-kanun .hp-kanun__ico{position:absolute;top:1.05rem;right:1.05rem;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--k,var(--hp)) 12%,var(--surface));color:var(--k,var(--hp));transition:transform .25s ease,background .2s,color .2s}
+.hp-kanun .hp-kanun__ico svg{width:22px;height:22px}
+.hp-kanun:hover .hp-kanun__ico{background:var(--k,var(--hp));color:#fff;transform:rotate(-6deg) scale(1.06)}
+.hp-kanun em{display:flex;align-items:center;justify-content:space-between;align-self:stretch;margin-right:-3rem}
+.hp-kanun em span{color:inherit;font:inherit}
+.hp-kanun em i{font-style:normal;font-size:1.1rem;transition:transform .2s}
+.hp-kanun:hover em i{transform:translateX(5px)}
+@media (prefers-reduced-motion:reduce){.hp-kanun,.hp-kanun *,.hp-kanun::after,.hp-konu,.hp-konu *,.hp-konu::after{transition:none!important}.hp-kanun:hover,.hp-konu:hover{transform:none}}

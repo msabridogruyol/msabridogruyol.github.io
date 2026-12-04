@@ -161,7 +161,7 @@
 
   /* ---------------- Ana sayfa ---------------- */
   function kanunKart(k) {
-    return '<a class="hp-kanun" href="#/k/' + k.id + '" style="--k:' + esc(k.renk && k.renk.vurgu || '#7D1D33') + '" data-track="Kanun kartı: ' + esc(k.kisa) + '"><small>' + esc(k.no ? k.no + ' sayılı' : '') + '</small><b>' + esc(k.ad) + '</b><span>' + esc(k.aciklama) + '</span><em>' + k.madde + ' madde</em></a>';
+    return '<a class="hp-kanun" href="#/k/' + k.id + '" style="--k:' + esc(k.renk && k.renk.vurgu || '#7D1D33') + '" data-track="Kanun kartı: ' + esc(k.kisa) + '"><span class="hp-kanun__ico" aria-hidden="true">' + kanunIkon(k.id) + '</span><small>' + esc(k.no ? k.no + ' sayılı' : '') + '</small><b>' + esc(k.ad) + '</b><span>' + esc(k.aciklama) + '</span><em><span>' + k.madde + ' madde</span><i aria-hidden="true">→</i></em></a>';
   }
   function konuKart(t) {
     var renk = { haklarim: '#7D1D33', internet: '#5338C2', aile: '#C8102E', calisma: '#B4470F', alisveris: '#0D7680', polis: '#3F5F7F', kira: '#7B4B22' }[t.id] || '#7D1D33';
