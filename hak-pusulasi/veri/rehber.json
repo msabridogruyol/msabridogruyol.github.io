@@ -431,11 +431,11 @@
     {
      "id": "bosanma",
      "soru": "Annemle babam boşanıyor, ben ne olacağım?",
-     "ozet": "Mahkeme velayete karar verirken çocuğun yararını esas alır. Çocuk diğer ebeveyniyle de görüşmeye devam edebilir.",
+     "ozet": "Kanuna göre mahkeme, boşanmada ana ve babanın haklarını ve çocukla kişisel ilişkilerini düzenlerken çocuğun yararını gözetir. Velayeti kendisine verilmeyen ana ya da baba, çocukla uygun kişisel ilişki kurulmasını isteme hakkına sahiptir.",
      "maddeler": [
       "tmk-m182",
+      "tmk-m323",
       "tmk-m336",
-      "tmk-m339",
       "anayasa-m41"
      ],
      "yerler": [
@@ -539,16 +539,43 @@
     {
      "id": "yas",
      "soru": "Kaç yaşında çalışabilirim?",
-     "ozet": "15 yaşını doldurmamış çocukların çalıştırılması yasaktır. 14 yaşını doldurmuş ve zorunlu eğitimini tamamlamış çocuklar, gelişmelerine ve okula devamlarına engel olmayan hafif işlerde çalışabilir. 18 yaşından küçükler gece ve ağır işlerde çalıştırılamaz.",
+     "ozet": "Kanuna göre 15 yaşını doldurmamış çocukların çalıştırılması yasaktır. 14 yaşını doldurmuş ve zorunlu ilköğretim çağını tamamlamış çocuklar ise bedensel, zihinsel, sosyal ve ahlaki gelişmelerine ve okula devamlarına engel olmayacak hafif işlerde çalışabilir.",
      "maddeler": [
       "is-m71",
+      "is-m72",
       "is-m73",
-      "is-m85",
-      "is-m87"
+      "tmk-m16",
+      "tmk-m359"
      ],
      "yerler": [
       "170",
       "yetiskin"
+     ],
+     "bilgiler": [
+      {
+       "t": "18 yaşından küçükler iş sözleşmesiyle borç altına girebilmek için kural olarak yasal temsilcilerinin (genellikle anne ve babanın) rızasına ihtiyaç duyar.",
+       "m": "tmk-m16"
+      },
+      {
+       "t": "Okula devam eden çocukların eğitim dönemindeki çalışma süresi, ders saatleri dışında olmak üzere en fazla günde iki, haftada on saattir.",
+       "m": "is-m71"
+      },
+      {
+       "t": "14 yaşını doldurmamış çocuklar yalnızca sanat, kültür ve reklam faaliyetlerinde, yazılı sözleşme yapılması ve her faaliyet için ayrı izin alınması şartıyla çalışabilir.",
+       "m": "is-m71"
+      },
+      {
+       "t": "18 yaşını doldurmamış çocuk ve genç işçilerin sanayiye ait işlerde gece çalıştırılması yasaktır.",
+       "m": "is-m73"
+      },
+      {
+       "t": "Maden ocakları, tünel ve kanalizasyon gibi yer altı ya da su altı işlerinde 18 yaşını doldurmamış erkeklerin ve her yaştaki kadınların çalıştırılması yasaktır.",
+       "m": "is-m72"
+      },
+      {
+       "t": "Çocuğun kendi çalışmasıyla elde ettiği kazancın yönetimi ve kullanımı çocuğa aittir; ailesiyle birlikte yaşıyorsa anne-baba bakımı için uygun bir katkı isteyebilir.",
+       "m": "tmk-m359"
+      }
      ]
     },
     {
@@ -623,7 +650,7 @@
     {
      "id": "sigortasiz",
      "soru": "Sigortasız çalıştırılıyorum",
-     "ozet": "İşveren, çalıştırdığı kişiyi işe başlamadan önce Sosyal Güvenlik Kurumuna bildirmekle yükümlüdür. Bildirmeyen işverene idari para cezası uygulanır.",
+     "ozet": "Kanuna göre işveren, çalıştırdığı kişiyi kural olarak işe başlamadan önce Sosyal Güvenlik Kurumuna bildirmekle yükümlüdür. Bildirmeyen işverene idari para cezası uygulanır.",
      "belgeler": [
       "Ücret ödemelerini gösteren banka kayıtları",
       "İşyerinde çalıştığını gösteren mesaj, fotoğraf, tanık bilgileri"
@@ -640,7 +667,7 @@
     {
      "id": "taciz",
      "soru": "İşyerinde onurumu kıran davranışlara ya da tacize maruz kalıyorum",
-     "ozet": "İşveren işçinin şeref ve namusuna dokunacak söz ve davranışlarda bulunursa ya da işçi işyerinde tacize uğrarsa, işçi sözleşmeyi bildirim süresini beklemeden haklı nedenle feshedebilir.",
+     "ozet": "Kanuna göre işveren işçinin ya da ailesinden birinin şeref ve namusuna dokunacak söz ve davranışlarda bulunursa ya da işçiye cinsel tacizde bulunursa işçi sözleşmeyi bildirim süresini beklemeden feshedebilir. İşçi işyerinde başka bir işçi ya da üçüncü kişiler tarafından cinsel tacize uğrar ve bunu işverene bildirmesine rağmen gerekli önlemler alınmazsa da aynı hak doğar.",
      "belgeler": [
       "Mesajlar, e-postalar",
       "Olayları gören çalışma arkadaşlarının adları"
@@ -767,7 +794,7 @@
     {
      "id": "cayma",
      "soru": "İnternetten aldığım üründen vazgeçtim",
-     "ozet": "İnternetten ya da telefonla yapılan alışverişlerde, kural olarak 14 gün içinde sebep göstermeden cayabilirsin. Kişiye özel üretilen ürünler gibi bazı istisnalar vardır.",
+     "ozet": "Kanuna ve yönetmeliğe göre internetten ya da telefonla yapılan mesafeli satışlarda tüketici, kural olarak 14 gün içinde sebep göstermeden cayabilir. Kişiye özel üretilen ürünler gibi bazı istisnalar vardır.",
      "maddeler": [
       "tkhk-m48"
      ],
@@ -798,7 +825,7 @@
     {
      "id": "abonelik",
      "soru": "Bir abonelikten çıkamıyorum",
-     "ozet": "Abonelik sözleşmesini istediğin zaman sona erdirebilirsin; satıcı bunu zorlaştıramaz. Taahhütlü aboneliklerde sana sağlanan indirim farkı istenebilir.",
+     "ozet": "Kanuna göre tüketici, belirsiz süreli ya da süresi bir yıldan uzun abonelik sözleşmesini herhangi bir gerekçe göstermeden ve cezai şart ödemeden istediği zaman feshedebilir. Süresi bir yıldan kısa sözleşmelerde, satıcı sözleşme koşullarını değiştirirse tüketici yine feshedebilir. Fesih için sözleşmeyi kurarken kullanılan yöntemden daha ağır bir yöntem istenemez.",
      "maddeler": [
       "tkhk-m52"
      ],
@@ -810,7 +837,7 @@
     {
      "id": "servis",
      "soru": "Garantideki ürünüm serviste çok uzun kaldı",
-     "ozet": "Bir malın yetkili serviste tamir süresi yönetmelikle belirlenen azami süreyi geçemez. Garanti süresi içinde bu süre aşılırsa ya da ürün sürekli arızalanırsa; ürünün değiştirilmesini, bedel iadesini ya da indirim isteyebilirsin.",
+     "ozet": "Kanuna göre bir malın yetkili servisteki tamir süresi, yönetmelikle belirlenen azami süreyi geçemez. Tüketici onarım hakkını kullanmışsa ve mal garanti süresi içinde tekrar arızalanırsa, azami tamir süresi aşılırsa ya da tamir mümkün değilse; malın değiştirilmesini, bedel iadesini ya da indirim isteyebilir.",
      "belgeler": [
       "Servis teslim fişi",
       "Garanti belgesi ve fatura"
@@ -876,7 +903,7 @@
     {
      "id": "gozalti",
      "soru": "Gözaltına alındım ya da ifadeye çağrıldım",
-     "ozet": "Susma hakkın ve avukat isteme hakkın vardır. 18 yaşından küçüksen, istemesen bile sana mutlaka avukat atanır. Yakınlarına haber verilmesi gerekir.",
+     "ozet": "Kanuna göre ifade alınırken şüpheliye susma hakkı ve avukat isteme hakkı hatırlatılır. 18 yaşından küçük şüpheliye istemi aranmaksızın avukat görevlendirilir. Yakalanan ya da gözaltına alınan kişinin durumu yakınlarına bildirilir.",
      "maddeler": [
       "cmk-m90",
       "cmk-m91",
@@ -892,7 +919,7 @@
     {
      "id": "magdur",
      "soru": "Bir suçtan zarar gördüm, ne yapmalıyım?",
-     "ozet": "Karakola ya da doğrudan Cumhuriyet Başsavcılığına şikâyette bulunabilirsin. 18 yaşından küçük mağdura, istemi aranmaksızın avukat atanır.",
+     "ozet": "Kanuna göre suçtan zarar gören kişi karakola ya da doğrudan Cumhuriyet Başsavcılığına şikâyette bulunabilir. 18 yaşını doldurmamış mağdurun vekili yoksa, istemi aranmaksızın kendisine avukat görevlendirilir.",
      "maddeler": [
       "cmk-m234",
       "cmk-m236",
@@ -1009,7 +1036,7 @@
     {
      "id": "depozito",
      "soru": "Depozitom geri verilmiyor",
-     "ozet": "Güvence bedeli en fazla üç aylık kira kadar olabilir ve kiracı adına vadeli bir banka hesabına yatırılmalıdır. Sözleşme biterken ev sahibi bir alacağı yoksa güvenceyi iade etmelidir.",
+     "ozet": "Kanuna göre konut kiralarında güvence bedeli üç aylık kira bedelini aşamaz; para olarak verilmişse kiraya verenin onayı olmadan çekilmemek üzere vadeli bir tasarruf hesabına yatırılır. Banka güvenceyi iki tarafın rızasıyla ya da kesinleşmiş icra takibi veya mahkeme kararıyla geri verir.",
      "maddeler": [
       "tbk-m342"
      ],
@@ -1025,9 +1052,10 @@
     {
      "id": "tamir",
      "soru": "Evde tamir gereken bir sorun var",
-     "ozet": "Ev sahibi evi kullanılabilir durumda teslim etmek ve büyük onarımları yapmakla yükümlüdür. Kiracı da ortaya çıkan ayıpları ev sahibine bildirmelidir.",
+     "ozet": "Kanuna göre ev sahibi evi kullanıma elverişli durumda teslim etmek ve sözleşme süresince bu durumda bulundurmakla yükümlüdür. Kiracı ise olağan kullanım için gerekli temizlik ve bakım giderlerini öder ve ortaya çıkan ayıpları ev sahibine bildirir.",
      "maddeler": [
       "tbk-m301",
+      "tbk-m317",
       "tbk-m305",
       "tbk-m306",
       "tbk-m307",
