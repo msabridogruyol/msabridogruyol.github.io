@@ -277,16 +277,14 @@
     var x = m[s];
     if (!x) return '<div class="hp-kart"><p class="hp-sade">' + (mulgaMi(m) ? 'Bu madde artık yürürlükte olmadığı için çocuk seviyesinde anlatılmadı. Genç ya da yetişkin seviyesinde kısa bir açıklama var.' : 'Bu seviye için anlatım bulunmuyor.') + '</p></div>';
     if (s === 'cocuk') return '<section class="hp-ckisa"><div class="hp-ckisa__bilge">' + BILGE + '</div><div class="hp-ckisa__balon"><b>Kısaca</b><p>' + esc(x.ozet) + '</p></div></section>' +
-      eylemler(m) + (x.hikaye ? cizgiRoman(x.hikaye, kid) : '');
+      (x.hikaye ? cizgiRoman(x.hikaye, kid) : '') + eylemler(m);
     if (s === 'genc') {
       var c = cumleler(x.aciklama), ilk = c.shift() || '';
-      return '<section class="hp-gkart"><h2 class="hp-gbas"><span>' + ikon('bilgi', 18) + '</span>Bu madde ne diyor?</h2><p class="hp-gkart__ilk">' + esc(ilk) + '</p>' + (c.length ? '<p class="hp-gkart__d">' + esc(c.join(' ')) + '</p>' : '') +
-        (m.kavramlar && m.kavramlar.length ? '<div class="hp-etiketler">' + m.kavramlar.map(function (k) { return '<a href="#/ara?q=' + encodeURIComponent(k) + '">#' + esc(k) + '</a>'; }).join('') + '</div>' : '') + '</section>' +
-        eylemler(m) +
-        (x.ornek ? '<section class="hp-sohbet" aria-label="Örnek"><div class="hp-sohbet__ust"><img src="assets/img/simge-64.png" alt="" width="34" height="34"><span><b>Örnekle anlatalım</b><small>Hak Pusulası</small></span></div><div class="hp-sohbet__akis">' +
-          '<div class="hp-sohbet__yaziyor" aria-hidden="true"><i></i><i></i><i></i></div>' +
-          cumleler(x.ornek).map(function (t, j) { return '<p class="hp-sohbet__b" style="--i:' + j + '">' + esc(t) + '</p>'; }).join('') + '</div></section>' : '') +
-        (x.neden_onemli ? '<section class="hp-neden"><span class="hp-neden__ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span><div><b>Neden önemli?</b><p>' + esc(x.neden_onemli) + '</p></div></section>' : '');
+      return '<article class="hp-gkart">' +
+        '<section class="hp-gbol"><h2 class="hp-gbas"><span>' + ikon('bilgi', 16) + '</span>Bu madde ne diyor?</h2><p class="hp-gkart__ilk">' + esc(ilk) + '</p>' + (c.length ? '<p class="hp-gkart__d">' + esc(c.join(' ')) + '</p>' : '') + '</section>' +
+        (x.ornek ? '<section class="hp-gbol"><h2 class="hp-gbas"><span>' + ikon('kitap', 16) + '</span>Örnek</h2><p class="hp-gkart__d hp-gkart__orn">' + esc(x.ornek) + '</p></section>' : '') +
+        (x.neden_onemli ? '<section class="hp-gbol"><h2 class="hp-gbas"><span><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></span>Neden önemli?</h2><p class="hp-gkart__d">' + esc(x.neden_onemli) + '</p></section>' : '') +
+        '<footer class="hp-gkart__alt">' + (m.kavramlar && m.kavramlar.length ? '<div class="hp-etiketler">' + m.kavramlar.map(function (k) { return '<a href="#/ara?q=' + encodeURIComponent(k) + '">#' + esc(k) + '</a>'; }).join('') + '</div>' : '<span></span>') + eylemler(m) + '</footer></article>';
     }
     return '<div class="hp-kart"><h2><i>' + ikon('bilgi', 16) + '</i>Sade özet</h2><p class="hp-sade">' + esc(x.ozet) + '</p>' +
       (x.ornek ? '<div class="hp-orn"><b>Uygulamada</b><p>' + esc(x.ornek) + '</p></div>' : '') + '</div>';
