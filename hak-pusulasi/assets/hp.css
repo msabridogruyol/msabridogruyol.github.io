@@ -466,3 +466,26 @@ body.sev-cocuk .hp-sekme button svg,body.sev-genc .hp-sekme button svg{width:20p
 body.sev-cocuk .hp-sekme button{font-family:var(--yuvarlak);font-weight:800}
 /* Çocuk seviyesinde yetişkinlere yönelik kaynak kartı gizli */
 body.sev-cocuk .hp-yan-kaynak{display:none}
+
+/* Çocuk seviyesinin rengi yeşil: balon, başlıklar ve düğmeler */
+body.sev-cocuk{--cocuk:#2E8B3E;--cocuk-soft:#E4F5E7}
+:root[data-theme="dark"] body.sev-cocuk{--cocuk:#8FDB9C;--cocuk-soft:#1C3322}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.sev-cocuk{--cocuk:#8FDB9C;--cocuk-soft:#1C3322}}
+body.sev-cocuk .hp-ckisa__balon{border-color:var(--cocuk);box-shadow:6px 6px 0 color-mix(in srgb,var(--cocuk) 28%,transparent)}
+body.sev-cocuk .hp-ckisa__balon::before{border-color:var(--cocuk)}
+body.sev-cocuk .hp-ckisa__balon b{background:var(--cocuk);color:#fff}
+:root[data-theme="dark"] body.sev-cocuk .hp-ckisa__balon b{color:#0E2A14}
+body.sev-cocuk .hp-cbas__ico{background:var(--cocuk)}
+body.sev-cocuk .hp-yildizlar b{background:var(--cocuk-soft);color:var(--cocuk)}
+body.sev-cocuk .hp-gez a small{color:var(--cocuk)}
+body.sev-cocuk .hp-gez a:hover{border-color:var(--cocuk)}
+body.sev-cocuk{background-image:radial-gradient(color-mix(in srgb,var(--cocuk) 16%,transparent) 1.2px,transparent 1.3px)}
+
+/* Kısa cümleler alt alta: her biri ayrı satır, işaretli */
+.hp-ckisa__l{list-style:none;margin:0;padding:0;display:grid;gap:.55rem}
+ul.hp-ckisa__l li{position:relative;padding-left:2.1rem;font:700 clamp(1.12rem,2vw,1.3rem)/1.45 var(--yuvarlak)}
+ul.hp-ckisa__l li::before{content:"";position:absolute;left:0;top:.12em;width:1.45rem;height:1.45rem;border-radius:50%;background:var(--cocuk-soft,#E4F5E7) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E8B3E' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/62% no-repeat}
+p.hp-ckisa__l{font:700 clamp(1.15rem,2vw,1.35rem)/1.55 var(--yuvarlak)}
+ul.hp-gkart__l{list-style:none;margin:.7rem 0 0;padding:0;display:grid;gap:.45rem}
+ul.hp-gkart__l li{position:relative;padding-left:1.2rem;color:var(--ink-2)}
+ul.hp-gkart__l li::before{content:"";position:absolute;left:0;top:.68em;width:.45rem;height:.45rem;border-radius:2px;background:var(--hp-ink)}
