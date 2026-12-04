@@ -68,6 +68,34 @@
    "ad": "CİMER",
    "not": "Devlet kurumlarıyla ilgili bilgi edinme ve şikâyet başvuruları.",
    "url": "https://www.cimer.gov.tr/"
+  },
+  "noter": {
+   "ad": "Noterlik",
+   "not": "Mirasçılık belgesi, vasiyetname ve resmî belgelerle ilgili işlemler noterlikte yapılabilir."
+  },
+  "sulh": {
+   "ad": "Sulh hukuk mahkemesi",
+   "not": "Mirasçılık belgesi, mirasın reddi gibi işlemler sulh hukuk mahkemesinde de yapılır; adliyedeki ön büro bilgi verir."
+  },
+  "tapu": {
+   "ad": "Tapu müdürlüğü",
+   "not": "Taşınmazın kime ait olduğu ve satış işlemleri tapu müdürlüğünde yapılır; e-Devlet'ten tapu bilgileri görülebilir.",
+   "url": "https://www.tkgm.gov.tr/"
+  },
+  "zabita": {
+   "ad": "Belediye zabıtası (153)",
+   "not": "Gürültü, kaldırım işgali gibi belediye kurallarıyla ilgili şikâyetler için.",
+   "tel": "153"
+  },
+  "155": {
+   "ad": "Polis İmdat (112)",
+   "not": "Asayişle ilgili acil durumlarda 112'yi arayabilirsin; çağrı ilgili birime yönlendirilir.",
+   "tel": "112"
+  },
+  "sgk": {
+   "ad": "Sosyal Güvenlik Kurumu (ALO 170)",
+   "not": "Sigorta, iş kazası bildirimi ve sağlık sigortası işlemleri için.",
+   "tel": "170"
   }
  },
  "konular": [
@@ -221,6 +249,35 @@
       "banka",
       "polis",
       "175"
+     ]
+    },
+    {
+     "id": "yalan",
+     "soru": "Hakkımda gerçeğe aykırı ya da onurumu kıran bir yayın yapıldı",
+     "ozet": "Kanuna göre hukuka aykırı olarak kişilik hakkına saldırılan kişi, hâkimden korunmasını isteyebilir. Anayasa, onuru zedelenen ya da hakkında gerçeğe aykırı yayın yapılan kişilere düzeltme ve cevap hakkı tanır.",
+     "bilgiler": [
+      {
+       "t": "Kişi, saldırının önlenmesini, sürmekte olan saldırının durdurulmasını ve hukuka aykırılığın tespitini isteyebilir.",
+       "m": "tmk-m25"
+      },
+      {
+       "t": "Birinin onurunu, şerefini ya da saygınlığını zedeleyecek şekilde hakaret etmek suçtur.",
+       "m": "tck-m125"
+      }
+     ],
+     "belgeler": [
+      "Yayının ekran görüntüsü, adresi ve tarihi"
+     ],
+     "maddeler": [
+      "tmk-m24",
+      "tmk-m25",
+      "anayasa-m32",
+      "tck-m125"
+     ],
+     "yerler": [
+      "platform",
+      "baro",
+      "polis"
      ]
     }
    ]
@@ -430,6 +487,87 @@
       "170",
       "baro",
       "arabulucu"
+     ]
+    },
+    {
+     "id": "dogum",
+     "soru": "Hamileyim, doğum izni hakkım var mı?",
+     "ozet": "Kanuna göre kadın işçilerin doğumdan önce ve sonra belirli bir süre çalıştırılmaması esastır.",
+     "bilgiler": [
+      {
+       "t": "Doğumdan önce sekiz, doğumdan sonra on altı hafta olmak üzere toplam yirmi dört hafta çalıştırılmamak esastır; çoğul gebelikte doğum öncesine iki hafta eklenir.",
+       "m": "is-m74"
+      },
+      {
+       "t": "Doktor onayıyla doğumdan önceki sürenin bir kısmı doğum sonrasına aktarılabilir.",
+       "m": "is-m74"
+      }
+     ],
+     "belgeler": [
+      "Doktor raporları",
+      "İş sözleşmesi ve bordrolar"
+     ],
+     "maddeler": [
+      "is-m74"
+     ],
+     "yerler": [
+      "170",
+      "sgk"
+     ]
+    },
+    {
+     "id": "kismi",
+     "soru": "Yarı zamanlı (kısmi süreli) çalışıyorum, haklarım farklı mı?",
+     "ozet": "Kanuna göre kısmi süreli çalışan işçiye, haklı bir neden olmadıkça yalnızca kısmi süreli çalıştığı için tam süreli işçiden farklı davranılamaz.",
+     "bilgiler": [
+      {
+       "t": "Haftalık çalışma süresi tam süreli emsal işçiye göre önemli ölçüde az olan sözleşme kısmi süreli iş sözleşmesidir.",
+       "m": "is-m13"
+      },
+      {
+       "t": "Ücret ve paraya ilişkin bölünebilir menfaatler, çalışılan süreye oranla ödenir.",
+       "m": "is-m13"
+      }
+     ],
+     "maddeler": [
+      "is-m13"
+     ],
+     "yerler": [
+      "170"
+     ]
+    },
+    {
+     "id": "isk",
+     "soru": "İş kazası geçirdim",
+     "ozet": "Kanuna göre sigortalının işyerinde bulunduğu sırada ya da iş nedeniyle uğradığı kazalar iş kazası sayılır ve işveren tarafından Sosyal Güvenlik Kurumuna bildirilir.",
+     "bilgiler": [
+      {
+       "t": "İşyerinde bulunduğu sırada, işveren tarafından görevle başka yere gönderildiğinde ya da işverenin sağladığı taşıtla işe gidiş-gelişte olan kazalar da iş kazası sayılır.",
+       "m": "ssgss-m13"
+      }
+     ],
+     "belgeler": [
+      "Hastane ve doktor raporları",
+      "Kazayı gören çalışma arkadaşlarının adları"
+     ],
+     "maddeler": [
+      "ssgss-m13"
+     ],
+     "yerler": [
+      "112",
+      "sgk"
+     ]
+    },
+    {
+     "id": "engelli",
+     "soru": "Engelli olarak iş bulma hakkım var mı?",
+     "ozet": "Kanuna göre elli ya da daha fazla işçi çalıştıran özel sektör işyerleri yüzde üç, kamu işyerleri yüzde dört oranında engelli işçi çalıştırmakla yükümlüdür. Anayasa'ya göre devlet engellilerin korunması için önlem alır.",
+     "maddeler": [
+      "is-m30",
+      "anayasa-m61"
+     ],
+     "yerler": [
+      "170"
      ]
     }
    ]
@@ -687,6 +825,184 @@
      "yerler": [
       "baro",
       "arabulucu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "miras",
+   "ad": "Miras ve mülk",
+   "ikon": "agac",
+   "durumlar": [
+    {
+     "id": "paylasim",
+     "soru": "Yakınım vefat etti, miras nasıl paylaşılır?",
+     "ozet": "Kanun, vasiyet yoksa mirasın kimlere ve hangi oranda kalacağını sırayla belirler.",
+     "bilgiler": [
+      {
+       "t": "İlk sırada mirasbırakanın çocukları (altsoyu) vardır; çocuklar eşit olarak mirasçıdır.",
+       "m": "tmk-m495"
+      },
+      {
+       "t": "Altsoy yoksa mirasçılar anne ve babadır.",
+       "m": "tmk-m496"
+      },
+      {
+       "t": "Sağ kalan eş, altsoyla birlikte mirasın dörtte birini, anne-baba zümresiyle birlikte yarısını alır.",
+       "m": "tmk-m499"
+      },
+      {
+       "t": "Mirasçılık belgesi sulh mahkemesinden ya da noterden alınır.",
+       "m": "tmk-m598"
+      }
+     ],
+     "belgeler": [
+      "Ölüm belgesi",
+      "Nüfus kayıt örneği"
+     ],
+     "maddeler": [
+      "tmk-m495",
+      "tmk-m496",
+      "tmk-m499",
+      "tmk-m598"
+     ],
+     "yerler": [
+      "noter",
+      "sulh",
+      "baro"
+     ]
+    },
+    {
+     "id": "borcmiras",
+     "soru": "Mirasta borç var, ne olur?",
+     "ozet": "Kanuna göre yasal ve atanmış mirasçılar mirası reddedebilir.",
+     "bilgiler": [
+      {
+       "t": "Miras, kural olarak mirasbırakanın ölümünün öğrenilmesinden itibaren üç ay içinde reddedilebilir.",
+       "m": "tmk-m606"
+      },
+      {
+       "t": "Ret, sulh mahkemesine sözlü ya da yazılı beyanla ve kayıtsız şartsız yapılır.",
+       "m": "tmk-m609"
+      },
+      {
+       "t": "Ölüm tarihinde mirasbırakanın borçlarını ödeyemeyecek durumda olduğu açıkça belliyse ya da resmen tespit edilmişse miras reddedilmiş sayılır.",
+       "m": "tmk-m605"
+      }
+     ],
+     "maddeler": [
+      "tmk-m605",
+      "tmk-m606",
+      "tmk-m609"
+     ],
+     "yerler": [
+      "sulh",
+      "baro"
+     ]
+    },
+    {
+     "id": "vasiyet",
+     "soru": "Vasiyetname nasıl yapılır?",
+     "ozet": "Kanuna göre vasiyet resmî şekilde, el yazısıyla ya da olağanüstü durumlarda sözlü olarak yapılabilir.",
+     "bilgiler": [
+      {
+       "t": "El yazılı vasiyetnamenin baştan sona kişinin el yazısıyla yazılması, tarihinin (yıl, ay, gün) gösterilmesi ve imzalanması zorunludur.",
+       "m": "tmk-m538"
+      },
+      {
+       "t": "Çocukları, anne-babası ya da eşi olan kişi, mirasının yalnızca saklı paylar dışındaki kısmı hakkında vasiyette bulunabilir.",
+       "m": "tmk-m505"
+      },
+      {
+       "t": "Saklı pay, altsoy için yasal miras payının yarısıdır.",
+       "m": "tmk-m506"
+      }
+     ],
+     "maddeler": [
+      "tmk-m531",
+      "tmk-m538",
+      "tmk-m505",
+      "tmk-m506"
+     ],
+     "yerler": [
+      "noter",
+      "sulh"
+     ]
+    },
+    {
+     "id": "tapusatis",
+     "soru": "Ev ya da arsa satışı nasıl geçerli olur?",
+     "ozet": "Kanuna göre taşınmaz satış sözleşmesinin geçerli olabilmesi için resmî şekilde yapılması şarttır; taşınmaz mülkiyetinin devri tapu müdürlüğünde yapılır.",
+     "bilgiler": [
+      {
+       "t": "Taşınmaz satışı vaadi de resmî şekilde düzenlenmedikçe geçerli olmaz.",
+       "m": "tbk-m237"
+      },
+      {
+       "t": "Taşınmaz mülkiyetinin devrini amaçlayan sözleşmeler resmî şekilde düzenlenmedikçe geçerli değildir.",
+       "m": "tmk-m706"
+      }
+     ],
+     "maddeler": [
+      "tmk-m706",
+      "tbk-m237"
+     ],
+     "yerler": [
+      "tapu",
+      "noter"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "komsu",
+   "ad": "Kişisel haklar ve komşuluk",
+   "ikon": "kisi",
+   "durumlar": [
+    {
+     "id": "gurultu",
+     "soru": "Komşum sürekli çok gürültü yapıyor",
+     "ozet": "Kanuna göre herkes taşınmazını kullanırken komşularını olumsuz etkileyecek taşkınlıktan kaçınmakla yükümlüdür. Başkalarının huzurunu bozacak şekilde gürültü yapmak idari para cezası gerektiren bir kabahattir.",
+     "bilgiler": [
+      {
+       "t": "Kiracı, oturduğu binadaki kişilere ve komşulara gerekli saygıyı göstermekle yükümlüdür.",
+       "m": "tbk-m316"
+      }
+     ],
+     "maddeler": [
+      "kabahatler-m36",
+      "tmk-m737",
+      "tbk-m316"
+     ],
+     "yerler": [
+      "zabita",
+      "155"
+     ]
+    },
+    {
+     "id": "dilenci",
+     "soru": "Sokakta dilendirilen ya da çalıştırılan bir çocuk gördüm",
+     "ozet": "Kanuna göre çocukları dilencilikte araç olarak kullanmak suçtur. Anayasa, devletin çocukları her türlü istismara karşı koruyacağını belirtir.",
+     "maddeler": [
+      "tck-m229",
+      "anayasa-m41",
+      "is-m71"
+     ],
+     "yerler": [
+      "183",
+      "112"
+     ]
+    },
+    {
+     "id": "isim",
+     "soru": "Adımı değiştirmek istiyorum",
+     "ozet": "Kanuna göre adın değiştirilmesi ancak haklı sebeplere dayanılarak hâkimden istenebilir; değişiklik nüfus siciline kaydedilir ve ilan olunur.",
+     "maddeler": [
+      "tmk-m27"
+     ],
+     "yerler": [
+      "baro",
+      "cimer"
      ]
     }
    ]

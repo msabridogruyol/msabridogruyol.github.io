@@ -117,6 +117,8 @@
   }
 
   var IKON = {
+    agac: '<circle cx="12" cy="5" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M12 7.5V12M12 12H5.5v3.5M12 12h6.5v3.5"/>',
+    kisi: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',
     para: '<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v5M18 9.5v5"/>',
     bina: '<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10"/><path d="M2 10h20L12 3z"/>',
     kalkan: '<path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
@@ -419,7 +421,7 @@
   });
 
   /* ---------------- Rehber: durumunu seç, kanunun ne dediğini ve destek kurumlarını gör ---------------- */
-  var KONU_RENK = { borc: '#846800', devlet: '#1565A8', okul: '#2E8B3E', internet: '#5338C2', aile: '#C8102E', calisma: '#B4470F', alisveris: '#0D7680', polis: '#3F5F7F', kira: '#7B4B22' };
+  var KONU_RENK = { miras: '#55701F', komsu: '#8A2B8F', borc: '#846800', devlet: '#1565A8', okul: '#2E8B3E', internet: '#5338C2', aile: '#C8102E', calisma: '#B4470F', alisveris: '#0D7680', polis: '#3F5F7F', kira: '#7B4B22' };
   function rehberVeri() { return ST.rehber ? Promise.resolve(ST.rehber) : json('veri/rehber.json').then(function (r) { return (ST.rehber = r); }); }
   function rehberSayfa(d, kz, dz) {
     yukleniyor(true);
@@ -443,7 +445,8 @@
         ic = '<div class="hp-rsonuc" style="--r:' + (KONU_RENK[konu.id] || '#7D1D33') + '">' +
           (acil ? '<p class="hp-racil"><b>Acil bir tehlike varsa</b> hemen <a href="tel:112">112</a>\'yi ara.</p>' : '') +
           '<h1 class="hp-h1">' + esc(dur.soru) + '</h1><p class="hp-rgenel"><b>Genel bilgidir, hukuki danışmanlık değildir.</b> Kişisel durumun için bir avukata ya da baronun ücretsiz adli yardım bürosuna danış.</p><div class="hp-rizgara"><div class="hp-rana">' +
-          '<section class="hp-rkart"><h2>Kanun ne diyor?</h2><p class="hp-rozet">' + terimli(dur.ozet) + '</p><p class="hp-rozet__not">Bu özet ilgili maddelerin genel kuralını anlatır; istisnaları ve senin durumuna nasıl uygulanacağını ancak bir avukat ya da ilgili kurum değerlendirebilir.</p></section>' +
+          '<section class="hp-rkart"><h2>Kanun ne diyor?</h2><p class="hp-rozet">' + terimli(dur.ozet) + '</p>' +
+            (dur.bilgiler && dur.bilgiler.length ? '<ul class="hp-rbilgi">' + dur.bilgiler.map(function (x) { var mm = A[x.m], kk = x.m.slice(0, x.m.indexOf('-')); return '<li><span>' + terimli(x.t) + '</span><a href="' + mLink(x.m) + '">' + esc((d.byId[kk] ? d.byId[kk].kisa : kk) + ' ' + (mm ? mm.no : '')) + '</a></li>'; }).join('') + '</ul>' : '') + '<p class="hp-rozet__not">Bu özet ilgili maddelerin genel kuralını anlatır; istisnaları ve senin durumuna nasıl uygulanacağını ancak bir avukat ya da ilgili kurum değerlendirebilir.</p></section>' +
           (dur.belgeler && dur.belgeler.length ? '<section class="hp-rkart"><h2>İşine yarayabilecek belgeler</h2><ul class="hp-rbelge">' + dur.belgeler.map(function (t) { return '<li>' + terimli(t) + '</li>'; }).join('') + '</ul></section>' : '') +
           '<section class="hp-rkart"><h2>İlgili maddeler</h2><p class="hp-alt" style="margin-bottom:.8rem">Her birini kendi seviyende sade dille ve resmî metniyle okuyabilirsin.</p><div class="hp-ilgili">' + dur.maddeler.map(function (id) { var x = A[id]; var kk = id.slice(0, id.indexOf('-'));
             return '<a href="' + mLink(id) + '"><b>' + esc((d.byId[kk] ? d.byId[kk].kisa : kk) + ' ' + (x ? x.no : '')) + '</b><span>' + esc(x ? x.b : '') + '</span></a>'; }).join('') + '</div></section>' +

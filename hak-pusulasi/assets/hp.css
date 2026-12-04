@@ -676,3 +676,8 @@ body.sev-cocuk .hp-rehber{font-family:var(--yuvarlak)}
 .hp-kanun em i{font-style:normal;font-size:1.1rem;transition:transform .2s}
 .hp-kanun:hover em i{transform:translateX(5px)}
 @media (prefers-reduced-motion:reduce){.hp-kanun,.hp-kanun *,.hp-kanun::after,.hp-konu,.hp-konu *,.hp-konu::after{transition:none!important}.hp-kanun:hover,.hp-konu:hover{transform:none}}
+.hp-rbilgi{list-style:none;margin:.8rem 0 0;padding:0;display:grid;gap:.55rem}
+.hp-rbilgi li{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1rem;align-items:baseline;padding:.55rem 0 .55rem 1.1rem;border-top:1px solid var(--rule);line-height:1.55}
+.hp-rbilgi li::before{content:"";position:absolute;left:0;top:1.05em;width:.45rem;height:.45rem;border-radius:2px;background:var(--r)}
+.hp-rbilgi a{font:700 .78rem/1 var(--sans);color:var(--hp-ink);white-space:nowrap}
+@media (max-width:640px){.hp-rbilgi li{grid-template-columns:1fr}}
