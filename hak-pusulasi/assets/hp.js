@@ -369,7 +369,7 @@
         (hs ? destekKutusu() : '') + '<footer class="hp-gkart__alt">' + (m.kavramlar && m.kavramlar.length ? '<div class="hp-etiketler">' + m.kavramlar.map(function (k) { return '<a href="#/ara?q=' + encodeURIComponent(k) + '">#' + esc(k) + '</a>'; }).join('') + '</div>' : '<span></span>') + (hs ? '' : eylemler(m)) + '</footer></article>';
     }
     return '<div class="hp-kart"><h2><i>' + ikon('bilgi', 16) + '</i>Sade özet</h2><p class="hp-sade">' + terimli(x.ozet) + '</p>' +
-      (x.ornek ? '<div class="hp-orn"><b>Uygulamada</b><p>' + terimli(x.ornek) + '</p></div>' : '') + '</div>';
+      (x.ornek ? '<div class="hp-orn"><b>Örnek</b><p>' + terimli(x.ornek) + '</p></div>' : '') + '</div>';
   }
   function maddeSayfa(d, kid, mk) {
     yukleniyor(true);
@@ -588,7 +588,7 @@
     if (x) {
       if (s === 'cocuk') h += '<p>' + esc(x.ozet) + '</p>' + (x.hikaye ? '<div class="orn"><div class="etk">Bilge anlatıyor</div><p>' + esc(x.hikaye) + '</p></div>' : '');
       else if (s === 'genc') h += '<p>' + esc(x.aciklama) + '</p>' + (x.ornek ? '<div class="orn"><div class="etk">Örnek</div><p>' + esc(x.ornek) + '</p></div>' : '') + (x.neden_onemli ? '<div class="etk">Neden önemli?</div><p>' + esc(x.neden_onemli) + '</p>' : '');
-      else h += '<p>' + esc(x.ozet) + '</p>' + (x.ornek ? '<div class="orn"><div class="etk">Uygulamada</div><p>' + esc(x.ornek) + '</p></div>' : '');
+      else h += '<p>' + esc(x.ozet) + '</p>' + (x.ornek ? '<div class="orn"><div class="etk">Örnek</div><p>' + esc(x.ornek) + '</p></div>' : '');
     } else if (m.yururluk && m.yururluk.not) h += '<p>' + esc(m.yururluk.not) + '</p>';
     if (s === 'yetiskin' && m.metin && m.metin.length) h += '<div class="rm-b">Resmî metin</div><div class="rm">' + resmiHtml(m) + '</div>';
     return h + '</section>';
@@ -625,7 +625,7 @@
         '<div><dt>Derleyen</dt><dd>Mustafa Sabri Doğruyol</dd></div>' +
         '<div><dt>Web</dt><dd>' + SITE + '</dd></div>' +
         '<div><dt>Metin</dt><dd>Kanun metni, ' + esc(tarihYaz(k.metin_tarihi)) + ' tarihinde mevzuat.gov.tr\'de yayımlanan konsolide metne göredir.</dd></div>' +
-        '<div><dt>Bu kitap nasıl okunur?</dt><dd>' + (s === 'cocuk' ? 'Her maddede önce kısa bir özet, ardından Bilge\'nin anlattığı bir hikâye var. Aklına bir soru gelirse ailene ya da öğretmenine sor.' : s === 'genc' ? 'Her maddede önce maddenin ne dediği, sonra okuldan ya da sosyal medyadan bir örnek ve maddenin neden önemli olduğu anlatılır.' : 'Her maddede bütün fıkraları kapsayan sade özet, "Uygulamada" başlığıyla bir örnek ve resmî metin yer alır.') + ' Yürürlükten kaldırılan maddeler kısa bir notla yerinde bırakılmıştır.</dd></div></dl>' +
+        '<div><dt>Bu kitap nasıl okunur?</dt><dd>' + (s === 'cocuk' ? 'Her maddede önce kısa bir özet, ardından Bilge\'nin anlattığı bir hikâye var. Aklına bir soru gelirse ailene ya da öğretmenine sor.' : s === 'genc' ? 'Her maddede önce maddenin ne dediği, sonra okuldan ya da sosyal medyadan bir örnek ve maddenin neden önemli olduğu anlatılır.' : 'Her maddede bütün fıkraları kapsayan sade özet, çoğu maddede bir örnek ve resmî metin yer alır.') + ' Yürürlükten kaldırılan maddeler kısa bir notla yerinde bırakılmıştır.</dd></div></dl>' +
         '<p class="kb-uyari"><b>Bilgilendirme amaçlıdır, hukuki danışmanlık değildir.</b> Sade anlatımlar resmî metni anlamayı kolaylaştırmak için yazılmıştır; uyuşmazlık hâlinde resmî metin esastır. Güncel metin ve bu kitabın son sürümü: ' + SITE + '</p>' +
         '<p style="margin-top:6mm;font:500 7pt/1.5 \'Plus Jakarta Sans\',sans-serif;color:#8a8fa3">© ' + yil + ' Mustafa Sabri Doğruyol. Sade metinler ve tasarım izinsiz çoğaltılamaz; kişisel ve eğitim amaçlı paylaşılabilir. Kanunların resmî metinleri kamuya açıktır.</p></section>' +
         (icList.length ? '<section class="kb-ic"><h2 class="kb-h">İçindekiler</h2><ol>' + icList.map(function (b) { return '<li class="d' + Math.min(b.d, 3) + '"><span>' + esc(b.ad) + '</span><span class="l"></span><span class="n" data-ic="' + b.id + '">…</span></li>'; }).join('') + '</ol></section>' : '') +
