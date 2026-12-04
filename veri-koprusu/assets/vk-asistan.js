@@ -86,11 +86,11 @@
     return GD;
   }
   var KISAYOL = [
-    { k: 'nufus nufusu nufusa insan kalabalik yasayan', kod: function () { return window.VKI && VKI.ilNufusKod ? VKI.ilNufusKod() : null; } },
+    { k: 'nufus nufusu nufusa insan kalabalik yasayan', ad: 'Nüfus', kod: function () { return window.VKI && VKI.ilNufusKod ? VKI.ilNufusKod() : null; } },
     { k: 'hekim doktor hekimler doktorlar', re: /bin kisi basina dusen toplam hekim/ },
     { k: 'gelir zengin refah gsyh hasila milli', re: /^kisi basina bolgesel gayrisafi yurt ici hasila$/ },
     { k: 'turist turizm', re: /^turizm belgeli tesislerde yatak/ },
-    { k: 'sinema', re: /^sinema seyirci sayisi$/ },
+    { k: 'sinema seyirci seyircisi izleyici', re: /^sinema seyirci sayisi$/ },
     { k: 'okuma yazma okuryazar okumayazma', re: /^okuma yazma bilmeyen sayisi$/ },
     { k: 'issizlik issiz', re: /^issizlik orani$/ }
   ];
@@ -102,13 +102,13 @@
       if (!anlamli.every(function (w) { return ks.some(function (x) { return w === x || w.indexOf(x) === 0; }); })) continue;
       var kod = KISAYOL[i].kod && KISAYOL[i].kod(), re = KISAYOL[i].re;
       var o = gostergeDizin().filter(function (x) { return kod ? x.g.kod === kod : re.test(n(x.ad)); })[0];
-      if (o) return o;
+      if (o) return KISAYOL[i].ad ? Object.assign({}, o, { ad: KISAYOL[i].ad }) : o;
     }
     return null;
   }
   function gostergeBul(kel) {
     var ks = kisayol(kel);
-    if (ks) { var dig = gostergeBulKural(kel).filter(function (x) { return x !== ks; }); return [ks].concat(dig).slice(0, 4); }
+    if (ks) { var dig = gostergeBulKural(kel).filter(function (x) { return x.g.kod !== ks.g.kod; }); return [ks].concat(dig).slice(0, 4); }
     return gostergeBulKural(kel);
   }
   function gostergeBulKural(kel) {
