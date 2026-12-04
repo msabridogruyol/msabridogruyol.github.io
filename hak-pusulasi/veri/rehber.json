@@ -30,7 +30,7 @@
   },
   "platform": {
    "ad": "Uygulamanın ya da sitenin “bildir / şikâyet et” seçeneği",
-   "not": "Paylaşımı kaldırtmanın en hızlı yolu. Önce ekran görüntüsü al."
+   "not": "Uygunsuz paylaşımları uygulamanın kendisine bildirebilirsin."
   },
   "polis": {
    "ad": "Polis, jandarma ya da Cumhuriyet Başsavcılığı",
@@ -48,16 +48,16 @@
   },
   "kvkk": {
    "ad": "Kişisel Verileri Koruma Kurumu",
-   "not": "Önce veriyi işleyen şirkete başvur; 30 gün içinde cevap alamazsan ya da cevap yetersizse Kurula şikâyet edebilirsin.",
+   "not": "Kanuna göre önce veriyi işleyen kuruma başvurulur; cevap verilmez ya da yetersiz bulunursa Kurula şikâyet edilebilir.",
    "url": "https://www.kvkk.gov.tr/"
   },
   "banka": {
    "ad": "Bankan",
-   "not": "Kartın ya da hesabın kötüye kullanıldıysa hemen bankanı arayıp kartı kapattır."
+   "not": "Kart ya da hesap işlemleriyle ilgili sorunlarda bankanın müşteri hizmetleri."
   },
   "arabulucu": {
    "ad": "Adliyedeki arabuluculuk bürosu",
-   "not": "İşçi-işveren alacak ve işe iade uyuşmazlıklarında dava açmadan önce arabulucuya başvurmak zorunludur."
+   "not": "Kanuna göre işçi-işveren alacak ve işe iade uyuşmazlıklarında, dava açmadan önce arabulucuya başvurmak zorunludur."
   },
   "tihek": {
    "ad": "Türkiye İnsan Hakları ve Eşitlik Kurumu",
@@ -80,11 +80,6 @@
      "id": "zorbalik",
      "soru": "Biri bana sürekli vuruyor, tehdit ediyor ya da hakaret ediyor",
      "ozet": "Vurmak, tehdit etmek ve hakaret etmek kanunda suç olarak tanımlanmış davranışlardır. Kimse sana bunları yapamaz.",
-     "adim": [
-      "Önce güvendiğin bir yetişkine ya da öğretmenine anlat.",
-      "Mesaj ya da paylaşım varsa ekran görüntüsünü sakla.",
-      "Tehlikedeysen hemen 112'yi ara."
-     ],
      "maddeler": [
       "anayasa-m17",
       "tck-m86",
@@ -106,11 +101,6 @@
      "id": "ayrimcilik",
      "soru": "Dilim, dinim, engelim ya da başka bir özelliğim yüzünden farklı davranılıyor",
      "ozet": "Anayasa'ya göre herkes kanun önünde eşittir. Dil, din, cinsiyet, engellilik gibi nedenlerle ayrımcılık yapılamaz.",
-     "adim": [
-      "Yaşadığını tarih ve yer belirterek not et.",
-      "Okuldaysa okul yönetimine bildir.",
-      "Türkiye İnsan Hakları ve Eşitlik Kurumu'na başvurabilirsin."
-     ],
      "maddeler": [
       "anayasa-m10",
       "tck-m122",
@@ -125,10 +115,6 @@
      "id": "egitim",
      "soru": "Okula gitmem engelleniyor",
      "ozet": "Kimse eğitim ve öğrenim hakkından yoksun bırakılamaz. İlköğretim kız ve erkek bütün vatandaşlar için zorunludur ve devlet okullarında parasızdır.",
-     "adim": [
-      "Öğretmenine ya da okul yönetimine anlat.",
-      "Ailende bir sorun varsa ALO 183'ü arayabilirsin."
-     ],
      "maddeler": [
       "anayasa-m42",
       "anayasa-m41",
@@ -150,11 +136,6 @@
      "id": "foto",
      "soru": "Biri fotoğrafımı ya da videomu iznim olmadan paylaştı",
      "ozet": "Özel hayatın gizliliği Anayasa'yla korunur. Birinin özel görüntüsünü izinsiz yaymak suç olabilir.",
-     "adim": [
-      "Paylaşımın ekran görüntüsünü al, adresini kaydet.",
-      "Uygulamanın “bildir” seçeneğiyle kaldırılmasını iste.",
-      "Bir yetişkine anlat; savcılığa ya da polise şikâyet edilebilir."
-     ],
      "maddeler": [
       "anayasa-m20",
       "tck-m134",
@@ -175,11 +156,6 @@
      "id": "hesap",
      "soru": "Hesabım çalındı ya da kartım izinsiz kullanıldı",
      "ozet": "Bir hesaba izinsiz girmek ve başkasının kartını kötüye kullanmak bilişim suçlarıdır.",
-     "adim": [
-      "Şifreni hemen değiştir, iki adımlı doğrulamayı aç.",
-      "Kart kullanıldıysa bankanı ara ve kartı kapattır.",
-      "Polise ya da savcılığa şikâyette bulunabilirsin."
-     ],
      "maddeler": [
       "tck-m243",
       "tck-m244",
@@ -199,11 +175,6 @@
      "id": "veri",
      "soru": "Bir şirket bilgilerimi kullanıyor, silmesini istiyorum",
      "ozet": "Hakkında hangi bilgilerin tutulduğunu öğrenme, düzeltilmesini ve silinmesini isteme hakkın var.",
-     "adim": [
-      "Şirkete yazılı ya da e-postayla başvur; ne istediğini açıkça yaz.",
-      "Şirket en geç 30 gün içinde cevap vermek zorundadır.",
-      "Cevap gelmezse ya da yetersizse Kişisel Verileri Koruma Kurulu'na şikâyet et."
-     ],
      "maddeler": [
       "kvkk-m11",
       "kvkk-m13",
@@ -216,29 +187,12 @@
      "belgeler": [
       "Şirkete yaptığın başvurunun kopyası ve tarihi",
       "Şirketin cevabı (varsa)"
-     ],
-     "sureler": [
-      {
-       "t": "Şirketin cevap vermesi",
-       "s": "Başvurudan itibaren en geç 30 gün",
-       "m": "kvkk-m13"
-      },
-      {
-       "t": "Kurula şikâyet",
-       "s": "Cevabı öğrendiğin tarihten itibaren 30 gün, her hâlde başvurudan itibaren 60 gün içinde",
-       "m": "kvkk-m14"
-      }
      ]
     },
     {
      "id": "tehdit",
      "soru": "İnternette tehdit ediliyorum ya da hakarete uğruyorum",
      "ozet": "Tehdit ve hakaret internette yapıldığında da suçtur.",
-     "adim": [
-      "Cevap verme; mesajların ekran görüntüsünü sakla.",
-      "Kişiyi engelle ve uygulamaya bildir.",
-      "Bir yetişkine anlat; savcılığa şikâyet edilebilir."
-     ],
      "maddeler": [
       "tck-m106",
       "tck-m125"
@@ -254,11 +208,6 @@
      "id": "dolandirici",
      "soru": "İnternetten alışverişte dolandırıldım",
      "ozet": "Bilişim sistemleri ya da banka araç olarak kullanılarak yapılan dolandırıcılık, kanunda daha ağır cezalandırılan nitelikli dolandırıcılıktır.",
-     "adim": [
-      "Bankanı hemen ara; kartını kapattır ve işleme itiraz et.",
-      "Sitenin adresini, sipariş ve ödeme bilgilerini kaydet.",
-      "Polise ya da savcılığa şikâyette bulun."
-     ],
      "belgeler": [
       "Ödeme dekontu ya da kart ekstresi",
       "Sitenin adresi, ilan ve mesajların ekran görüntüleri"
@@ -285,11 +234,6 @@
      "id": "siddet",
      "soru": "Evde bana kötü davranılıyor ya da şiddet görüyorum",
      "ozet": "Çocuklar her türlü istismar ve şiddete karşı korunur. Devlet bu konuda önlem almakla yükümlüdür.",
-     "adim": [
-      "Tehlikedeysen hemen 112'yi ara.",
-      "Güvendiğin bir yetişkine ya da öğretmenine anlat.",
-      "ALO 183'ü ücretsiz arayabilir ya da WhatsApp'tan yazabilirsin."
-     ],
      "maddeler": [
       "anayasa-m41",
       "tmk-m346",
@@ -306,10 +250,6 @@
      "id": "bosanma",
      "soru": "Annemle babam boşanıyor, ben ne olacağım?",
      "ozet": "Mahkeme velayete karar verirken çocuğun yararını esas alır. Çocuk diğer ebeveyniyle de görüşmeye devam edebilir.",
-     "adim": [
-      "Merak ettiklerini annene, babana ya da rehber öğretmenine sor.",
-      "Bu senin suçun değil; duygularını paylaşmak iyi gelir."
-     ],
      "maddeler": [
       "tmk-m182",
       "tmk-m336",
@@ -325,10 +265,6 @@
      "id": "nafaka",
      "soru": "Çocuğum için nafaka ödenmiyor",
      "ozet": "Mahkemenin hükmettiği nafaka ödenmezse icra yoluyla tahsil edilebilir.",
-     "adim": [
-      "Nafaka kararıyla icra dairesine başvurabilirsin.",
-      "Avukat ücretini karşılayamıyorsan baronun adli yardım bürosuna başvur."
-     ],
      "maddeler": [
       "tmk-m182",
       "tmk-m176",
@@ -346,9 +282,6 @@
      "id": "evlilik",
      "soru": "Kaç yaşında evlenilebilir?",
      "ozet": "Kural olarak 17 yaşını dolduran kişiler yasal temsilcilerinin izniyle evlenebilir. 16 yaşını dolduranlar yalnızca olağanüstü durumlarda ve hâkim izniyle evlenebilir.",
-     "adim": [
-      "Zorla evlendirilmek istendiğini düşünüyorsan hemen ALO 183'ü ara ya da bir öğretmene anlat."
-     ],
      "maddeler": [
       "tmk-m124",
       "tmk-m139"
@@ -362,10 +295,6 @@
      "id": "gorusme",
      "soru": "Ayrı yaşayan annemle ya da babamla görüştürülmüyorum",
      "ozet": "Velayet kendisinde olmayan ana ya da baba, çocukla uygun kişisel ilişki kurulmasını isteme hakkına sahiptir. Ana ve baba, diğerinin çocukla ilişkisini zedelemekten kaçınmakla yükümlüdür.",
-     "adim": [
-      "Duygularını güvendiğin bir yetişkine ya da rehber öğretmenine anlat.",
-      "Görüşme düzeni mahkeme kararıyla belirlenmişse ve uyulmuyorsa, ebeveyn avukatıyla mahkemeye başvurabilir."
-     ],
      "maddeler": [
       "tmk-m323",
       "tmk-m324",
@@ -388,9 +317,6 @@
      "id": "yas",
      "soru": "Kaç yaşında çalışabilirim?",
      "ozet": "15 yaşını doldurmamış çocukların çalıştırılması yasaktır. 14 yaşını doldurmuş ve zorunlu eğitimini tamamlamış çocuklar, gelişmelerine ve okula devamlarına engel olmayan hafif işlerde çalışabilir. 18 yaşından küçükler gece ve ağır işlerde çalıştırılamaz.",
-     "adim": [
-      "Çalıştırıldığın iş ağır, tehlikeli ya da gece saatlerindeyse ALO 170'i arayabilirsin."
-     ],
      "maddeler": [
       "is-m71",
       "is-m73",
@@ -406,11 +332,6 @@
      "id": "maas",
      "soru": "Maaşım ödenmedi",
      "ozet": "Ücret en geç ayda bir ödenir. Ücreti ödeme gününden itibaren 20 gün içinde, zorlayıcı bir sebep olmadan ödenmeyen işçi çalışmaktan kaçınabilir.",
-     "adim": [
-      "Bordro, banka dökümü ve yazışmaları sakla.",
-      "ALO 170'e şikâyette bulunabilirsin.",
-      "Alacak davası açmadan önce arabulucuya başvurmak zorunludur."
-     ],
      "maddeler": [
       "is-m32",
       "is-m34"
@@ -424,23 +345,12 @@
       "İş sözleşmesi, bordrolar",
       "Banka hesap dökümü",
       "İşverenle yazışmalar"
-     ],
-     "sureler": [
-      {
-       "t": "Çalışmaktan kaçınma hakkı",
-       "s": "Ücret ödeme gününden itibaren 20 gün içinde ödenmezse",
-       "m": "is-m34"
-      }
      ]
     },
     {
      "id": "mesai",
      "soru": "Fazla çalışıyorum ama karşılığını alamıyorum",
      "ozet": "Haftalık çalışma süresi en çok 45 saattir. Bunu aşan çalışmalar fazla çalışmadır ve her saati yüzde elli fazlasıyla ödenir.",
-     "adim": [
-      "Giriş-çıkış saatlerini not et.",
-      "ALO 170'e başvurabilirsin."
-     ],
      "maddeler": [
       "is-m63",
       "is-m41"
@@ -458,11 +368,6 @@
      "id": "kovulma",
      "soru": "İşten çıkarıldım",
      "ozet": "İşveren belirli şartlarda geçerli bir sebep göstermek zorundadır. İşe iade davası açmadan önce, fesih bildiriminden itibaren bir ay içinde arabulucuya başvurmak gerekir.",
-     "adim": [
-      "Fesih yazısını ve çalıştığını gösteren belgeleri sakla.",
-      "Bir ay içinde adliyedeki arabuluculuk bürosuna başvur.",
-      "Gerekirse baronun adli yardım bürosundan avukat desteği iste."
-     ],
      "maddeler": [
       "is-m17",
       "is-m18",
@@ -477,28 +382,12 @@
      "belgeler": [
       "Fesih yazısı ya da mesajı",
       "İş sözleşmesi, bordrolar, SGK hizmet dökümü (e-Devlet)"
-     ],
-     "sureler": [
-      {
-       "t": "İşe iade için arabulucuya başvuru",
-       "s": "Fesih bildiriminin tebliğinden itibaren 1 ay içinde",
-       "m": "is-m20"
-      },
-      {
-       "t": "Arabuluculukta anlaşılamazsa dava",
-       "s": "Son tutanaktan itibaren 2 hafta içinde",
-       "m": "is-m20"
-      }
      ]
     },
     {
      "id": "izin",
      "soru": "Yıllık iznimi kullandıramıyorum",
      "ozet": "İşyerinde en az bir yıl çalışan işçinin yıllık ücretli izin hakkı vardır. Bu haktan vazgeçilemez.",
-     "adim": [
-      "İzin talebini yazılı olarak ilet.",
-      "ALO 170'e başvurabilirsin."
-     ],
      "maddeler": [
       "is-m53",
       "is-m56",
@@ -512,11 +401,6 @@
      "id": "sigortasiz",
      "soru": "Sigortasız çalıştırılıyorum",
      "ozet": "İşveren, çalıştırdığı kişiyi işe başlamadan önce Sosyal Güvenlik Kurumuna bildirmekle yükümlüdür. Bildirmeyen işverene idari para cezası uygulanır.",
-     "adim": [
-      "e-Devlet'ten SGK hizmet dökümünü kontrol et.",
-      "Çalıştığını gösteren belgeleri sakla.",
-      "ALO 170'e ya da SGK'ya bildirebilirsin."
-     ],
      "belgeler": [
       "Ücret ödemelerini gösteren banka kayıtları",
       "İşyerinde çalıştığını gösteren mesaj, fotoğraf, tanık bilgileri"
@@ -534,11 +418,6 @@
      "id": "taciz",
      "soru": "İşyerinde onurumu kıran davranışlara ya da tacize maruz kalıyorum",
      "ozet": "İşveren işçinin şeref ve namusuna dokunacak söz ve davranışlarda bulunursa ya da işçi işyerinde tacize uğrarsa, işçi sözleşmeyi bildirim süresini beklemeden haklı nedenle feshedebilir.",
-     "adim": [
-      "Olayları tarih ve yer belirterek not et; mesajları sakla.",
-      "Varsa işyerindeki yetkiliye yazılı bildir.",
-      "ALO 170'e başvurabilir, avukat desteği için baroya gidebilirsin."
-     ],
      "belgeler": [
       "Mesajlar, e-postalar",
       "Olayları gören çalışma arkadaşlarının adları"
@@ -564,11 +443,6 @@
      "id": "bozuk",
      "soru": "Aldığım ürün bozuk ya da eksik çıktı",
      "ozet": "Ayıplı bir ürün aldıysan; ürünün değiştirilmesini, ücretsiz onarılmasını, bedelin iadesini ya da indirim isteyebilirsin.",
-     "adim": [
-      "Fatura ve garanti belgesini sakla.",
-      "Önce satıcıya yazılı başvur.",
-      "Çözülmezse Tüketici Hakem Heyeti'ne e-Devlet'ten başvurabilirsin."
-     ],
      "maddeler": [
       "tkhk-m8",
       "tkhk-m11",
@@ -584,28 +458,12 @@
       "Garanti belgesi",
       "Arızanın fotoğrafı ya da videosu",
       "Satıcıyla yazışmalar"
-     ],
-     "sureler": [
-      {
-       "t": "Garanti süresi",
-       "s": "Teslimden itibaren en az 2 yıl",
-       "m": "tkhk-m56"
-      },
-      {
-       "t": "Ayıplı maldan sorumluluk (zamanaşımı)",
-       "s": "Teslimden itibaren 2 yıl; konut ve tatil amaçlı taşınmazlarda 5 yıl",
-       "m": "tkhk-m12"
-      }
      ]
     },
     {
      "id": "cayma",
      "soru": "İnternetten aldığım üründen vazgeçtim",
      "ozet": "İnternetten ya da telefonla yapılan alışverişlerde, kural olarak 14 gün içinde sebep göstermeden cayabilirsin. Kişiye özel üretilen ürünler gibi bazı istisnalar vardır.",
-     "adim": [
-      "Satıcıya süre içinde cayma bildirimini yaz.",
-      "Ürünü kullanmadan, kutusuyla geri gönder."
-     ],
      "maddeler": [
       "tkhk-m48"
      ],
@@ -616,23 +474,12 @@
      "belgeler": [
       "Sipariş onayı ve fatura",
       "Cayma bildiriminin kopyası"
-     ],
-     "sureler": [
-      {
-       "t": "Cayma hakkı",
-       "s": "Kural olarak ürünün teslimden itibaren 14 gün",
-       "m": "tkhk-m48"
-      }
      ]
     },
     {
      "id": "etiket",
      "soru": "Kasada etiketteki fiyattan farklı ücret alındı",
      "ozet": "Satışa sunulan ürünlerde fiyat etiketi bulunması zorunludur. Etiket ile kasa fiyatı farklıysa, yönetmeliğe göre tüketici lehine olan fiyat uygulanır.",
-     "adim": [
-      "Fişi ve etiketin fotoğrafını sakla.",
-      "ALO 175'e bildirebilirsin."
-     ],
      "maddeler": [
       "tkhk-m54"
      ],
@@ -648,10 +495,6 @@
      "id": "abonelik",
      "soru": "Bir abonelikten çıkamıyorum",
      "ozet": "Abonelik sözleşmesini istediğin zaman sona erdirebilirsin; satıcı bunu zorlaştıramaz. Taahhütlü aboneliklerde sana sağlanan indirim farkı istenebilir.",
-     "adim": [
-      "Aboneliği iptal etmek istediğini yazılı olarak ya da kayıtlı bir kanaldan bildir.",
-      "Sorun sürerse ALO 175'e ya da Tüketici Hakem Heyeti'ne başvur."
-     ],
      "maddeler": [
       "tkhk-m52"
      ],
@@ -664,11 +507,6 @@
      "id": "servis",
      "soru": "Garantideki ürünüm serviste çok uzun kaldı",
      "ozet": "Bir malın yetkili serviste tamir süresi yönetmelikle belirlenen azami süreyi geçemez. Garanti süresi içinde bu süre aşılırsa ya da ürün sürekli arızalanırsa; ürünün değiştirilmesini, bedel iadesini ya da indirim isteyebilirsin.",
-     "adim": [
-      "Servis fişini ve teslim tarihini sakla.",
-      "Süre aşıldıysa satıcıya ya da üreticiye yazılı başvur.",
-      "Çözülmezse Tüketici Hakem Heyeti'ne başvur."
-     ],
      "belgeler": [
       "Servis teslim fişi",
       "Garanti belgesi ve fatura"
@@ -694,11 +532,6 @@
      "id": "gozalti",
      "soru": "Gözaltına alındım ya da ifadeye çağrıldım",
      "ozet": "Susma hakkın ve avukat isteme hakkın vardır. 18 yaşından küçüksen, istemesen bile sana mutlaka avukat atanır. Yakınlarına haber verilmesi gerekir.",
-     "adim": [
-      "Susma hakkın var; avukatın yanında olmadan ifade vermek zorunda değilsin.",
-      "Ailene haber verilmesini iste.",
-      "Sana verilen belgeleri imzalamadan önce oku; anlamadığın yeri sor."
-     ],
      "maddeler": [
       "cmk-m90",
       "cmk-m91",
@@ -709,24 +542,12 @@
      "yerler": [
       "baro",
       "yetiskin"
-     ],
-     "sureler": [
-      {
-       "t": "Gözaltı süresi",
-       "s": "Kural olarak yakalamadan itibaren 24 saat (hâkime götürme süresi hariç); bazı toplu suçlarda uzatılabilir",
-       "m": "cmk-m91"
-      }
      ]
     },
     {
      "id": "magdur",
      "soru": "Bir suçtan zarar gördüm, ne yapmalıyım?",
      "ozet": "Karakola ya da doğrudan Cumhuriyet Başsavcılığına şikâyette bulunabilirsin. 18 yaşından küçük mağdura, istemi aranmaksızın avukat atanır.",
-     "adim": [
-      "Olayı, tarihi ve tanıkları not et; delilleri sakla.",
-      "Polise ya da savcılığa şikâyette bulun.",
-      "Avukat için baronun adli yardım bürosuna başvurabilirsin."
-     ],
      "maddeler": [
       "cmk-m234",
       "cmk-m236",
@@ -746,10 +567,6 @@
      "id": "arama",
      "soru": "Evim ya da üstüm aranmak isteniyor",
      "ozet": "Arama kural olarak hâkim kararıyla, gecikmesinde sakınca bulunan hâllerde savcının yazılı emriyle yapılır. Konut dokunulmazlığı Anayasa'yla korunur.",
-     "adim": [
-      "Arama kararını ya da emrini görmek isteyebilirsin.",
-      "Karşı koyma; itirazını sonradan avukatınla yap."
-     ],
      "maddeler": [
       "cmk-m116",
       "cmk-m119",
@@ -763,20 +580,9 @@
      "id": "cezaitiraz",
      "soru": "Bana trafik cezası ya da başka bir idari para cezası yazıldı, itiraz etmek istiyorum",
      "ozet": "İdari para cezasına karşı, kararın tebliğinden itibaren en geç 15 gün içinde sulh ceza mahkemesine başvurulabilir. Bu süre geçerse ceza kesinleşir.",
-     "adim": [
-      "Ceza tutanağının tebliğ tarihini not et.",
-      "İtiraz gerekçeni ve delillerini içeren bir dilekçeyle sulh ceza mahkemesine başvur."
-     ],
      "belgeler": [
       "Ceza tutanağı",
       "Lehine olan fotoğraf, belge ya da tanık bilgileri"
-     ],
-     "sureler": [
-      {
-       "t": "İtiraz süresi",
-       "s": "Tebliğden itibaren en geç 15 gün",
-       "m": "kabahatler-m27"
-      }
      ],
      "maddeler": [
       "kabahatler-m27"
@@ -796,10 +602,6 @@
      "id": "artis",
      "soru": "Ev sahibi kirayı çok artırmak istiyor",
      "ozet": "Konut kiralarında yıllık artış, sözleşmede ne yazarsa yazsın bir önceki kira yılının TÜFE on iki aylık ortalamasını geçemez.",
-     "adim": [
-      "TÜİK'in açıkladığı oranı kontrol et.",
-      "Anlaşamazsanız sulh hukuk mahkemesi kira bedelini belirleyebilir; önce arabulucuya başvurmak gerekir."
-     ],
      "maddeler": [
       "tbk-m344",
       "tbk-m345"
@@ -811,24 +613,12 @@
      "belgeler": [
       "Kira sözleşmesi",
       "Önceki yılların kira ödeme dekontları"
-     ],
-     "sureler": [
-      {
-       "t": "Konut kira artışı üst sınırı",
-       "s": "Bir önceki kira yılının TÜFE on iki aylık ortalaması",
-       "m": "tbk-m344"
-      }
      ]
     },
     {
      "id": "tahliye",
      "soru": "Ev sahibi beni çıkarmak istiyor",
      "ozet": "Konut kiralarında ev sahibi, sözleşme süresi bitti diye kiracıyı çıkaramaz. Ancak kanunda sayılan sebeplerle (kendisinin ya da yakınının konut ihtiyacı, yeniden inşa, kiracının kirayı ödememesi gibi) ya da on yıllık uzama süresi dolunca sözleşme sona erdirilebilir.",
-     "adim": [
-      "Sana gönderilen ihtarname ya da yazıları sakla.",
-      "Kendi başına çıkarılamazsın; tahliye için mahkeme ya da icra kararı gerekir.",
-      "Avukat desteği için baroya başvurabilirsin."
-     ],
      "maddeler": [
       "tbk-m347",
       "tbk-m350",
@@ -849,10 +639,6 @@
      "id": "depozito",
      "soru": "Depozitom geri verilmiyor",
      "ozet": "Güvence bedeli en fazla üç aylık kira kadar olabilir ve kiracı adına vadeli bir banka hesabına yatırılmalıdır. Sözleşme biterken ev sahibi bir alacağı yoksa güvenceyi iade etmelidir.",
-     "adim": [
-      "Evi teslim ederken durumunu fotoğrafla, teslim tutanağı hazırlayın.",
-      "Ödeme dekontlarını sakla."
-     ],
      "maddeler": [
       "tbk-m342"
      ],
@@ -863,23 +649,12 @@
      "belgeler": [
       "Depozitonun ödendiğini gösteren dekont",
       "Evin teslim tutanağı ve fotoğrafları"
-     ],
-     "sureler": [
-      {
-       "t": "Depozitonun üst sınırı",
-       "s": "En fazla 3 aylık kira bedeli",
-       "m": "tbk-m342"
-      }
      ]
     },
     {
      "id": "tamir",
      "soru": "Evde tamir gereken bir sorun var",
      "ozet": "Ev sahibi evi kullanılabilir durumda teslim etmek ve büyük onarımları yapmakla yükümlüdür. Kiracı da ortaya çıkan ayıpları ev sahibine bildirmelidir.",
-     "adim": [
-      "Sorunu ev sahibine yazılı olarak bildir.",
-      "Giderilmezse kira indirimi ya da masrafın karşılanması istenebilir."
-     ],
      "maddeler": [
       "tbk-m301",
       "tbk-m305",
@@ -900,23 +675,6 @@
      "id": "yenimalik",
      "soru": "Ev satıldı, yeni ev sahibi beni çıkarmak istiyor",
      "ozet": "Evi sonradan satın alan kişi, kendisi ya da yakınları için konut ihtiyacı varsa, edinme tarihinden itibaren bir ay içinde bunu kiracıya yazılı bildirmek koşuluyla, altı ay sonra açacağı bir davayla sözleşmeyi sona erdirebilir. Mevcut kira sözleşmesi yeni malike geçer.",
-     "adim": [
-      "Yeni malikten gelen yazılı bildirimi ve tarihini sakla.",
-      "Kira ödemelerine devam et; sözleşme yeni malike geçer.",
-      "Avukat desteği için baroya başvurabilirsin."
-     ],
-     "sureler": [
-      {
-       "t": "Yeni malikin yazılı bildirimi",
-       "s": "Evi edinmesinden itibaren 1 ay içinde",
-       "m": "tbk-m351"
-      },
-      {
-       "t": "Dava",
-       "s": "Bildirimden sonra 6 ay geçtikten sonra açılabilir",
-       "m": "tbk-m351"
-      }
-     ],
      "belgeler": [
       "Kira sözleşmesi",
       "Yeni malikin bildirimi",
@@ -942,27 +700,9 @@
      "id": "odemeemri",
      "soru": "Bana icradan ödeme emri geldi",
      "ozet": "Ödeme emrinde borcun ödenmesi ya da itiraz için süre yazar. Genel haciz yoluyla takipte borca itiraz, ödeme emrinin tebliğinden itibaren 7 gün içinde icra dairesine yapılır. Süresinde itiraz edilmezse takip kesinleşir.",
-     "adim": [
-      "Ödeme emrinin tebliğ tarihini not et ve belgeyi dikkatle oku.",
-      "Borcu kabul etmiyorsan süresi içinde icra dairesine yazılı ya da sözlü itiraz et.",
-      "Çek ve senet gibi kambiyo senetlerine dayalı takiplerde süreler farklıdır; ödeme emrindeki süreye bak.",
-      "Avukat desteği için baroya başvurabilirsin."
-     ],
      "belgeler": [
       "Ödeme emri",
       "Borcu ödediğini ya da borcun olmadığını gösteren belgeler"
-     ],
-     "sureler": [
-      {
-       "t": "Ödeme emrine itiraz (genel haciz)",
-       "s": "Tebliğden itibaren 7 gün",
-       "m": "iik-m62"
-      },
-      {
-       "t": "Kambiyo senedine dayalı takipte ödeme",
-       "s": "Tebliğden itibaren 10 gün",
-       "m": "iik-m168"
-      }
      ],
      "maddeler": [
       "iik-m60",
@@ -977,11 +717,6 @@
      "id": "maashaczi",
      "soru": "Maaşıma haciz geldi",
      "ozet": "Maaş ve ücretler, borçlu ve ailesinin geçimi için gerekli miktar düşüldükten sonra haczedilebilir; ancak haczedilecek miktar maaşın dörtte birinden az olamaz. Birden fazla haciz varsa sıraya konur.",
-     "adim": [
-      "İcra dosyasını ve borcun dayanağını öğren.",
-      "Geçim durumunu belgeleyerek icra dairesine başvurabilirsin.",
-      "Avukat desteği için baroya başvur."
-     ],
      "belgeler": [
       "Maaş bordrosu",
       "İcra dairesinden gelen yazılar"
@@ -997,10 +732,6 @@
      "id": "evesyasi",
      "soru": "Evimdeki eşyalar haczedilebilir mi?",
      "ozet": "Para, altın, değerli taş, antika gibi kıymetli şeyler hariç olmak üzere; borçlu ve aynı çatı altında yaşayan aile bireylerinin kişisel eşyası ile ailenin ortak kullandığı ev eşyası haczedilemez. Mesleğini sürdürmek için gerekli eşyalar da korunur.",
-     "adim": [
-      "Haczedilemeyecek bir eşyan haczedildiyse icra mahkemesine şikâyet yoluyla başvurabilirsin.",
-      "Avukat desteği için baroya başvur."
-     ],
      "maddeler": [
       "iik-m82"
      ],
@@ -1019,18 +750,6 @@
      "id": "cevapyok",
      "soru": "Bir kuruma başvurdum, cevap vermiyor",
      "ozet": "Bir idari makama yaptığın başvuruya 30 gün içinde cevap verilmezse istek reddedilmiş sayılır. Bu durumda süresi içinde idari dava açılabilir.",
-     "adim": [
-      "Başvurunun tarihini ve kopyasını sakla.",
-      "30 gün dolduğunda dava açma süresi işlemeye başlar; avukat desteği için baroya başvurabilirsin.",
-      "Bilgi edinmek ya da şikâyet etmek için CİMER'i de kullanabilirsin."
-     ],
-     "sureler": [
-      {
-       "t": "Kurumun cevap süresi",
-       "s": "30 gün; cevap verilmezse istek reddedilmiş sayılır",
-       "m": "iyuk-m10"
-      }
-     ],
      "maddeler": [
       "iyuk-m10",
       "anayasa-m74"
@@ -1044,26 +763,9 @@
      "id": "idaridava",
      "soru": "Bir kurumun hakkımdaki kararına itiraz etmek istiyorum",
      "ozet": "Kurumların işlemlerine karşı idare mahkemesinde dava açılabilir. Özel kanunlarda ayrı süre yoksa dava açma süresi idare mahkemelerinde 60, vergi mahkemelerinde 30 gündür ve işlemin yazılı bildiriminden itibaren başlar. Dava açmadan önce üst makama başvurmak bu süreyi durdurur.",
-     "adim": [
-      "Kararın sana bildirildiği tarihi not et.",
-      "İstersen önce üst makama yazılı başvurarak kararın değiştirilmesini iste.",
-      "Süresi içinde dava açmak için avukat desteği al."
-     ],
      "belgeler": [
       "Kurumun kararı ve bildirim yazısı",
       "Başvurularının kopyaları"
-     ],
-     "sureler": [
-      {
-       "t": "İdari dava açma süresi",
-       "s": "Yazılı bildirimden itibaren 60 gün (vergi davalarında 30 gün)",
-       "m": "iyuk-m7"
-      },
-      {
-       "t": "Üst makama başvuru",
-       "s": "Dava açma süresini durdurur; 30 günde cevap yoksa reddedilmiş sayılır",
-       "m": "iyuk-m11"
-      }
      ],
      "maddeler": [
       "iyuk-m7",
@@ -1079,10 +781,6 @@
      "id": "saglik",
      "soru": "Sağlık sigortam var mı, hastaneye gidebilir miyim?",
      "ozet": "18 yaşını doldurmamış Türk vatandaşı çocuklar, anne ve babalarının sigortası olmasa bile genel sağlık sigortası kapsamındadır. Yetişkinlerde sigortalılık, çalışma durumuna ve gelir testine göre belirlenir.",
-     "adim": [
-      "Sigorta durumunu e-Devlet'ten öğrenebilirsin.",
-      "Acil bir sağlık sorununda hemen 112'yi ara; acil durumlarda hastaneler sigorta durumuna bakmadan müdahale etmekle yükümlüdür."
-     ],
      "maddeler": [
       "ssgss-m60",
       "anayasa-m56"

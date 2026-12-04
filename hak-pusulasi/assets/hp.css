@@ -616,3 +616,5 @@ body.sev-cocuk .hp-rehber{font-family:var(--yuvarlak)}
 .hp-rsure a{font:700 .78rem/1 var(--sans);color:var(--hp-ink);margin-top:.15rem}
 .hp-rsure__not{margin-top:.7rem;font-size:.8rem;color:var(--ink-2);line-height:1.45}
 @media (min-width:901px){.hp-rkonular--3>*,.hp-rkonular--3>*~*{grid-column:span 4!important}}
+.hp-rozet__not{margin-top:.7rem;font-size:.84rem;color:var(--ink-2);line-height:1.5}
+.hp-rgenel{background:var(--surface);border:1px solid var(--rule);border-left:5px solid var(--hp);border-radius:12px;padding:.75rem 1rem;margin:0 0 1rem;font-size:.93rem;line-height:1.5}
