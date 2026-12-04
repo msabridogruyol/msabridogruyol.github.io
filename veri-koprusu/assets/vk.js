@@ -1043,11 +1043,8 @@
   }
   /* İlçe görünümünde varsayılan gösterge: toplam nüfus (alt kırılımlar, ör. "belde ve köyler", il nüfusu sanılmasın) */
   function ilceNufusG(gs) {
-    var n = function (x) { return VK.norm(x.ad || ''); };
-    return gs.filter(function (x) { return x.kod === 'nufus'; })[0] ||
-      gs.filter(function (x) { return /^toplam nufus$/.test(n(x)); })[0] ||
-      gs.filter(function (x) { return /nufus/.test(n(x)) && /toplam$/.test(n(x)); })[0] ||
-      gs.filter(function (x) { return /nufus/.test(n(x)) && x.toplanabilir && !/erkek|kadin|belde|koy|merkez|yas/.test(n(x)); })[0] || null;
+    var k = VK.nufusKod({ ilce_gostergeler: gs }, 'ilce');
+    return k ? gs.filter(function (x) { return x.kod === k; })[0] : null;
   }
   /* PDF kapakları için Türkiye haritası (rapor konusundaki il vurgulu) ve amblem PNG olarak hazırlanır */
   function pngYap(src, w, h, zemin) {
@@ -2200,7 +2197,9 @@
     var chg = ilv && prev && prev.v ? (ilv.v - prev.v) / Math.abs(prev.v) * 100 : null;
     var good = chg == null || !g.yon || g.yon === 'notr' ? '' : ((g.yon === 'yuksek_iyi') === (chg > 0) ? 'up' : 'down');
     $('ilce-kpi').style.setProperty('--acc', col);
-    $('ilce-kpi').innerHTML = '<p class="vk-kpi__l">' + esc(il.ad) + (ilv && ilv.tur === 'ortalama' ? ' ilçelerinin ortalaması, ' : ' ilçelerinin toplamı, ') + y + '</p><p class="vk-kpi__g">' + esc(g.ad) + '</p><p class="vk-kpi__v">' + VK.fmt(ilv ? ilv.v : null, g) + '</p><p class="vk-kpi__u">' + esc(g.birim || '') + '</p>' +
+    $('ilce-kpi').innerHTML = '<p class="vk-kpi__l">' + esc(il.ad) + (ilv && ilv.tur === 'ortalama' ? ' ilçelerinin ortalaması, ' : ' ilçelerinin toplamı, ') + y + '</p><p class="vk-kpi__g">' + esc(g.ad) +
+      (ilv && ilv.n < list.length ? ' · ' + list.length + ' ilçeden ' + ilv.n + ' ilçenin verisi' + (ilv.tur === 'toplam' ? ' (verisi olmayan ilçeler toplama girmez)' : '') : '') +
+      (ilv && ilv.tur === 'ortalama' ? ' · basit ortalama, il değeri değildir' : '') + '</p><p class="vk-kpi__v">' + VK.fmt(ilv ? ilv.v : null, g) + '</p><p class="vk-kpi__u">' + esc(g.birim || '') + '</p>' +
       (chg != null && isFinite(chg) ? '<span class="vk-kpi__chg ' + good + '">' + pctf(chg) + ' önceki yıla göre</span>' : '') +
       spark(ys.map(function (yy) { var t = VK.ilceIlDegeri(det, g, yy); return t ? t.v : null; }), col, 300, 56);
 
@@ -2350,7 +2349,7 @@
     // Mevcut durum kartları
     var cards = [];
     if (alan) cards.push(durumKart('Yüzölçümü', nf(alan.v, 0), 'km²', (alan.resmi ? '' : 'Yaklaşık, sınırlardan. ') + (ilAlan ? 'İlin ' + VK.pctEk(alan.v / ilAlan * 100, 1) : ''), null, '#7D1D33'));
-    var nkod = gs.filter(function (g) { return g.kod === 'nufus'; })[0], nYs = nkod ? VK.ilceYears(det, 'nufus') : [], nSon = nkod ? (VK.ilceVals(det, 'nufus', nYs[nYs.length - 1]) || {})[x.kod] : null;
+    var nkod = ilceNufusG(gs), nYs = nkod ? VK.ilceYears(det, nkod.kod) : [], nSon = nkod ? (VK.ilceVals(det, nkod.kod, nYs[nYs.length - 1]) || {})[x.kod] : null;
     if (koyler.length) {
       var kys = VK.koyYears(det, 'nufus').filter(function (y) { return y > 0; }), ky = kys[kys.length - 1];
       var ksum = ky ? koyler.reduce(function (a, k) { var v = VK.koyVal(k, 'nufus', ky); return a + (v || 0); }, 0) : null;
@@ -3134,7 +3133,7 @@
       var x = der[0] || gs.filter(function (g) { return !g.toplanabilir; })[0] || gs[0];
       var y = der.filter(function (g) { return g !== x && ST.temaOf[g.kod] !== ST.temaOf[x.kod]; })[0] || gs.filter(function (g) { return g !== x; })[0];
       $('sx').value = x.kod; $('sy').value = y.kod;
-      var size = gs.filter(function (g) { return g.kod === 'nufus'; })[0] || gs.filter(function (g) { return g.toplanabilir; })[0];
+      var size = nufusG(gs) || gs.filter(function (g) { return g.toplanabilir; })[0];
       if (size) $('ss').value = size.kod;
       ST.sxInit = true;
     }

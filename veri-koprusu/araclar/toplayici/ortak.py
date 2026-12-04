@@ -202,7 +202,12 @@ VERI_DUZELT = [
     ('trm_uretim_patates', 2015, 36, 'Kars 2015 değeri (152.010 ton) önceki ve sonraki yılın (1.918 ve 1.629 ton) 80 katı'),
 ]
 
-BIRIM_KESIN = {'bddk_6_yurtici_sube_sayisi': 'Adet', 'bddk_6_subeye_dusen_nufus': 'Kişi'}
+BIRIM_KESIN = {'bddk_6_yurtici_sube_sayisi': 'Adet', 'bddk_6_subeye_dusen_nufus': 'Kişi',
+               # DF_ADNKS_T4 değerleri il nüfusundaki yüzde (toplamı her ilde ~100), kişi değil
+               'tuik_nufus_t4_dogum_yeri_bilinm': '%', 'tuik_nufus_t4_farkli_bir_ilde_d': '%', 'tuik_nufus_t4_yurt_disinda_doga': '%', 'tuik_nufus_t4_ikamet_ettikleri': '%',
+               # zincirlenmiş hacim düzey verisi (Türkiye ~2,3 milyar bin TL), endeks değil
+               'tdb_uh_bh_gsyh_hacim_23': 'Bin TL (zincirlenmiş hacim)',
+               'tuik_resmi_ilan_kontenjan': 'Adet'}
 
 
 # Birimi kaynakta verilmeyen göstergeler için addan birim (sıra önemli: ilk eşleşen kural)

@@ -294,6 +294,10 @@
     // Kaynaktan HTML karakter kodlarıyla gelmiş adları çöz (ör. "Se&#231;ilmiş" → "Seçilmiş")
     var cozAd = function (g) { if (g && g.ad && g.ad.indexOf('&#') >= 0) g.ad = g.ad.replace(/&#(\d+);/g, function (m, n) { return String.fromCharCode(+n); }); };
     ds.gostergeler.forEach(cozAd); (ds.ilce_gostergeler || []).forEach(cozAd);
+    // Kaynak tanımında yanlış olduğu doğrulanan birimler (veri yeniden yayımlanana kadar burada düzeltilir; toplayıcıda da BIRIM_KESIN)
+    var BIRIM_DUZELT = { tuik_nufus_t4_dogum_yeri_bilinm: '%', tuik_nufus_t4_farkli_bir_ilde_d: '%', tuik_nufus_t4_yurt_disinda_doga: '%', tuik_nufus_t4_ikamet_ettikleri: '%',
+      tdb_uh_bh_gsyh_hacim_23: 'Bin TL (zincirlenmiş hacim)', tuik_resmi_ilan_kontenjan: 'Adet' };
+    ds.gostergeler.concat(ds.ilce_gostergeler || []).forEach(function (g) { if (BIRIM_DUZELT[g.kod]) g.birim = BIRIM_DUZELT[g.kod]; });
     var kodlar = ds.gostergeler.map(function (g) { return g.kod; });
     ds.byKod = {}; ds.gostergeler.forEach(function (g) { ds.byKod[g.kod] = g; });
     ds.hatalar = [];
@@ -1005,20 +1009,30 @@
   var ILCE_NS = [[1e5, '100 bin ve üzeri'], [5e4, '50–100 bin'], [2e4, '20–50 bin'], [1e4, '10–20 bin'], [-Infinity, '10 binden az']];
   /* Dönen: [{ key, ad, deger: function(id) → etiket | null, sira: [etiketler] }]
      il düzeyinde id = il sırası (0–80); ilçe düzeyinde id = ilçe kodu, dets = { plaka: ayrıntı } */
+  /* Toplam nüfus göstergesinin kodu: "nufus" kodu yoksa ada göre (alt kırılımlar, ör. belde/köy, cinsiyet, yaş hariç) */
+  D.nufusKod = function (ds, lvl) {
+    var gs = (lvl === 'ilce' ? ds.ilce_gostergeler : ds.gostergeler) || [], n = function (g) { return norm(g.ad); };
+    var g = gs.filter(function (x) { return x.kod === 'nufus'; })[0] ||
+      gs.filter(function (x) { return /^(toplam nufus|nufus|il nufusu|ilce nufusu|nufus toplam)$/.test(n(x)); })[0] ||
+      gs.filter(function (x) { return x.toplanabilir && /nufus/.test(n(x)) && /toplam$/.test(n(x)); })[0] ||
+      gs.filter(function (x) { return x.toplanabilir && /nufus/.test(n(x)) && !/erkek|kadin|belde|koy|merkez|yas|orani|yogunlug|belediye|tahmin|artis/.test(n(x)); })[0];
+    return g ? g.kod : null;
+  };
   D.kategoriler = function (ds, lvl, dets) {
     var out = [], ozel = ((ds.kategoriler || {})[lvl]) || {};
     if (lvl === 'il') {
       out.push({ key: 'bolge', ad: 'Bölge', deger: function (i) { return D.iller[i].bolge + ' Bölgesi'; } });
       out.push({ key: 'bs', ad: 'Büyükşehir', sira: ['Büyükşehir', 'Büyükşehir olmayan'], deger: function (i) { return BUYUKSEHIR.indexOf(i + 1) >= 0 ? 'Büyükşehir' : 'Büyükşehir olmayan'; } });
-      var ys = D.years(ds, 'nufus');
-      if (ys.length) { var a = D.values(ds, 'nufus', ys[ys.length - 1]); out.push({ key: 'ns', ad: 'Nüfus büyüklüğü (' + ys[ys.length - 1] + ')', sira: IL_NS.map(function (x) { return x[1]; }), deger: function (i) { return sinif(a[i], IL_NS); } }); }
+      var nk = D.nufusKod(ds, 'il'), ys = nk ? D.years(ds, nk) : [];
+      if (ys.length) { var a = D.values(ds, nk, ys[ys.length - 1]); out.push({ key: 'ns', ad: 'Nüfus büyüklüğü (' + ys[ys.length - 1] + ')', sira: IL_NS.map(function (x) { return x[1]; }), deger: function (i) { return sinif(a[i], IL_NS); } }); }
       Object.keys(ozel).forEach(function (ad, k) { out.push({ key: 'o' + k, ad: ad, deger: function (i) { var v = ozel[ad][i + 1]; return v == null || v === '' ? null : String(v); } }); });
     } else {
       out.push({ key: 'il', ad: 'İl', deger: function (k) { var x = D.ilceByKod[k]; return x ? D.byKod[x.plaka].ad : null; } });
       out.push({ key: 'mz', ad: 'İlçe türü', sira: ['İl merkezi', 'Diğer ilçeler'], deger: function (k) { var x = D.ilceByKod[k]; return x ? (x.merkez ? 'İl merkezi' : 'Diğer ilçeler') : null; } });
       out.push({ key: 'bs', ad: 'Büyükşehir', sira: ['Büyükşehir ilçesi', 'Büyükşehir olmayan ilin ilçesi'], deger: function (k) { var x = D.ilceByKod[k]; return x ? (BUYUKSEHIR.indexOf(x.plaka) >= 0 ? 'Büyükşehir ilçesi' : 'Büyükşehir olmayan ilin ilçesi') : null; } });
-      var nv = function (k) { var x = D.ilceByKod[k], d = x && dets && dets[x.plaka]; if (!d) return null; var y = D.ilceYears(d, 'nufus'); return y.length ? (D.ilceVals(d, 'nufus', y[y.length - 1]) || {})[k] : null; };
-      if ((ds.ilce_gostergeler || []).some(function (g) { return g.kod === 'nufus'; })) out.push({ key: 'ns', ad: 'Nüfus büyüklüğü', sira: ILCE_NS.map(function (x) { return x[1]; }), deger: function (k) { return sinif(nv(k), ILCE_NS); } });
+      var ink = D.nufusKod(ds, 'ilce');
+      var nv = function (k) { var x = D.ilceByKod[k], d = x && dets && dets[x.plaka]; if (!d) return null; var y = D.ilceYears(d, ink); return y.length ? (D.ilceVals(d, ink, y[y.length - 1]) || {})[k] : null; };
+      if (ink) out.push({ key: 'ns', ad: 'Nüfus büyüklüğü', sira: ILCE_NS.map(function (x) { return x[1]; }), deger: function (k) { return sinif(nv(k), ILCE_NS); } });
       Object.keys(ozel).forEach(function (ad, j) { out.push({ key: 'o' + j, ad: ad, deger: function (k) { var v = ozel[ad][k]; return v == null || v === '' ? null : String(v); } }); });
     }
     return out;
