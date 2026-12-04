@@ -94,6 +94,14 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') terimKapat(); });
   addEventListener('hashchange', terimKapat);
 
+  /* Haftalık mevzuat takibinde değişen ya da kaldırılan maddeler: sayfada uyarı gösterilir */
+  function takip() {
+    if (ST.takip) return Promise.resolve(ST.takip);
+    return fetch('veri/takip.json?g=' + new Date().toISOString().slice(0, 10)).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).then(function (t) {
+      var o = {}; (t.kanunlar || []).forEach(function (k) { (k.degisen || []).forEach(function (x) { o[String(x.id).toLowerCase()] = 1; }); (k.kaldirilan || []).forEach(function (id) { o[String(id).toLowerCase()] = 1; }); });
+      o.tarih = t.tarih ? String(t.tarih).slice(0, 10) : null; return (ST.takip = o);
+    }).catch(function () { return (ST.takip = {}); });
+  }
   function arama() { return ST.arama ? Promise.resolve(ST.arama) : json('veri/arama.json').then(function (a) { ST.arama = a.map(function (x) { return { k: x[0], id: x[1], no: x[2], b: x[3], kv: x[4], s: sade(x[3] + ' ' + x[4]) }; }); return ST.arama; }); }
 
   /* Madde kimliği ↔ adres: tck-m81 → #/k/tck/m81 */
@@ -353,8 +361,8 @@
   }
   function maddeSayfa(d, kid, mk) {
     yukleniyor(true);
-    return Promise.all([kanun(kid), sozluk()]).then(function (r) {
-      var kd = r[0]; TERIM_SAYFA = {};
+    return Promise.all([kanun(kid), sozluk(), takip()]).then(function (r) {
+      var kd = r[0], tk = r[2]; TERIM_SAYFA = {};
       var m = kd.byId[kid + '-' + mk]; if (!m) return bulunamadi();
       var k = kd.kanun, s = seviye(), onc = kd.maddeler[m.i - 1], son = kd.maddeler[m.i + 1];
       baslik(k.kisa + ' ' + mNo(m) + (m.baslik ? ': ' + m.baslik : ''));
@@ -369,6 +377,7 @@
         '<div class="hp-madde"><article style="--k:' + esc(k.renk.vurgu || '#7D1D33') + '">' +
         '<header class="hp-mbas"><span class="hp-mbas__ico" aria-hidden="true">' + kanunIkon(kid) + '</span><small>' + esc(k.kisa) + ' · ' + esc(mNo(m)) + '</small><h1>' + esc(m.baslik || mNo(m)) + '</h1><p class="hp-kunye">' + esc(kunye(k)) + ' · ' + esc(mNo(m)) + '</p>' +
         '<div class="hp-durum">' + (mulgaMi(m) || yr.durum === 'kismen_iptal' || yr.durum === 'gecici_etkisini_yitirdi' ? '<span class="hp-etiket hp-etiket--mulga">' + esc(DURUM[yr.durum]) + '</span>' : '<span class="hp-etiket">Yürürlükte</span>') + (yr.not ? '<span class="hp-kunye">' + esc(yr.not) + '</span>' : '') + '</div></header>' +
+        (tk[String(m.id).toLowerCase()] ? '<p class="hp-degisti" role="note"><b>Bu maddenin resmî metninde değişiklik tespit edildi' + (tk.tarih ? ' (' + esc(tarihYaz(tk.tarih)) + ')' : '') + '.</b> Aşağıdaki sade anlatım henüz güncellenmemiş olabilir; güncel metin için <a href="' + esc(k.kaynak) + '" target="_blank" rel="noopener">mevzuat.gov.tr</a>\'yi esas alın.</p>' : '') +
         '<div class="hp-seviye-sec">' + seviyeSekme(s) + '</div>' + seviyeIcerik(m, s, kid) +
         '<div class="hp-kart"><h2><i>' + ikon('resmi', 16) + '</i>Resmî metin</h2>' + (s === 'yetiskin' ? '<div class="hp-resmi">' + resmiHtml(m) + '</div>' : '<details><summary class="hp-link" style="cursor:pointer">Kanunun kendi metnini göster</summary><div class="hp-resmi" style="margin-top:.8rem">' + resmiHtml(m) + '</div></details>') +
         (m.metin_not ? '<p class="hp-resmi-not">' + esc(m.metin_not) + '</p>' : '') + (m.degisiklik ? '<p class="hp-resmi-not"><b>Değişiklik:</b> ' + esc(m.degisiklik) + '</p>' : '') + '</div>' +
@@ -412,7 +421,7 @@
       var adimlar = '<ol class="hp-adimlar" aria-label="Adımlar">' + ['Konunu seç', 'Durumunu seç', 'Ne yapabilirsin?'].map(function (t, i) { return '<li class="' + (i + 1 < adim ? 'bitti' : i + 1 === adim ? 'simdi' : '') + '"' + (i + 1 === adim ? ' aria-current="step"' : '') + '><span>' + (i + 1) + '</span>' + t + '</li>'; }).join('') + '</ol>';
       var ic;
       if (!konu) {
-        ic = '<h1 class="hp-h1">Başına ne geldi?</h1><p class="hp-alt">Konunu seç, sonra durumunu. Hangi hakların olduğunu, ne yapabileceğini ve kime başvurabileceğini göstereyim.</p>' +
+        ic = '<h1 class="hp-h1">Başına ne geldi?</h1><p class="hp-alt">Konunu seç, sonra durumunu. Hangi hakların olduğunu, ne yapabileceğini ve kime başvurabileceğini göstereyim.</p><p class="hp-racil hp-racil--yumusak"><b>Acil ve tehlikeli bir durumdaysan</b> hemen <a href="tel:112">112</a>\'yi ara. Bu rehber genel bilgi verir, avukat yerine geçmez.</p>' +
           '<div class="hp-rkonular">' + R.konular.map(function (k) { return '<a class="hp-rkonu" href="#/rehber/' + k.id + '" style="--r:' + (KONU_RENK[k.id] || '#7D1D33') + '"><span class="hp-rkonu__ico">' + ikon(k.ikon, 26) + '</span><b>' + esc(k.ad) + '</b><small>' + k.durumlar.length + ' durum</small></a>'; }).join('') + '</div>';
       } else if (!dur) {
         ic = '<h1 class="hp-h1">' + esc(konu.ad) + '</h1><p class="hp-alt">Sana en yakın durumu seç.</p><div class="hp-rdurumlar" style="--r:' + (KONU_RENK[konu.id] || '#7D1D33') + '">' +
@@ -431,6 +440,8 @@
           '<section class="hp-rkart hp-rkart--yer"><h2>Kime başvurabilirsin?</h2><div class="hp-ryerler">' + dur.yerler.map(function (y) { var Y = R.yerler[y]; if (!Y) return ''; var h = Y.tel ? 'tel:' + Y.tel : Y.url;
             return (h ? '<a class="hp-ryer" href="' + esc(h) + '"' + (Y.url ? ' target="_blank" rel="noopener"' : '') + '>' : '<div class="hp-ryer">') + (Y.tel ? '<span class="hp-ryer__tel">' + esc(Y.tel) + '</span>' : '') + '<b>' + esc(Y.ad) + '</b><span>' + esc(Y.not) + '</span>' + (h ? '</a>' : '</div>'); }).join('') + '</div></section>' +
           '</aside></div>' +
+          '<p class="hp-rnot">Bu sayfa herkes için hazırlanmış genel bilgidir; senin durumunla ilgili bir sonuç vaat etmez. Kişisel durumun için bir avukata ya da baronun adli yardım bürosuna danış. ' +
+          '<span>Son kontrol: ' + esc(tarihYaz(R.kontrol)) + ' · <a href="mailto:info@msabridogruyol.com?subject=' + encodeURIComponent('Hak Pusulası rehber: ' + dur.soru) + '">Hata bildir</a></span></p>' +
           '<p class="hp-rgeri"><a class="hp-link" href="#/rehber/' + konu.id + '">← ' + esc(konu.ad) + ': başka bir durum</a></p>' +
           '<div class="hp-bolum" style="margin-top:1.2rem">' + uyari(d) + '</div></div>';
         olay('view', 'Rehber sonucu');
@@ -500,7 +511,9 @@
       '<p class="hp-alt">Çocuk ve gençlerin haklarını bilmemesinin en büyük nedeni, kanunların sade ve açıklayıcı bir dille anlatılmaması. Hak Pusulası bu boşluğu doldurmak için hazırlandı.</p>' +
       '<h2>Ne var?</h2><ul><li>' + d.kanunlar.length + ' temel kanunun ' + d.toplam.toLocaleString('tr-TR') + ' maddesi, her biri üç seviyede.</li><li><b>Çocuk</b> (8–12 yaş): iki üç cümlelik özet ve Bilge baykuşun anlattığı kısa bir hikâye.</li><li><b>Genç</b> (13–17 yaş): açıklama, okul ya da sosyal medyadan bir örnek ve maddenin neden önemli olduğu.</li><li><b>Yetişkin</b>: maddenin bütün fıkralarını kapsayan özet, günlük hayattan bir örnek ve resmî metin.</li><li>Her kanun için her seviyede indirilebilir PDF kitap.</li></ul>' +
       '<h2>Nasıl hazırlandı?</h2><p>Resmî metinler mevzuat.gov.tr\'deki güncel konsolide metinden fıkra fıkra alındı (' + esc(tarihYaz(d.metin_tarihi)) + '). Sade anlatımlar tarafsız bir dille yazıldı: değerlendirme, övgü ya da eleştiri içermez; gerçek kişi, parti ya da dava örneği kullanılmaz; istisnalar ve sınırlamalar atlanmaz. Yürürlükten kaldırılan maddeler numara düzeni bozulmasın diye kısa bir notla yerinde tutuldu.</p>' +
-      '<p>Kanunlar değiştikçe metinler düzenli olarak resmî kaynakla karşılaştırılır ve değişen maddeler güncellenir.</p>' +
+      '<p>Metinler her hafta otomatik olarak mevzuat.gov.tr ile karşılaştırılır. Resmî metni değişen bir madde tespit edilirse, sade anlatım güncellenene kadar o maddenin sayfasında bir uyarı gösterilir.</p>' +
+      '<p>Sade anlatımlar, sözlük ve rehber resmî metne dayanılarak hazırlanmış ve resmî metinle karşılaştırılarak kontrol edilmiştir; her biri ayrı ayrı bir hukukçu incelemesinden geçmemiştir. Hata ya da eskimiş bir bilgi görürseniz <a class="hp-link" href="mailto:info@msabridogruyol.com?subject=Hak%20Pusulas%C4%B1%20hata%20bildirimi">bildirin</a>; en kısa sürede düzeltilir.</p>' +
+      '<h2>Rehber ve sözlük</h2><p><b>Rehber</b>, sık karşılaşılan durumlarda hangi hakların bulunduğunu, atılabilecek genel adımları ve başvurulabilecek resmî kurumları gösterir. Herkese aynı bilgiyi verir; kişiye özel değerlendirme yapmaz ve sonuç vaat etmez. <b>Sözlük</b>, metinlerdeki zor kelimelerin sade karşılığını verir. Rehberde seçtiğiniz konu ve durum hiçbir yere kaydedilmez.</p>' +
       '<h2>Önemli uyarı</h2><p>Hak Pusulası bir eğitim kaynağıdır; hukuki danışmanlık değildir. Sade anlatımlar resmî metni anlamayı kolaylaştırmak içindir, yorum ya da tavsiye değildir. Bir uyuşmazlıkta resmî metin ve yargı kararları esas alınır. Kendi durumunuz için bir avukata ya da baroların adli yardım bürolarına danışın.</p>' +
       '<h2>Kullanım</h2><p>Sayfalara bağlantı verebilir, PDF kitapları kişisel ve eğitim amaçlı kullanabilir, okulda paylaşabilirsiniz. Sade metinler ve tasarım Mustafa Sabri Doğruyol\'a aittir; ayrıntılar <a class="hp-link" href="../kullanim.html">kullanım koşullarında</a>.</p></div></div>';
   }

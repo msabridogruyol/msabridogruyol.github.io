@@ -575,3 +575,11 @@ body.sev-cocuk .hp-rehber{font-family:var(--yuvarlak)}
 .hp-rdurumlar{max-width:none;grid-template-columns:repeat(2,minmax(0,1fr))}
 .hp-rdurumlar>:last-child:nth-child(odd){grid-column:1/-1}
 @media (max-width:720px){.hp-rdurumlar{grid-template-columns:1fr}}
+.hp-degisti{background:#FFF4D6;color:#5C3D00;border:1px solid #F2D58A;border-left:5px solid #E0A100;border-radius:12px;padding:.85rem 1rem;margin:0 0 1rem;line-height:1.55}
+.hp-degisti a{color:inherit;font-weight:700}
+:root[data-theme="dark"] .hp-degisti{background:#3A2E10;color:#F6E3B0;border-color:#5C4A18}
+.hp-rnot{margin-top:1rem;font-size:.92rem;color:var(--ink-2);line-height:1.55;border-top:1px solid var(--rule);padding-top:.9rem}
+.hp-rnot span{display:block;margin-top:.35rem;font-weight:600}
+.hp-rnot a{color:var(--hp-ink);font-weight:700}
+.hp-racil--yumusak{background:var(--surface);color:var(--ink);border-color:var(--rule);border-left:5px solid #C8102E;margin-top:1rem}
+.hp-racil--yumusak a{color:#C8102E}

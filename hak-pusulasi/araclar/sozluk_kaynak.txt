@@ -55,7 +55,7 @@ Kabahat | kabahat | Suçtan daha hafif, genellikle para cezasıyla karşılanan 
 İdari para cezası | idari para cezası | Kabahatler için mahkeme yerine polis, belediye gibi kurumların verdiği para cezası.
 Ceza | =ceza,cezası,cezalar,cezaya,cezayı,cezanın | Suç işleyene kanuna göre verilen yaptırım: hapis ya da para cezası gibi.
 Hapis | hapis,hapsi | Suç işleyen kişinin belirli süre cezaevinde tutulması.
-Müebbet | müebbet | Ömür boyu süren. "Müebbet hapis" kişinin hayatı boyunca verilebilecek hapis cezasıdır.
+Müebbet | müebbet | Ömür boyu süren. "Müebbet hapis" hükümlünün hayatı boyunca süren hapis cezasıdır; kanundaki şartlarla koşullu salıverilme mümkündür.
 Ağırlaştırılmış müebbet | ağırlaştırılmış | En ağır hapis cezası: ömür boyu ve daha sıkı kurallarla çekilir.
 Adli para cezası | adli para cezası | Mahkemenin suç karşılığında verdiği para cezası.
 Sanık | sanık | Hakkında ceza davası açılmış, suç işlediği iddia edilen kişi.
