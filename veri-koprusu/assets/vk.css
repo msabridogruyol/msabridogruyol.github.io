@@ -1440,3 +1440,19 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 #x-kor-liste .vk-kor__l li{break-inside:avoid}
 /* Harita + yan bilgi: yan bilgi harita boyunun ortasında */
 .vk-xgrid{align-items:center}
+
+/* Mobil düzeltmeleri (4 Aralık 2026) */
+@media (max-width:700px){
+  /* tema süzgeci tek satır, yana kaydırılır: yapışkan çubuk ekranın yarısını kaplamasın */
+  .vk-tnav,.vk-tnav.vk-tnav--buyuk{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+  .vk-tnav::-webkit-scrollbar{display:none}
+  .vk-tnav button{flex:0 0 auto}
+  /* dar ekranda iki yana yaslı metin kelime aralarını açıyor */
+  .kent-yorum{text-align:left;hyphens:manual}
+  /* karşılaştırma tablosunda gösterge sütunu dar ekranda daha az yer kaplasın */
+  .vk-ktable .vk-kt__g{min-width:150px;max-width:180px}
+  /* sağ alttaki "Veriye sor" düğmesi altbilgiyi örtmesin */
+  .foot{padding-bottom:64px}
+  /* rapor kapağında il adı harf ortasından bölünmesin */
+  .vk-kapak h1{font-size:clamp(1.9rem,8.4vw,2.8rem);overflow-wrap:normal;word-break:normal;hyphens:manual}
+}
