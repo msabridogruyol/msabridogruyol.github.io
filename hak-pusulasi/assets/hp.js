@@ -103,13 +103,31 @@
   }
   function tarihTR(t) { try { return new Date(t + 'T12:00:00').toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return t; } }
   /* Kanun sekmeleri (Veri Köprüsü'ndeki tema sekmeleri gibi) ve üst şerit rengi */
+  var KANUN_IKON = {
+    anayasa: '<path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10"/><path d="M2 10h20L12 3z"/>',
+    kvkk: '<rect x="4.5" y="10.5" width="15" height="10.5" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/><path d="M12 14.5v2.5"/>',
+    tkhk: '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.3a1.5 1.5 0 0 0 1.5-1.1L21 7.5H6.4"/>',
+    is: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8.5 7V5a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v2"/><path d="M3 12.5h18"/>',
+    tmk: '<path d="M3.5 11 12 4l8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 17.5s-3-1.8-3-3.8a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2-3 3.8-3 3.8z"/>',
+    tck: '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6z"/>',
+    kabahatler: '<path d="M12 3.5 2.5 20h19z"/><path d="M12 10v4.5M12 17.5h.01"/>',
+    cmk: '<path d="m13 5.5-6 6 6 6 6-6z"/><path d="m16 2.5 6 6M10 8.5l6 6"/><path d="m7 17.5-4 3.5"/>',
+    tbk: '<path d="M14.5 3H6.5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14.5 3v5h5"/><path d="M8 13h8M8 16.5h5"/>',
+    ssgss: '<path d="M12 3a9 9 0 0 1 9 9H3a9 9 0 0 1 9-9z"/><path d="M12 12v6.5a2 2 0 0 1-4 0"/>',
+    hmk: '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>',
+    iyuk: '<path d="M4 21V9l8-5 8 5v12"/><path d="M2.5 21h19M9 21v-6h6v6"/>',
+    iik: '<path d="M6 2.5h12v19l-3-2-3 2-3-2-3 2z"/><path d="M9 7.5h6M9 11h6M9 14.5h3.5"/>',
+    ttk: '<path d="M3 9.5 4.5 4h15L21 9.5"/><path d="M3 9.5a3 3 0 0 0 6 0 3 3 0 0 0 6 0 3 3 0 0 0 6 0"/><path d="M4.5 12v8.5h15V12M10 20.5v-5h4v5"/>'
+  };
+  function kanunIkon(id) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (KANUN_IKON[id] || '<path d="M12 3v18"/>') + '</svg>'; }
+  var SEKME_AD = { kabahatler: 'Kabahatler', ssgss: 'Sosyal Sigorta' };
   var sekmeKur = false;
   function sekmeler(d, kid) {
     var n = $('sekmeler'); if (!n) return;
     if (!sekmeKur) {
       n.innerHTML = d.kanunlar.map(function (k) {
         var r = k.renk || {};
-        return '<a class="hp-ktab" href="#/k/' + k.id + '" data-kid="' + k.id + '" style="--c:' + esc(r.vurgu || '#7D1D33') + ';--c-koyu:' + esc(r.vurgu_koyu_mod || r.vurgu || '#F08A9C') + '" data-track="Sekme: ' + esc(k.kisa) + '"><span class="hp-ktab__ico" aria-hidden="true">' + esc(k.no || '§') + '</span>' + esc(k.kisa) + '</a>';
+        return '<a class="hp-ktab" href="#/k/' + k.id + '" data-kid="' + k.id + '" title="' + esc(k.ad) + '" style="--c:' + esc(r.vurgu || '#7D1D33') + ';--c-koyu:' + esc(r.vurgu_koyu_mod || r.vurgu || '#F08A9C') + '" data-track="Sekme: ' + esc(k.kisa) + '"><span class="hp-ktab__ico" aria-hidden="true">' + kanunIkon(k.id) + '</span><span class="hp-ktab__ad">' + esc(SEKME_AD[k.id] || k.kisa) + '</span></a>';
       }).join('');
       sekmeKur = true;
     }

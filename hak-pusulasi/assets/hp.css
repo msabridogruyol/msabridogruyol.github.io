@@ -356,3 +356,14 @@ body.hp.hp-kanun-mod{--acc:var(--k-vurgu);--hp:var(--k-derin);--hp-ink:var(--k-v
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.hp.hp-kanun-mod{--acc:var(--k-koyu);--hp:var(--k-vurgu);--hp-ink:var(--k-koyu);--hp-soft:var(--k-zemin-koyu);--hp-line:color-mix(in srgb,var(--k-koyu) 25%,transparent)}}
 .hp-giris>*{min-width:0}
 @media (max-width:640px){.hp-giris{grid-template-columns:minmax(0,1fr)}.hp-giris h1{font-size:clamp(2.1rem,10vw,2.6rem)}.hp-marka img{width:68px}}
+
+/* Kanun sekmeleri: simge + ad, iki satırda hepsi görünür */
+.hp-sekmeler{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));overflow:visible;padding:.2rem 0 .55rem}
+.hp-ktab{min-width:0;padding:.42rem .6rem .42rem .42rem}
+.hp-ktab__ico{min-width:0;width:30px;height:30px;padding:0;flex:none}
+.hp-ktab__ad{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:1000px){
+  .hp-sekmeler{display:flex;overflow-x:auto;padding-bottom:.5rem;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .hp-ktab{flex:none}
+}
+@media (min-width:1001px) and (max-width:1200px){.hp-sekmeler{gap:.4rem}.hp-ktab{font-size:.8rem;gap:.4rem;padding:.38rem .45rem .38rem .38rem}.hp-ktab__ico{width:26px;height:26px}.hp-ktab__ico svg{width:16px;height:16px}}
