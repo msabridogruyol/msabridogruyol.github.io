@@ -267,10 +267,9 @@
         '<div class="hp-roman__kisi">' + kisi + (son ? '<b>Bilge</b>' : ad ? '<b>' + esc(ad) + '</b>' : '') + '</div><p class="hp-roman__m">' + esc(t) + '</p></li>';
     }).join('') + '</ol></section>';
   }
-  function eylemler(m, metin) {
+  function eylemler(m) {
     var say = anladimlar().length, ok = anladimlar().indexOf(m.id) >= 0;
-    return '<div class="hp-eylem"><button type="button" class="hp-eylem__b hp-dinle" data-dinle="' + esc(metin) + '"' + ('speechSynthesis' in window ? '' : ' hidden') + '><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span>Sesli dinle</span></button>' +
-      '<button type="button" class="hp-eylem__b hp-anladim" data-anladim="' + esc(m.id) + '" aria-pressed="' + ok + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg><span>' + (ok ? 'Öğrendim' : 'Anladım!') + '</span></button>' +
+    return '<div class="hp-eylem"><button type="button" class="hp-eylem__b hp-anladim" data-anladim="' + esc(m.id) + '" aria-pressed="' + ok + '"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="currentColor"/></svg><span>' + (ok ? 'Öğrendim' : 'Anladım!') + '</span></button>' +
       '<span class="hp-yildizlar" aria-live="polite"><b id="yildiz-say">' + say + '</b> yıldız topladın</span></div>';
   }
   function anladimlar() { try { return JSON.parse(localStorage.getItem('hp-anladim') || '[]'); } catch (e) { return []; } }
@@ -278,12 +277,12 @@
     var x = m[s];
     if (!x) return '<div class="hp-kart"><p class="hp-sade">' + (mulgaMi(m) ? 'Bu madde artık yürürlükte olmadığı için çocuk seviyesinde anlatılmadı. Genç ya da yetişkin seviyesinde kısa bir açıklama var.' : 'Bu seviye için anlatım bulunmuyor.') + '</p></div>';
     if (s === 'cocuk') return '<section class="hp-ckisa"><div class="hp-ckisa__bilge">' + BILGE + '</div><div class="hp-ckisa__balon"><b>Kısaca</b><p>' + esc(x.ozet) + '</p></div></section>' +
-      eylemler(m, [x.ozet, x.hikaye].filter(Boolean).join(' ')) + (x.hikaye ? cizgiRoman(x.hikaye, kid) : '');
+      eylemler(m) + (x.hikaye ? cizgiRoman(x.hikaye, kid) : '');
     if (s === 'genc') {
       var c = cumleler(x.aciklama), ilk = c.shift() || '';
       return '<section class="hp-gkart"><h2 class="hp-gbas"><span>' + ikon('bilgi', 18) + '</span>Bu madde ne diyor?</h2><p class="hp-gkart__ilk">' + esc(ilk) + '</p>' + (c.length ? '<p class="hp-gkart__d">' + esc(c.join(' ')) + '</p>' : '') +
         (m.kavramlar && m.kavramlar.length ? '<div class="hp-etiketler">' + m.kavramlar.map(function (k) { return '<a href="#/ara?q=' + encodeURIComponent(k) + '">#' + esc(k) + '</a>'; }).join('') + '</div>' : '') + '</section>' +
-        eylemler(m, [x.aciklama, x.ornek, x.neden_onemli].filter(Boolean).join(' ')) +
+        eylemler(m) +
         (x.ornek ? '<section class="hp-sohbet" aria-label="Örnek"><div class="hp-sohbet__ust"><img src="assets/img/simge-64.png" alt="" width="34" height="34"><span><b>Örnekle anlatalım</b><small>Hak Pusulası</small></span></div><div class="hp-sohbet__akis">' +
           '<div class="hp-sohbet__yaziyor" aria-hidden="true"><i></i><i></i><i></i></div>' +
           cumleler(x.ornek).map(function (t, j) { return '<p class="hp-sohbet__b" style="--i:' + j + '">' + esc(t) + '</p>'; }).join('') + '</div></section>' : '') +
@@ -338,17 +337,8 @@
     if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, function () {}); olay('click', 'Karar arama ifadesi kopyalandı');
   });
 
-  /* Sesli dinle ve Anladım! */
-  function sesSec() { var v = speechSynthesis.getVoices(); return v.filter(function (x) { return /^tr/i.test(x.lang); })[0] || null; }
+  /* Anladım! */
   G.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-dinle]');
-    if (b) {
-      if (speechSynthesis.speaking) { speechSynthesis.cancel(); b.classList.remove('is-on'); b.querySelector('span').textContent = 'Sesli dinle'; return; }
-      var u = new SpeechSynthesisUtterance(b.dataset.dinle); u.lang = 'tr-TR'; u.rate = document.body.classList.contains('sev-cocuk') ? .92 : 1; var v = sesSec(); if (v) u.voice = v;
-      u.onend = u.onerror = function () { b.classList.remove('is-on'); b.querySelector('span').textContent = 'Sesli dinle'; };
-      b.classList.add('is-on'); b.querySelector('span').textContent = 'Durdur'; speechSynthesis.speak(u); olay('click', 'Sesli dinle');
-      return;
-    }
     var a = e.target.closest('[data-anladim]');
     if (a) {
       var l = anladimlar(), id = a.dataset.anladim, i = l.indexOf(id);
@@ -543,7 +533,6 @@
     if (soru >= 0) { new URLSearchParams(h.slice(soru + 1)).forEach(function (v, k) { q[k] = v; }); h = h.slice(0, soru); }
     var p = h.split('/').filter(Boolean);
     document.body.classList.remove('sev-cocuk', 'sev-genc', 'sev-yetiskin');
-    if ('speechSynthesis' in window) try { speechSynthesis.cancel(); } catch (e) {}
     document.querySelectorAll('#nav a').forEach(function (a) {
       var r = a.dataset.route, on = (r === 'ana' && !p.length) || (r === 'kanunlar' && (p[0] === 'kanunlar' || p[0] === 'k')) || (r === 'konular' && (p[0] === 'konular' || p[0] === 'konu')) || r === p[0];
       a.classList.toggle('is-active', !!on); if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');

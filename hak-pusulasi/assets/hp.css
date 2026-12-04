@@ -395,14 +395,11 @@ body.sev-cocuk .hp-mbas small{font-family:var(--yuvarlak);font-weight:800}
 .hp-eylem__b{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:0 1.15rem;border-radius:999px;border:0;cursor:pointer;font:800 1rem/1 var(--yuvarlak,var(--sans));transition:transform .15s,filter .15s}
 .hp-eylem__b:hover{transform:translateY(-2px);filter:brightness(1.05)}
 .hp-eylem__b:active{transform:scale(.96)}
-.hp-dinle{background:#4D96FF;color:#fff;box-shadow:0 4px 0 #2C6CD6}
-.hp-dinle.is-on{background:#2C6CD6;animation:hp-nabiz 1.2s ease-in-out infinite}
 .hp-anladim{background:#FFC93C;color:#3A2A00;box-shadow:0 4px 0 #D9A20F}
 .hp-anladim[aria-pressed="true"]{background:#6BCB77;color:#0E3B16;box-shadow:0 4px 0 #3F9E4C}
 .hp-yildizlar{font:700 .92rem/1.2 var(--yuvarlak,var(--sans));color:var(--ink-2);padding-left:.3rem}
 .hp-yildizlar b{display:inline-grid;place-items:center;min-width:2rem;height:2rem;padding:0 .4rem;border-radius:999px;background:var(--hp-soft);color:var(--hp-ink);font-size:1rem;margin-right:.2rem}
 .hp-yildizlar.is-yeni b{animation:hp-zipla .5s ease}
-@keyframes hp-nabiz{0%,100%{box-shadow:0 4px 0 #1F55AD,0 0 0 0 rgba(77,150,255,.5)}50%{box-shadow:0 4px 0 #1F55AD,0 0 0 10px rgba(77,150,255,0)}}
 @keyframes hp-zipla{0%{transform:scale(1)}40%{transform:scale(1.35)}100%{transform:scale(1)}}
 .hp-kivilcim{position:fixed;z-index:200;pointer-events:none;font-size:18px;line-height:1;transform:translate(-50%,-50%);animation:hp-kivilcim .9s cubic-bezier(.2,.7,.3,1) forwards}
 @keyframes hp-kivilcim{to{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) rotate(160deg) scale(.4);opacity:0}}
@@ -476,7 +473,7 @@ body.sev-genc .hp-eylem{margin-top:1rem}
 :root[data-theme="dark"] .hp-neden__ico{background:rgba(0,0,0,.15);color:#7A4A00}
 
 @media (prefers-reduced-motion:reduce){
-  .hp-ckisa__bilge svg,.hp-goz,.hp-roman__p,.hp-sohbet__b,.hp-sohbet__yaziyor,.hp-sohbet__yaziyor i,.hp-dinle.is-on{animation:none!important}
+  .hp-ckisa__bilge svg,.hp-goz,.hp-roman__p,.hp-sohbet__b,.hp-sohbet__yaziyor,.hp-sohbet__yaziyor i{animation:none!important}
   .hp-sohbet__yaziyor{display:none}
 }
 @media print{.hp-eylem{display:none}}
