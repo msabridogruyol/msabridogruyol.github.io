@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=202611300835">
-<link rel="stylesheet" href="assets/admin.css?v=202612041610">
+<link rel="stylesheet" href="assets/admin.css?v=202612041530">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 </head>
 <body class="adm">
@@ -162,10 +162,17 @@
         <h2 class="vkadm-h">Hak Pusulası</h2>
         <p class="muted" id="hp-status">Yükleniyor…</p>
       </div>
+      <div class="vkadm-sag">
+      <label class="pdurum" data-proje="hp" title="Kapalıyken Hak Pusulası ana sayfada ve menüde görünmez; adresine gelen ziyaretçi &quot;şu anda yayında değil&quot; notu görür.">
+        <span class="pdurum__yazi">Sitede yayında</span>
+        <input type="checkbox" role="switch" aria-label="Hak Pusulası sitede yayında" disabled>
+        <span class="pdurum__iz" aria-hidden="true"></span>
+      </label>
       <div class="vkadm-acts">
         <a class="btn btn--sm" href="hak-pusulasi/" target="_blank" rel="noopener">Sayfayı aç</a>
         <a class="btn btn--sm" href="https://github.com/msabridogruyol/msabridogruyol.github.io/actions/workflows/hak-pusulasi-takip.yml" target="_blank" rel="noopener">Takibi şimdi çalıştır (GitHub)</a>
         <button class="btn btn--sm" type="button" id="hp-stats">Ziyaretçi istatistikleri</button>
+      </div>
       </div>
     </div>
     <div class="kpis" id="hp-kpis"></div>
@@ -193,10 +200,17 @@
         <h2 class="vkadm-h">Veri Köprüsü</h2>
         <p class="muted" id="vk-status">Yükleniyor…</p>
       </div>
+      <div class="vkadm-sag">
+      <label class="pdurum" data-proje="vk" title="Kapalıyken Veri Köprüsü ana sayfada ve menüde görünmez; adresine gelen ziyaretçi &quot;şu anda yayında değil&quot; notu görür.">
+        <span class="pdurum__yazi">Sitede yayında</span>
+        <input type="checkbox" role="switch" aria-label="Veri Köprüsü sitede yayında" disabled>
+        <span class="pdurum__iz" aria-hidden="true"></span>
+      </label>
       <div class="vkadm-acts">
         <a class="btn btn--sm" href="veri-koprusu/" target="_blank" rel="noopener">Sayfayı aç</a>
         <a class="btn btn--sm" href="veri-koprusu/?ornek=1" target="_blank" rel="noopener">Örnek veriyle önizle</a>
         <button class="btn btn--sm" type="button" id="vk-stats">Ziyaretçi istatistikleri</button>
+      </div>
       </div>
     </div>
     <div class="kpis" id="vk-kpis"></div>
@@ -289,7 +303,7 @@
 <script src="assets/config.js?v=202611300835"></script>
 <script src="data.js"></script>
 <script src="veri-koprusu/assets/vk-data.js?v=202612021000"></script>
-<script src="assets/admin.js?v=202612041420"></script>
+<script src="assets/admin.js?v=202612041530"></script>
 <script src="assets/admin-vk.js?v=202612011700"></script>
 <script src="assets/admin-hp.js?v=202612041610"></script>
 </body>

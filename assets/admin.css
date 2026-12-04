@@ -203,3 +203,16 @@
 .hp-hb__alt{display:grid;gap:.5rem}
 .hp-hb__alt textarea{width:100%;border:1px solid var(--rule);border-radius:10px;padding:.5rem .65rem;font:inherit;background:var(--bg);color:var(--ink);resize:vertical}
 .hp-hb__sil{color:#8A1C2B}
+
+/* Proje yayın anahtarı (Hak Pusulası / Veri Köprüsü sekmelerinin sağ üstü) */
+.vkadm-sag{display:flex;flex-direction:column;align-items:flex-end;gap:.6rem}
+.pdurum{display:inline-flex;align-items:center;gap:.6rem;cursor:pointer;font:600 .9rem/1 var(--sans);padding:.45rem .6rem .45rem .85rem;border:1px solid var(--rule);border-radius:999px;background:var(--surface)}
+.pdurum input{position:absolute;opacity:0;width:1px;height:1px}
+.pdurum__iz{position:relative;width:42px;height:24px;border-radius:999px;background:#c9ccd8;transition:background .2s}
+.pdurum__iz::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.pdurum input:checked+.pdurum__iz{background:#13795b}
+.pdurum input:checked+.pdurum__iz::after{transform:translateX(18px)}
+.pdurum input:focus-visible+.pdurum__iz{outline:2px solid var(--ink);outline-offset:2px}
+.pdurum input:disabled+.pdurum__iz{opacity:.5}
+.pdurum.is-kapali{border-color:#a8530b;color:#a8530b}
+@media (prefers-reduced-motion:reduce){.pdurum__iz,.pdurum__iz::after{transition:none}}

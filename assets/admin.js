@@ -108,6 +108,7 @@
     if (which === 'content' && !CT.loaded) loadContent();
     if (which === 'vk' && window.VKADM) window.VKADM.open();
     if (which === 'hp' && window.HPADM) window.HPADM.open();
+    if (which === 'hp' || which === 'vk') pdurumYukle();
   }
   $('tab-analytics').addEventListener('click', function () { selectTab('analytics'); });
   $('tab-content').addEventListener('click', function () { selectTab('content'); });
@@ -687,6 +688,51 @@
       })
       .catch(function (err) { if (err.message !== '401') toast('Yayınlanamadı: ' + err.message, true); })
       .finally(function () { btn.textContent = 'Yayınla'; updateState(); });
+  });
+
+  /* Proje yayın anahtarı: Hak Pusulası / Veri Köprüsü sekmesinin sağ üstünde.
+     Yayındaki içeriği yeniden okur, yalnızca ilgili projenin durumunu değiştirip hemen yayınlar
+     (İçerik sekmesinde yayınlanmamış başka değişiklik varsa onlara dokunmaz). */
+  function pdurumOku() {
+    return api('site_content?select=data,updated_at&id=eq.1').then(function (r) { return r.json(); }).then(function (rows) {
+      return rows[0] && rows[0].data ? Object.assign(clone(window.SITE), rows[0].data) : clone(window.SITE);
+    });
+  }
+  function pdurumCiz(el, aktif) {
+    var cb = el.querySelector('input'); cb.checked = !!aktif; cb.disabled = false;
+    el.classList.toggle('is-kapali', !aktif);
+    el.querySelector('.pdurum__yazi').textContent = aktif ? 'Sitede yayında' : 'Sitede kapalı';
+  }
+  function pdurumYukle() {
+    var els = document.querySelectorAll('.pdurum'); if (!els.length) return;
+    pdurumOku().then(function (data) {
+      Array.prototype.forEach.call(els, function (el) {
+        var p = (data.projects || []).filter(function (x) { return x.key === el.dataset.proje; })[0];
+        if (p) pdurumCiz(el, p.durum !== 'pasif'); else el.hidden = true;
+      });
+    }).catch(function () {});
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('.pdurum input'), function (cb) {
+    cb.addEventListener('change', function () {
+      var el = cb.closest('.pdurum'), key = el.dataset.proje, ac = cb.checked;
+      var ad = key === 'hp' ? 'Hak Pusulası' : 'Veri Köprüsü';
+      var soru = ac ? ad + ' yeniden yayına alınsın mı? Ana sayfada, menüde ve kendi adresinde görünür olacak.'
+                    : ad + ' kapatılsın mı? Ana sayfadan ve menüden kalkar; adresine gelen ziyaretçi "şu anda yayında değil" notu görür. İstediğiniz zaman yeniden açabilirsiniz.';
+      if (!window.confirm(soru)) { cb.checked = !ac; return; }
+      cb.disabled = true;
+      pdurumOku().then(function (data) {
+        var p = (data.projects || []).filter(function (x) { return x.key === key; })[0];
+        if (!p) throw new Error('Projeler listesinde "' + key + '" anahtarlı proje bulunamadı');
+        p.durum = ac ? 'aktif' : 'pasif';
+        return api('site_content?on_conflict=id', { method: 'POST', headers: { Prefer: 'resolution=merge-duplicates,return=representation' }, body: { id: 1, data: data, updated_at: new Date().toISOString() } })
+          .then(function (r) { return r.json(); }).then(function (rows) {
+            // İçerik düzenleyicisi açıksa aynı alanı onda da güncelle (yayınlanmamış diğer değişiklikler korunur)
+            [CT.saved, CT.draft].forEach(function (o) { var q = o && (o.projects || []).filter(function (x) { return x.key === key; })[0]; if (q) q.durum = p.durum; });
+            if (CT.loaded) { CT.updated = rows[0] && rows[0].updated_at || new Date().toISOString(); updateState(); if (CT.sec === 'projects') renderEditor(); }
+            pdurumCiz(el, ac); toast(ad + (ac ? ' yeniden yayında.' : ' kapatıldı. Ziyaretçiler artık göremiyor.'));
+          });
+      }).catch(function (err) { cb.checked = !ac; cb.disabled = false; if (err.message !== '401') toast('Değiştirilemedi: ' + err.message, true); });
+    });
   });
 
   $('ed-download').addEventListener('click', function () {
