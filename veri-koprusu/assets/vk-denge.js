@@ -60,7 +60,8 @@
   function hepsi() {
     document.querySelectorAll('#vk-analiz .vk-apanel > .vk-grid2, #vk-analiz > .wrap > .vk-grid2').forEach(function (g) { if (g._atla) return; kur(g); dengele(g); });
   }
-  var t = 0; function sonra() { clearTimeout(t); t = setTimeout(hepsi, 120); }
+  var t = []; function sonra() { t.forEach(clearTimeout); t = [150, 700, 1600, 3200].map(function (ms) { return setTimeout(hepsi, ms); }); }
+  addEventListener('scroll', function () { clearTimeout(sonra.k); sonra.k = setTimeout(hepsi, 250); }, { passive: true });
   addEventListener('hashchange', sonra); addEventListener('resize', sonra);
   document.addEventListener('click', function (e) { if (e.target.closest('#vk-analiz')) sonra(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sonra); else sonra();
