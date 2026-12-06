@@ -17,7 +17,7 @@
   };
   function sevIkon(k) { return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + SEV[k].ikon + '</svg>'; }
   var SEV_SIRA = ['cocuk', 'genc', 'yetiskin'];
-  var DURUM = { mulga: 'Yürürlükten kaldırıldı', iptal: 'İptal edildi', kismen_iptal: 'Kısmen iptal edildi', gecici_etkisini_yitirdi: 'Geçici madde, uygulaması bitti' };
+  var DURUM = { mulga: 'Yürürlükten kaldırıldı', iptal: 'İptal edildi', kismen_iptal: 'Kısmen iptal edildi', gecici_etkisini_yitirdi: 'Geçici madde' };
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function kucuk(s) { return String(s || '').replace(/I/g, 'ı').replace(/İ/g, 'i').toLocaleLowerCase('tr'); }
