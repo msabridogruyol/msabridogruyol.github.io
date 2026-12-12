@@ -1527,3 +1527,11 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 .kent-sekil__ic::after{content:"Veri Köprüsü · msabridogruyol.com";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-22deg);white-space:nowrap;
   font:700 1.5rem/1 var(--sans,system-ui,sans-serif);font-size:clamp(.7rem,3.8cqi,1.7rem);letter-spacing:.02em;color:#7D1D33;opacity:.07;pointer-events:none;user-select:none;z-index:2}
 @media print{.kent-sekil__ic::after{opacity:.08;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* site haritaları ve grafikleri: soluk çapraz kaynak yazısı (ekran görüntüsü paylaşıldığında kaynak görünsün) */
+.vk-filigran,#map,#ilce-map,#trend,#ilcep-trend,#k-map,#k-line,#b-line,#il-piramit-svg,#scatter,#wbar,#wline,[id^="x-"][id$="-map"]{position:relative}
+.vk-filigran::after,#map:not(:empty)::after,#ilce-map:not(:empty)::after,#trend:not(:empty)::after,#ilcep-trend:not(:empty)::after,#k-map:not(:empty)::after,#k-line:not(:empty)::after,
+#b-line:not(:empty)::after,#il-piramit-svg:not(:empty)::after,#scatter:not(:empty)::after,#wbar:not(:empty)::after,#wline:not(:empty)::after,[id^="x-"][id$="-map"]:not(:empty)::after{
+  content:"Veri Köprüsü · msabridogruyol.com";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-20deg);white-space:nowrap;
+  font:700 1rem/1 var(--sans,system-ui,sans-serif);font-size:clamp(.7rem,1.9vw,1.45rem);letter-spacing:.02em;color:var(--vk-filigran,#7D1D33);opacity:.07;pointer-events:none;user-select:none;z-index:3}
+:root[data-theme="dark"]{--vk-filigran:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--vk-filigran:#fff}}

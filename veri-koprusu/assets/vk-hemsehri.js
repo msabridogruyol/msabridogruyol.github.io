@@ -55,7 +55,7 @@
       var k = x.kod - 1, v = deger[k], f = k === sec ? 'var(--vk-hs-sec, #2b2b2b)' : v == null ? 'var(--line, #ddd)' : renk.f(v);
       return '<path d="' + x.d + '" fill="' + f + '" data-i="' + k + '"' + (k === sec ? ' class="is-sec"' : '') + '><title>' + esc(ilAd(k)) + (k === sec ? ' (seçili il)' : ': ' + (v == null ? 'veri yok' : opt.fmt(v))) + '</title></path>';
     }).join('');
-    return '<svg class="vk-hs-map" viewBox="' + m.viewBox + '" role="img" aria-label="' + esc(opt.etiket) + '">' + p + '</svg>' + renk.lejant(opt.fmt);
+    return '<div class="vk-filigran"><svg class="vk-hs-map" viewBox="' + m.viewBox + '" role="img" aria-label="' + esc(opt.etiket) + '">' + p + '</svg></div>' + renk.lejant(opt.fmt);
   }
   function kantil(vals, q) { var s = vals.slice().sort(function (a, b) { return a - b; }); if (!s.length) return 0; var p = (s.length - 1) * q, a = Math.floor(p), b = Math.ceil(p); return s[a] + (s[b] - s[a]) * (p - a); }
   function siraliRenk(vals, hex) {
