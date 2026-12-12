@@ -1,0 +1,583 @@
+bülten: (2025, 2020, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/23a91189-c30a-4889-a172-497d23dd203a.pdf')
+bülten: (2024, 2019, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/05adfbcc-ecbe-4f0d-bba9-406050e44315.pdf')
+bülten: (2023, 2018, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/eedb1990-cf82-478e-b0f2-93cf9dbbcf20.pdf')
+bülten: (2022, 2017, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/773ecdb1-16e5-45ee-9f4e-cddf8c640c37.pdf')
+bülten: (2021, 2016, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/43b0f40a-2f89-41ac-aa2c-74c0c7c66086.pdf')
+bülten: (2019, 2014, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/a8506bd0-da9e-4e25-80df-769e44e5f33c.pdf')
+bülten: (2018, 2013, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/e30df976-1321-44a7-85f6-47853db43950.pdf')
+bülten: (2017, 2012, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/58ed0b0b-32a5-4398-80a3-47dc8ce34410.pdf')
+bülten: (2016, 2011, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/d4910dd9-d295-4be8-b705-3f3ccab84593.pdf')
+bülten: (2015, 2010, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/c3cc0063-68b1-40aa-a662-38f6da27ae01.pdf')
+bülten: (2014, 2009, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/9352a56a-e291-4daf-b91a-c04c33e97192.pdf')
+bülten: (2013, 2008, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/578ced49-bb65-4865-ac4e-be69418a7ca8.pdf')
+bülten: (2012, 2007, 'https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/4354ff6c-307f-4bb0-afa7-e60ec96357ea.pdf')
+
+==== 2020-2025 https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/05/23a91189-c30a-4889-a172-497d23dd203a.pdf sayfa=92
+---- SAYFA 6 ----
+                                                                    Explanations
+                                                           Data shows population statistics of Turkish Statistical Agency.
+Population
+                                                           It includes number of active fixed analogue telephony access lines, voice channels equivalent
+Number of Fixed Telephony Access Lines                     of ISDN lines , fixed wireless subscriptions, number of payphones and number of VoIP
+                                                           subscriptions.
+                                                           It shows total capacity of fixed telephone lines that can be handled.
+Santral Capacity of Fixed Telephony
+                                                           It shows total number of mobile telephony subscriptions.
+Number of Mobile Telephony Subscriptions - Total
+                                                           It shows total number of 2G mobile telephony subscriptions.
+ Number of Mobile Telephony Subscriptions - 2G
+                                                           It shows total number of 3G and 4.5G mobile telephony subscriptions.
+ Number of Mobile Telephony Subscriptions - (3G+4.5G)*
+                                                           It shows total number of broadband internet subscriptions.
+Number of Broadband Subscriptions - Total
+                                                           It shows total number of fixed broadband internet subscriptions.
+Number of Fixed Broadband Subscriptions - Total
+                                                           It shows number of fiber broadband internet subscriptions.
+    Fiber
+                                                           It shows number of xDSL broadband internet subscriptions.
+    xDSL
+                                                           It shows number of Cable TV broadband internet subscriptions.
+    Cable
+                                                           It shows number of broadband internet subscriptions via other means (Frame Relay, Metrı
+    Other
+                                                           Ethernet, ATM, BPL).
+                                                           It shows number of mobile broadband internet subscriptions via 3G or other appropriate
+Number of Mobile Broadband Subscriptions
+                                                           mobile networks.
+                                                           It shows number of mobile broadband internet subscriptions via dedicated data cards.
+    Mobile Broadband Dedicated
+                                                           It shows number of mobile broadband internet subscriptions via mobile phones.
+    Standard Mobile Broadband
+                                                           It shows number of cable TV subscriptions.
+Number of Cable TV Subscriptions
+                                                           It shows length of fiber rolled out for transmission and access.
+The length of fiber
+                                                           Mobile coverage rates by province are based on simulation results provided by operators.
+                                                           These results may vary depending on geographical conditions, building density, network
+                                                           density, device characteristics, and environmental factors. Subscribers can access data on
+4.5 Mobile Coverage Rates                                  mobile communication coverage and service quality at their location through the "Coverage
+                                                           and Internet Speed ​Inquiry" service offered via the e-Government Portal. Additionally, the BTK
+                                                           Speed ​Test mobile application can be used to view measurement and analysis results
+                                                           regarding mobile internet quality at their location.
+* 3G Mobile telephone services have been provided since 2009, 4.5G Mobile telephone services have been provided since 2016.
+Since the number of ISDN and Satellite subscribers is not based on provinces, they have been added to the total of the "Other" item under broadband
+internet. In addition, "Nomadic Numbers" that could not be distributed on a provincial basis were added to the "Fixed Telephone Access Line Number"
+data.
+For fixed telephony subscriptions, mobile telephony subscriptions, broadband internet subscriptions and the length of fiber, top 5 provinces are ranked.
+Also, following ratios are calculated:
+"Ratio of provincial amount to the country level amount": Provincial amounts of subscriptions/length of fiber are divided by country level equivalent
+amounts of subscriptions/length of fiber.
+"Penetration Rate at Provincial Level": Number of subscriptions at provincial level are divided by number of equivalent subscriptions at country level.
+                                                                           vi
+---- SAYFA 7 ----
+                                                                  2020                     2021                     2022                     2023                     2024                     2025
+                                                          İl Abone         İl      İl Abone         İl      İl Abone         İl      İl Abone         İl      İl Abone         İl      İl Abone         İl
+                                                         Sayısı/Fiber Penetrasyon Sayısı/Fiber Penetrasyon Sayısı/Fiber Penetrasyon Sayısı/Fiber Penetrasyon Sayısı/Fiber Penetrasyon Sayısı/Fiber Penetrasyon
+                                                          Uzunluğu       Oranı     Uzunluğu       Oranı     Uzunluğu       Oranı     Uzunluğu       Oranı     Uzunluğu       Oranı     Uzunluğu       Oranı
+Sabit Telefon Erişim Hat Sayısı
+(Number of Fixed Telephony Access Lines)
+                                              İSTANBUL    3.147.182       20,35%   3.053.289       19,27%   2.796.758       17,58%   2.452.593       15,67%   2.224.694       14,17%   2.057.335       13,06%
+                                              ANKARA      1.122.917       19,83%   1.089.358       18,95%     982.853       17,00%     897.013       15,46%     813.690       13,88%     762.279       12,90%
+                                              İZMİR         768.218       17,48%     744.879       16,83%     678.380       15,20%     598.584       13,36%     554.898       12,35%     505.308       11,22%
+                                              BURSA         470.415       15,17%     462.048       14,68%     423.075       13,24%     382.668       11,90%     351.889       10,87%     316.853        9,71%
+                                              ANTALYA       355.130       13,94%     356.580       13,61%     328.077       12,21%     301.111       11,17%     274.462       10,08%     254.439        9,16%
+Mobil Telefon Abone Sayısı - Toplam
+(Number of Mobile Telephony Subscriptions - Total)
+                                               İSTANBUL 22.359.401       144,60% 23.689.626       149,55% 25.417.786       159,78% 24.880.908       158,92% 25.532.658       162,61% 27.604.715       175,22%
+                                               ANKARA    6.401.340       113,03% 6.695.631        116,50% 7.100.565        122,80% 7.280.142        125,44% 7.602.574        129,65% 8.232.654        139,29%
+                                               İZMİR     4.295.095        97,73% 4.431.564        100,13% 4.553.436        102,05% 4.619.727        103,13% 4.798.994        106,80% 5.208.891        115,65%
+                                               BURSA     2.889.709        93,16% 3.000.502         95,32% 3.098.867         97,00% 3.231.492        100,53% 3.340.445        103,14% 3.587.889        109,96%
+                                               ANTALYA   2.490.723        97,74% 2.631.340        100,44% 2.857.296        106,30% 2.949.525        109,39% 2.912.713        107,00% 3.037.543        109,36%
+Genişbant İnternet Abone Sayısı - Toplam
+(Number of Broadband Subscriptions - Total)
+                                              İSTANBUL 20.188.656        130,57% 21.498.280       135,71% 21.885.136       137,57% 21.546.521       137,63% 21.891.010       139,42% 21.837.962       138,62%
+                                              ANKARA    6.238.945        110,16% 6.684.428        116,31% 6.836.754        118,24% 7.123.849        122,75% 7.332.783        125,05% 7.433.373        125,77%
+                                              İZMİR     4.613.254        104,97% 4.909.769        110,94% 5.097.867        114,25% 5.301.637        118,35% 5.463.911        121,60% 5.554.423        123,32%
+                                              BURSA     3.092.925         99,71% 3.313.368        105,26% 3.442.158        107,75% 3.611.766        112,36% 3.749.712        115,78% 3.844.903        117,83%
+                                              ANTALYA   2.590.339        101,65% 2.790.833        106,53% 2.996.436        111,47% 3.119.734        115,71% 3.221.298        118,34% 3.301.224        118,85%
+Fiber-Optik Kablo Uzunluğu-km
+(The Length of Fiber-km)
+                                              İSTANBUL       60.386                   71.227                   79.375                   90.008                   96.839                  108.656
+                                              ANKARA         27.330                   30.735                   35.324                   39.422                   41.839                   45.376
+                                              İZMİR          20.780                   22.562                   24.622                   26.539                   28.400                   32.965
+                                              BURSA          11.857                   13.480                   15.060                   16.248                   17.637                   20.828
+                                              ANTALYA        13.671                   15.301                   16.877                   18.345                   19.880                   22.351
+                                                                                                     vii
+---- SAYFA 8 ----
+                                                                   2020                        2021                          2022                        2023                        2024                        2025
+                                                          İl Abone       Türkiye      İl Abone       Türkiye        İl Abone       Türkiye      İl Abone       Türkiye      İl Abone       Türkiye      İl Abone       Türkiye
+                                                         Sayısı/Fiber   Toplamına    Sayısı/Fiber   Toplamına      Sayısı/Fiber   Toplamına    Sayısı/Fiber   Toplamına    Sayısı/Fiber   Toplamına    Sayısı/Fiber   Toplamına
+                                                          Uzunluğu      Göre Oranı    Uzunluğu      Göre Oranı      Uzunluğu      Göre Oranı    Uzunluğu      Göre Oranı    Uzunluğu      Göre Oranı    Uzunluğu      Göre Oranı
+Sabit Telefon Erişim Hat Sayısı
+ (Number of Fixed Telephony Access Lines)
+                                              İSTANBUL    3.147.182        25,28%     3.053.289        24,80%       2.796.758        24,98%     2.452.593        24,71%     2.224.694        24,65%     2.057.335        24,52%
+                                              ANKARA      1.122.917         9,02%     1.089.358         8,85%         982.853         8,78%       897.013         9,04%       813.690         9,01%       762.279         9,08%
+                                              İZMİR         768.218         6,17%       744.879         6,05%         678.380         6,06%       598.584         6,03%       554.898         6,15%       505.308         6,02%
+                                              BURSA         470.415         3,78%       462.048         3,75%         423.075         3,78%       382.668         3,86%       351.889         3,90%       316.853         3,78%
+                                              ANTALYA       355.130         2,85%       356.580         2,90%         328.077         2,93%       301.111         3,03%       274.462         3,04%       254.439         3,03%
+Mobil Telefon Abone Sayısı - Toplam
+(Number of Mobile Telephony Subscriptions - Total)
+                                              İSTANBUL 22.359.401          27,23% 23.689.626           27,45% 25.417.786             28,15% 24.880.908           26,98% 25.532.658           27,07% 27.604.715           27,69%
+                                              ANKARA    6.401.340           7,79% 6.695.631             7,76% 7.100.565               7,86% 7.280.142             7,89% 7.602.574             8,06% 8.232.654             8,26%
+                                              İZMİR     4.295.095           5,23% 4.431.564             5,14% 4.553.436               5,04% 4.619.727             5,01% 4.798.994             5,09% 5.208.891             5,23%
+                                              BURSA     2.889.709           3,52% 3.000.502             3,48% 3.098.867               3,43% 3.231.492             3,50% 3.340.445             3,54% 3.587.889             3,60%
+                                              ANTALYA   2.490.723           3,03% 2.631.340             3,05% 2.857.296               3,16% 2.949.525             3,20% 2.912.713             3,09% 3.037.543             3,05%
+Genişbant İnternet Abone Sayısı - Toplam
+(Number of Broadband Subscriptions - Total)
+                                              İSTANBUL 20.188.656          24,51% 21.498.280           24,38% 21.885.136             24,14% 21.546.521           23,09% 21.891.010           22,71% 21.837.962           22,41%
+                                              ANKARA    6.238.945           7,57% 6.684.428             7,58% 6.836.754               7,54% 7.123.849             7,63% 7.332.783             7,61% 7.433.373             7,63%
+                                              İZMİR     4.613.254           5,60% 4.909.769             5,57% 5.097.867               5,62% 5.301.637             5,68% 5.463.911             5,67% 5.554.423             5,70%
+                                              BURSA     3.092.925           3,76% 3.313.368             3,76% 3.442.158               3,80% 3.611.766             3,87% 3.749.712             3,89% 3.844.903             3,95%
+                                              ANTALYA   2.590.339           3,14% 2.790.833             3,17% 2.996.436               3,31% 3.119.734             3,34% 3.221.298             3,34% 3.301.224             3,39%
+Fiber-Optik Kablo Uzunluğu-km
+ (The Length of Fiber-km)
+                                              İSTANBUL       60.386        14,21%        71.227        15,12%          79.375        15,34%        90.008        16,02%        96.839        16,02%       108.656        15,97%
+                                              ANKARA         27.330         6,43%        30.735         6,53%          35.324         6,83%        39.422         7,02%        41.839         6,92%        45.376         6,67%
+                                              İZMİR          20.780         4,89%        22.562         4,79%          24.622         4,76%        26.539         4,72%        28.400         4,70%        32.965         4,84%
+                                              BURSA          11.857         2,79%        13.480         2,86%          15.060         2,91%        16.248         2,89%        17.637         2,92%        20.828         3,06%
+                                              ANTALYA        13.671         3,22%        15.301         3,25%          16.877         3,26%        18.345         3,27%        19.880         3,29%        22.351         3,28%
+                                                                                                            viii
+---- SAYFA 9 ----
+                                                               2020         2021         2022         2023         2024         2025
+TOPLAM
+  Nüfus
+    (Population)                                              83.614.362   84.680.273   85.279.553   85.372.377   85.664.944   86.092.168
+  Sabit Telefon Erişim Hat Sayısı
+    (Number of Fixed Telephony Access Lines)                  12.448.604   12.310.016   11.197.928    9.925.534    9.026.297    8.390.856
+  Sabit Telefon Santral Kapasitesi
+    (Santral Capacity for Fixed Telephony)                    15.397.373   16.909.937   16.208.702   16.071.444   16.363.746   15.104.245
+  Mobil Telefon Abone Sayısı - Toplam
+   (Number of Mobile Telephony Subscriptions - Total)         82.128.104   86.288.834   90.297.565   92.230.985   94.320.271   99.691.361
+    Mobil Telefon Abone Sayısı - 2N
+    (Number of Mobile Telephony Subscriptions - 2G)            1.937.645    1.998.394    3.212.596    2.312.358    2.313.065    2.082.458
+    Mobil Telefon Abone Sayısı 3N+4.5N
+    (Number of Mobile Telephony Subscriptions 3G+4.5G)        80.190.459   84.290.440   87.084.969   89.918.627   92.007.206   97.608.903
+  Genişbant İnternet Abone Sayısı - Toplam
+    (Number of Broadband Subscriptions - Total)               82.364.590   88.164.739   90.649.859   93.315.607   96.383.675   97.442.942
+      Sabit Genişbant İnternet Abone Sayısı - Toplam
+          (Number of Fixed Broadband Subscriptions - Total)   16.734.853   18.135.736   18.998.803   19.600.230   20.496.630   20.999.895
+          Fiber
+                   (Fiber)                                     4.005.880    4.840.908    5.702.865    6.753.379    8.072.629    9.845.226
+          xDSL
+                   (xDSL)                                     11.036.313   11.386.117   11.171.402   10.816.291   10.124.256    8.678.952
+          Kablo
+                   (Cable)                                     1.298.340    1.373.647    1.419.362    1.464.420    1.471.221    1.490.749
+          Diğer
+                   (Other)                                      394.320      535.064      705.174      566.140      828.524      984.968
+      Mobil Genişbant İnternet Abone Sayısı - Toplam
+      (Number of Mobile Broadband Subscriptions - Total)      65.629.737   70.029.003   71.651.056   73.715.377   75.887.045   76.443.047
+          Mobil Bilgisayardan İnternet
+                (Mobile Broadband Dedicated)                    490.313      447.196      706.493      669.193      706.492      775.395
+          Mobil Cepten İnternet
+                (Standard Mobile Broadband)                   65.139.424   69.581.807   70.944.563   73.046.184   75.180.553   75.667.652
+  Kablo TV Abone Sayısı
+    (Number of Cable TV Subscriptions)                         1.383.369    1.414.671    1.438.526    1.473.841    1.499.846    1.557.643
+  Fiber-Optik Kablo Uzunluğu-km
+    (The Length of Fiber-km)                                    424.915      471.020      517.325      561.694      604.618      680.524
+  4.5 Mobil Kapsama Oranları
+    (4.5 Mobile Coverage Rates)                                                                                                    99,81
+                                                                      ix
+---- SAYFA 10 ----
+                                                              2020        2021        2022        2023        2024        2025
+ADANA
+  Nüfus
+    (Population)                                              2.258.718   2.263.373   2.274.106   2.270.298   2.280.484   2.283.609
+  Sabit Telefon Erişim Hat Sayısı
+    (Number of Fixed Telephony Access Lines)                   223.405     223.688     201.059     177.643     162.293     155.713
+  Sabit Telefon Santral Kapasitesi
+    (Santral Capacity for Fixed Telephony)                     350.048     355.958     315.648     322.624     310.792     291.768
+  Mobil Telefon Abone Sayısı - Toplam
+   (Number of Mobile Telephony Subscriptions - Total)         2.154.007   2.264.528   2.353.513   2.465.346   2.532.790   2.661.252
+         Mobil Telefon Abone Sayısı - 2N
+     (Number of Mobile Telephony Subscriptions - 2G)            31.353      34.118      55.641      32.072      28.585      25.792
+    Mobil Telefon Abone Sayısı 3N+4.5N
+    (Number of Mobile Telephony Subscriptions 3G+4.5G)        2.122.654   2.230.410   2.297.872   2.433.274   2.504.205   2.635.460
+  Genişbant İnternet Abone Sayısı - Toplam
+    (Number of Broadband Subscriptions - Total)               2.195.181   2.410.202   2.478.522   2.606.473   2.707.927   2.748.538
+      Sabit Genişbant İnternet Abone Sayısı - Toplam
+          (Number of Fixed Broadband Subscriptions - Total)    401.059     439.737     459.130     478.660     499.559     514.113
+          Fiber
+                   (Fiber)                                     114.239     132.074     144.191     150.694     168.761     188.447
+          xDSL
+                   (xDSL)                                      231.915     247.599     249.533     256.834     253.790     236.798
+          Kablo
+                   (Cable)                                      49.578      49.743      51.909      54.619      57.478      61.293
+          Diğer
+                   (Other)                                       5.327      10.321      13.497      16.513      19.530      27.575
+      Mobil Genişbant İnternet Abone Sayısı - Toplam
+      (Number of Mobile Broadband Subscriptions - Total)      1.794.122   1.970.465   2.019.392   2.127.813   2.208.368   2.234.425
+          Mobil Bilgisayardan İnternet
+                (Mobile Broadband Dedicated)                     7.953       7.546      13.779      12.461      16.307      19.954
+          Mobil Cepten İnternet
+                (Standard Mobile Broadband)                   1.786.169   1.962.919   2.005.613   2.115.352   2.192.061   2.214.471
+  Kablo TV Abone Sayısı
+    (Number of Cable TV Subscriptions)                          49.956      48.768      50.317      53.551      56.782      61.330
+  Fiber-Optik Kablo Uzunluğu-km
+    (The Length of Fiber-km)                                     9.734      10.459      10.980      11.655      12.278      13.280
+  4.5 Mobil Kapsama Oranları
+    (4.5 Mobile Coverage Rates)                                                                                              99,95
+                                                                     1
+---- SAYFA 11 ----
+                                                              2020        2021        2022         2023        2024       2025
+ADIYAMAN
+  Nüfus
+    (Population)                                               632.459     632.148     635.169      604.978     611.037    617.821
+  Sabit Telefon Erişim Hat Sayısı
+    (Number of Fixed Telephony Access Lines)                    52.006      53.844      50.099       31.012      26.895     25.590
+  Sabit Telefon Santral Kapasitesi
+    (Santral Capacity for Fixed Telephony)                      48.224      61.423      62.632       59.792      61.076     52.148
+  Mobil Telefon Abone Sayısı - Toplam
+   (Number of Mobile Telephony Subscriptions - Total)          560.033     631.291     658.680      674.478     686.566    702.029
+  Mobil Telefon Abone Sayısı - 2N
+   (Number of Mobile Telephony Subscriptions - 2G)               2.364       6.030       9.637        1.809       2.786      1.319
+    Mobil Telefon Abone Sayısı 3N+4.5N
+    (Number of Mobile Telephony Subscriptions 3G+4.5G)         557.669     625.261     649.043      672.669     683.780    700.710
+  Genişbant İnternet Abone Sayısı - Toplam
+    (Number of Broadband Subscriptions - Total)                563.133     678.656     675.633      681.340     714.146    727.551
+      Sabit Genişbant İnternet Abone Sayısı - Toplam
+          (Number of Fixed Broadband Subscriptions - Total)     65.718      73.010      78.530       58.590      63.523     68.618
+          Fiber
+                   (Fiber)                                      17.073      21.095      24.662       19.566      24.641     33.042
+          xDSL
+                   (xDSL)                                       48.616      51.881      52.897       38.968      37.276     33.876
+          Kablo
+                   (Cable)
+          Diğer
+                   (Other)                                           29          34          971          56      1.606      1.700
+      Mobil Genişbant İnternet Abone Sayısı - Toplam
+      (Number of Mobile Broadband Subscriptions - Total)       497.415     605.646     597.103      622.750     650.623    658.933
+          Mobil Bilgisayardan İnternet
+                (Mobile Broadband Dedicated)                     3.068       2.945       3.227        3.511       4.172      4.441
+          Mobil Cepten İnternet
+                (Standard Mobile Broadband)                    494.347     602.701     593.876      619.239     646.451    654.492
+  Kablo TV Abone Sayısı
+    (Number of Cable TV Subscriptions)
+  Fiber-Optik Kablo Uzunluğu-km
+    (The Length of Fiber-km)                                     2.691       2.984       3.165        3.449       3.925      4.319
+  4.5 Mobil Kapsama Oranları
+    (4.5 Mobile Coverage Rates)                                                                                             99,56
+                                                                     2
+---- SAYFA 12 ----
+                                                              2020         2021         2022         2023         2024       2025
+AFYONKARAHİSAR
+  Nüfus
+    (Population)                                               736.912      744.179      747.555      751.344      750.193    751.808
+  Sabit Telefon Erişim Hat Sayısı
+    (Number of Fixed Telephony Access Lines)                    93.443       96.490       88.221       79.546       71.432     66.629
+  Sabit Telefon Santral Kapasitesi
+    (Santral Capacity for Fixed Telephony)                     116.307      110.720      112.136      113.200      113.528     97.696
+  Mobil Telefon Abone Sayısı - Toplam
+   (Number of Mobile Telephony Subscriptions - Total)          638.676      746.668      704.091      706.477      735.990    770.547
+  Mobil Telefon Abone Sayısı - 2N
+   (Number of Mobile Telephony Subscriptions - 2G)               3.168        7.367       13.842        3.189        3.209      2.806
+    Mobil Telefon Abone Sayısı 3N+4.5N
+    (Number of Mobile Telephony Subscriptions 3G+4.5G)         635.508      739.301      690.249      703.288      732.781    767.741
+  Genişbant İnternet Abone Sayısı - Toplam
+    (Number of Broadband Subscriptions - Total)                648.379      771.871      726.292      740.715      785.368    818.446
+      Sabit Genişbant İnternet Abone Sayısı - Toplam
+          (Number of Fixed Broadband Subscriptions - Total)    105.299      116.041      123.909      133.065      141.728    144.335
+          Fiber
+                  (Fiber)                                       16.362       20.252       27.768       38.090       47.952     60.629
+          xDSL
+                  (xDSL)                                        88.735       95.393       95.167       94.775       92.052     81.419
+          Kablo
+                  (Cable)
+          Diğer
+                  (Other)                                            202          396          974          200      1.724      2.287
+      Mobil Genişbant İnternet Abone Sayısı - Toplam
+      (Number of Mobile Broadband Subscriptions - Total)       543.080      655.830      602.383      607.650      643.640    674.111
+          Mobil Bilgisayardan İnternet
+                (Mobile Broadband Dedicated)                     1.766        2.860        3.173        3.120        7.857      4.349
+          Mobil Cepten İnternet
+                (Standard Mobile Broadband)                    541.314      652.970      599.210      604.530      635.783    669.762
+  Kablo TV Abone Sayısı
+    (Number of Cable TV Subscriptions)
+  Fiber-Optik Kablo Uzunluğu-km
+    (The Length of Fiber-km)                                     4.938        5.296        5.839        6.211        6.570      7.412
+  4.5 Mobil Kapsama Oranları
+    (4.5 Mobile Coverage Rates)                                                                                                99,61
+                                                                      3
+oku(): 0 il; ilk ilin kodları: {}
+
+==== 2014-2019 https://www.btk.gov.tr/s3/web-btk-site/7708c26c-5161-4919-8b3d-daa31d4ac8fb/2026/03/a8506bd0-da9e-4e25-80df-769e44e5f33c.pdf sayfa=92
+---- SAYFA 6 ----
+                                                                    Explanations
+                                                                    Data shows population statistics of Turkish Statistical Agency.
+Population
+                                                                    It includes number of active fixed analogue telephony access lines, voice channels
+Number of Fixed Telephony Access Lines                              equivalent of ISDN lines , fixed wireless subscriptions, number of payphones and
+                                                                    number of VoIP subscriptions.
+                                                                    It shows total capacity of fixed telephone lines that can be handled.
+Santral Capacity of Fixed Telephony
+                                                                    It shows number of active payphones.
+Number of Payphones
+                                                                    It shows total number of mobile telephony subscriptions.
+Number of Mobile Telephony Subscriptions - Total
+                                                                    It shows total number of 2G mobile telephony subscriptions.
+ Number of Mobile Telephony Subscriptions - 2G
+                                                                    It shows total number of 3G and 4.5G mobile telephony subscriptions.
+ Number of Mobile Telephony Subscriptions - (3G+4.5G)*
+                                                                    It shows total number of broadband internet subscriptions.
+Number of Broadband Subscriptions - Total
+                                                                    It shows total number of fixed broadband internet subscriptions.
+Number of Fixed Broadband Subscriptions - Total
+                                                                    It shows number of fiber broadband internet subscriptions.
+    Fiber
+                                                                    It shows number of xDSL broadband internet subscriptions.
+    xDSL
+                                                                    It shows number of Cable TV broadband internet subscriptions.
+    Cable
+                                                                    It shows number of broadband internet subscriptions via other means (Frame Relay,
+    Other
+                                                                    Metrı Ethernet, ATM, BPL).
+                                                                    It shows number of mobile broadband internet subscriptions via 3G or other
+Number of Mobile Broadband Subscriptions **
+                                                                    appropriate mobile networks.
+                                                                    It shows number of mobile broadband internet subscriptions via dedicated data
+    Mobile Broadband Dedicated
+                                                                    cards.
+                                                                    It shows number of mobile broadband internet subscriptions via mobile phones.
+    Standard Mobile Broadband
+                                                                    It shows number of cable TV subscriptions.
+Number of Cable TV Subscriptions
+                                                                    It shows length of fiber rolled out for transmission and access.
+The length of fiber
+* 3G Mobile telephone services have been provided since 2009, 4.5G Mobile telephone services have been provided since 2016.
+** Mobile broadband ratio given here is updated. Currently, it includes the subscribers who have used packages less than one month period, who have
+used packages longer than one month period and who have accessed internet without any packages. Before, it was just consisted of the subscribers who
+had packages longer than one month period.
+For fixed telephony subscriptions, mobile telephony subscriptions, broadband internet subscriptions and the length of fiber, top 5 provinces are ranked.
+Also, following ratios are calculated:
+"Ratio of provincial amount to the country level amount": Provincial amounts of subscriptions/length of fiber are divided by country level equivalent
+amounts of subscriptions/length of fiber.
+"Penetration Rate at Provincial Level": Number of subscriptions at provincial level are divided by number of equivalent subscriptions at country level.
+                                                                          vi
+---- SAYFA 7 ----
+                                                                          2014                       2015                       2016                       2017                       2018                       2019
+                                                                 İl Abone           İl      İl Abone           İl      İl Abone           İl      İl Abone           İl      İl Abone           İl      İl Abone           İl
+                                                                Sayısı/Fiber   Penetrasyon Sayısı/Fiber   Penetrasyon Sayısı/Fiber   Penetrasyon Sayısı/Fiber   Penetrasyon Sayısı/Fiber   Penetrasyon Sayısı/Fiber   Penetrasyon
+                                                                 Uzunluğu         Oranı     Uzunluğu         Oranı     Uzunluğu         Oranı     Uzunluğu         Oranı     Uzunluğu         Oranı     Uzunluğu         Oranı
+Sabit Telefon Erişim Hat Sayısı
+(Number of Fixed Telephony Access Lines)
+                                                     İSTANBUL    3.512.104         24,43%    3.253.153        22,19%    3.135.901        21,18%    3.048.204        20,28%    3.121.120        20,71%    3.022.476        19,48%
+                                                     ANKARA      1.208.151         23,46%    1.098.224        20,84%    1.074.661        20,10%    1.060.302        19,47%    1.075.190        19,53%    1.082.825        19,20%
+                                                     İZMİR         865.528         21,04%      786.867        18,88%      749.398        17,74%      789.679        18,45%      747.291        17,30%      732.884        16,78%
+                                                     BURSA         528.157         18,95%      490.601        17,26%      465.597        16,05%      447.075        15,22%      461.286        15,40%      450.643        14,75%
+                                                     ANTALYA       340.383         15,31%      310.785        13,58%      297.741        12,79%      300.243        12,70%      316.856        13,06%      322.525        12,84%
+Mobil Telefon Abone Sayısı - Toplam
+(Number of Mobile Telephony Subscriptions - Total)
+                                                     İSTANBUL 17.880.835          124,37% 19.365.442         132,12% 19.207.372         129,74% 20.830.656         138,60% 21.939.056         145,60% 22.298.624        143,68%
+                                                     ANKARA    5.339.172          103,67% 5.257.246           99,75% 5.598.055          104,70% 5.763.910          105,86% 5.931.655          107,77% 6.098.759         108,15%
+                                                     İZMİR     3.921.692           95,35% 3.904.712           93,67% 4.016.024           95,09% 4.067.885           95,05% 4.121.501           95,39% 4.212.453          96,46%
+                                                     BURSA     2.524.671           90,57% 2.530.731           89,03% 2.661.650           91,74% 2.744.957           93,47% 2.793.332           93,28% 2.823.787          92,40%
+                                                     ANTALYA   2.253.368          101,39% 2.230.025           97,45% 2.268.852           97,44% 2.336.464           98,82% 2.413.256           99,46% 2.473.168          98,47%
+Genişbant İnternet Abone Sayısı - Toplam
+(Number of Broadband Subscriptions - Total)
+                                                     İSTANBUL 10.696.065           74,40% 12.745.618          86,96% 15.383.746         103,92% 17.322.496         115,26% 19.152.732         127,11% 19.484.356        125,55%
+                                                     ANKARA    3.298.811           64,05% 3.798.931           72,08% 4.785.820           89,51% 5.248.472           96,39% 5.672.572          103,06% 5.806.184         102,96%
+                                                     İZMİR     2.432.268           59,14% 2.770.861           66,47% 3.493.152           82,71% 3.833.840           89,58% 4.113.996           95,22% 4.298.585          98,43%
+                                                     BURSA     1.540.244           55,25% 1.793.192           63,08% 2.307.667           79,54% 2.549.876           86,82% 2.740.030           91,50% 2.848.977          93,22%
+                                                     ANTALYA   1.290.246           58,05% 1.493.115           65,25% 1.890.661           81,19% 2.083.394           88,12% 2.272.937           93,68% 2.393.310          95,29%
+Fiber-Optik Kablo Uzunluğu-km
+(The Length of Fiber-km)
+                                                     İSTANBUL       27.957                      31.644                     35.500                     41.144                     47.421                     52.762
+                                                     ANKARA         14.080                      15.416                     18.887                     22.222                     23.678                     25.387
+                                                     İZMİR          11.899                      13.104                     14.305                     15.884                     17.626                     19.187
+                                                     BURSA           7.639                       8.295                      8.436                      9.205                      9.959                     10.900
+                                                     ANTALYA         6.938                       7.802                      8.696                     10.015                     11.166                     12.569
+                                                                                                            vii
+---- SAYFA 8 ----
+                                                                    2014                        2015                        2016                        2017                        2018                        2019
+                                                          İl Abone       Türkiye      İl Abone       Türkiye      İl Abone       Türkiye      İl Abone       Türkiye      İl Abone       Türkiye      İl Abone       Türkiye
+                                                         Sayısı/Fiber   Toplamına    Sayısı/Fiber   Toplamına    Sayısı/Fiber   Toplamına    Sayısı/Fiber   Toplamına    Sayısı/Fiber   Toplamına    Sayısı/Fiber   Toplamına
+                                                          Uzunluğu      Göre Oranı    Uzunluğu      Göre Oranı    Uzunluğu      Göre Oranı    Uzunluğu      Göre Oranı    Uzunluğu      Göre Oranı    Uzunluğu      Göre Oranı
+Sabit Telefon Erişim Hat Sayısı
+ (Number of Fixed Telephony Access Lines)
+                                              İSTANBUL    3.512.104         25,92%    3.253.153         28,31%    3.135.901         28,31%    3.048.204         27,61%    3.121.120         27,47%    3.022.476         26,78%
+                                              ANKARA      1.208.151          8,92%    1.098.224          9,56%    1.074.661          9,70%    1.060.302          9,60%    1.075.190          9,46%    1.082.825          9,60%
+                                              İZMİR         865.528          6,39%      786.867          6,85%      749.398          6,77%      789.679          7,15%      747.291          6,58%      732.884          6,49%
+                                              BURSA         528.157          3,90%      490.601          4,27%      465.597          4,20%      447.075          4,05%      461.286          4,06%      450.643          3,99%
+                                              ANTALYA       340.383          2,51%      310.785          2,70%      297.741          2,69%      300.243          2,72%      316.856          2,79%      322.525          2,86%
+Mobil Telefon Abone Sayısı - Toplam
+(Number of Mobile Telephony Subscriptions - Total)
+                                             İSTANBUL 17.880.835            24,87% 19.365.442           26,30% 19.207.372           25,59% 20.830.656           26,74% 21.939.056           27,38% 22.298.624           27,60%
+                                             ANKARA    5.339.172             7,43% 5.257.246             7,14% 5.598.055             7,46% 5.763.910             7,40% 5.931.655             7,40% 6.098.759             7,55%
+                                             İZMİR     3.921.692             5,46% 3.904.712             5,30% 4.016.024             5,35% 4.067.885             5,22% 4.121.501             5,14% 4.212.453             5,21%
+                                             BURSA     2.524.671             3,51% 2.530.731             3,44% 2.661.650             3,55% 2.744.957             3,52% 2.793.332             3,49% 2.823.787             3,50%
+                                             ANTALYA   2.253.368             3,13% 2.230.025             3,03% 2.268.852             3,02% 2.336.464             3,00% 2.413.256             3,01% 2.473.168             3,06%
+Genişbant İnternet Abone Sayısı - Toplam
+(Number of Broadband Subscriptions - Total)
+                                              İSTANBUL 10.696.065           25,94% 12.745.618           26,24% 15.383.746           24,72% 17.322.496           25,15% 19.152.732           25,71% 19.484.356           25,42%
+                                              ANKARA    3.298.811            8,00% 3.798.931             7,82% 4.785.820             7,69% 5.248.472             7,62% 5.672.572             7,61% 5.806.184             7,58%
+                                              İZMİR     2.432.268            5,90% 2.770.861             5,70% 3.493.152             5,61% 3.833.840             5,57% 4.113.996             5,52% 4.298.585             5,61%
+                                              BURSA     1.540.244            3,74% 1.793.192             3,69% 2.307.667             3,71% 2.549.876             3,70% 2.740.030             3,68% 2.848.977             3,72%
+                                              ANTALYA   1.290.246            3,13% 1.493.115             3,07% 1.890.661             3,04% 2.083.394             3,03% 2.272.937             3,05% 2.393.310             3,12%
+Fiber-Optik Kablo Uzunluğu-km
+ (The Length of Fiber-km)
+                                              İSTANBUL       27.957         11,42%       31.644         11,80%       35.500         12,20%       41.144         12,67%       47.421         13,36%       52.762         13,50%
+                                              ANKARA         14.080          5,75%       15.416          5,75%       18.887          6,49%       22.222          6,84%       23.678          6,67%       25.387          6,50%
+                                              İZMİR          11.899          4,86%       13.104          4,89%       14.305          4,92%       15.884          4,89%       17.626          4,96%       19.187          4,91%
+                                              BURSA           7.639          3,12%        8.295          3,09%        8.436          2,90%        9.205          2,84%        9.959          2,81%       10.900          2,79%
+                                              ANTALYA         6.938          2,83%        7.802          2,91%        8.696          2,99%       10.015          3,08%       11.166          3,15%       12.569          3,22%
+                                                                                                         viii
+---- SAYFA 9 ----
+                                                                2014         2015         2016         2017         2018         2019
+TOPLAM
+  Nüfus
+    (Population)                                              77.695.904   78.741.053   79.814.871   80.810.525   82.003.882   83.154.997
+  Sabit Telefon Erişim Hat Sayısı
+    (Number of Fixed Telephony Access Lines)                  12.528.865   11.493.057   11.077.559   11.039.650   11.362.046   11.284.652
+  Sabit Telefon Santral Kapasitesi
+    (Santral Capacity for Fixed Telephony)                    24.492.204   23.273.061   21.408.987   20.545.118   18.441.347   16.228.650
+  Ankesörlü Telefon Sayısı
+    (Number of Payhones)                                         83.209       81.249       75.714       66.894       63.693       55.056
+  Mobil Telefon Abone Sayısı - Toplam
+   (Number of Mobile Telephony Subscriptions - Total)         71.888.416   73.639.261   75.061.699   77.903.347   80.117.999   80.790.877
+    Mobil Telefon Abone Sayısı - 2N
+    (Number of Mobile Telephony Subscriptions - 2G)           13.558.922    9.382.950    4.481.147    3.095.349    2.127.675    1.809.469
+         Mobil Telefon Abone Sayısı 3N+4.5N
+     (Number of Mobile Telephony Subscriptions 3G+4.5G)       58.329.494   64.256.311   70.580.552   74.807.998   77.990.324   78.981.408
+  Genişbant İnternet Abone Sayısı - Toplam
+    (Number of Broadband Subscriptions - Total)               41.227.022   48.572.148   62.236.606   68.869.578   74.500.089   76.639.695
+      Sabit Genişbant İnternet Abone Sayısı - Toplam
+          (Number of Fixed Broadband Subscriptions - Total)    8.866.361    9.504.594   10.499.692   11.924.905   13.407.226   14.231.978
+          Fiber
+                   (Fiber)                                     1.457.397    1.672.628    1.926.080    2.336.687    2.800.557    3.213.298
+          xDSL
+                   (xDSL)                                      6.799.100    7.157.200    7.764.204    8.656.181    9.491.634    9.662.248
+          Kablo
+                   (Cable)                                      558.456      629.064      736.916      826.734      932.121     1.084.446
+          Diğer
+                   (Other)                                       51.408       45.702       72.492      105.303      182.914      271.986
+      Mobil Genişbant İnternet Abone Sayısı - Toplam
+      (Number of Mobile Broadband Subscriptions - Total)      32.360.661   39.067.554   51.736.914   56.944.673   61.092.863   62.407.717
+          Mobil Bilgisayardan İnternet
+                (Mobile Broadband Dedicated)                   1.354.746    1.597.606    1.237.749     828.369      655.999      723.354
+          Mobil Cepten İnternet
+                (Standard Mobile Broadband)                   31.005.915   37.469.948   50.499.165   56.116.304   60.436.864   61.684.363
+  Kablo TV Abone Sayısı
+    (Number of Cable TV Subscriptions)                         1.176.126    1.160.985    1.187.934    1.214.524    1.248.240    1.278.945
+  Fiber-Optik Kablo Uzunluğu-km
+    (The Length of Fiber-km)                                    244.847      268.119      290.974      324.667      355.028      390.817
+                                                                   ix
+---- SAYFA 10 ----
+                                                              2014         2015         2016         2017        2018        2019
+ADANA
+  Nüfus
+    (Population)                                              2.165.595    2.183.167    2.201.670    2.216.475   2.220.125   2.237.940
+  Sabit Telefon Erişim Hat Sayısı
+    (Number of Fixed Telephony Access Lines)                   217.236      191.439      185.835      193.216     203.866     199.254
+  Sabit Telefon Santral Kapasitesi
+    (Santral Capacity for Fixed Telephony)                     470.088      452.914      335.232      332.966     327.020     333.899
+  Ankesörlü Telefon Sayısı
+    (Number of Payhones)                                         1.379        1.275        1.187        1.132       1.147       1.087
+  Mobil Telefon Abone Sayısı - Toplam
+   (Number of Mobile Telephony Subscriptions - Total)         2.002.073    2.032.485    2.075.830    2.172.546   2.204.689   2.116.764
+          Mobil Telefon Abone Sayısı - 2N
+           (Number of Mobile Telephony Subscriptions - 2G)     365.313      421.704      109.352       67.833      49.769      33.699
+        Mobil Telefon Abone Sayısı 3N+4.5N
+     (Number of Mobile Telephony Subscriptions 3G+4.5G)       1.636.760    1.610.781    1.966.478    2.104.713   2.154.920   2.083.065
+  Genişbant İnternet Abone Sayısı - Toplam
+    (Number of Broadband Subscriptions - Total)               1.083.065    1.280.605    1.703.083    1.900.719   2.019.748   2.026.852
+      Sabit Genişbant İnternet Abone Sayısı - Toplam
+          (Number of Fixed Broadband Subscriptions - Total)    210.073      225.798      251.442      290.043     324.919     342.019
+          Fiber
+                   (Fiber)                                      51.347       58.766       66.005       74.752      84.086      93.799
+          xDSL
+                   (xDSL)                                      131.152      136.672      149.342      174.350     195.336     198.852
+          Kablo
+                   (Cable)                                      27.355       30.139       35.442       38.910      40.787      43.566
+          Diğer
+                   (Other)                                           219          221          653      2.031       4.710       5.802
+      Mobil Genişbant İnternet Abone Sayısı - Toplam
+      (Number of Mobile Broadband Subscriptions - Total)       872.992     1.054.807    1.451.641    1.610.676   1.694.829   1.684.833
+          Mobil Bilgisayardan İnternet
+                (Mobile Broadband Dedicated)                    26.638       29.738       24.895       17.846      13.259      15.482
+          Mobil Cepten İnternet
+                (Standard Mobile Broadband)                    846.354     1.025.069    1.426.746    1.592.830   1.681.570   1.669.351
+  Kablo TV Abone Sayısı
+    (Number of Cable TV Subscriptions)                          47.642       46.546       48.102       49.167      48.610      47.777
+  Fiber-Optik Kablo Uzunluğu-km
+    (The Length of Fiber-km)                                     6.340        6.888        6.930        7.529       8.235       9.114
+                                                                  1
+---- SAYFA 11 ----
+                                                              2014         2015         2016         2017         2018         2019
+ADIYAMAN
+  Nüfus
+    (Population)                                              597.835      602.774      610.484      615.076      624.513      626.465
+  Sabit Telefon Erişim Hat Sayısı
+    (Number of Fixed Telephony Access Lines)                   35.661       34.727       33.851       34.838       40.062       42.216
+  Sabit Telefon Santral Kapasitesi
+    (Santral Capacity for Fixed Telephony)                     83.047       55.048       56.090       55.032       44.840       42.792
+  Ankesörlü Telefon Sayısı
+    (Number of Payhones)                                             339          336          336          346          329          220
+  Mobil Telefon Abone Sayısı - Toplam
+   (Number of Mobile Telephony Subscriptions - Total)         519.141      547.253      548.656      581.430      602.190      554.073
+          Mobil Telefon Abone Sayısı - 2N
+           (Number of Mobile Telephony Subscriptions - 2G)     74.831       86.903       18.680       10.985        4.466        2.565
+        Mobil Telefon Abone Sayısı 3N+4.5N
+     (Number of Mobile Telephony Subscriptions 3G+4.5G)       444.310      460.350      529.976      570.445      597.724      551.508
+  Genişbant İnternet Abone Sayısı - Toplam
+    (Number of Broadband Subscriptions - Total)               255.192      324.020      434.982      497.681      531.011      514.193
+      Sabit Genişbant İnternet Abone Sayısı - Toplam
+          (Number of Fixed Broadband Subscriptions - Total)    22.153       24.511       28.677       35.465       42.581       47.106
+          Fiber
+                   (Fiber)                                      3.285        3.920        4.968        6.734        8.742       10.603
+          xDSL
+                   (xDSL)                                      18.795       20.562       23.675       28.697       33.808       36.301
+          Kablo
+                   (Cable)
+          Diğer
+                   (Other)                                           73           29           34           34           31           202
+      Mobil Genişbant İnternet Abone Sayısı - Toplam
+      (Number of Mobile Broadband Subscriptions - Total)      233.039      299.509      406.305      462.216      488.430      467.087
+          Mobil Bilgisayardan İnternet
+                (Mobile Broadband Dedicated)                    5.852        7.245        6.549        5.211        4.481        4.790
+          Mobil Cepten İnternet
+                (Standard Mobile Broadband)                   227.187      292.264      399.756      457.005      483.949      462.297
+  Kablo TV Abone Sayısı
+    (Number of Cable TV Subscriptions)
+  Fiber-Optik Kablo Uzunluğu-km
+    (The Length of Fiber-km)                                    1.666        1.737        1.889        2.095        2.177        2.420
+                                                                 2
+---- SAYFA 12 ----
+                                                              2014         2015         2016         2017         2018         2019
+AFYONKARAHİSAR
+  Nüfus
+    (Population)                                              706.371      709.015      714.523      715.693      725.568      729.483
+  Sabit Telefon Erişim Hat Sayısı
+    (Number of Fixed Telephony Access Lines)                   84.980       77.542       76.836       72.883       77.983       81.292
+  Sabit Telefon Santral Kapasitesi
+    (Santral Capacity for Fixed Telephony)                    193.629      167.158       60.662      151.069      103.989       99.107
+  Ankesörlü Telefon Sayısı
+    (Number of Payhones)                                             683          692          669          642          593          524
+  Mobil Telefon Abone Sayısı - Toplam
+   (Number of Mobile Telephony Subscriptions - Total)         661.503      654.377      692.584      687.698      695.844      655.370
+          Mobil Telefon Abone Sayısı - 2N
+           (Number of Mobile Telephony Subscriptions - 2G)    140.817      132.977       39.701       24.734        8.045        3.744
+       Mobil Telefon Abone Sayısı 3N+4.5N
+    (Number of Mobile Telephony Subscriptions 3G+4.5G)        520.686      521.400      652.883      662.964      687.799      651.626
+  Genişbant İnternet Abone Sayısı - Toplam
+    (Number of Broadband Subscriptions - Total)               328.732      381.848      541.734      584.367      620.431      612.177
+      Sabit Genişbant İnternet Abone Sayısı - Toplam
+          (Number of Fixed Broadband Subscriptions - Total)    49.551       52.730       58.906       68.704       79.938       84.838
+          Fiber
+                  (Fiber)                                       7.099        6.380        6.546        7.477        9.962       12.263
+          xDSL
+                  (xDSL)                                       42.401       46.311       52.314       60.967       69.509       72.345
+          Kablo
+                  (Cable)
+          Diğer
+                  (Other)                                            51           39           46           260          467          230
+      Mobil Genişbant İnternet Abone Sayısı - Toplam
+      (Number of Mobile Broadband Subscriptions - Total)      279.181      329.118      482.828      515.663      540.493      527.339
+          Mobil Bilgisayardan İnternet
+                (Mobile Broadband Dedicated)                    8.973        5.095        7.809        4.140        3.502        4.003
+          Mobil Cepten İnternet
+                (Standard Mobile Broadband)                   270.208      324.023      475.019      511.523      536.991      523.336
+  Kablo TV Abone Sayısı
+    (Number of Cable TV Subscriptions)
+  Fiber-Optik Kablo Uzunluğu-km
+    (The Length of Fiber-km)                                    3.010        3.107        3.461        3.857        4.163        4.557
+                                                                 3
+oku(): 0 il; ilk ilin kodları: {}
