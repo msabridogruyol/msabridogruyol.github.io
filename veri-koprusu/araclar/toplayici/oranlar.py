@@ -44,7 +44,7 @@ ORANLAR = [
     ('tuik_bulten', 'tbl_olum_tumor', 'oran_olum_tumor_100bin', '100 bin kişide tümörlerden (kanser dahil) ölüm', 100000, 'Kişi', 1, 'dusuk', 'Sağlık', 'Ölüm ve ölüm nedenleri', False),
     ('tuik_bulten', 'tbl_olum_solunum', 'oran_olum_solunum_100bin', '100 bin kişide solunum sistemi hastalıklarından ölüm', 100000, 'Kişi', 1, 'dusuk', 'Sağlık', 'Ölüm ve ölüm nedenleri', False),
     ('tuik_bulten', 'tbl_olum_dissal', 'oran_olum_dissal_100bin', '100 bin kişide dışsal yaralanma ve zehirlenmelerden ölüm', 100000, 'Kişi', 1, 'dusuk', 'Sağlık', 'Ölüm ve ölüm nedenleri', False),
-    ('tuik_bulten', 'tbl_sinema_seyirci', 'oran_sinema_seyirci_kisi', 'Kişi başı sinema seyircisi', 1, 'Seyirci', 2, 'yuksek', 'Kültür', 'Sinema ve tiyatro', False),
+    ('tuik_bulten', 'tbl_sinema_seyirci', 'oran_sinema_seyirci_kisi', 'Kişi başı sinemaya gidiş', 1, 'Kez', 2, 'yuksek', 'Kültür', 'Sinema ve tiyatro', False),
     ('tuik_bulten', 'tbl_tiyatro_seyirci', 'oran_tiyatro_seyirci_1000', '1000 kişiye tiyatro seyircisi', 1000, 'Seyirci', 0, 'yuksek', 'Kültür', 'Sinema ve tiyatro', False),
     ('tuik_bulten', 'tbl_kutuphane_uye', 'oran_kutuphane_uye_1000', '1000 kişiye halk kütüphanesi üyesi', 1000, 'Üye', 1, 'yuksek', 'Kültür', 'Kütüphaneler', False),
     ('tuik_bulten', 'tbl_hukumlu_giren', 'oran_hukumlu_100bin', '100 bin kişiye ceza infaz kurumuna giren hükümlü', 1e5, 'Kişi', 1, 'dusuk_iyi', 'Adalet ve güvenlik', 'Ceza infaz', False),

@@ -85,7 +85,7 @@
   }
   function dMetin(d) { if (d == null) return '—'; if (d.fark) return (d.d > 0 ? '+' : '') + nf(d.d, d.d % 1 ? 1 : 0); var sg = d.d > 0 ? '+' : d.d < 0 ? '−' : '', m = nf(Math.abs(d.d), Math.abs(d.d) < 10 ? 1 : 0); return d.puan ? sg + m + ' puan' : sg + '%' + m; }
   function dSoz(d) { return d.fark ? nf(Math.abs(d.d), d.d % 1 ? 1 : 0) + (d.br ? ' ' + kucuk(d.br) : '') : d.puan ? nf(Math.abs(d.d), Math.abs(d.d) < 1 ? 2 : 1) + ' puan' : '%' + nf(Math.abs(d.d), 1); }
-  function kucuk(s) { return s && !/^.[A-ZÇĞİÖŞÜ]/.test(s) && !/^(M[wl]|[A-Z]|[kMG]W[h]?)$/.test(s) ? s.charAt(0).toLocaleLowerCase('tr') + s.slice(1) : s; }   // kısaltmalar (SEGE, GSYH) olduğu gibi kalır
+  function kucuk(s) { return s && !/^.[A-ZÇĞİÖŞÜ]/.test(s) && !/^(M[wl]|[A-Z]|[kMG]W[h]?)$/.test(s) && !/^(Türkiye|Antep|Avrupa|Akdeniz|Ege|Karadeniz|Marmara)\b/.test(s) ? s.charAt(0).toLocaleLowerCase('tr') + s.slice(1) : s; }   // kısaltmalar (SEGE, GSYH) olduğu gibi kalır
   function yon(d) { return d > 0 ? 'artmıştır' : 'azalmıştır'; }
   function slugTr(s) { return VK.norm(s).replace(/\s+/g, '-'); }
   /* ---------------------------------------------------------- düzeyler */
@@ -181,6 +181,19 @@
     return b;
   }
   function sinif(v, br) { if (v == null) return -1; var k = 0; while (k < br.length && v > br[k]) k++; return k; }
+  // eksi ve artı değerler bir aradaysa (net göç vb.) iki renkli ölçek: eksiler kırmızı, artılar mavi, sıfır gri
+  function ikiYon(a) {
+    var v = a.filter(function (x) { return x != null; }); if (!v.length) return null;
+    var mn = Math.min.apply(null, v), mx = Math.max.apply(null, v); if (!(mn < 0 && mx > 0)) return null;
+    var med = function (l) { l.sort(function (p, q) { return p - q; }); var n = l.length; return n % 2 ? l[(n - 1) / 2] : (l[n / 2 - 1] + l[n / 2]) / 2; };
+    var mN = med(v.filter(function (x) { return x < 0; })), mP = med(v.filter(function (x) { return x > 0; }));
+    return { cols: ['#a3332a', '#e29a90', '#e4e6eb', '#8fb5e3', '#2a64b0'], k: function (x) { return x == null ? -1 : x < 0 ? (x <= mN ? 0 : 1) : x === 0 ? 2 : (x < mP ? 3 : 4); },
+      ed: [[mn, mN], [mN, 0], [0, 0], [0, mP], [mP, mx]], sifir: v.some(function (x) { return x === 0; }) };
+  }
+  function lejantIki(iy, a, g) {
+    return '<div class="kent-lejant">' + iy.cols.map(function (c, k) { return k === 2 && !iy.sifir ? '' : '<span><i style="background:' + c + '"></i>' + (k === 2 ? '0' : VK.fmt(iy.ed[k][0], gF(g), true) + ' – ' + VK.fmt(iy.ed[k][1], gF(g), true)) + '</span>'; }).join('') +
+      (a.some(function (x) { return x == null; }) && !(g && g.yokGizle) ? '<span><i class="yok"></i>Veri yok</span>' : '') + '</div>';
+  }
   function lejant(a, br, cols, g) {
     var v = a.filter(function (x) { return x != null; }); if (!v.length) return '';
     var ed = [Math.min.apply(null, v)].concat(br, [Math.max.apply(null, v)]);
@@ -195,8 +208,8 @@
   function turkiyeHarita(sec, g, y, renk, etiket) {
     var m = I.ST.map; if (!m) return '';
     var secili = {}; (sec || []).forEach(function (i) { secili[i] = 1; });
-    var a = g ? g.dizi || VK.values(ds(), g.kod, y) || [] : null, br = a ? esikler(a) : [], cols = tonlar(renk || BORDO);
-    var boya = function (i) { var k = a ? sinif(a[i], br) : -1; return a ? (k < 0 ? '#e9eaee' : cols[k]) : (secili[i] ? BORDO : '#dfe2e8'); };
+    var a = g ? g.dizi || VK.values(ds(), g.kod, y) || [] : null, br = a ? esikler(a) : [], iy = a ? ikiYon(a) : null, cols = iy ? iy.cols : tonlar(renk || BORDO);
+    var boya = function (i) { var k = a ? (iy ? iy.k(a[i]) : sinif(a[i], br)) : -1; return a ? (k < 0 ? '#e9eaee' : cols[k]) : (secili[i] ? BORDO : '#dfe2e8'); };
     var yollar = m.iller.map(function (x, i) { return secili[i] ? '' : '<path d="' + x.d + '" fill="' + boya(i) + '"/>'; }).join('');
     (sec || []).forEach(function (i) { yollar += '<path class="sec" d="' + m.iller[i].d + '" fill="' + boya(i) + '"/>'; });
     var et = '';
@@ -205,7 +218,7 @@
       var tek = sec.length === 1 && a && a[sec[0]] != null ? ': ' + VK.fmt(a[sec[0]], gF(g), true) : '';
       et = '<text class="kent-harita__et" x="' + cx + '" y="' + (cy - 14) + '" text-anchor="middle">' + esc(etiket || '') + tek + '</text>';
     }
-    return '<div class="kent-harita"><svg viewBox="' + m.viewBox + '" role="img" aria-label="Türkiye haritası">' + yollar + et + '</svg></div>' + (a ? lejant(a, br, cols, g) : '');
+    return '<div class="kent-harita"><svg viewBox="' + m.viewBox + '" role="img" aria-label="Türkiye haritası">' + yollar + et + '</svg></div>' + (a ? (iy ? lejantIki(iy, a, g) : lejant(a, br, cols, g)) : '');
   }
   function ilceHarita(geo, vals, g, renk, secKod) {
     var a = geo.ilceler.map(function (x) { return vals[x.kod]; }), br = esikler(a), cols = tonlar(renk || BORDO);
@@ -359,15 +372,30 @@
     }
     return c.join(' ');
   }
+  // tek yıllık sıçrama: komşu iki yıl birbirine yakınken (en çok 2 kat) aradaki yıl ikisinden de en az 5 kat farklı
+  function sicrama(s, g) {
+    var l = [];
+    if (g && (yuzdeBirim(g) || /deprem/i.test(g.ad))) return l;   // deprem sayısındaki sıçramalar doğal olaydır   // oran/puan göstergelerinde küçük değerlerin yuvarlanması yanlış alarm verir
+    for (var i = 1; i < s.length - 1; i++) {
+      var a = s[i - 1], b = s[i], c = s[i + 1];
+      if (!(a.v > 0 && b.v > 0 && c.v > 0) || b.y - a.y !== 1 || c.y - b.y !== 1) continue;
+      var r1 = b.v / a.v, r2 = b.v / c.v, k = Math.max(a.v, c.v) / Math.min(a.v, c.v);
+      if (Math.min(a.v, b.v, c.v) >= 1 && k <= 2 && ((r1 >= 5 && r2 >= 5) || (r1 <= 0.2 && r2 <= 0.2))) l.push(b.y);
+    }
+    return l;
+  }
   function yorum(g, s) {
     var ilk = s[0], son = s[s.length - 1], c = [], ad = kucuk(gAd(g)), yer = L.yer(U);
     if (s.length > 1 && ilk.y !== son.y) {
       var d = degisim(ilk.v, son.v, g);
+      // eksi değerli serilerde (net göç vb.) "artış/azalış" değerin kendisine aittir: okurun karıştırmaması için belirtilir
+      var eksi = d && d.fark && !siraG(g) && (ilk.v < 0 || son.v < 0), gocNot = eksi && /net göç/i.test(g.ad);
       c.push(yer + ' ' + ad + ' ' + ilk.y + ' yılında ' + fb(ilk.v, g) + ' iken ' + son.y + ' yılında ' + fb(son.v, g) + ' olmuştur' +
         (ilk.v === son.v ? '; dönem boyunca değişmemiştir' : !d || (!d.fark && Math.abs(d.d) < (d.puan ? 0.05 : 0.5)) ? '; dönem boyunca belirgin bir değişim göstermemiştir'
           : !d.puan && !d.fark && d.d >= 200 && Math.abs(ilk.v) < 10 && !/TL/.test(g.birim || '') ? '; dönem boyunca belirgin biçimde artmıştır'
           : !d.puan && !d.fark && d.d >= 200 ? '; dönem boyunca ' + (/TL/.test(g.birim || '') && !/cari/i.test(g.ad) ? 'cari fiyatlarla ' : '') + 'yaklaşık ' + nf(son.v / ilk.v, son.v / ilk.v < 10 ? 1 : 0) + ' katına çıkmıştır'
-          : '; dönem boyunca ' + (/TL/.test(g.birim || '') && !/cari/i.test(g.ad) && !d.puan ? 'cari fiyatlarla ' : '') + dSoz(d) + ' ' + yon(d.d)) + '.');
+          : '; dönem boyunca ' + (eksi ? 'değer ' : '') + (/TL/.test(g.birim || '') && !/cari/i.test(g.ad) && !d.puan ? 'cari fiyatlarla ' : '') + dSoz(d) + ' ' + yon(d.d)) + '.' +
+        (gocNot ? ' Eksi değer, verilen göçün alınan göçten fazla olduğunu gösterir.' : ''));
       var mx = s.reduce(function (a, b) { return b.v > a.v ? b : a; }), mn = s.reduce(function (a, b) { return b.v < a.v ? b : a; });
       if (s.length > 3 && mx !== son && mx !== ilk && mx.v > son.v) c.push('Dönemin en yüksek değeri ' + mx.y + ' yılında (' + fb(mx.v, g) + ') görülmüştür.');
       else if (s.length > 3 && mn !== son && mn !== ilk && mn.v < son.v) c.push('Dönemin en düşük değeri ' + mn.y + ' yılında (' + fb(mn.v, g) + ') görülmüştür.');
@@ -378,6 +406,8 @@
     } else {
       c.push(/^(sıra|kademe)$/i.test(g.birim || '') ? L.ad(U) + ', ' + son.y + ' yılında ' + ad + ' bakımından ' + fb(son.v, g) + (/kademe/i.test(g.birim) ? 'de' : 'da') + ' yer almıştır.' : yer + ' ' + ad + ' ' + son.y + ' yılında ' + fb(son.v, g) + ' olarak gerçekleşmiştir.');
     }
+    var sic = sicrama(s, g);
+    if (sic.length) c.push(sic.join(', ') + (sic.length > 1 ? ' yıllarındaki değerler' : ' yılındaki değer') + ' önceki ve sonraki yıllardan belirgin biçimde farklıdır; bu fark gerçek bir değişimi ya da kaynaktaki bir kayıt hatasını yansıtabilir.');
     if (L.tur === 'turkiye') c.push(trCumle(g, s));
     // sıra göstergesinin kendisinde il sırası değerle aynıdır: tekrar edilmez (ilçede il içi sıra yine verilir)
     else { c.push(ustCumle(g, son)); if (!(siraG(g) && L.tur !== 'ilce')) c.push(siraCumle(g, s)); }
@@ -577,7 +607,7 @@
     } else {
       var sec = L.tur === 'il' ? [U] : L.tur === 'bolge' ? L.birimler[U].uye : [];
       h += sekil('Harita', 'Türkiye\'de ' + kucuk(gAd(g)) + ' (' + o.y + ')', turkiyeHarita(sec, g, o.y, t.renk, L.tur === 'il' ? ad : ''),
-        (L.tur === 'il' ? ad + ' kalın çerçeveyle gösterilmiştir; ' : L.tur === 'bolge' ? 'Bölgenin illeri kalın çerçeveyle gösterilmiştir; ' : '') + 'renkler 81 ilin beşte birlik dilimleridir.', kaynakYaz(g));
+        (L.tur === 'il' ? ad + ' kalın çerçeveyle gösterilmiştir; ' : L.tur === 'bolge' ? 'Bölgenin illeri kalın çerçeveyle gösterilmiştir; ' : '') + (ikiYon(VK.values(ds(), g.kod, o.y) || []) ? 'kırmızı tonlar eksi, mavi tonlar artı değerleri gösterir; her iki grup kendi içinde ortancadan ikiye ayrılmıştır.' : 'renkler 81 ilin beşte birlik dilimleridir.'), kaynakYaz(g));
       if (L.tur === 'turkiye') {
         var bv = bolgeDegerleri(g, o.y), B = bolgeler();
         if (bv) h += sekil('Grafik', 'Bölgelere göre ' + kucuk(gAd(g)) + ' (' + o.y + ')', cubuk(B.map(function (b, i) { return { ad: b.kisa, v: bv[i] }; }).filter(function (r) { return r.v != null; }).sort(function (a, b) { return b.v - a.v; }), g, t.renk),

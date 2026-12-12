@@ -394,7 +394,9 @@
    "ad": "Akraba evliliği",
    "kat": "Nüfus ve Demografi",
    "kod": "evlenme_akraba_evlil",
-   "toplanabilir": true
+   "toplanabilir": true,
+   "kapali": true,
+   "not": "Kapatıldı: filtre tanımlı olmadığı için akraba evliliği sayısı yerine toplam evlenme sayısı alınıyordu (il il evlenme sayısıyla aynı). Akraba boyutunun filtresi tanımlanınca açılabilir."
   },
   {
    "id": "DF_DOGUM_GDH_C+V1.0",

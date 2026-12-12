@@ -306,6 +306,21 @@
     // Kaynaktan HTML karakter kodlarıyla gelmiş adları çöz (ör. "Se&#231;ilmiş" → "Seçilmiş")
     var cozAd = function (g) { if (g && g.ad && g.ad.indexOf('&#') >= 0) g.ad = g.ad.replace(/&#(\d+);/g, function (m, n) { return String.fromCharCode(+n); }); };
     ds.gostergeler.forEach(cozAd); (ds.ilce_gostergeler || []).forEach(cozAd);
+    // Kaynak adlarının okunur biçimi: kısaltmalar açılır, uzun tablo önekleri ve bozuk karakterler (i + birleşik nokta) temizlenir
+    var adDuzelt = function (g) {
+      if (!g || !g.ad) return;
+      var a = g.ad.replace(/i̇/g, 'i').replace(/\s{2,}/g, ' ').trim();
+      var m = /^(.*?)\s*\(Dosya\)\s*\((4[abc])\)(?:\s*\((Tarım hariç|Tarım Hariç|Tarım)\))?$/.exec(a);
+      if (m) { a = m[1] + ' – dosya sayısı (' + m[2] + (m[3] ? ', ' + m[3].toLocaleLowerCase('tr') : '') + ')'; if (/^bin adet$|^adet$/i.test(g.birim || '')) g.birim = 'Dosya'; }
+      a = a.replace(/\s*\(2925 S\.K\.\)\s*\((4[abc])\)/, ' (2925 sayılı Kanun, $1)')
+        .replace(/^(İllere göre )?beşeri kalkınma endeksi, alt endeksleri ve değişim oranları – /i, 'Beşeri kalkınma endeksi – ').replace(/^Beşeri kalkınma endeksi – Beşeri kalkınma endeksi/, 'Beşeri kalkınma endeksi')
+        .replace(/ – Yıllık değişim(\s*\(%\))?$/, ' – yıllık değişim')
+        .replace(/\s*\[TR=100\]$/, ' (Türkiye = 100)')
+        .replace(/^Bölgelerin Türkiye GSYH büyümesine katkısı \(zincirlenmiş hacim endeksine göre\)(\s*\(%\))?$/, 'Türkiye GSYH büyümesine katkı (zincirlenmiş hacim)');
+      if (g.kod === 'oran_sinema_seyirci_kisi') a = 'Kişi başı sinemaya gidiş';
+      g.ad = a;
+    };
+    ds.gostergeler.forEach(adDuzelt); (ds.ilce_gostergeler || []).forEach(adDuzelt);
     // Kaynak tanımında yanlış olduğu doğrulanan birimler (veri yeniden yayımlanana kadar burada düzeltilir; toplayıcıda da BIRIM_KESIN)
     var BIRIM_DUZELT = { tuik_nufus_t4_dogum_yeri_bilinm: '%', tuik_nufus_t4_farkli_bir_ilde_d: '%', tuik_nufus_t4_yurt_disinda_doga: '%', tuik_nufus_t4_ikamet_ettikleri: '%',
       tdb_uh_bh_gsyh_hacim_23: 'Bin TL (zincirlenmiş hacim)', tuik_resmi_ilan_kontenjan: 'Adet', tdb_uh_bh_katki: 'Puan' };
@@ -313,6 +328,24 @@
     // SGK iş yeri ve aylık/gelir dosyası tablolarında birim "Bin Adet" yazıyor, değerler ise gerçek adettir
     // (Türkiye'de 2,3 milyon iş yeri, 45 bin kamu iş yeri, 16 milyon aylık dosyası; 20 tablonun hepsi denetlendi). Toplayıcıda da düzeltildi.
     ds.gostergeler.forEach(function (g) { if (g.kaynak === 'SGK' && /^bin adet$/i.test((g.birim || '').trim())) g.birim = 'Adet'; });
+    // Kapsamı değiştiği için ilk yılları karşılaştırılamayan seriler: bu yıldan önceki değerler gösterilmez
+    var SERI_BASLA = { sgk_diger_4a: { y: 2013, not: '2009–2012 değerleri kapsam değişikliği nedeniyle tutarsız olduğundan gösterilmez.' } };
+    ds.gostergeler.forEach(function (g) {
+      var sb = SERI_BASLA[g.kod]; if (!sb) return;
+      [ds.degerler[g.kod], ds.turkiye[g.kod]].forEach(function (o) { if (o) Object.keys(o).forEach(function (y) { if (+y < sb.y) delete o[y]; }); });
+      g.aciklama = (g.aciklama ? g.aciklama + ' ' : '') + sb.not;
+    });
+    ds.gostergeler = ds.gostergeler.filter(function (g) { return g.kod !== 'tuik_evlenme_akraba_evlil'; });   // yanlış tablo sütunu (toplam evlenme); toplayıcıda kapatıldı
+    // birim yazımı tek biçime getirilir (kaynaklar aynı birimi farklı yazıyor: "ton"/"Ton", "Bin Metreküp"/"Bin m³")
+    var BIRIM_ESLE = { 'ton': 'Ton', 'dekar': 'Dekar', 'adet': 'Adet', 'bin TL': 'Bin TL', 'Bin Metreküp': 'Bin m³', 'metrekare': 'm²', 'L/Kişi-Gün': 'Litre/kişi/gün' };
+    // belirsiz "Sayı" birimi göstergenin saydığı şeyle değiştirilir; endeks diye yazılmış yıllık değişimler yüzdedir
+    var BIRIM_KOD = { tuik_atik_belediye_hizmet: 'Belediye', tuik_atik_belediye_atikyo_atik: 'Belediye', tuik_su_atiksu_belediye_a_sayis: 'Tesis', tuik_su_atiksu_belediye_i_sayis: 'Tesis',
+      oran_sinema_seyirci_kisi: 'Kez', tuik_motorlu_kara_tasit_d: 'Taşıt', tuik_motorlu_kara_tasit_k: 'Taşıt', tuik_trafik_kaza_olu_yara: 'Kaza', sege_il_skor: 'Skor',
+      tdb_beseri_kalkinma_endeks_e_2: '%', tdb_beseri_kalkinma_endeks_e_3: '%', tdb_beseri_kalkinma_endeks_e_4: '%', tdb_beseri_kalkinma_endeks_e_5: '%' };
+    ds.gostergeler.concat(ds.ilce_gostergeler || []).forEach(function (g) {
+      if (BIRIM_KOD[g.kod]) g.birim = BIRIM_KOD[g.kod];
+      else if (BIRIM_ESLE[(g.birim || '').trim()]) g.birim = BIRIM_ESLE[g.birim.trim()];
+    });
     var kodlar = ds.gostergeler.map(function (g) { return g.kod; });
     ds.byKod = {}; ds.gostergeler.forEach(function (g) { ds.byKod[g.kod] = g; });
     ds.hatalar = [];
@@ -495,6 +528,7 @@
   function lc(s) {
     s = String(s || ''); var w = s.split(' ')[0];
     if (w.length > 1 && w === w.toLocaleUpperCase('tr-TR')) return s;
+    if (/^(Türkiye|Antep|Avrupa|Akdeniz|Ege|Karadeniz|Marmara)\b/.test(s)) return s;   // özel adlar küçültülmez
     return s.charAt(0).toLocaleLowerCase('tr-TR') + s.slice(1);
   }
   // Sayıdan sonra bulunma eki: 2024'te, 2020'de, 2019'da
@@ -529,6 +563,12 @@
   }
 
   /* idx: il sırası (0-80) ya da Türkiye için null */
+  // değer + birim ("456.986 TL", "145,8 kişi"); yüzde ve binde işareti D.fmt'te, endeks/skor/oran birimsiz yazılır
+  function fmtB(v, g) {
+    var t = D.fmt(v, g), b = (g.birim || '').trim();
+    if (!b || /^(%|‰|endeks|skor|oran|değer|sıra|kademe)$/i.test(b) || t.indexOf(b) >= 0) return t;
+    return t + ' ' + (/^.[A-ZÇĞİÖŞÜ]|^[A-Z]$|^M[wl]$/.test(b) ? b : b.charAt(0).toLocaleLowerCase('tr') + b.slice(1));
+  }
   D.insights = function (ds, idx) {
     var out = [], yer = idx == null ? 'Türkiye genelinde' : D.iller[idx].ad + ' ilinde';
 
@@ -555,6 +595,8 @@
       // seri kırılması olan dönemdeki "değişim" tanım/birim değişikliğinden gelebilir: öne çıkarılmaz
       // nominal TL serilerde uzun dönemli yüzde artış enflasyonu yansıtır; %1000 üstü bilgi taşımaz
       if (Math.abs(p) > 1000) return;
+      // cari fiyatlı para serilerinin (TL, $) yüzde artışı çoğunlukla fiyat artışını yansıtır: "en çok değişen" olarak öne çıkarılmaz
+      if (/(^|\s)(TL|\$)$|^(bin |milyon )?(TL|\$)/i.test(g.birim || '') && !/reel|sabit|zincirlenmiş/i.test(g.ad)) return;
       if (D.kirilmalar(ds, g.kod).some(function (k) { return k.y0 >= sp[0] && k.y1 <= sp[1]; })) return;
       moves.push({ g: g, p: p, sp: sp });
     });
@@ -562,7 +604,7 @@
     moves.slice(0, 3).forEach(function (m) {
       if (Math.abs(m.p) < 5) return;
       var ik = iyiKotu(m.g, m.p);
-      out.push({ tur: 'degisim', baslik: m.g.ad + ' ' + pf(m.p) + ' ' + yonKelime(m.p), metin: yer + ' ' + lc(m.g.ad) + ' ' + m.sp[0] + '–' + m.sp[1] + ' arasında ' + pf(m.p) + ' ' + yonKelime(m.p) + (ik ? ' (' + ik + ' yönde)' : '') + '.', onem: 30 + Math.min(40, Math.abs(m.p) / 2), kodlar: [m.g.kod], iyi: ik });
+      out.push({ tur: 'degisim', baslik: m.g.ad + ' ' + pf(m.p) + ' ' + yonKelime(m.p), metin: yer + ' ' + lc(m.g.ad) + ' ' + m.sp[0] + '–' + m.sp[1] + ' arasında ' + pf(m.p) + ' ' + yonKelime(m.p) + '.', onem: 30 + Math.min(40, Math.abs(m.p) / 2), kodlar: [m.g.kod], iyi: ik });
     });
 
     // 3) İl için: sıralama ve Türkiye'den sapma
@@ -575,7 +617,8 @@
           var y0 = ys[0], a0 = D.values(ds, g.kod, y0), r0 = D.ranks(a0, g.yon).r[idx];
           // çok ilin aynı değeri paylaştığı yıllarda (ör. %100) sıra anlamsızdır
           var es = function (a) { var v = a[idx]; return v == null ? 0 : a.filter(function (x) { return x === v; }).length; };
-          if (r0 != null && Math.abs(r0 - r1) >= 10 && es(a0) < 4 && es(arr) < 4 && !D.kirilmalar(ds, g.kod).length) {
+          // yıllık değişim göstergelerinin sırası yıldan yıla oynaktır: "sıralamada yükseliş" olarak öne çıkarılmaz
+          if (r0 != null && Math.abs(r0 - r1) >= 10 && es(a0) < 4 && es(arr) < 4 && !D.kirilmalar(ds, g.kod).length && !/yıllık değişim/i.test(g.ad)) {
             out.push({ tur: 'sira', baslik: g.ad + ' sıralamasında ' + Math.abs(r0 - r1) + ' basamak ' + (r1 < r0 ? 'yükseliş' : 'düşüş'), metin: D.iller[idx].ad + ', ' + lc(g.ad) + ' bakımından ' + de(y0) + ' ' + r0 + '. sıradayken ' + de(y1) + ' ' + r1 + '. sıraya ' + (r1 < r0 ? 'yükseldi' : 'düştü') + '.', onem: 35 + Math.abs(r0 - r1) / 2, kodlar: [g.kod] });
           }
         }
@@ -590,9 +633,10 @@
         if (g.toplanabilir) return;
         var ys = D.years(ds, g.kod); if (!ys.length) return;
         var y = ys[ys.length - 1], arr = D.values(ds, g.kod, y), st = D.stats(arr); if (!st || st.min <= 0) return;
-        var kat = st.max / st.min; if (kat < 3) return;
+        // en düşük değer sıfıra çok yakınsa "kat" farkı anlamsızlaşır (0,00 ile 0,59 arasında 986 kat): öne çıkarılmaz
+        var kat = st.max / st.min; if (kat < 3 || kat > 100) return;
         var iMax = arr.indexOf(st.max), iMin = arr.indexOf(st.min);
-        out.push({ tur: 'fark', baslik: g.ad + ': iller arasında ' + NF({ maximumFractionDigits: 1 }).format(kat) + ' kat fark', metin: y + ' yılında en yüksek değer ' + D.iller[iMax].ad + ' (' + D.fmt(st.max, g) + '), en düşük değer ' + D.iller[iMin].ad + ' (' + D.fmt(st.min, g) + ').', onem: 30 + Math.min(30, kat), kodlar: [g.kod] });
+        out.push({ tur: 'fark', baslik: g.ad + ': iller arasında ' + NF({ maximumFractionDigits: 1 }).format(kat) + ' kat fark', metin: y + ' yılında en yüksek değer ' + D.iller[iMax].ad + ' (' + fmtB(st.max, g) + '), en düşük değer ' + D.iller[iMin].ad + ' (' + fmtB(st.min, g) + ').', onem: 30 + Math.min(30, kat), kodlar: [g.kod] });
       });
     }
     return out.sort(function (a, b) { return b.onem - a.onem; });
@@ -789,7 +833,11 @@
               : function (v) { return Math.abs(v) < 0.05 ? '%0' : v >= 1000 ? pf(v) : (v > 0 ? '+' : '−') + '%' + nfmt(Math.abs(v), 1); };
             var nn = ch.length, artan = ch.filter(function (x) { return x[1] > esik; }).length;
             var bas = dusen === 0 ? g.ad + ': hiçbir ilçede düşüş yok' : dusen === nn ? g.ad + ': tüm ilçelerde düşüş' : g.ad + ': ' + dusen + ' ilçede düşüş, ' + artan + ' ilçede artış';
-            out.push({ tur: 'degisim', baslik: bas, metin: y0 + '–' + y1 + ' döneminde ' + lc(g.ad) + ' en çok ' + ilcede(up[0]) + ' (' + sp(up[1]) + '), en az ' + ilcede(dn[0]) + ' (' + sp(dn[1]) + ') değişti.' + (dusen && dusen < nn ? ' ' + nn + ' ilçenin ' + ek3(dusen) + ' azaldı.' : ''), onem: 40 + (farkla ? 20 : Math.min(40, Math.abs(up[1] - dn[1]))), kodlar: [g.kod] });
+            out.push({ tur: 'degisim', baslik: bas, metin: y0 + '–' + y1 + ' döneminde ' + lc(g.ad) + ' ' + (up[1] > esik && dn[1] < -esik
+              ? 'en çok ' + ilcede(up[0]) + ' arttı (' + sp(up[1]) + '), en çok ' + ilcede(dn[0]) + ' azaldı (' + sp(dn[1]) + ').'
+              : dn[1] >= -esik && dn[1] <= esik ? 'en çok ' + ilcede(up[0]) + ' arttı (' + sp(up[1]) + '); ' + ilcede(dn[0]) + ' değişmedi.'
+              : dn[1] >= -esik ? 'en çok ' + ilcede(up[0]) + ' (' + sp(up[1]) + '), en az ' + ilcede(dn[0]) + ' (' + sp(dn[1]) + ') arttı.'
+              : 'en çok ' + ilcede(dn[0]) + ' (' + sp(dn[1]) + '), en az ' + ilcede(up[0]) + ' (' + sp(up[1]) + ') azaldı.') + (dusen && dusen < nn ? ' ' + nn + ' ilçenin ' + ek3(dusen) + ' azaldı.' : ''), onem: 40 + (farkla ? 20 : Math.min(40, Math.abs(up[1] - dn[1]))), kodlar: [g.kod] });
           }
         }
         var ks = Object.keys(m1).filter(function (k) { return m1[k] != null; });
@@ -801,7 +849,7 @@
           var vs = ks.map(function (k) { return m1[k]; }), mx = Math.max.apply(null, vs), mn = Math.min.apply(null, vs);
           if (mn > 0 && mx / mn >= 2) {
             var kmx = ks.filter(function (k) { return m1[k] === mx; })[0], kmn = ks.filter(function (k) { return m1[k] === mn; })[0];
-            out.push({ tur: 'fark', baslik: g.ad + ': ilçeler arasında ' + nfmt(mx / mn, 1) + ' kat fark', metin: y1 + ' yılında en yüksek değer ' + adOf(kmx) + ' (' + D.fmt(mx, g) + '), en düşük değer ' + adOf(kmn) + ' (' + D.fmt(mn, g) + ').', onem: 30 + Math.min(30, mx / mn * 3), kodlar: [g.kod] });
+            out.push({ tur: 'fark', baslik: g.ad + ': ilçeler arasında ' + nfmt(mx / mn, 1) + ' kat fark', metin: y1 + ' yılında en yüksek değer ' + adOf(kmx) + ' (' + fmtB(mx, g) + '), en düşük değer ' + adOf(kmn) + ' (' + fmtB(mn, g) + ').', onem: 30 + Math.min(30, mx / mn * 3), kodlar: [g.kod] });
           }
         }
       } else {
