@@ -206,12 +206,14 @@ def eleman_oku(icerik):
     """T028: üniversite satırlarındaki öğretim elemanı sayıları, üniversitenin iline yazılır.
     Döner: {'tr': {...}, 'il': {plaka: {'toplam', 'uye', 'kadin'}}}"""
     sh = _sayfa(icerik)
+    # unvan başlıkları 2017 sonrası 1. satırda; eski tablolarda başlık iki satır olduğu için bir satır aşağıda
+    bas = next((r for r in range(min(10, sh.nrows)) if any(norm(str(sh.cell_value(r, c))).startswith('profesor') for c in range(sh.ncols))), 1)
     grup, cols = None, {}
     for c in range(3, sh.ncols):
-        a = norm(str(sh.cell_value(1, c)))
+        a = norm(str(sh.cell_value(bas, c)))
         if a:
             grup = 'prof' if a.startswith('profesor') else 'doc' if a.startswith('docent') else 'dou' if a.startswith('doktor') else 'og' if a.startswith('ogretim gor') else 'ag' if a.startswith('arastirma') else 'toplam' if a.startswith('toplam') else None
-        z = str(sh.cell_value(2, c)).strip().upper()[:1]
+        z = str(sh.cell_value(bas + 1, c)).strip().upper()[:1]
         if grup and z in ('E', 'K', 'T'):
             cols[c] = (grup, z)
 
@@ -230,7 +232,7 @@ def eleman_oku(icerik):
                 o['uye'] += v
         return o
     out = {'tr': None, 'il': {}}
-    for r in range(3, sh.nrows):
+    for r in range(bas + 2, sh.nrows):
         c0, c1, c2 = (str(sh.cell_value(r, i)).strip() for i in range(3))
         if norm(c0).startswith('toplam'):
             out['tr'] = olc(r)

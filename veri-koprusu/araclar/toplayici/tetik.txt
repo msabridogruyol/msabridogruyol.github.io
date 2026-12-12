@@ -1,2 +1,2 @@
 # Push edilince yalnızca bu kaynaklar toplanır (virgüllü). Boşsa hepsi.
-btk,yok,muhasebat,tuik_sdmx
+yok
