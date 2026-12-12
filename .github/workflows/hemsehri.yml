@@ -1,0 +1,44 @@
+# Veri Köprüsü — Hemşehri haritası verisi (TÜİK ADNKS il × il tabloları)
+# Yılda bir (ADNKS sonuçlarından sonra, 20 Şubat) ve istenince çalışır; betik değişince de çalışır.
+# Çıktı: veri-koprusu/veri/hemsehri.json (+ denetim için hemsehri_ornek.txt). Supabase'e yazmaz, gizli anahtar kullanmaz.
+name: Hemşehri verisi
+
+on:
+  schedule:
+    - cron: '23 5 20 2 *'
+  push:
+    branches: [main]
+    paths: ['veri-koprusu/araclar/toplayici/tuik_hemsehri.py', '.github/workflows/hemsehri.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hemsehri
+  cancel-in-progress: false
+
+jobs:
+  topla:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r veri-koprusu/araclar/toplayici/requirements.txt
+      - name: Topla
+        run: python veri-koprusu/araclar/toplayici/tuik_hemsehri.py --cikti /tmp/hemsehri
+      - name: İşle
+        if: always()
+        run: |
+          git config user.name "veri-toplayici"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch --depth=1 origin main
+          git checkout -q -f -B main origin/main
+          cp /tmp/hemsehri/hemsehri_ornek.txt veri-koprusu/veri/ 2>/dev/null || true
+          cp /tmp/hemsehri/hemsehri.json veri-koprusu/veri/ 2>/dev/null || true
+          git add veri-koprusu/veri/hemsehri.json veri-koprusu/veri/hemsehri_ornek.txt 2>/dev/null || true
+          if git diff --cached --quiet; then echo "Değişiklik yok."; else
+            git commit -m "Hemşehri verisi: $(date -u +%Y-%m-%d)"; git push origin main; fi
