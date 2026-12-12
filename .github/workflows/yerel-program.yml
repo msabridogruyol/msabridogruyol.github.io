@@ -1,5 +1,5 @@
 # Veri Köprüsü — bilgisayarda çalışan toplayıcı programını (VeriKoprusuToplayici.exe) derler.
-# Yurt dışından erişime kapalı kaynaklar (DERBİS, Sanayi Bakanlığı teşvik belgeleri) bu programla kullanıcının bilgisayarından çekilir.
+# Yurt dışından erişime kapalı kaynaklar (DERBİS, Sanayi Bakanlığı teşvik belgeleri, SİM hava kalitesi) bu programla kullanıcının bilgisayarından çekilir.
 # Program "yerel-program" sürümüne eklenir; yönetim panelindeki bağlantı hep en son derlemeyi indirir.
 name: Yerel program
 
@@ -13,6 +13,7 @@ on:
       - 'veri-koprusu/araclar/toplayici/ortak.py'
       - 'veri-koprusu/araclar/toplayici/tuik_sdmx.py'
       - 'veri-koprusu/araclar/toplayici/sanayi.py'
+      - 'veri-koprusu/araclar/toplayici/hava.py'
       - 'veri-koprusu/araclar/toplayici/katalog.json'
       - 'veri-koprusu/araclar/toplayici/surum_bilgisi.txt'
       - '.github/workflows/yerel-program.yml'
@@ -43,7 +44,7 @@ jobs:
           --add-data "../../assets/ilceler.json;assets"
           --add-data "katalog.json;."
           --version-file surum_bilgisi.txt
-          --hidden-import derbis --hidden-import ortak --hidden-import tuik_sdmx --hidden-import sanayi --hidden-import openpyxl --hidden-import xlrd
+          --hidden-import derbis --hidden-import ortak --hidden-import tuik_sdmx --hidden-import sanayi --hidden-import hava --hidden-import openpyxl --hidden-import xlrd
           yerel.py
       - name: Programı dene
         run: veri-koprusu/araclar/toplayici/dist/VeriKoprusuToplayici.exe --deneme

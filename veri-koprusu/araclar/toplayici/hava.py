@@ -3,6 +3,8 @@
 """Çevre, Şehircilik ve İklim Değişikliği Bakanlığı — Sürekli İzleme Merkezi (SİM) hava kalitesi istasyonları.
 
 Kaynak: https://sim.csb.gov.tr/STN/STN_Report/StationDataDownloadNew (İstasyon Veri İndirme raporu)
+Site yurt dışından gelen bağlantılara kapalıdır (GitHub sunucularından bağlantı zaman aşımına uğrar); bu nedenle
+bilgisayarda çalışan toplayıcıyla (yerel.py, VeriKoprusuToplayici.exe) çekilir.
   GET  /STN/STN_Report/StationDataDownloadNew          sayfa: form doğrulama anahtarı (__RequestVerificationToken) ve çerez
   GET  /STN/STN_Report/StationDataDownloadNewDefaults  istasyon listesi (id, ad, il kimliği) ve il listesi
   POST /STN/STN_Report/StationDataDownloadNewData       istasyon başına günlük ortalamalar (DataPeriods=16), çok yıllık tek istek

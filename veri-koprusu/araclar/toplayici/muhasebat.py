@@ -110,12 +110,13 @@ def kurumsal_oku(icerik):
     """{'bel': {plaka: toplam}, 'ioi': {plaka: toplam}}, tam_yil(bool)"""
     sayfalar = excel_sayfalar(icerik)
     rows = sayfalar[0][1]
-    bas = next((i for i, r in enumerate(rows[:15]) if any(norm(hucre_metin(x)) == 'toplam' for x in r)), None)
+    # 2015 ve sonrası: çeyrek sütunları + TOPLAM; 2012–2014: birikimli sütunlar (Ocak-Mart … Ocak-Aralık), yıllık toplam Ocak-Aralık
+    bas = next((i for i, r in enumerate(rows[:15]) if any(norm(hucre_metin(x)) in ('toplam', 'ocak aralik') for x in r)), None)
     if bas is None:
-        raise ValueError('başlık satırı (TOPLAM) bulunamadı')
+        raise ValueError('başlık satırı (TOPLAM ya da Ocak-Aralık) bulunamadı')
     h = [norm(hucre_metin(x)) for x in rows[bas]]
-    ti = h.index('toplam')
-    ceyrek = [i for i, x in enumerate(h) if x and x != 'toplam' and i < ti]
+    ti = h.index('toplam') if 'toplam' in h else h.index('ocak aralik')
+    ceyrek = [i for i, x in enumerate(h) if x and x != 'toplam' and i < ti] if h[ti] == 'toplam' else []
     out, bolum, tam = {'bel': {}, 'ioi': {}}, None, True
     for r in rows[bas + 1:]:
         if len(r) <= ti:
@@ -124,7 +125,7 @@ def kurumsal_oku(icerik):
         n = norm(ad)
         if re.match(r'^i\s*belediyeler', n):
             bolum = 'bel'
-            tam = all(sayi(r[i]) not in (None, 0) for i in ceyrek)
+            tam = all(sayi(r[i]) not in (None, 0) for i in ceyrek) and sayi(r[ti]) not in (None, 0)
             continue
         if re.match(r'^ii\s*il ozel', n):
             bolum = 'ioi'

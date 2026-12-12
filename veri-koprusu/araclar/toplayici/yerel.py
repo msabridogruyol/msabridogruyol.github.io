@@ -3,7 +3,7 @@
 """Veri Köprüsü — bilgisayarda çalışan toplayıcı.
 
 Yurt dışından erişime kapalı kaynakları (DERBİS dernek istatistikleri, Sanayi ve Teknoloji Bakanlığı yatırım teşvik
-belgeleri) sizin bilgisayarınızdan çeker. TÜİK taraması isteğe bağlıdır: VeriKoprusuToplayici.exe tuik_sdmx
+belgeleri, Çevre Bakanlığı hava kalitesi istasyonları) sizin bilgisayarınızdan çeker. TÜİK taraması isteğe bağlıdır: VeriKoprusuToplayici.exe tuik_sdmx
 Çift tıklayınca çalışır; sonuç İndirilenler\\VeriKoprusu klasörüne paket olarak yazılır ve yönetim paneli açılır.
 Panelde "Otomatik veri kaynakları" kartındaki "Bilgisayardan yükle" ile dosyayı seçip yayına eklersiniz.
 Şifre, oturum ya da anahtar kullanmaz; yalnızca herkese açık istatistik sayfalarının verisini okur.
@@ -22,6 +22,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import json  # noqa: E402
 
 import derbis  # noqa: E402
+import hava  # noqa: E402
 import sanayi  # noqa: E402
 import tuik_sdmx  # noqa: E402
 from ortak import BURADA, CIKTI, oturum  # noqa: E402
@@ -30,6 +31,7 @@ PANEL = 'https://msabridogruyol.com/admin.html'
 # (kimlik, ad, işlev, varsayılan): varsayılanlar çift tıklayınca çalışır; diğerleri yalnızca adı verilince
 KAYNAKLAR = [('derbis', 'DERBİS dernek istatistikleri', derbis.topla, True),
              ('sanayi', 'Sanayi ve Teknoloji Bakanlığı yatırım teşvik belgeleri', sanayi.topla, True),
+             ('hava', 'Çevre Bakanlığı hava kalitesi istasyonları (SİM; 10–20 dakika sürebilir)', hava.topla, True),
              ('tuik_sdmx', 'TÜİK Veri Portalı (tüm il/ilçe veri setleri; uzun sürer)', tuik_sdmx.topla, False)]
 
 

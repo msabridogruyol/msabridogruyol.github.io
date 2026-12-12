@@ -113,11 +113,21 @@ def _topla(a, b):
         a[k] = a.get(k, 0.0) + v
 
 
+def baslik_satiri(sh):
+    """Düzey başlıklarının (ÖNLİSANS / LİSANS …) bulunduğu satır. 2017 ve sonrası tablolarda 1. satır;
+    2014–2016 tablolarında başlık iki satır (Türkçe + İngilizce) olduğu için 2. satır."""
+    for r in range(min(10, sh.nrows)):
+        if any(_duzey(str(sh.cell_value(r, c))) == 'onlisans' for c in range(sh.ncols)):
+            return r
+    return 1
+
+
 def il_ilce_oku(icerik):
     """T101/T102/M102 biçimi. Döner: {'tr': ölçü, 'il': {plaka: ölçü}, 'ilce': {kod: ölçü},
     'uni': {ad: {'tur', 'yer': [(plaka, ilceKod)]}}, 'eslesmeyen': [...]}"""
     sh = _sayfa(icerik)
-    cols = sutunlar(sh)
+    bas = baslik_satiri(sh)
+    cols = sutunlar(sh, bas, bas + 2)
     by_il_ad = {norm(v['ad']) for v in iller()[0].values()}
     out = {'tr': None, 'il': {}, 'ilce': {}, 'uni': {}, 'uni_ilce': {}, 'eslesmeyen': [], 'ozet_il': []}
     uni, plaka, uni_il, uni_ilce = None, None, {}, {}
@@ -127,11 +137,12 @@ def il_ilce_oku(icerik):
         if bekleyen and not bekleyen[2] and bekleyen[1]:
             _topla(out['il'].setdefault(bekleyen[0], {}), bekleyen[1])
         bekleyen[:] = []
-    for r in range(4, sh.nrows):
+    for r in range(bas + 3, sh.nrows):
         c0 = str(sh.cell_value(r, 0)).strip()
         c1 = str(sh.cell_value(r, 1)).strip()
         c2 = str(sh.cell_value(r, 2)).strip()
-        if norm(c0).startswith('toplam'):
+        # Türkiye toplamı: "TOPLAM" etiketli satır; 2015-2016 tablosunda etiketsiz ilk veri satırı
+        if norm(c0).startswith('toplam') or (r == bas + 3 and not (c0 or c1 or c2) and out['tr'] is None and _olcu(sh, r, cols)):
             out['tr'] = _olcu(sh, r, cols)
             out['tr_genel'] = sum(_v(sh, r, c) or 0 for c, (d, _, z) in cols.items() if d == 'toplam' and z == 'T')
             out['sutunlar'] = cols

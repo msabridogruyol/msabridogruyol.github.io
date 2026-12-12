@@ -51,41 +51,50 @@ def pdf_metin(veri):
 
 
 def oku(metin):
-    """{plaka: {kod: {yıl: değer}}} — her sayfa bir il."""
+    """{plaka: {kod: {yıl: değer}}} — her sayfa bir il.
+    Sayfa düzeni: ilk satırda yıllar, sonra il adı; her gösterge Türkçe ad satırı ve onun altında parantez içinde
+    İngilizce ad + yıl değerleri (eski düzende değerler Türkçe adın yanında da olabilir)."""
     out = {}
     for sayfa in metin.split('\f'):
         satirlar = [s for s in sayfa.splitlines() if s.strip()]
-        if not satirlar:
+        if len(satirlar) < 3:
             continue
-        pl = il_plaka(satirlar[0].strip())
-        if not pl:
-            continue
-        yillar = None
-        for s in satirlar[1:8]:
-            ys = re.findall(r'\b(20\d\d)\b', s)
-            if len(ys) >= 3 and not re.search(r'[a-zçğıöşü]{4,}', s, re.I):
+        yillar, pl = None, None
+        for s in satirlar[:4]:
+            t = s.strip()
+            ys = re.findall(r'\b(20\d\d)\b', t)
+            if yillar is None and len(ys) >= 3 and not re.search(r'[a-zçğıöşü]{4,}', t, re.I):
                 yillar = [int(y) for y in ys]
-                break
-        if not yillar:
+            elif pl is None and not re.search(r'\d', t):
+                pl = il_plaka(t)
+        if not yillar or not pl:
             continue
         d = out.setdefault(pl, {})
+        etiket = None
         for s in satirlar:
-            etiket = re.split(r'\s{2,}|\(|\d', s.strip(), maxsplit=1)[0]
-            n = norm(etiket)
-            if not n:
+            t = s.strip()
+            if t.startswith('('):
+                govde, ad = re.sub(r'\([^)]*\)', ' ', t), etiket
+            else:
+                ad = re.split(r'\s{2,}', t, maxsplit=1)[0]
+                govde = t[len(ad):]
+                if not SAYI.search(re.sub(r'\([^)]*\)', ' ', govde)):
+                    etiket = ad   # değerler bir alt satırda
+                    continue
+                govde = re.sub(r'\([^)]*\)', ' ', govde)
+            if not ad:
+                continue
+            n = norm(ad)
+            vs = [v for v in (sayi(x) for x in SAYI.findall(govde)) if v is not None]
+            if not vs:
                 continue
             for kod, desen, _, _ in SATIRLAR:
                 if re.search(desen, n) and kod not in d:
-                    govde = s.strip()[len(etiket):]
-                    govde = re.sub(r'\([^)]*\)', ' ', govde)
-                    vs = [sayi(x) for x in SAYI.findall(govde)]
-                    vs = [v for v in vs if v is not None]
-                    if not vs:
-                        break
                     # boş hücreler: değerler en yeni yıllara hizalanır
                     ys = yillar[-len(vs):] if len(vs) <= len(yillar) else yillar
                     d[kod] = {y: v for y, v in zip(ys, vs[-len(ys):])}
                     break
+            etiket = None
     return out
 
 
