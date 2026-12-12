@@ -160,7 +160,7 @@
    "kaynak_id": "yok",
    "kaynak": "YÖK Yükseköğretim İstatistikleri",
    "url": "https://istatistik.yok.gov.tr/",
-   "alindi": "2026-12-12T07:48:39Z",
+   "alindi": "2026-12-12T08:32:59Z",
    "durum": "kismi",
    "il_gosterge": 13,
    "ilce_gosterge": 11,
@@ -170,20 +170,14 @@
    ],
    "mesajlar": [
     "2016-2017 yeni: tablo denetimi başarısız, yıl atlandı: toplam: il toplamı 959274, Türkiye satırı 952935; lisansustu: il toplamı 135774, Türkiye satırı 127881",
-    "Öğretim elemanı sayısı: 2016 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "Öğretim elemanı sayısı: 2015 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "Öğretim elemanı sayısı: 2014 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "Öğretim üyesi sayısı: 2016 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "Öğretim üyesi sayısı: 2015 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "Öğretim üyesi sayısı: 2014 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
     "645 ilçede 832 üniversite birimi (2025-2026)."
    ],
    "dosya": "yok.json",
-   "boyut": 1002102,
+   "boyut": 1003528,
    "ekler": [
     "yok_ilce_universiteler.json"
    ],
-   "sure_sn": 180
+   "sure_sn": 184
   },
   "iskur": {
    "kaynak_id": "iskur",
@@ -810,5 +804,5 @@
    "sure_sn": 5
   }
  },
- "guncelleme": "2026-12-12T08:27:56Z"
+ "guncelleme": "2026-12-12T08:32:59Z"
 }
