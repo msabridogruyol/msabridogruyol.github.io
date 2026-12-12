@@ -28,22 +28,16 @@ def btk(s):
     r = getir(s, B.SAYFA, timeout=60)
     bl = B.bultenler(r.text)
     out = [f'bülten: {x}' for x in bl]
-    for son, ilk, u in bl[:2]:
+    for son, ilk, u in bl[:1] + bl[5:6]:
         f = getir(s, u, timeout=180)
         m = B.pdf_metin(f.content)
         sayfalar = m.split('\f')
         out.append(f'\n==== {ilk}-{son} {u} sayfa={len(sayfalar)}')
         # il sayfalarından ilk ikisi ve Türkiye sayfası
-        n = 0
-        for sf in sayfalar:
+        for i, sf in enumerate(sayfalar):
             sat = [x for x in sf.splitlines() if x.strip()]
-            if not sat:
-                continue
-            if n < 3 or re.search(r'türkiye|turkiye', sat[0], re.I):
-                out.append('---- SAYFA ----\n' + '\n'.join(sat[:80]))
-                n += 1
-            if n >= 4:
-                break
+            if sat and (6 <= i <= 12 or re.search(r'AFYON|Afyon', sf)):
+                out.append(f'---- SAYFA {i} ----\n' + '\n'.join(sat[:90]))
         d = B.oku(m)
         out.append(f'oku(): {len(d)} il; ilk ilin kodları: ' + json.dumps({k: v for k, v in list(d.items())[:1]}, ensure_ascii=False)[:800])
     yaz('btk.txt', '\n'.join(out))

@@ -391,12 +391,22 @@
   },
   {
    "id": "DF_EVLENME_AKRABA_EVLILIK+V1.0",
-   "ad": "Akraba evliliği",
+   "ad": "Akraba evliliği oranı",
    "kat": "Nüfus ve Demografi",
-   "kod": "evlenme_akraba_evlil",
+   "kod": "evlenme_akraba_oran",
+   "toplanabilir": false,
+   "birim": "%",
+   "filtre": {"İstatistiksel Gösterge": "Akraba Evliliği Oranı"},
+   "not": "Tabloda üç ölçü var (oran, akraba evliliği sayısı, toplam evlenme); filtre olmadan toplam evlenme seçiliyordu."
+  },
+  {
+   "id": "DF_EVLENME_AKRABA_EVLILIK+V1.0",
+   "ad": "Akraba evliliği sayısı",
+   "kat": "Nüfus ve Demografi",
+   "kod": "evlenme_akraba_sayi",
    "toplanabilir": true,
-   "kapali": true,
-   "not": "Kapatıldı: filtre tanımlı olmadığı için akraba evliliği sayısı yerine toplam evlenme sayısı alınıyordu (il il evlenme sayısıyla aynı). Akraba boyutunun filtresi tanımlanınca açılabilir."
+   "birim": "Evlilik",
+   "filtre": {"İstatistiksel Gösterge": "Akraba Evliliği Sayısı"}
   },
   {
    "id": "DF_DOGUM_GDH_C+V1.0",
