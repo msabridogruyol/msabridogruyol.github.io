@@ -1522,3 +1522,8 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 @media print{.kent-secim{display:none!important}.kent-ek__tablo{font-size:7pt}.kent-ek__tablo tr{break-inside:avoid}}
 .kent-hemsehri .kent-tablo th{white-space:normal}
 @media (max-width:600px){.kent-ek__tablo td:first-child{min-width:9rem}}
+/* rapor şekilleri: soluk çapraz kaynak yazısı (ekranda ve çıktıda; içeriğin üstünde, tıklamayı engellemez) */
+.kent-sekil__ic{position:relative;overflow:hidden;container-type:inline-size}
+.kent-sekil__ic::after{content:"Veri Köprüsü · msabridogruyol.com";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-22deg);white-space:nowrap;
+  font:700 1.5rem/1 var(--sans,system-ui,sans-serif);font-size:clamp(.7rem,3.8cqi,1.7rem);letter-spacing:.02em;color:#7D1D33;opacity:.07;pointer-events:none;user-select:none;z-index:2}
+@media print{.kent-sekil__ic::after{opacity:.08;-webkit-print-color-adjust:exact;print-color-adjust:exact}}

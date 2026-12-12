@@ -185,7 +185,7 @@
       (a.some(function (x) { return x == null; }) && !(g && g.yokGizle) ? '<span><i class="yok"></i>Veri yok</span>' : '') + '</div>';
   }
   function sekil(tur, baslik, ic, not, kay) {
-    return '<figure class="kent-sekil" data-tur="' + tur + '">' + ic + '<figcaption><b>' + tur + ' 0:</b> ' + esc(baslik) + (not ? '<span>' + esc(not) + '</span>' : '') + (kay ? '<span class="kent-kaynak">' + kay + '</span>' : '') + '</figcaption></figure>';
+    return '<figure class="kent-sekil" data-tur="' + tur + '"><div class="kent-sekil__ic">' + ic + '</div><figcaption><b>' + tur + ' 0:</b> ' + esc(baslik) + (not ? '<span>' + esc(not) + '</span>' : '') + (kay ? '<span class="kent-kaynak">' + kay + '</span>' : '') + '</figcaption></figure>';
   }
   /* Türkiye haritası: seçili illerin konumu ya da bir göstergenin 81 il dağılımı (seçili iller kalın çerçeveli)
      sec: il sıraları dizisi (boş olabilir), etiket: haritaya yazılacak ad */
