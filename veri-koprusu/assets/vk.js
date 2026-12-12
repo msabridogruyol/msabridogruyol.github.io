@@ -317,7 +317,7 @@
     var yok = function (m) { ST.bulunamadi = m; setHash('', null, true); return route(); };
     if (p0 === 'il' && r.p[1] && !VK.bySlug[r.p[1]]) return yok('"' + r.p[1] + '" adında bir il bulunamadı. Haritadan ya da aramadan il seçebilirsiniz.');
     if (p0 === 'tema' && r.p[1] && ST.temalar && !ST.temalar.some(function (x) { return x.slug === r.p[1]; })) return yok('"' + r.p[1] + '" adında bir tema bulunamadı.');
-    if (p0 && !/^(tema|il|karsilastir|urun|urunler|rapor|analiz|analizler|iliskiler|dunya|kaynaklar|kaynak)$/.test(p0)) return yok('Aradığınız sayfa bulunamadı.');
+    if (p0 && !/^(tema|il|karsilastir|urun|urunler|rapor|analiz|analizler|iliskiler|dunya|kaynaklar|kaynak|hemsehri)$/.test(p0)) return yok('Aradığınız sayfa bulunamadı.');
     bulunamadiGoster();
     if (r.q.il) { var il = VK.bySlug[r.q.il]; if (il) ST.il = il.kod - 1; }
     document.querySelectorAll('.vk-tab').forEach(function (a) { a.removeAttribute('aria-current'); });
@@ -385,6 +385,13 @@
       if (r.q.x && ST.ds.byKod[r.q.x] && r.q.y && ST.ds.byKod[r.q.y]) { ST.sxInit = true; $('sx').value = r.q.x; $('sy').value = r.q.y; }
       show('iliski'); setAccent('#2a78d6'); renderIliski();
       setMeta('Göstergeler arası ilişkiler | Veri Köprüsü', '81 il için iki göstergenin ilişkisini dağılım grafiği ve korelasyonla inceleyin.');
+    } else if (p0 === 'hemsehri' && ST.has) {
+      show('hemsehri'); setAccent('#7D1D33');
+      var hk = $('hemsehri');
+      hemsehriYukle().then(function () { return window.VKHemsehri.ciz(hk, r.q); }).then(function (o) {
+        var hsT = { kutuk: 'nüfusa kayıtlı olanlar', dogum: 'doğanlar', fark: 'kayıt ve doğum yeri farkı' }[o.tur];
+        setMeta(o.ad + ' hemşehri haritası: ' + hsT + ' | Veri Köprüsü', o.ad + ' ile nüfusa kayıtlı olanların ve orada doğanların Türkiye\'nin hangi illerinde yaşadığı; il il harita, en çok 10 il ve iki ölçütün farkı (TÜİK ADNKS).');
+      }).catch(function () { hk.innerHTML = '<p class="vk-none">Hemşehri haritası yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>'; });
     } else if (p0 === 'dunya') {
       show('dunya'); setAccent('#2a78d6'); renderDunya();
       setMeta('Türkiye ve dünya | Veri Köprüsü', 'Türkiye\'nin OECD, AB, G20 ve komşu ülkelerle karşılaştırması.');
@@ -3151,6 +3158,8 @@
   var analiz2P = null;
   var kentP = null;
   function kentYukle() { if (!kentP) kentP = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-kent.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { kentP = null; no(new Error('kent')); }; document.head.appendChild(sc); }); return kentP; }
+  var hemsehriP = null;
+  function hemsehriYukle() { if (!hemsehriP) hemsehriP = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-hemsehri.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { hemsehriP = null; no(new Error('hemsehri')); }; document.head.appendChild(sc); }); return hemsehriP; }
   var urunP = null;
   function urunYukle() { if (!urunP) urunP = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-urun.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { urunP = null; no(new Error('urun')); }; document.head.appendChild(sc); }); return urunP; }
   function analiz2Yukle() { if (!analiz2P) analiz2P = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-analiz.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { analiz2P = null; no(new Error('analiz')); }; document.head.appendChild(sc); }); return analiz2P; }
