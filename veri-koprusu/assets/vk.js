@@ -1591,7 +1591,7 @@
         if (parca.every(function (p) { return metin.indexOf(p) >= 0; })) bul.push({ t: t, a: a, gr: gr, x: x, bas: trK(x.g.ad).indexOf(parca[0]) === 0 });
       }); }); }); });
       bul.sort(function (p, r) { return r.bas - p.bas; });
-      sag.innerHTML = bul.length ? '<p class="vk-gs__bas">' + bul.length + ' gösterge' + (bul.length > 60 ? ', ilk 60' : '') + '</p>' + bul.slice(0, 60).map(function (b) {
+      sag.innerHTML = bul.length ? '<p class="vk-gs__bas">' + bul.length + ' gösterge</p>' + bul.map(function (b) {
         var bos = !yilf(b.x.g).length;
         return '<button type="button" role="option" class="vk-gs__oge" data-kod="' + b.x.g.kod + '" aria-selected="' + (b.x === yer.x) + '"' + (bos ? ' disabled' : '') + '><span>' + esc(b.gr.tek ? b.x.g.ad : b.gr.ad + ' › ' + etiketGuzel(b.x.etiket)) + '</span><small>' + esc((tekTema ? '' : b.t.ad + ' › ') + b.a.ad) + ' · ' + yilMetin(b.x.g) + '</small></button>';
       }).join('') : '<p class="vk-none">“' + esc(inp.value) + '” geçen gösterge yok.' + (/İlçe/.test(iz) ? ' Bazı veriler (ör. hayvan sayıları) yalnızca il düzeyinde yayımlanır.' : ' Daha kısa bir kelime deneyin.') + '</p>';
