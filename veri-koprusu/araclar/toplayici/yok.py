@@ -212,7 +212,7 @@ def eleman_oku(icerik):
     for c in range(3, sh.ncols):
         a = norm(str(sh.cell_value(bas, c)))
         if a:
-            grup = 'prof' if a.startswith('profesor') else 'doc' if a.startswith('docent') else 'dou' if a.startswith('doktor') else 'og' if a.startswith('ogretim gor') else 'ag' if a.startswith('arastirma') else 'toplam' if a.startswith('toplam') else None
+            grup = 'prof' if a.startswith('profesor') else 'doc' if a.startswith('docent') else 'dou' if a.startswith('doktor') or a.startswith('yardimci docent') or a.startswith('yrd') else 'og' if a.startswith('ogretim gor') else 'ag' if a.startswith('arastirma') else 'toplam' if a.startswith('toplam') else None
         z = str(sh.cell_value(bas + 1, c)).strip().upper()[:1]
         if grup and z in ('E', 'K', 'T'):
             cols[c] = (grup, z)
