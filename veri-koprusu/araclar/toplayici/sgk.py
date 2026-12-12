@@ -11,6 +11,7 @@ Aralık değeri alınır; 12 ayı tamamlanmamış yıl alınmaz. Sağlık ve Mal
 Türkiye düzeyinde olduğu için varsayılan olarak çekilmez.
 """
 import json
+import re
 import os
 import sys
 
@@ -43,6 +44,10 @@ def ham_paket(ham, paket):
         kod = D.kod_uret(g, kullanilan)
         paket.kodlar.add(kod)
         birim = {'Kisi': 'Kişi'}.get(d['birim'], d['birim'])
+        # SGK iş yeri ve aylık/gelir dosyası tablolarında birim "Bin Adet" yazıyor ama değerler gerçek adet
+        # (Türkiye'de 2,3 milyon iş yeri, 45 bin kamu iş yeri, 16 milyon aylık dosyası; 20 tablonun hepsi denetlendi)
+        if re.match(r'(?i)^bin\s+adet$', (birim or '').strip()):
+            birim = 'Adet'
         gg = {'kod': kod, 'ad': D.re.sub(r'^\d+\.', '', g).strip(), 'kategori': D.TEMA.get(cat, 'Genel'), 'birim': birim,
               'kaynak': 'SGK', 'aciklama': f'SGK Veri Uygulaması, {cat}. Yıllık değer: ' + ('yıl toplamı' if akim else 'yıl sonu (Aralık)') + '.',
               'toplanabilir': True, 'ondalik': 0}

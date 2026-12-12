@@ -308,8 +308,11 @@
     ds.gostergeler.forEach(cozAd); (ds.ilce_gostergeler || []).forEach(cozAd);
     // Kaynak tanımında yanlış olduğu doğrulanan birimler (veri yeniden yayımlanana kadar burada düzeltilir; toplayıcıda da BIRIM_KESIN)
     var BIRIM_DUZELT = { tuik_nufus_t4_dogum_yeri_bilinm: '%', tuik_nufus_t4_farkli_bir_ilde_d: '%', tuik_nufus_t4_yurt_disinda_doga: '%', tuik_nufus_t4_ikamet_ettikleri: '%',
-      tdb_uh_bh_gsyh_hacim_23: 'Bin TL (zincirlenmiş hacim)', tuik_resmi_ilan_kontenjan: 'Adet' };
+      tdb_uh_bh_gsyh_hacim_23: 'Bin TL (zincirlenmiş hacim)', tuik_resmi_ilan_kontenjan: 'Adet', tdb_uh_bh_katki: 'Puan' };
     ds.gostergeler.concat(ds.ilce_gostergeler || []).forEach(function (g) { if (BIRIM_DUZELT[g.kod]) g.birim = BIRIM_DUZELT[g.kod]; });
+    // SGK iş yeri ve aylık/gelir dosyası tablolarında birim "Bin Adet" yazıyor, değerler ise gerçek adettir
+    // (Türkiye'de 2,3 milyon iş yeri, 45 bin kamu iş yeri, 16 milyon aylık dosyası; 20 tablonun hepsi denetlendi). Toplayıcıda da düzeltildi.
+    ds.gostergeler.forEach(function (g) { if (g.kaynak === 'SGK' && /^bin adet$/i.test((g.birim || '').trim())) g.birim = 'Adet'; });
     var kodlar = ds.gostergeler.map(function (g) { return g.kod; });
     ds.byKod = {}; ds.gostergeler.forEach(function (g) { ds.byKod[g.kod] = g; });
     ds.hatalar = [];
