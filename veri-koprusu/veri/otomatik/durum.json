@@ -160,7 +160,7 @@
    "kaynak_id": "yok",
    "kaynak": "YÖK Yükseköğretim İstatistikleri",
    "url": "https://istatistik.yok.gov.tr/",
-   "alindi": "2026-12-12T08:32:59Z",
+   "alindi": "2026-12-12T08:37:41Z",
    "durum": "kismi",
    "il_gosterge": 13,
    "ilce_gosterge": 11,
@@ -173,7 +173,7 @@
     "645 ilçede 832 üniversite birimi (2025-2026)."
    ],
    "dosya": "yok.json",
-   "boyut": 1003528,
+   "boyut": 1003652,
    "ekler": [
     "yok_ilce_universiteler.json"
    ],
@@ -804,5 +804,5 @@
    "sure_sn": 5
   }
  },
- "guncelleme": "2026-12-12T08:32:59Z"
+ "guncelleme": "2026-12-12T08:37:41Z"
 }
