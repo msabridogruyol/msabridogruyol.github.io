@@ -1,0 +1,52 @@
+# Geçici kaynak incelemesi: okunamayan kaynakların ham yapısını "inceleme" dalına yazar; ana dala dokunmaz.
+name: Kaynak incelemesi
+
+on:
+  push:
+    branches: [main]
+    paths: ['veri-koprusu/araclar/toplayici/inceleme.py', '.github/workflows/inceleme.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  incele:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        kaynak: [btk, hava, yok, muhasebat, akraba]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          pip install -r veri-koprusu/araclar/toplayici/requirements.txt
+          sudo apt-get install -y -q poppler-utils
+          if [ "${{ matrix.kaynak }}" = "yok" ]; then python -m playwright install --with-deps chromium; fi
+      - run: python veri-koprusu/araclar/toplayici/inceleme.py /tmp/inceleme/${{ matrix.kaynak }} ${{ matrix.kaynak }}
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inceleme-${{ matrix.kaynak }}
+          path: /tmp/inceleme/
+          retention-days: 3
+  yaz:
+    needs: incele
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: inceleme-*
+          merge-multiple: true
+          path: inceleme/
+      - run: |
+          cd inceleme
+          git init -q -b inceleme
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Kaynak incelemesi"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" inceleme
