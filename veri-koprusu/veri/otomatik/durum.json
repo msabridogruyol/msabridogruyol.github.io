@@ -40,16 +40,16 @@
    "kaynak_id": "tuik_sdmx",
    "kaynak": "TÜİK Veri Portalı",
    "url": "https://veriportali.tuik.gov.tr/tr/bulk-download",
-   "alindi": "2026-12-04T06:58:33Z",
+   "alindi": "2026-12-12T08:27:56Z",
    "durum": "tamam",
-   "il_gosterge": 142,
+   "il_gosterge": 146,
    "ilce_gosterge": 4,
    "yillar": [
-    "2001",
+    "2000",
     "2025"
    ],
    "mesajlar": [
-    "Portalda 541 veri seti var; 59 tanesi katalogda tanımlı, 13 tanesi otomatik taranıyor.",
+    "Portalda 562 veri seti var; 60 tanesi katalogda tanımlı, 45 tanesi otomatik taranıyor.",
     "Atık hizmeti verilen belediye sayısı: ad düzeltildi: Belediye atık hizmeti → Atık hizmeti verilen belediye sayısı",
     "Atık hizmeti verilen belediye sayısı: sayı (toplanabilir) olarak işaretlendi (elle)",
     "Belediye atık yönetimi – Atık Hizmeti Veren Belediye Sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
@@ -65,18 +65,18 @@
     "Girişim doğum ve ölüm göstergeleri – Doğan Girişimler (ilin Türkiye içindeki payı, %): Türkiye değeri kaldırıldı (pay dağılımında anlamsız)",
     "Girişim doğum ve ölüm göstergeleri – Ölen Girişimler (ilin Türkiye içindeki payı, %): değerler illerin Türkiye içindeki payı; ad ve tür düzeltildi",
     "Girişim doğum ve ölüm göstergeleri – Ölen Girişimler (ilin Türkiye içindeki payı, %): Türkiye değeri kaldırıldı (pay dağılımında anlamsız)",
-    "İl/ilçe merkezi ve belde/köy nüfusu – Belde ve köyler: son verisi 2012 yılına ait; güncelliğini yitirmiş seri alınmadı.",
-    "İl/ilçe merkezi ve belde/köy nüfusu – Belde ve köyler: il düzeyinde yeterli veri yok, alınmadı.",
-    "Yıllık nüfus artış hızı (‰), ilçe tablosundan: ad düzeltildi: Yıllık nüfus artış hızı (ilçe) → Yıllık nüfus artış hızı (‰), ilçe tablosundan",
-    "Medeni duruma göre nüfus – Bilinmeyen: il düzeyinde yeterli veri yok, alınmadı."
+    "Doğum yeri durumuna göre nüfus – Doğum yeri bilinmeyen (%): birim düzeltildi: Kişi → %",
+    "Doğum yeri durumuna göre nüfus – Farklı bir ilde doğanlar (%): birim düzeltildi: Kişi → %",
+    "Doğum yeri durumuna göre nüfus – Yurt dışında doğanlar (%): birim düzeltildi: Kişi → %",
+    "Doğum yeri durumuna göre nüfus – İkamet ettikleri ilde doğanlar (%): birim düzeltildi: Kişi → %"
    ],
    "dosya": "tuik_sdmx.json",
-   "boyut": 1166630,
+   "boyut": 1224995,
    "ekler": [
     "tuik_sdmx_piramit.json",
     "tuik_sdmx_tarama.json"
    ],
-   "sure_sn": 912
+   "sure_sn": 2560
   },
   "tuik_cip": {
    "kaynak_id": "tuik_cip",
@@ -160,24 +160,16 @@
    "kaynak_id": "yok",
    "kaynak": "YÖK Yükseköğretim İstatistikleri",
    "url": "https://istatistik.yok.gov.tr/",
-   "alindi": "2026-12-04T06:46:43Z",
+   "alindi": "2026-12-12T07:48:39Z",
    "durum": "kismi",
    "il_gosterge": 13,
    "ilce_gosterge": 11,
    "yillar": [
-    "2017",
+    "2014",
     "2025"
    ],
    "mesajlar": [
-    "2016-2017 ogrenci: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
-    "2016-2017 yeni: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
-    "2016-2017 mezun: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
-    "2015-2016 ogrenci: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
-    "2015-2016 yeni: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
-    "2015-2016 mezun: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
-    "2014-2015 ogrenci: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
-    "2014-2015 yeni: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
-    "2014-2015 mezun: tablo denetimi başarısız, yıl atlandı: \"onlisans\" sütunu bulunamadı; \"lisans\" sütunu bulunamadı; \"yl\" sütunu bulunamadı; \"toplam\" sütunu bulunamadı; Türkiye toplam satırı okunamadı",
+    "2016-2017 yeni: tablo denetimi başarısız, yıl atlandı: toplam: il toplamı 959274, Türkiye satırı 952935; lisansustu: il toplamı 135774, Türkiye satırı 127881",
     "Öğretim elemanı sayısı: 2016 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
     "Öğretim elemanı sayısı: 2015 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
     "Öğretim elemanı sayısı: 2014 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
@@ -187,11 +179,11 @@
     "645 ilçede 832 üniversite birimi (2025-2026)."
    ],
    "dosya": "yok.json",
-   "boyut": 781714,
+   "boyut": 1002102,
    "ekler": [
     "yok_ilce_universiteler.json"
    ],
-   "sure_sn": 185
+   "sure_sn": 180
   },
   "iskur": {
    "kaynak_id": "iskur",
@@ -542,8 +534,8 @@
    "kaynak_id": "muhasebat",
    "kaynak": "Muhasebat Mahalli İdareler Bütçe İstatistikleri",
    "url": "https://muhasebat.hmb.gov.tr/mahalli-idareler-alt-sektoru-mali-istatistikleri",
-   "alindi": "2026-12-04T06:47:25Z",
-   "durum": "kismi",
+   "alindi": "2026-12-12T07:48:03Z",
+   "durum": "tamam",
    "il_gosterge": 12,
    "ilce_gosterge": 0,
    "yillar": [
@@ -552,16 +544,13 @@
    ],
    "mesajlar": [
     "15 yılın kurumsal gider tablosu bulundu: 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026.",
-    "2012: tablo okunamadı (başlık satırı (TOPLAM) bulunamadı)",
-    "2013: tablo okunamadı (başlık satırı (TOPLAM) bulunamadı)",
-    "2014: tablo okunamadı (başlık satırı (TOPLAM) bulunamadı)",
     "2026: yıl henüz tamamlanmadı (dört çeyrek yok); alınmadı.",
     "İller itibarıyla tablolar: mhs_mb_gider 2004–2025, mhs_mb_sermaye 2004–2025, mhs_mb_personel 2004–2025, mhs_vergi_tahakkuk 2004–2025, mhs_vergi_tahsilat 2004–2025, mhs_vergi_oran 2004–2025, mhs_mb_gelir 2007–2025, mhs_mi_gelir 2007–2025, mhs_mi_vergi 2007–2025, mhs_mi_gider 2009–2025"
    ],
    "dosya": "muhasebat.json",
-   "boyut": 159501,
+   "boyut": 162713,
    "ekler": [],
-   "sure_sn": 236
+   "sure_sn": 167
   },
   "mgm": {
    "kaynak_id": "mgm",
@@ -648,9 +637,24 @@
   "btk": {
    "kaynak_id": "btk",
    "kaynak": "BTK İl Bazında Elektronik Haberleşme İstatistikleri",
-   "durum": "hata",
-   "son_deneme": "2026-12-02T05:01:31Z",
-   "son_hata": "Sabit genişbant internet abone sayısı: bültenlerde bulunamadı.; Fiber internet abone sayısı: bültenlerde bulunamadı.; xDSL internet abone sayısı: bültenlerde bulunamadı."
+   "url": "https://www.btk.gov.tr/yillik-il-istatistikleri",
+   "alindi": "2026-12-12T07:47:05Z",
+   "durum": "kismi",
+   "il_gosterge": 8,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2008",
+    "2025"
+   ],
+   "mesajlar": [
+    "2007–2012 bülteninde yalnızca 42 il okunabildi; bülten atlandı.",
+    "12 bülten okundu.",
+    "Kablo TV abone sayısı: il düzeyinde yeterli veri yok, alınmadı."
+   ],
+   "dosya": "btk.json",
+   "boyut": 68920,
+   "ekler": [],
+   "sure_sn": 106
   },
   "dhmi": {
    "kaynak_id": "dhmi",
@@ -806,5 +810,5 @@
    "sure_sn": 5
   }
  },
- "guncelleme": "2026-12-04T07:19:06Z"
+ "guncelleme": "2026-12-12T08:27:56Z"
 }
