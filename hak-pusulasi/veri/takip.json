@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-07T16:15:53+00:00",
+ "tarih": "2026-12-14T21:35:50+00:00",
  "kanunlar": [
   {
    "id": "anayasa",
@@ -95,10 +95,26 @@
    "id": "ssgss",
    "ad": "Sosyal Sigortalar ve Genel Sağlık Sigortası Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "guncel",
-   "madde_resmi": 244,
+   "durum": "degisiklik_var",
+   "madde_resmi": 246,
    "degisen": [],
-   "yeni": [],
+   "yeni": [
+    {
+     "id": "ssgss-g113",
+     "baslik": "Geçici Madde 113",
+     "metin": [
+      "2026 yılında götürü bedel üzerinden hizmet alım sözleşmesi yapılmış kamu üniversite sağlık hizmeti sunucularının Kuruma 31/12/2026 tarihine kadar bu sözleşme kapsamında verdikleri tedavi hizmetlerine ilişkin toplam tahakkuk tutarının götürü bedel sözleşme tutarından düşük olması durumunda, aradaki fark terkin edilir. Terkin edilen tutar, Bakanlık bütçesine bu amaçla tahsis edilecek ödenekten karşılanır.",
+      "Bu maddeye ilişkin usul ve esaslar Hazine ve Maliye Bakanlığının görüşü alınarak Kurumca belirlenir."
+     ]
+    },
+    {
+     "id": "ssgss-g114",
+     "baslik": "Geçici Madde 114",
+     "metin": [
+      "Bu Kanunun 60 ıncı maddesinin birinci fıkrasının (g) bendi kapsamında 1/1/2017 tarihinden önceye ait olup ödenmemiş genel sağlık sigortası primleri ile gecikme cezası ve gecikme zammı gibi ferî alacaklarının tamamının tahsilinden vazgeçilir. Bu maddenin yayımlandığı tarihe kadar söz konusu süreler için ödenmiş olan primler iade ve mahsup edilmez."
+     ]
+    }
+   ],
    "kaldirilan": []
   },
   {
