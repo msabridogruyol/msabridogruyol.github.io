@@ -1,5 +1,5 @@
 {
- "tarih": "2026-12-14T21:35:50+00:00",
+ "tarih": "2026-12-21T12:20:29+00:00",
  "kanunlar": [
   {
    "id": "anayasa",
@@ -75,9 +75,222 @@
    "id": "cmk",
    "ad": "Ceza Muhakemesi Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5271&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "guncel",
+   "durum": "degisiklik_var",
    "madde_resmi": 349,
-   "degisen": [],
+   "degisen": [
+    {
+     "id": "cmk-m141",
+     "baslik": "Tazminat istemi",
+     "benzerlik": 0.998,
+     "eski": [
+      "(1) Suç soruşturması veya kovuşturması sırasında;",
+      "a) Kanunlarda belirtilen koşullar dışında yakalanan, tutuklanan veya tutukluluğunun devamına karar verilen,",
+      "b) Kanunî gözaltı süresi içinde hâkim önüne çıkarılmayan,",
+      "c) Kanunî hakları hatırlatılmadan veya hatırlatılan haklarından yararlandırılma isteği yerine getirilmeden tutuklanan,",
+      "d) Kanuna uygun olarak tutuklandığı hâlde makul sürede yargılama mercii huzuruna çıkarılmayan ve bu süre içinde hakkında hüküm verilmeyen,",
+      "e) Kanuna uygun olarak yakalandıktan veya tutuklandıktan sonra haklarında kovuşturmaya yer olmadığına veya beraatlerine karar verilen,",
+      "f) Mahkûm olup da gözaltı ve tutuklulukta geçirdiği süreleri, hükümlülük sürelerinden fazla olan veya işlediği suç için kanunda öngörülen cezanın sadece para cezası olması nedeniyle zorunlu olarak bu cezayla cezalandırılan,",
+      "g) Yakalama veya tutuklama nedenleri ve haklarındaki suçlamalar kendilerine, yazıyla veya bunun hemen olanaklı bulunmadığı hâllerde sözle açıklanmayan,",
+      "h) Yakalanmaları veya tutuklanmaları yakınlarına bildirilmeyen,",
+      "i) Hakkındaki arama kararı ölçüsüz bir şekilde gerçekleştirilen,",
+      "j) Eşyasına veya diğer malvarlığı değerlerine, koşulları oluşmadığı halde elkonulan veya korunması için gerekli tedbirler alınmayan ya da eşyası veya diğer malvarlığı değerleri amaç dışı kullanılan veya zamanında geri verilmeyen,",
+      "k) (Ek: 11/4/2013-6459/17 md.) Yakalama, adli kontrol veya tutuklama işlemine karşı Kanunda öngörülen başvuru imkânlarından yararlandırılmayan,50",
+      "l) (Ek:2/3/2024-7499/12 md.) Konutunu terk etmemek veya uyuşturucu, uyarıcı veya uçucu maddeler ile alkol bağımlılığından arınmak amacıyla hastaneye yatmak dâhil, tedavi veya muayene tedbirlerine tâbi olmak ve bunları kabul etmek şeklindeki adli kontrol yükümlülükleri uygulandıktan sonra haklarında kovuşturmaya yer olmadığına veya beraatlerine karar verilen,",
+      "Kişiler, maddî ve manevî her türlü zararlarını, Devletten isteyebilirler.",
+      "(2) Birinci fıkranın (e), (f) ve (l) bentlerinde belirtilen kararları veren merciler, ilgiliye tazminat hakları bulunduğunu bildirirler ve bu husus verilen karara geçirilir.50",
+      "(3) (Ek:18/6/2014-6545/70 md.) Birinci fıkrada yazan hâller dışında, suç soruşturması veya kovuşturması sırasında kişisel kusur, haksız fiil veya diğer sorumluluk hâlleri de dâhil olmak üzere hâkimler ve Cumhuriyet savcılarının verdikleri kararlar veya yaptıkları işlemler nedeniyle tazminat davaları ancak Devlet aleyhine açılabilir.",
+      "(4) (Ek:18/6/2014-6545/70 md.) Devlet, ödediği tazminattan dolayı görevinin gereklerine aykırı hareket etmek suretiyle görevini kötüye kullanan hâkimler ve Cumhuriyet savcılarına bir yıl içinde rücu eder."
+     ],
+     "yeni": [
+      "(1) Suç soruşturması veya kovuşturması sırasında;",
+      "a) Kanunlarda belirtilen koşullar dışında yakalanan, tutuklanan veya tutukluluğunun devamına karar verilen,",
+      "b) Kanunî gözaltı süresi içinde hâkim önüne çıkarılmayan,",
+      "c) Kanunî hakları hatırlatılmadan veya hatırlatılan haklarından yararlandırılma isteği yerine getirilmeden tutuklanan,",
+      "d) Kanuna uygun olarak tutuklandığı hâlde makul sürede yargılama mercii huzuruna çıkarılmayan ve bu süre içinde hakkında hüküm verilmeyen,",
+      "e) Kanuna uygun olarak yakalandıktan veya tutuklandıktan sonra haklarında kovuşturmaya yer olmadığına veya beraatlerine karar verilen,",
+      "f) Mahkûm olup da gözaltı ve tutuklulukta geçirdiği süreleri, hükümlülük sürelerinden fazla olan veya işlediği suç için kanunda öngörülen cezanın sadece para cezası olması nedeniyle zorunlu olarak bu cezayla cezalandırılan,",
+      "g) Yakalama veya tutuklama nedenleri ve haklarındaki suçlamalar kendilerine, yazıyla veya bunun hemen olanaklı bulunmadığı hâllerde sözle açıklanmayan,",
+      "h) Yakalanmaları veya tutuklanmaları yakınlarına bildirilmeyen,",
+      "i) Hakkındaki arama kararı ölçüsüz bir şekilde gerçekleştirilen,",
+      "j) Eşyasına veya diğer malvarlığı değerlerine, koşulları oluşmadığı halde elkonulan veya korunması için gerekli tedbirler alınmayan ya da eşyası veya diğer malvarlığı değerleri amaç dışı kullanılan veya zamanında geri verilmeyen,",
+      "k) (Ek: 11/4/2013-6459/17 md.) Yakalama, adli kontrol veya tutuklama işlemine karşı Kanunda öngörülen başvuru imkânlarından yararlandırılmayan,49",
+      "l) (Ek:2/3/2024-7499/12 md.) Konutunu terk etmemek veya uyuşturucu, uyarıcı veya uçucu maddeler ile alkol bağımlılığından arınmak amacıyla hastaneye yatmak dâhil, tedavi veya muayene tedbirlerine tâbi olmak ve bunları kabul etmek şeklindeki adli kontrol yükümlülükleri uygulandıktan sonra haklarında kovuşturmaya yer olmadığına veya beraatlerine karar verilen,",
+      "Kişiler, maddî ve manevî her türlü zararlarını, Devletten isteyebilirler.",
+      "(2) Birinci fıkranın (e), (f) ve (l) bentlerinde belirtilen kararları veren merciler, ilgiliye tazminat hakları bulunduğunu bildirirler ve bu husus verilen karara geçirilir.49",
+      "(3) (Ek:18/6/2014-6545/70 md.) Birinci fıkrada yazan hâller dışında, suç soruşturması veya kovuşturması sırasında kişisel kusur, haksız fiil veya diğer sorumluluk hâlleri de dâhil olmak üzere hâkimler ve Cumhuriyet savcılarının verdikleri kararlar veya yaptıkları işlemler nedeniyle tazminat davaları ancak Devlet aleyhine açılabilir.",
+      "(4) (Ek:18/6/2014-6545/70 md.) Devlet, ödediği tazminattan dolayı görevinin gereklerine aykırı hareket etmek suretiyle görevini kötüye kullanan hâkimler ve Cumhuriyet savcılarına bir yıl içinde rücu eder."
+     ],
+     "not": null
+    },
+    {
+     "id": "cmk-m144",
+     "baslik": "Tazminat isteyemeyecek kişiler",
+     "benzerlik": 0.999,
+     "eski": [
+      "(1) Kanuna uygun olarak yakalanan, adli kontrol altına alınan veya tutuklanan kişilerden aşağıda belirtilenler tazminat isteyemezler:[52]",
+      "a) (Mülga: 11/4/2013-6459/18 md.)",
+      "b) Tazminata hak kazanmadığı hâlde, sonradan yürürlüğe giren ve lehte düzenlemeler getiren kanun gereği, durumları tazminat istemeye uygun hâle dönüşenler.",
+      "c) Genel veya özel af, şikâyetten vazgeçme, uzlaşma gibi nedenlerle hakkında kovuşturmaya yer olmadığına veya davanın düşmesine karar verilen veya kamu davası geçici olarak durdurulan veya kamu davası ertelenen veya düşürülenler.",
+      "d) Kusur yeteneğinin bulunmaması nedeniyle hakkında ceza verilmesine yer olmadığına karar verilenler.",
+      "e) Adlî makamlar huzurunda gerçek dışı beyanla suç işlediğini veya suça katıldığını bildirerek gözaltına alınmasına, adli kontrol altına alınmasına veya tutuklanmasına neden olanlar.52"
+     ],
+     "yeni": [
+      "(1) Kanuna uygun olarak yakalanan, adli kontrol altına alınan veya tutuklanan kişilerden aşağıda belirtilenler tazminat isteyemezler:[51]",
+      "a) (Mülga: 11/4/2013-6459/18 md.)",
+      "b) Tazminata hak kazanmadığı hâlde, sonradan yürürlüğe giren ve lehte düzenlemeler getiren kanun gereği, durumları tazminat istemeye uygun hâle dönüşenler.",
+      "c) Genel veya özel af, şikâyetten vazgeçme, uzlaşma gibi nedenlerle hakkında kovuşturmaya yer olmadığına veya davanın düşmesine karar verilen veya kamu davası geçici olarak durdurulan veya kamu davası ertelenen veya düşürülenler.",
+      "d) Kusur yeteneğinin bulunmaması nedeniyle hakkında ceza verilmesine yer olmadığına karar verilenler.",
+      "e) Adlî makamlar huzurunda gerçek dışı beyanla suç işlediğini veya suça katıldığını bildirerek gözaltına alınmasına, adli kontrol altına alınmasına veya tutuklanmasına neden olanlar.51"
+     ],
+     "not": null
+    },
+    {
+     "id": "cmk-m253",
+     "baslik": "Uzlaştırma",
+     "benzerlik": 1.0,
+     "eski": [
+      "(1) Aşağıdaki suçlarda, şüpheli ile mağdur veya suçtan zarar gören gerçek veya özel hukuk tüzel kişisinin uzlaştırılması girişiminde bulunulur:",
+      "a) Soruşturulması ve kovuşturulması şikâyete bağlı suçlar.",
+      "b) Şikâyete bağlı olup olmadığına bakılmaksızın, Türk Ceza Kanununda yer alan;[100]",
+      "1. Kasten yaralama (üçüncü fıkra hariç, madde 86; madde 88),",
+      "2. Taksirle yaralama (madde 89),",
+      "3. (Ek: 24/11/2016-6763/34 md.) Tehdit (madde 106, birinci fıkra),",
+      "4. Konut dokunulmazlığının ihlali (madde 116),",
+      "5. (Ek:17/10/2019-7188/26 md.) İş ve çalışma hürriyetinin ihlali (madde 117, birinci fıkra; madde 119, birinci fıkra (c) bendi),",
+      "6. (Ek: 24/11/2016-6763/34 md.) Hırsızlık (madde 141),",
+      "7. (Ek:17/10/2019-7188/26 md.) Güveni kötüye kullanma (üçüncü fıkra hariç, madde 155),[101]",
+      "8. (Ek: 24/11/2016-6763/34 md.) Dolandırıcılık (madde 157),",
+      "9. (Ek:17/10/2019-7188/26 md.) Suç eşyasının satın alınması veya kabul edilmesi (madde 165),",
+      "10. Çocuğun kaçırılması ve alıkonulması (madde 234),",
+      "11. Ticari sır, bankacılık sırrı veya müşteri sırrı niteliğindeki bilgi veya belgelerin açıklanması (dördüncü fıkra hariç, madde 239),",
+      "suçları.",
+      "c) (Ek: 24/11/2016-6763/34 md.) Mağdurun veya suçtan zarar görenin gerçek veya özel hukuk tüzel kişisi olması koşuluyla, adli süreçteki çocuklar bakımından ayrıca, üst sınırı üç yılı geçmeyen hapis veya adli para cezasını gerektiren suçlar.[102]",
+      "(2) Soruşturulması ve kovuşturulması şikâyete bağlı olanlar hariç olmak üzere; diğer kanunlarda yer alan suçlarla ilgili olarak uzlaştırma yoluna gidilebilmesi için, kanunda açık hüküm bulunması gerekir.",
+      "(3) Soruşturulması ve kovuşturulması şikâyete bağlı olsa bile, cinsel dokunulmazlığa karşı suçlarda, ısrarlı takip suçunda (madde 123/A) ve hakaret suçunda (madde 125) uzlaştırma yoluna gidilemez. (Ek cümle: 26/6/2009 - 5918/8 md.) Uzlaştırma kapsamına giren bir suçun, bu kapsama girmeyen bir başka suçla birlikte aynı mağdura karşı işlenmiş olması hâlinde de uzlaşma hükümleri uygulanmaz. (Ek cümle:24/12/2025-7571/24 md.) Ancak önödeme kapsamına giren bir suç ile uzlaştırma kapsamına giren bir suçun birlikte aynı mağdura karşı işlenmiş olması hâlinde uzlaştırma kapsamındaki suç bakımından uzlaşma hükümleri uygulanır.[103][104][105][106]",
+      "(4) Soruşturma konusu suçun uzlaşmaya tâbi olması ve kamu davası açılması için yeterli şüphenin bulunması hâlinde, dosya uzlaştırma bürosuna gönderilir. Büro tarafından görevlendirilen uzlaştırmacı, şüpheli ile mağdur veya suçtan zarar görene uzlaşma teklifinde bulunur. Şüphelinin, mağdurun veya suçtan zarar görenin reşit olmaması halinde, uzlaşma teklifi kanunî temsilcilerine yapılır. Uzlaştırmacı, uzlaşma teklifini açıklamalı tebligat veya istinabe yoluyla da yapabilir. Şüpheli, mağdur veya suçtan zarar gören, kendisine uzlaşma teklifinde bulunulduktan itibaren yedi gün içinde kararını bildirmediği takdirde, teklifi reddetmiş sayılır. 105[107]",
+      "(5) Uzlaşma teklifinde bulunulması halinde, kişiye uzlaşmanın mahiyeti ve uzlaşmayı kabul veya reddetmesinin hukukî sonuçları anlatılır.",
+      "(6) Resmî mercilere beyan edilmiş olup da soruşturma dosyasında yer alan adreste bulunmama veya yurt dışında olma ya da başka bir nedenle mağdura, suçtan zarar görene, şüpheliye veya bunların kanunî temsilcisine ulaşılamaması halinde, uzlaştırma yoluna gidilmeksizin soruşturma sonuçlandırılır.",
+      "(7) Birden fazla kişinin mağduriyetine veya zarar görmesine sebebiyet veren bir suçtan dolayı uzlaştırma yoluna gidilebilmesi için, mağdur veya suçtan zarar görenlerin hepsinin uzlaşmayı kabul etmesi gerekir.",
+      "(8) Uzlaşma teklifinde bulunulması veya teklifin kabul edilmesi, soruşturma konusu suça ilişkin delillerin toplanmasına ve koruma tedbirlerinin uygulanmasına engel değildir.",
+      "(9) (Mülga: 24/11/2016-6763/34 md.)",
+      "(10) Bu Kanunda belirlenen hâkimin davaya bakamayacağı haller ile reddi sebepleri, uzlaştırmacı görevlendirilmesi ile ilgili olarak göz önünde bulundurulur.",
+      "(11) Görevlendirilen uzlaştırmacıya soruşturma dosyasında yer alan ve Cumhuriyet savcısınca uygun görülen belgelerin birer örneği verilir. Uzlaştırma bürosu uzlaştırmacıya, soruşturmanın gizliliği ilkesine uygun davranmakla yükümlü olduğunu hatırlatır.[108]",
+      "(12) Uzlaştırmacı, dosya içindeki belgelerin birer örneği kendisine verildikten itibaren en geç otuz gün içinde uzlaştırma işlemlerini sonuçlandırır. Uzlaştırma bürosu bu süreyi her defasında yirmi günü geçmemek üzere en fazla iki kez daha uzatabilir.",
+      "(13) Uzlaştırma müzakereleri gizli olarak yürütülür. Uzlaştırma müzakerelerine şüpheli, mağdur, suçtan zarar gören, kanunî temsilci, müdafi ve vekil katılabilir. Şüpheli, mağdur veya suçtan zarar görenin kendisi veya kanunî temsilcisi ya da vekilinin müzakerelere katılmaktan imtina etmesi halinde, uzlaşmayı kabul etmemiş sayılır.",
+      "(14) Uzlaştırmacı, müzakereler sırasında izlenmesi gereken yöntemle ilgili olarak Cumhuriyet savcısıyla görüşebilir; Cumhuriyet savcısı, uzlaştırmacıya talimat verebilir.",
+      "(15) Uzlaşma müzakereleri sonunda uzlaştırmacı, bir rapor hazırlayarak kendisine verilen belge örnekleriyle birlikte uzlaştırma bürosuna verir. Uzlaşmanın gerçekleşmesi halinde, tarafların imzalarını da içeren raporda, ne suretle uzlaşıldığı ayrıntılı olarak açıklanır. (Ek cümle: 24/11/2016-6763/34 md.) Uzlaştırma bürosu soruşturma dosyasını, raporu ve varsa yazılı anlaşmayı Cumhuriyet savcısına gönderir.",
+      "(16) Uzlaşma teklifinin reddedilmesine rağmen, şüpheli ile mağdur veya suçtan zarar gören uzlaştıklarını gösteren belge ile en geç iddianamenin düzenlendiği tarihe kadar Cumhuriyet savcısına başvurarak uzlaştıklarını beyan edebilirler.",
+      "(17) Cumhuriyet savcısı, uzlaşmanın, tarafların özgür iradelerine dayandığını ve edimin hukuka uygun olduğunu belirlerse raporu veya belgeyi mühür ve imza altına alarak soruşturma dosyasında muhafaza eder.",
+      "(18) Uzlaştırmanın sonuçsuz kalması halinde tekrar uzlaştırma yoluna gidilemez.",
+      "(19) Uzlaşma sonucunda şüphelinin edimini def’aten yerine getirmesi halinde, hakkında kovuşturmaya yer olmadığı kararı verilir. Edimin yerine getirilmesinin ileri tarihe bırakılması, takside bağlanması veya süreklilik arzetmesi halinde, 171 inci maddedeki şartlar aranmaksızın, şüpheli hakkında kamu davasının açılmasının ertelenmesi kararı verilir. Erteleme süresince zamanaşımı işlemez. Kamu davasının açılmasının ertelenmesi kararından sonra, uzlaşmanın gereklerinin yerine getirilmemesi halinde, 171 inci maddenin dördüncü fıkrasındaki şart aranmaksızın, kamu davası açılır. (…)[109] Uzlaşmanın sağlanması halinde, uzlaşma anında tespit edilemeyen veya uzlaşmadan sonra ortaya çıkan zararlar hariç, soruşturma konusu suç nedeniyle tazminat davası açılamaz; açılmış olan davadan feragat edilmiş sayılır. Şüphelinin, edimini yerine getirmemesi halinde uzlaşma raporu veya belgesi, 9/6/1932 tarihli ve 2004 sayılı İcra ve İflas Kanununun 38 inci maddesinde yazılı ilam mahiyetini haiz belgelerden sayılır.[110]",
+      "(20) Uzlaştırma müzakereleri sırasında yapılan açıklamalar, herhangi bir soruşturma ve kovuşturmada ya da davada delil olarak kullanılamaz.",
+      "(21) Şüpheli, mağdur veya suçtan zarar görenden birine ilk uzlaşma teklifinde bulunulduğu tarihten itibaren, uzlaştırma girişiminin sonuçsuz kaldığı ve en geç, uzlaştırmacının raporunu düzenleyerek uzlaştırma bürosuna verdiği tarihe kadar dava zamanaşımı ile kovuşturma koşulu olan dava süresi işlemez.",
+      "(22) (Değişik birinci cümle: 24/11/2016-6763/34 md.) Uzlaştırmacıya Adalet Bakanlığı tarafından belirlenen tarifeye göre ücret ödenir. Uzlaştırmacı ücreti ve diğer uzlaştırma giderleri, yargılama giderlerinden sayılır. Uzlaşmanın gerçekleşmesi halinde bu giderler Devlet Hazinesi tarafından karşılanır.",
+      "(23) Uzlaşma sonucunda verilecek kararlarla ilgili olarak bu Kanunda öngörülen kanun yollarına başvurulabilir.",
+      "(24) (Değişik: 24/11/2016-6763/34 md.) Her Cumhuriyet başsavcılığı bünyesinde uzlaştırma bürosu kurulur ve yeteri kadar Cumhuriyet savcısı ile personel görevlendirilir. Uzlaştırmacılar, hukuk fakültesi mezunlarının yer aldığı, Adalet Bakanlığı tarafından belirlenen uzlaştırmacı listelerinden görevlendirilir. Uzlaştırmacı, hazırladığı raporu, tutanakları ve varsa yazılı anlaşmayı büroya gönderir. Uzlaştırma süreci sonunda soruşturma dosyaları, uzlaştırma bürosunda görevli Cumhuriyet savcıları tarafından sonuçlandırılır.[111]",
+      "(25) (Ek: 24/11/2016-6763/34 md.)Uzlaştırmacıların nitelikleri, eğitimi, sınavı, görev ve sorumlulukları, denetimi, eğitim verecek kişi, kurum ve kuruluşların nitelikleri ve denetimleri ile uzlaştırmacı sicili, uzlaştırmacılar ve eğitim kurumlarının listelerinin düzenlenmesi, Cumhuriyet başsavcılığı bünyesinde kurulan uzlaştırma bürolarının çalışma usul ve esasları, uzlaştırma teklifi ile müzakere usulü, uzlaştırma anlaşması ve raporda yer alacak konular ile uygulamaya dair diğer hususlara ilişkin usul ve esaslar, Adalet Bakanlığınca çıkarılan yönetmelikle düzenlenir."
+     ],
+     "yeni": [
+      "(1) Aşağıdaki suçlarda, şüpheli ile mağdur veya suçtan zarar gören gerçek veya özel hukuk tüzel kişisinin uzlaştırılması girişiminde bulunulur:",
+      "a) Soruşturulması ve kovuşturulması şikâyete bağlı suçlar.",
+      "b) Şikâyete bağlı olup olmadığına bakılmaksızın, Türk Ceza Kanununda yer alan;[99]",
+      "1. Kasten yaralama (üçüncü fıkra hariç, madde 86; madde 88),",
+      "2. Taksirle yaralama (madde 89),",
+      "3. (Ek: 24/11/2016-6763/34 md.) Tehdit (madde 106, birinci fıkra),",
+      "4. Konut dokunulmazlığının ihlali (madde 116),",
+      "5. (Ek:17/10/2019-7188/26 md.) İş ve çalışma hürriyetinin ihlali (madde 117, birinci fıkra; madde 119, birinci fıkra (c) bendi),",
+      "6. (Ek: 24/11/2016-6763/34 md.) Hırsızlık (madde 141),",
+      "7. (Ek:17/10/2019-7188/26 md.) Güveni kötüye kullanma (üçüncü fıkra hariç, madde 155),[100]",
+      "8. (Ek: 24/11/2016-6763/34 md.) Dolandırıcılık (madde 157),",
+      "9. (Ek:17/10/2019-7188/26 md.) Suç eşyasının satın alınması veya kabul edilmesi (madde 165),",
+      "10. Çocuğun kaçırılması ve alıkonulması (madde 234),",
+      "11. Ticari sır, bankacılık sırrı veya müşteri sırrı niteliğindeki bilgi veya belgelerin açıklanması (dördüncü fıkra hariç, madde 239),",
+      "suçları.",
+      "c) (Ek: 24/11/2016-6763/34 md.) Mağdurun veya suçtan zarar görenin gerçek veya özel hukuk tüzel kişisi olması koşuluyla, adli süreçteki çocuklar bakımından ayrıca, üst sınırı üç yılı geçmeyen hapis veya adli para cezasını gerektiren suçlar.[101]",
+      "(2) Soruşturulması ve kovuşturulması şikâyete bağlı olanlar hariç olmak üzere; diğer kanunlarda yer alan suçlarla ilgili olarak uzlaştırma yoluna gidilebilmesi için, kanunda açık hüküm bulunması gerekir.",
+      "(3) Soruşturulması ve kovuşturulması şikâyete bağlı olsa bile, cinsel dokunulmazlığa karşı suçlarda, ısrarlı takip suçunda (madde 123/A) ve hakaret suçunda (madde 125) uzlaştırma yoluna gidilemez. (Ek cümle: 26/6/2009 - 5918/8 md.) Uzlaştırma kapsamına giren bir suçun, bu kapsama girmeyen bir başka suçla birlikte aynı mağdura karşı işlenmiş olması hâlinde de uzlaşma hükümleri uygulanmaz. (Ek cümle:24/12/2025-7571/24 md.) Ancak önödeme kapsamına giren bir suç ile uzlaştırma kapsamına giren bir suçun birlikte aynı mağdura karşı işlenmiş olması hâlinde uzlaştırma kapsamındaki suç bakımından uzlaşma hükümleri uygulanır.[102][103][104][105]",
+      "(4) Soruşturma konusu suçun uzlaşmaya tâbi olması ve kamu davası açılması için yeterli şüphenin bulunması hâlinde, dosya uzlaştırma bürosuna gönderilir. Büro tarafından görevlendirilen uzlaştırmacı, şüpheli ile mağdur veya suçtan zarar görene uzlaşma teklifinde bulunur. Şüphelinin, mağdurun veya suçtan zarar görenin reşit olmaması halinde, uzlaşma teklifi kanunî temsilcilerine yapılır. Uzlaştırmacı, uzlaşma teklifini açıklamalı tebligat veya istinabe yoluyla da yapabilir. Şüpheli, mağdur veya suçtan zarar gören, kendisine uzlaşma teklifinde bulunulduktan itibaren yedi gün içinde kararını bildirmediği takdirde, teklifi reddetmiş sayılır. 104[106]",
+      "(5) Uzlaşma teklifinde bulunulması halinde, kişiye uzlaşmanın mahiyeti ve uzlaşmayı kabul veya reddetmesinin hukukî sonuçları anlatılır.",
+      "(6) Resmî mercilere beyan edilmiş olup da soruşturma dosyasında yer alan adreste bulunmama veya yurt dışında olma ya da başka bir nedenle mağdura, suçtan zarar görene, şüpheliye veya bunların kanunî temsilcisine ulaşılamaması halinde, uzlaştırma yoluna gidilmeksizin soruşturma sonuçlandırılır.",
+      "(7) Birden fazla kişinin mağduriyetine veya zarar görmesine sebebiyet veren bir suçtan dolayı uzlaştırma yoluna gidilebilmesi için, mağdur veya suçtan zarar görenlerin hepsinin uzlaşmayı kabul etmesi gerekir.",
+      "(8) Uzlaşma teklifinde bulunulması veya teklifin kabul edilmesi, soruşturma konusu suça ilişkin delillerin toplanmasına ve koruma tedbirlerinin uygulanmasına engel değildir.",
+      "(9) (Mülga: 24/11/2016-6763/34 md.)",
+      "(10) Bu Kanunda belirlenen hâkimin davaya bakamayacağı haller ile reddi sebepleri, uzlaştırmacı görevlendirilmesi ile ilgili olarak göz önünde bulundurulur.",
+      "(11) Görevlendirilen uzlaştırmacıya soruşturma dosyasında yer alan ve Cumhuriyet savcısınca uygun görülen belgelerin birer örneği verilir. Uzlaştırma bürosu uzlaştırmacıya, soruşturmanın gizliliği ilkesine uygun davranmakla yükümlü olduğunu hatırlatır.[107]",
+      "(12) Uzlaştırmacı, dosya içindeki belgelerin birer örneği kendisine verildikten itibaren en geç otuz gün içinde uzlaştırma işlemlerini sonuçlandırır. Uzlaştırma bürosu bu süreyi her defasında yirmi günü geçmemek üzere en fazla iki kez daha uzatabilir.",
+      "(13) Uzlaştırma müzakereleri gizli olarak yürütülür. Uzlaştırma müzakerelerine şüpheli, mağdur, suçtan zarar gören, kanunî temsilci, müdafi ve vekil katılabilir. Şüpheli, mağdur veya suçtan zarar görenin kendisi veya kanunî temsilcisi ya da vekilinin müzakerelere katılmaktan imtina etmesi halinde, uzlaşmayı kabul etmemiş sayılır.",
+      "(14) Uzlaştırmacı, müzakereler sırasında izlenmesi gereken yöntemle ilgili olarak Cumhuriyet savcısıyla görüşebilir; Cumhuriyet savcısı, uzlaştırmacıya talimat verebilir.",
+      "(15) Uzlaşma müzakereleri sonunda uzlaştırmacı, bir rapor hazırlayarak kendisine verilen belge örnekleriyle birlikte uzlaştırma bürosuna verir. Uzlaşmanın gerçekleşmesi halinde, tarafların imzalarını da içeren raporda, ne suretle uzlaşıldığı ayrıntılı olarak açıklanır. (Ek cümle: 24/11/2016-6763/34 md.) Uzlaştırma bürosu soruşturma dosyasını, raporu ve varsa yazılı anlaşmayı Cumhuriyet savcısına gönderir.",
+      "(16) Uzlaşma teklifinin reddedilmesine rağmen, şüpheli ile mağdur veya suçtan zarar gören uzlaştıklarını gösteren belge ile en geç iddianamenin düzenlendiği tarihe kadar Cumhuriyet savcısına başvurarak uzlaştıklarını beyan edebilirler.",
+      "(17) Cumhuriyet savcısı, uzlaşmanın, tarafların özgür iradelerine dayandığını ve edimin hukuka uygun olduğunu belirlerse raporu veya belgeyi mühür ve imza altına alarak soruşturma dosyasında muhafaza eder.",
+      "(18) Uzlaştırmanın sonuçsuz kalması halinde tekrar uzlaştırma yoluna gidilemez.",
+      "(19) Uzlaşma sonucunda şüphelinin edimini def’aten yerine getirmesi halinde, hakkında kovuşturmaya yer olmadığı kararı verilir. Edimin yerine getirilmesinin ileri tarihe bırakılması, takside bağlanması veya süreklilik arzetmesi halinde, 171 inci maddedeki şartlar aranmaksızın, şüpheli hakkında kamu davasının açılmasının ertelenmesi kararı verilir. Erteleme süresince zamanaşımı işlemez. Kamu davasının açılmasının ertelenmesi kararından sonra, uzlaşmanın gereklerinin yerine getirilmemesi halinde, 171 inci maddenin dördüncü fıkrasındaki şart aranmaksızın, kamu davası açılır. (…)[108] Uzlaşmanın sağlanması halinde, uzlaşma anında tespit edilemeyen veya uzlaşmadan sonra ortaya çıkan zararlar hariç, soruşturma konusu suç nedeniyle tazminat davası açılamaz; açılmış olan davadan feragat edilmiş sayılır. Şüphelinin, edimini yerine getirmemesi halinde uzlaşma raporu veya belgesi, 9/6/1932 tarihli ve 2004 sayılı İcra ve İflas Kanununun 38 inci maddesinde yazılı ilam mahiyetini haiz belgelerden sayılır.[109]",
+      "(20) Uzlaştırma müzakereleri sırasında yapılan açıklamalar, herhangi bir soruşturma ve kovuşturmada ya da davada delil olarak kullanılamaz.",
+      "(21) Şüpheli, mağdur veya suçtan zarar görenden birine ilk uzlaşma teklifinde bulunulduğu tarihten itibaren, uzlaştırma girişiminin sonuçsuz kaldığı ve en geç, uzlaştırmacının raporunu düzenleyerek uzlaştırma bürosuna verdiği tarihe kadar dava zamanaşımı ile kovuşturma koşulu olan dava süresi işlemez.",
+      "(22) (Değişik birinci cümle: 24/11/2016-6763/34 md.) Uzlaştırmacıya Adalet Bakanlığı tarafından belirlenen tarifeye göre ücret ödenir. Uzlaştırmacı ücreti ve diğer uzlaştırma giderleri, yargılama giderlerinden sayılır. Uzlaşmanın gerçekleşmesi halinde bu giderler Devlet Hazinesi tarafından karşılanır.",
+      "(23) Uzlaşma sonucunda verilecek kararlarla ilgili olarak bu Kanunda öngörülen kanun yollarına başvurulabilir.",
+      "(24) (Değişik: 24/11/2016-6763/34 md.) Her Cumhuriyet başsavcılığı bünyesinde uzlaştırma bürosu kurulur ve yeteri kadar Cumhuriyet savcısı ile personel görevlendirilir. Uzlaştırmacılar, hukuk fakültesi mezunlarının yer aldığı, Adalet Bakanlığı tarafından belirlenen uzlaştırmacı listelerinden görevlendirilir. Uzlaştırmacı, hazırladığı raporu, tutanakları ve varsa yazılı anlaşmayı büroya gönderir. Uzlaştırma süreci sonunda soruşturma dosyaları, uzlaştırma bürosunda görevli Cumhuriyet savcıları tarafından sonuçlandırılır.[110]",
+      "(25) (Ek: 24/11/2016-6763/34 md.)Uzlaştırmacıların nitelikleri, eğitimi, sınavı, görev ve sorumlulukları, denetimi, eğitim verecek kişi, kurum ve kuruluşların nitelikleri ve denetimleri ile uzlaştırmacı sicili, uzlaştırmacılar ve eğitim kurumlarının listelerinin düzenlenmesi, Cumhuriyet başsavcılığı bünyesinde kurulan uzlaştırma bürolarının çalışma usul ve esasları, uzlaştırma teklifi ile müzakere usulü, uzlaştırma anlaşması ve raporda yer alacak konular ile uygulamaya dair diğer hususlara ilişkin usul ve esaslar, Adalet Bakanlığınca çıkarılan yönetmelikle düzenlenir."
+     ],
+     "not": "(Değişik: 6/12/2006-5560/24 md.)"
+    },
+    {
+     "id": "cmk-m273",
+     "baslik": "İstinaf istemi ve süresi",
+     "benzerlik": 0.998,
+     "eski": [
+      "(1) İstinaf istemi, hükmün gerekçesiyle birlikte tebliğ edildiği tarihten itibaren iki hafta içinde hükmü veren mahkemeye bir dilekçe verilmesi veya zabıt kâtibine bir beyanda bulunulması suretiyle yapılır; beyan tutanağa geçirilir ve tutanak hâkime onaylattırılır. Tutuklu sanık hakkında 263 üncü madde hükmü saklıdır. [115]",
+      "(2) (Mülga:2/3/2024-7499/18 md.)",
+      "(3) (Değişik: 18/6/2014-6545/75 md.) Ağır ceza mahkemelerinde bulunan Cumhuriyet savcıları, mahkemelerinin yargı çevresi içerisindeki asliye mahkemelerinin hükümlerine karşı, kararın o yer Cumhuriyet başsavcılığına geliş tarihinden itibaren iki hafta içinde istinaf yoluna başvurabilirler.115",
+      "(4) Sanık ve bu Kanuna göre katılan sıfatını almış olanlar ile katılma isteği karara bağlanmamış, reddedilmiş veya katılan sıfatını alabilecek surette suçtan zarar görmüş bulunanların dilekçe veya beyanında, başvuruya ilişkin nedenlerin gösterilmemesi inceleme yapılmasına engel olmaz.",
+      "(5) Cumhuriyet savcısı, istinaf yoluna başvurma nedenlerini gerekçeleriyle birlikte yazılı isteminde açıkça gösterir. Bu istem ilgililere tebliğ edilir. İlgililer, tebliğ tarihinden itibaren iki hafta içinde bu husustaki cevaplarını bildirebilirler.115"
+     ],
+     "yeni": [
+      "(1) İstinaf istemi, hükmün gerekçesiyle birlikte tebliğ edildiği tarihten itibaren iki hafta içinde hükmü veren mahkemeye bir dilekçe verilmesi veya zabıt kâtibine bir beyanda bulunulması suretiyle yapılır; beyan tutanağa geçirilir ve tutanak hâkime onaylattırılır. Tutuklu sanık hakkında 263 üncü madde hükmü saklıdır. [114]",
+      "(2) (Mülga:2/3/2024-7499/18 md.)",
+      "(3) (Değişik: 18/6/2014-6545/75 md.) Ağır ceza mahkemelerinde bulunan Cumhuriyet savcıları, mahkemelerinin yargı çevresi içerisindeki asliye mahkemelerinin hükümlerine karşı, kararın o yer Cumhuriyet başsavcılığına geliş tarihinden itibaren iki hafta içinde istinaf yoluna başvurabilirler.114",
+      "(4) Sanık ve bu Kanuna göre katılan sıfatını almış olanlar ile katılma isteği karara bağlanmamış, reddedilmiş veya katılan sıfatını alabilecek surette suçtan zarar görmüş bulunanların dilekçe veya beyanında, başvuruya ilişkin nedenlerin gösterilmemesi inceleme yapılmasına engel olmaz.",
+      "(5) Cumhuriyet savcısı, istinaf yoluna başvurma nedenlerini gerekçeleriyle birlikte yazılı isteminde açıkça gösterir. Bu istem ilgililere tebliğ edilir. İlgililer, tebliğ tarihinden itibaren iki hafta içinde bu husustaki cevaplarını bildirebilirler.114"
+     ],
+     "not": null
+    },
+    {
+     "id": "cmk-m277",
+     "baslik": "İstinaf isteminin tebliği ve cevabı",
+     "benzerlik": 0.998,
+     "eski": [
+      "(1) 276 ncı maddeye göre hükmü veren mahkemece reddedilmeyen istinaf dilekçesi veya beyana ilişkin tutanağın bir örneği karşı tarafa tebliğ olunur. Karşı taraf, tebliğ tarihinden itibaren iki hafta içinde yazılı olarak cevabını verebilir. 116",
+      "(2) Karşı taraf sanık ise, bir tutanağa bağlanmak üzere zabıt kâtibine yapılacak bir beyanla da cevabını verebilir. Cevap verildikten veya bunun için belirli süre bittikten sonra dava dosyası, bölge adliye mahkemesine gönderilir.[117]",
+      "(3) 262 ve 263 üncü madde hükümleri saklıdır."
+     ],
+     "yeni": [
+      "(1) 276 ncı maddeye göre hükmü veren mahkemece reddedilmeyen istinaf dilekçesi veya beyana ilişkin tutanağın bir örneği karşı tarafa tebliğ olunur. Karşı taraf, tebliğ tarihinden itibaren iki hafta içinde yazılı olarak cevabını verebilir. 115",
+      "(2) Karşı taraf sanık ise, bir tutanağa bağlanmak üzere zabıt kâtibine yapılacak bir beyanla da cevabını verebilir. Cevap verildikten veya bunun için belirli süre bittikten sonra dava dosyası, bölge adliye mahkemesine gönderilir.[116]",
+      "(3) 262 ve 263 üncü madde hükümleri saklıdır."
+     ],
+     "not": null
+    },
+    {
+     "id": "cmk-m297",
+     "baslik": "Temyiz dilekçesinin tebliği ve cevabı, Yargıtay Cumhuriyet Başsavcılığının görevi",
+     "benzerlik": 0.999,
+     "eski": [
+      "(1) 296 ncı maddeye göre hükmü veren bölge adliye mahkemesince reddedilmeyen temyiz istemine ilişkin dilekçesinin bir örneği karşı tarafa tebliğ olunur. Karşı taraf, tebliğ tarihinden itibaren iki hafta içinde yazılı olarak cevabını verebilir. [135]",
+      "(2) Cevap verildikten veya bunun için belirli süre bittikten sonra dava dosyası, bölge adliye mahkemesi tarafından Yargıtay Cumhuriyet Başsavcılığına gönderilir.[136]",
+      "(3) Yargıtay Cumhuriyet Başsavcılığınca düzenlenen tebliğname, hükmü temyiz etmeleri veya aleyhlerine sonuç doğurabilecek görüş içermesi hâlinde sanık veya müdafii ile katılan veya vekillerine ilgili dairesince tebliğ olunur. İlgili taraf tebliğden itibaren iki hafta içinde yazılı olarak cevap verebilir.135",
+      "(4) Üçüncü fıkra uyarınca yapılacak tebligatlar, ilgililerin dava dosyasından belirlenen son adreslerine yapılmasıyla geçerli olur.",
+      "(5) 262 ve 263 üncü madde hükümleri saklıdır."
+     ],
+     "yeni": [
+      "(1) 296 ncı maddeye göre hükmü veren bölge adliye mahkemesince reddedilmeyen temyiz istemine ilişkin dilekçesinin bir örneği karşı tarafa tebliğ olunur. Karşı taraf, tebliğ tarihinden itibaren iki hafta içinde yazılı olarak cevabını verebilir. [134]",
+      "(2) Cevap verildikten veya bunun için belirli süre bittikten sonra dava dosyası, bölge adliye mahkemesi tarafından Yargıtay Cumhuriyet Başsavcılığına gönderilir.[135]",
+      "(3) Yargıtay Cumhuriyet Başsavcılığınca düzenlenen tebliğname, hükmü temyiz etmeleri veya aleyhlerine sonuç doğurabilecek görüş içermesi hâlinde sanık veya müdafii ile katılan veya vekillerine ilgili dairesince tebliğ olunur. İlgili taraf tebliğden itibaren iki hafta içinde yazılı olarak cevap verebilir.134",
+      "(4) Üçüncü fıkra uyarınca yapılacak tebligatlar, ilgililerin dava dosyasından belirlenen son adreslerine yapılmasıyla geçerli olur.",
+      "(5) 262 ve 263 üncü madde hükümleri saklıdır."
+     ],
+     "not": null
+    }
+   ],
    "yeni": [],
    "kaldirilan": []
   },
@@ -97,7 +310,48 @@
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=5510&MevzuatTur=1&MevzuatTertip=5",
    "durum": "degisiklik_var",
    "madde_resmi": 246,
-   "degisen": [],
+   "degisen": [
+    {
+     "id": "ssgss-g78",
+     "baslik": "Geçici Madde 78",
+     "benzerlik": 1.0,
+     "eski": [
+      "Bu Kanunun 4 üncü maddesinin birinci fıkrasının (a) bendi kapsamında haklarında uzun vadeli sigorta kolları hükümleri uygulanan sigortalıları çalıştıran işverenlerce;",
+      "a) 2018 yılının aynı ayına ilişkin Kuruma verilen aylık prim ve hizmet belgelerinde veya muhtasar ve prim hizmet beyannamelerinde prime esas günlük kazancı 102 Türk lirası ve altında bildirilen sigortalıların toplam prim ödeme gün sayısını geçmemek üzere, 2019 yılında cari aya ilişkin verilen aylık prim ve hizmet belgelerinde veya muhtasar ve prim hizmet beyannamelerinde bildirilen sigortalılara ilişkin toplam prim ödeme gün sayısının,",
+      "b) 2019 yılı içinde ilk defa bu Kanun kapsamına alınan işyerlerinden bildirilen sigortalılara ilişkin toplam prim ödeme gün sayısının,",
+      "2019 yılı Ocak ila Aralık ayları/dönemi için bu maddede belirtilen tutarlar ile çarpımı sonucu bulunacak tutar, bu işverenlerin Kuruma ödeyecekleri sigorta primlerinden ashup edilir ve bu tutar İşsizlik Sigortası Fonundan karşılanır. Ancak (a) bendinde belirtilen prime esas günlük kazanç tutarı 18/10/2012 tarihli ve 6356 sayılı Sendikalar ve Toplu İş Sözleşmesi Kanunu hükümleri uyarınca toplu iş sözleşmesine tabi özel sektör işverenlerine ait işyerleri için 203 Türk lirası olarak esas alınır.",
+      "Birinci fıkrada belirtilen işyerlerinin tespitinde; 2018 yılı Ocak ila Kasım ayları/döneminde uzun vadeli sigorta kollarından aylık prim ve hizmet belgeleri veya muhtasar ve prim hizmet beyannameleri ile bildirimi yapılan 4 üncü maddenin birinci fıkrasının (a) bendi kapsamındaki sigortalı sayısının ortalaması esas alınır. Ortalama sigortalı sayısı; beş yüzün altında olan işyerleri için günlük 5 Türk lirası, beş yüz ve üzerinde olan işyerleri için günlük 3,36 Türk lirası destek sağlanır.",
+      "Bu madde kapsamında destekten yararlanılacak ayda/dönemde, 2018 yılı Ocak ila Kasım ayları/döneminde aylık prim ve hizmet belgesi veya muhtasar ve prim hizmet beyannamesi ile 4 üncü maddenin birinci fıkrasının (a) bendi kapsamında uzun vadeli sigorta kollarından en az sigortalı bildirimi yapılan aydaki/dönemdeki sigortalı sayısının altında bildirimde bulunulması halinde bu madde hükümleri uygulanmaz.",
+      "Mevcut bir işletmenin kapatılarak değişik bir ad ve unvan altında ya da bir iş birimi olarak açılması veya yönetim ve kontrolü elinde bulunduracak şekilde doğrudan veya dolaylı ortaklık ilişkisi bulunan şirketler arasında istihdamın kaydırılması, şahıs işletmelerinde işletme sahipliğinin değiştirilmesi gibi İşsizlik Sigortası Fonu katkısından yararlanmak amacıyla muvazaalı işlem tesis ettiği anlaşılan veya sigortalıların prime esas kazançlarını 2019 yılı Ocak ila Aralık ayları/dönemi için eksik bildirdiği tespit edilen işyerlerinden İşsizlik Sigortası Fonunca karşılanan tutar, gecikme cezası ve gecikme zammıyla birlikte geri alınır ve bu işyerleri hakkında bu madde hükümleri uygulanmaz.",
+      "İşverenlerin çalıştırdıkları sigortalılarla ilgili 2019 yılı Ocak ila Aralık aylarına/dönemine ait aylık prim ve hizmet belgelerini veya muhtasar ve prim hizmet beyannamelerini yasal süresi içerisinde vermediği, sigorta primlerini yasal süresinde ödemediği, denetim ve kontrolle görevli memurlarca yapılan soruşturma ve incelemelerde çalıştırdığı kişileri sigortalı olarak bildirmediği veya bildirilen sigortalının fiilen çalışmadığı durumlarının tespit edilmesi, Kuruma prim, idari para cezası ve bunlara ilişkin gecikme cezası ve gecikme zammı borcu bulunması hâllerinde bu maddenin birinci fıkrasının (b) bendine ilişkin hükümler uygulanmaz. Ancak Kuruma olan prim, idari para cezası ve bunlara ilişkin gecikme cezası ve gecikme zammı borçlarını 6183 sayılı Kanunun 48 inci maddesine göre tecil ve taksitlendiren işverenler bu tecil ve taksitlendirme devam ettiği sürece anılan fıkra hükmünden yararlandırılır. Bu maddenin uygulanmasında bu Kanunun ek 14 üncü maddesi hükümleri uygulanmaz.",
+      "Birinci fıkranın (a) bendinin uygulanmasında, bir önceki yılın aynı ayına ilişkin olarak aylık prim ve hizmet belgesi veya muhtasar ve prim hizmet beyannamesi verilmemiş olması halinde bildirim yapılmış takip eden ilk aya ilişkin aylık prim ve hizmet belgesindeki veya muhtasar ve prim hizmet beyannamesindeki bildirimler esas alınır. 2018 yılından önce bu Kanun kapsamına alınmış ancak 2018 yılında sigortalı çalıştırmamış işyerleri hakkında birinci fıkranın (b) bendi hükümleri uygulanır.",
+      "Sigortalı ve işveren hisselerine ait sigorta primlerinin Devlet tarafından karşılandığı durumlarda işverenin ödeyeceği sigorta priminin İşsizlik Sigortası Fonunca karşılanacak tutardan az olması hâlinde sadece sigorta prim borcu kadar ashup işlemi yapılır.",
+      "3213 sayılı Kanunun ek 9 uncu maddesi uyarınca ücretleri asgarî ücretin iki katından az olamayacağı hükme bağlanan “Linyit” ve “Taşkömürü” çıkarılan işyerlerinde yer altında çalışan sigortalılar için birinci fıkranın uygulanmasında (a) bendi uyarınca belirlenecek günlük kazanç 271 Türk lirası olarak ve 2018 yılının aynı ayına ilişkin Kuruma verilen aylık prim ve hizmet belgelerinde veya muhtasar ve prim hizmet beyannamelerinde bildirilen prim ödeme gün sayısının yüzde 50’sini geçmemek üzere, 2019 yılında cari aya ilişkin verilen aylık prim ve hizmet belgelerinde veya muhtasar ve prim hizmet beyannamelerinde bildirilen sigortalılara ilişkin toplam prim ödeme gün sayısı dikkate alınır.",
+      "Bu madde hükümleri, 5018 sayılı Kanuna ekli (I) sayılı cetvelde sayılan kamu idarelerine ait kadro ve pozisyonlarda 4 üncü maddenin birinci fıkrasının (a) bendi kapsamında çalışan sigortalılar için uygulanmaz.",
+      "4734 sayılı Kanunun 2 nci maddesinin birinci fıkrasının (a), (b), (c) ve (d) bentlerinde sayılan idareler tarafından ilgili mevzuatı uyarınca yapılan ve sözleşmesinde fiyat farkı ödeneceği öngörülen hizmet alımlarında, ihale dokümanında personel sayısının belirlendiği ve haftalık çalışma saatinin tamamının idarede kullanılmasının öngörüldüğü işçilikler için birinci fıkra uyarınca İşsizlik Sigortası Fonu tarafından karşılanacak tutarlar bu idarelerce işverenlerin hak edişinden kesilir.",
+      "2019 yılı Ocak ila Aralık aylarına/dönemine ilişkin yasal süresi dışında Kuruma verilen aylık prim ve hizmet belgelerinde veya Hazine ve Maliye Bakanlığına verilecek muhtasar ve prim hizmet beyannamelerinde kayıtlı sigortalılar için bu madde hükümleri uygulanmaz.",
+      "Bu maddenin uygulanmasına ilişkin usul ve esaslar Aile, Çalışma ve Sosyal Hizmetler Bakanlığı ve Türkiye İş Kurumunun görüşleri alınmak suretiyle Kurum tarafından belirlenir."
+     ],
+     "yeni": [
+      "Bu Kanunun 4 üncü maddesinin birinci fıkrasının (a) bendi kapsamında haklarında uzun vadeli sigorta kolları hükümleri uygulanan sigortalıları çalıştıran işverenlerce;",
+      "a) 2018 yılının aynı ayına ilişkin Kuruma verilen aylık prim ve hizmet belgelerinde veya muhtasar ve prim hizmet beyannamelerinde prime esas günlük kazancı 102 Türk lirası ve altında bildirilen sigortalıların toplam prim ödeme gün sayısını geçmemek üzere, 2019 yılında cari aya ilişkin verilen aylık prim ve hizmet belgelerinde veya muhtasar ve prim hizmet beyannamelerinde bildirilen sigortalılara ilişkin toplam prim ödeme gün sayısının,",
+      "b) 2019 yılı içinde ilk defa bu Kanun kapsamına alınan işyerlerinden bildirilen sigortalılara ilişkin toplam prim ödeme gün sayısının,",
+      "2019 yılı Ocak ila Aralık ayları/dönemi için bu maddede belirtilen tutarlar ile çarpımı sonucu bulunacak tutar, bu işverenlerin Kuruma ödeyecekleri sigorta primlerinden ashup edilir ve bu tutar İşsizlik Sigortası Fonundan karşılanır. Ancak (a) bendinde belirtilen prime esas günlük kazanç tutarı 18/10/2012 tarihli ve 6356 sayılı Sendikalar ve Toplu İş Sözleşmesi Kanunu hükümleri uyarınca toplu iş sözleşmesine tabi özel sektör işverenlerine ait işyerleri için 203 Türk lirası olarak esas alınır.",
+      "Birinci fıkrada belirtilen işyerlerinin tespitinde; 2018 yılı Ocak ila Kasım ayları/döneminde uzun vadeli sigorta kollarından aylık prim ve hizmet belgeleri veya muhtasar ve prim hizmet beyannameleri ile bildirimi yapılan 4 üncü maddenin birinci fıkrasının (a) bendi kapsamındaki sigortalı sayısının ortalaması esas alınır. Ortalama sigortalı sayısı; beş yüzün altında olan işyerleri için günlük 5 Türk lirası, beş yüz ve üzerinde olan işyerleri için günlük 3,36 Türk lirası destek sağlanır.",
+      "Bu madde kapsamında destekten yararlanılacak ayda/dönemde, 2018 yılı Ocak ila Kasım ayları/döneminde aylık prim ve hizmet belgesi veya muhtasar ve prim hizmet beyannamesi ile 4 üncü maddenin birinci fıkrasının (a) bendi kapsamında uzun vadeli sigorta kollarından en az sigortalı bildirimi yapılan aydaki/dönemdeki sigortalı sayısının altında bildirimde bulunulması halinde bu madde hükümleri uygulanmaz.",
+      "Mevcut bir işletmenin kapatılarak değişik bir ad ve unvan altında ya da bir iş birimi olarak açılması veya yönetim ve kontrolü elinde bulunduracak şekilde doğrudan veya dolaylı ortaklık ilişkisi bulunan şirketler arasında istihdamın kaydırılması, şahıs işletmelerinde işletme sahipliğinin değiştirilmesi gibi İşsizlik Sigortası Fonu katkısından yararlanmak amacıyla muvazaalı işlem tesis ettiği anlaşılan veya sigortalıların prime esas kazançlarını 2019 yılı Ocak ila Aralık ayları/dönemi için eksik bildirdiği tespit edilen işyerlerinden İşsizlik Sigortası Fonunca karşılanan tutar, gecikme cezası ve gecikme zammıyla birlikte geri alınır ve bu işyerleri hakkında bu madde hükümleri uygulanmaz.",
+      "İşverenlerin çalıştırdıkları sigortalılarla ilgili 2019 yılı Ocak ila Aralık aylarına/dönemine ait aylık prim ve hizmet belgelerini veya muhtasar ve prim hizmet beyannamelerini yasal süresi içerisinde vermediği, sigorta primlerini yasal süresinde ödemediği, denetim ve kontrolle görevli memurlarca yapılan soruşturma ve incelemelerde çalıştırdığı kişileri sigortalı olarak bildirmediği veya bildirilen sigortalının fiilen çalışmadığı durumlarının tespit edilmesi, Kuruma prim, idari para cezası ve bunlara ilişkin gecikme cezası ve gecikme zammı borcu bulunması hâllerinde bu maddenin birinci fıkrasının (b) bendine ilişkin hükümler uygulanmaz. Ancak Kuruma olan prim, idari para cezası ve bunlara ilişkin gecikme cezası ve gecikme zammı borçlarını 6183 sayılı Kanunun 48 inci maddesine göre tecil ve taksitlendiren işverenler bu tecil ve taksitlendirme devam ettiği sürece anılan fıkra hükmünden yararlandırılır. Bu maddenin uygulanmasında bu Kanunun ek 14 üncü maddesi hükümleri uygulanmaz.",
+      "Birinci fıkranın (a) bendinin uygulanmasında, bir önceki yılın aynı ayına ilişkin olarak aylık prim ve hizmet belgesi veya muhtasar ve prim hizmet beyannamesi verilmemiş olması halinde bildirim yapılmış takip eden ilk aya ilişkin aylık prim ve hizmet belgesindeki veya muhtasar ve prim hizmet beyannamesindeki bildirimler esas alınır. 2018 yılından önce bu Kanun kapsamına alınmış ancak 2018 yılında sigortalı çalıştırmamış işyerleri hakkında birinci fıkranın (b) bendi hükümleri uygulanır.",
+      "Sigortalı ve işveren hisselerine ait sigorta primlerinin Devlet tarafından karşılandığı durumlarda işverenin ödeyeceği sigorta priminin İşsizlik Sigortası Fonunca karşılanacak tutardan az olması hâlinde sadece sigorta prim borcu kadar mahsup işlemi yapılır.",
+      "3213 sayılı Kanunun ek 9 uncu maddesi uyarınca ücretleri asgarî ücretin iki katından az olamayacağı hükme bağlanan “Linyit” ve “Taşkömürü” çıkarılan işyerlerinde yer altında çalışan sigortalılar için birinci fıkranın uygulanmasında (a) bendi uyarınca belirlenecek günlük kazanç 271 Türk lirası olarak ve 2018 yılının aynı ayına ilişkin Kuruma verilen aylık prim ve hizmet belgelerinde veya muhtasar ve prim hizmet beyannamelerinde bildirilen prim ödeme gün sayısının yüzde 50’sini geçmemek üzere, 2019 yılında cari aya ilişkin verilen aylık prim ve hizmet belgelerinde veya muhtasar ve prim hizmet beyannamelerinde bildirilen sigortalılara ilişkin toplam prim ödeme gün sayısı dikkate alınır.",
+      "Bu madde hükümleri, 5018 sayılı Kanuna ekli (I) sayılı cetvelde sayılan kamu idarelerine ait kadro ve pozisyonlarda 4 üncü maddenin birinci fıkrasının (a) bendi kapsamında çalışan sigortalılar için uygulanmaz.",
+      "4734 sayılı Kanunun 2 nci maddesinin birinci fıkrasının (a), (b), (c) ve (d) bentlerinde sayılan idareler tarafından ilgili mevzuatı uyarınca yapılan ve sözleşmesinde fiyat farkı ödeneceği öngörülen hizmet alımlarında, ihale dokümanında personel sayısının belirlendiği ve haftalık çalışma saatinin tamamının idarede kullanılmasının öngörüldüğü işçilikler için birinci fıkra uyarınca İşsizlik Sigortası Fonu tarafından karşılanacak tutarlar bu idarelerce işverenlerin hak edişinden kesilir.",
+      "2019 yılı Ocak ila Aralık aylarına/dönemine ilişkin yasal süresi dışında Kuruma verilen aylık prim ve hizmet belgelerinde veya Hazine ve Maliye Bakanlığına verilecek muhtasar ve prim hizmet beyannamelerinde kayıtlı sigortalılar için bu madde hükümleri uygulanmaz.",
+      "Bu maddenin uygulanmasına ilişkin usul ve esaslar Aile, Çalışma ve Sosyal Hizmetler Bakanlığı ve Türkiye İş Kurumunun görüşleri alınmak suretiyle Kurum tarafından belirlenir."
+     ],
+     "not": "(Ek:18/1/2019-7162/10 md.)"
+    }
+   ],
    "yeni": [
     {
      "id": "ssgss-g113",
@@ -151,9 +405,156 @@
    "id": "ttk",
    "ad": "Türk Ticaret Kanunu",
    "kaynak": "https://www.mevzuat.gov.tr/mevzuat?MevzuatNo=6102&MevzuatTur=1&MevzuatTertip=5",
-   "durum": "guncel",
+   "durum": "degisiklik_var",
    "madde_resmi": 1551,
-   "degisen": [],
+   "degisen": [
+    {
+     "id": "ttk-m33",
+     "baslik": "Tescile davet ve ceza",
+     "benzerlik": 0.996,
+     "eski": [
+      "(1) Tescili zorunlu olup da kanuni şekilde ve süresi içinde tescili istenmemiş olan veya 32 nci maddenin üçüncü fıkrasındaki şartlara uymayan bir hususu haber alan sicil müdürü, ilgilileri, belirleyeceği uygun bir süre içinde kanuni zorunluluklarını yerine getirmeye veya o hususun tescilini gerektiren sebeplerin bulunmadığını ispat etmeye çağırır.",
+      "(2) (Değişik: 26/6/2012-6335/4 md.) Sicil müdürünce verilen süre içinde tescil isteminde bulunmayan ve kaçınma sebeplerini de bildirmeyen kişi, sicil müdürünün teklifi üzerine mahallin en büyük mülki amiri tarafından bin (22.194) Türk Lirası idari para cezasıyla cezalandırılır.[16]",
+      "(3) Süresi içinde kaçınma sebepleri bildirildiği takdirde, sicilin bulunduğu yerde ticari davalara bakmakla görevli asliye ticaret mahkemesi, dosya üzerinde inceleme yaparak tescili gerekli olan bir hususun bulunduğu sonucuna varırsa, bunun tescilini sicil müdürüne emreder, aksi takdirde tescil istemini reddeder. Süresi içinde tescil isteminde bulunmayan veya kaçınma sebeplerini bildirmeyen kişinin ikinci fıkradaki cezayla cezalandırılması bu fıkra hükmünün uygulanmasına engel oluşturmaz."
+     ],
+     "yeni": [
+      "(1) Tescili zorunlu olup da kanuni şekilde ve süresi içinde tescili istenmemiş olan veya 32 nci maddenin üçüncü fıkrasındaki şartlara uymayan bir hususu haber alan sicil müdürü, ilgilileri, belirleyeceği uygun bir süre içinde kanuni zorunluluklarını yerine getirmeye veya o hususun tescilini gerektiren sebeplerin bulunmadığını ispat etmeye çağırır.",
+      "(2) (Değişik: 26/6/2012-6335/4 md.) Sicil müdürünce verilen süre içinde tescil isteminde bulunmayan ve kaçınma sebeplerini de bildirmeyen kişi, sicil müdürünün teklifi üzerine mahallin en büyük mülki amiri tarafından bin (28.370) Türk Lirası idari para cezasıyla cezalandırılır.[16]",
+      "(3) Süresi içinde kaçınma sebepleri bildirildiği takdirde, sicilin bulunduğu yerde ticari davalara bakmakla görevli asliye ticaret mahkemesi, dosya üzerinde inceleme yaparak tescili gerekli olan bir hususun bulunduğu sonucuna varırsa, bunun tescilini sicil müdürüne emreder, aksi takdirde tescil istemini reddeder. Süresi içinde tescil isteminde bulunmayan veya kaçınma sebeplerini bildirmeyen kişinin ikinci fıkradaki cezayla cezalandırılması bu fıkra hükmünün uygulanmasına engel oluşturmaz."
+     ],
+     "not": null
+    },
+    {
+     "id": "ttk-m38",
+     "baslik": "Sorumluluk",
+     "benzerlik": 0.993,
+     "eski": [
+      "(1) (Değişik birinci cümle: 26/6/2012-6335/5 md.) Tescil ve kayıt için gerçeğe aykırı beyanda bulunanlar, ikibin (44.443) Türk Lirası idari para cezasıyla cezalandırılır. Gerçeğe aykırı tescilden dolayı zarar görenlerin tazminat hakları saklıdır. [18]",
+      "(2) Kayıtların 32 nci maddenin üçüncü fıkrası hükümlerine uymadığını öğrendikleri hâlde düzeltilmesini istemeyenler ve tescil olunan bir hususun değişmesi, sona ermesi veya kaldırılması dolayısıyla, kaydın değiştirilmesini veya silinmesini istemeye ya da yeniden tescili gereken bir hususu tescil ettirmeye zorunlu olup da bunu yapmayanlar, bu kusurları nedeniyle üçüncü kişilerin uğradıkları zararları tazmin ile yükümlüdürler."
+     ],
+     "yeni": [
+      "(1) (Değişik birinci cümle: 26/6/2012-6335/5 md.) Tescil ve kayıt için gerçeğe aykırı beyanda bulunanlar, ikibin (56.811) Türk Lirası idari para cezasıyla cezalandırılır. Gerçeğe aykırı tescilden dolayı zarar görenlerin tazminat hakları saklıdır. [18]",
+      "(2) Kayıtların 32 nci maddenin üçüncü fıkrası hükümlerine uymadığını öğrendikleri hâlde düzeltilmesini istemeyenler ve tescil olunan bir hususun değişmesi, sona ermesi veya kaldırılması dolayısıyla, kaydın değiştirilmesini veya silinmesini istemeye ya da yeniden tescili gereken bir hususu tescil ettirmeye zorunlu olup da bunu yapmayanlar, bu kusurları nedeniyle üçüncü kişilerin uğradıkları zararları tazmin ile yükümlüdürler."
+     ],
+     "not": null
+    },
+    {
+     "id": "ttk-m51",
+     "baslik": "Bildirim ve ceza",
+     "benzerlik": 0.993,
+     "eski": [
+      "(1) Bütün mahkemeler, memurlar, ticaret ve sanayi odaları, noterler ve Türk Patent Enstitüsü görevlerini yaparlarken bir ticaret unvanının tescil edilmediğini, kanun hükümlerine aykırı olarak tescil edildiğini veya kullanıldığını öğrenirlerse durumu yetkili makamlara bildirmek zorundadırlar.[20]",
+      "(2) (Değişik: 26/6/2012-6335/7 md.) 39 ilâ 45 inci veya 48 inci maddeleri ihlal edenler, ikibin (44.443) Türk Lirası idari para cezasıyla cezalandırılır.[21]",
+      "(3) (Ek: 26/6/2012-6335/7 md.) 46 ncı maddeyi ihlal edenler veya 49 uncu maddeye aykırı olarak ticaret unvanını devredenlerle devralan ve kullananlar, üç aydan iki yıla kadar hapis veya adli para cezasıyla cezalandırılır."
+     ],
+     "yeni": [
+      "(1) Bütün mahkemeler, memurlar, ticaret ve sanayi odaları, noterler ve Türk Patent Enstitüsü görevlerini yaparlarken bir ticaret unvanının tescil edilmediğini, kanun hükümlerine aykırı olarak tescil edildiğini veya kullanıldığını öğrenirlerse durumu yetkili makamlara bildirmek zorundadırlar.[20]",
+      "(2) (Değişik: 26/6/2012-6335/7 md.) 39 ilâ 45 inci veya 48 inci maddeleri ihlal edenler, ikibin (56.811) Türk Lirası idari para cezasıyla cezalandırılır.[21]",
+      "(3) (Ek: 26/6/2012-6335/7 md.) 46 ncı maddeyi ihlal edenler veya 49 uncu maddeye aykırı olarak ticaret unvanını devredenlerle devralan ve kullananlar, üç aydan iki yıla kadar hapis veya adli para cezasıyla cezalandırılır."
+     ],
+     "not": null
+    },
+    {
+     "id": "ttk-m562",
+     "baslik": "A) Suçlar ve cezalar",
+     "benzerlik": 0.996,
+     "eski": [
+      "(1) Bu Kanunun;",
+      "a) 64 üncü maddesinin birinci fıkrasının ikinci veya üçüncü cümlesindeki yükümlülükleri yerine getirmeyenler,",
+      "b) 64 üncü maddesinin ikinci fıkrası uyarınca belgelerin kopyasını sağlamayanlar,",
+      "c) 64 üncü maddesinin üçüncü fıkrası uyarınca gerekli onayları yaptırmayanlar,",
+      "d) 65 inci maddesine uygun olarak defterlerini tutmayanlar,",
+      "e) 66 ncı maddesindeki usule aykırı olarak envanter çıkaranlar,",
+      "f) 86 ncı maddesine göre belgeleri ibraz etmeyenler,",
+      "dörtbin (88.997) Türk Lirası idari para cezasıyla cezalandırılır.",
+      "(2) 88 inci maddeye aykırı hareket edenler dörtbin (88.997) Türk Lirası idari para cezasıyla cezalandırılır.",
+      "(3) 199 uncu maddenin birinci ve dördüncü fıkralarına aykırı hareket edenler ikiyüz günden az olmamak üzere adli para cezasıyla cezalandırılır.",
+      "(4) Bu Kanun hükümlerine göre tutulmakla veya muhafaza edilmekle yükümlü olunan defter, kayıt ve belgeler ile bunlara ilişkin bilgileri, denetime tabi tutulan gerçek veya tüzel kişiye ait olup olmadığına bakılmaksızın, 210 uncu maddenin birinci fıkrasına göre denetime yetkili olanlarca istenmesine rağmen vermeyenler veya eksik verenler ya da bu denetim elemanlarının görevlerini yapmalarını engelleyenler, fiilleri daha ağır cezayı gerektiren başka bir suç oluşturmadığı takdirde üçyüz günden az olmamak üzere adli para cezasıyla cezalandırılır.",
+      "(5) Bu Kanunun;",
+      "a) (Mülga: 15/7/2016-6728/73 md.)",
+      "b) 358 inci maddesine aykırı olarak pay sahiplerine borç verenler,",
+      "c) 395 inci maddesinin ikinci fıkrasının birinci veya ikinci cümlesi hükümlerini ihlal edenler,",
+      "üçyüz günden az olmamak üzere adli para cezasıyla cezalandırılır.",
+      "(6) Ticari defterlerin mevcut olmaması veya hiçbir kayıt içermemesi yahut bu Kanuna uygun saklanmaması hâllerinde, sorumlular üçyüz günden az olmamak üzere adli para cezasıyla cezalandırılır.",
+      "(7) 527 nci maddeye aykırı hareket edenler, Türk Ceza Kanununun 239 uncu maddesi hükümlerine göre cezalandırılır.",
+      "(8) 549 uncu maddede belirtilen belgeleri sahte olarak düzenleyenler ile ticari defterlere kasıtlı olarak gerçeğe aykırı kayıt yapanlar bir yıldan üç yıla kadar hapis cezasıyla cezalandırılır.",
+      "(9) 550 nci maddeye aykırı hareket edenler üç aydan iki yıla kadar hapis veya adli para cezasıyla cezalandırılır.",
+      "(10) 551 inci maddeye aykırı hareket edenler doksan günden az olmamak üzere adli para cezasıyla cezalandırılır.",
+      "(11) 552 nci maddeye aykırı hareket edenler altı aydan iki yıla kadar hapis cezasıyla cezalandırılır.",
+      "(12) 1524 üncü maddede öngörülen internet sitesini oluşturmayan şirketlerin yönetim organı üyeleri, yüz günden üçyüz güne kadar adli para cezasıyla ve aynı madde uyarınca internet sitesine konulması gereken içeriği usulüne uygun bir şekilde koymayan bu fıkrada sayılan failler yüz güne kadar adli para cezasıyla cezalandırılır.",
+      "(13) (Ek:27/12/2020-7262/33 md.) Bu Kanunun;",
+      "a) 486 ncı maddesinin ikinci fıkrası uyarınca bildirimde bulunmayanlar yirmi bin (173.801) Türk lirası,",
+      "b) (İptal bent: Anayasa Mahkemesinin 18/1/2024 Tarihli ve E: 2021/28, K: 2024/11 Sayılı Kararı ile.)",
+      "idari para cezasıyla cezalandırılır.",
+      "(14) Bu Kanun kapsamındaki idari para cezaları, aksine hüküm bulunmayan hâllerde, mahallin en büyük mülki amiri tarafından verilir.",
+      "(15) Bu Kanunda tanımlanan kabahatlerden birinin idari yaptırım kararı verilinceye kadar birden çok işlenmesi hâlinde, ilgili gerçek veya tüzel kişiye bir idari para cezası verilir ve ilgili hükme göre verilecek ceza iki kat artırılır. Ancak, bu kabahatin işlenmesi suretiyle bir menfaat temin edilmesi veya zarara sebebiyet verilmesi hâlinde verilecek idari para cezasının miktarı bu menfaat veya zararın üç katından az olamaz."
+     ],
+     "yeni": [
+      "(1) Bu Kanunun;",
+      "a) 64 üncü maddesinin birinci fıkrasının ikinci veya üçüncü cümlesindeki yükümlülükleri yerine getirmeyenler,",
+      "b) 64 üncü maddesinin ikinci fıkrası uyarınca belgelerin kopyasını sağlamayanlar,",
+      "c) 64 üncü maddesinin üçüncü fıkrası uyarınca gerekli onayları yaptırmayanlar,",
+      "d) 65 inci maddesine uygun olarak defterlerini tutmayanlar,",
+      "e) 66 ncı maddesindeki usule aykırı olarak envanter çıkaranlar,",
+      "f) 86 ncı maddesine göre belgeleri ibraz etmeyenler,",
+      "dörtbin (113.764) Türk Lirası idari para cezasıyla cezalandırılır.",
+      "(2) 88 inci maddeye aykırı hareket edenler dörtbin (113.764) Türk Lirası idari para cezasıyla cezalandırılır.",
+      "(3) 199 uncu maddenin birinci ve dördüncü fıkralarına aykırı hareket edenler ikiyüz günden az olmamak üzere adli para cezasıyla cezalandırılır.",
+      "(4) Bu Kanun hükümlerine göre tutulmakla veya muhafaza edilmekle yükümlü olunan defter, kayıt ve belgeler ile bunlara ilişkin bilgileri, denetime tabi tutulan gerçek veya tüzel kişiye ait olup olmadığına bakılmaksızın, 210 uncu maddenin birinci fıkrasına göre denetime yetkili olanlarca istenmesine rağmen vermeyenler veya eksik verenler ya da bu denetim elemanlarının görevlerini yapmalarını engelleyenler, fiilleri daha ağır cezayı gerektiren başka bir suç oluşturmadığı takdirde üçyüz günden az olmamak üzere adli para cezasıyla cezalandırılır.",
+      "(5) Bu Kanunun;",
+      "a) (Mülga: 15/7/2016-6728/73 md.)",
+      "b) 358 inci maddesine aykırı olarak pay sahiplerine borç verenler,",
+      "c) 395 inci maddesinin ikinci fıkrasının birinci veya ikinci cümlesi hükümlerini ihlal edenler,",
+      "üçyüz günden az olmamak üzere adli para cezasıyla cezalandırılır.",
+      "(6) Ticari defterlerin mevcut olmaması veya hiçbir kayıt içermemesi yahut bu Kanuna uygun saklanmaması hâllerinde, sorumlular üçyüz günden az olmamak üzere adli para cezasıyla cezalandırılır.",
+      "(7) 527 nci maddeye aykırı hareket edenler, Türk Ceza Kanununun 239 uncu maddesi hükümlerine göre cezalandırılır.",
+      "(8) 549 uncu maddede belirtilen belgeleri sahte olarak düzenleyenler ile ticari defterlere kasıtlı olarak gerçeğe aykırı kayıt yapanlar bir yıldan üç yıla kadar hapis cezasıyla cezalandırılır.",
+      "(9) 550 nci maddeye aykırı hareket edenler üç aydan iki yıla kadar hapis veya adli para cezasıyla cezalandırılır.",
+      "(10) 551 inci maddeye aykırı hareket edenler doksan günden az olmamak üzere adli para cezasıyla cezalandırılır.",
+      "(11) 552 nci maddeye aykırı hareket edenler altı aydan iki yıla kadar hapis cezasıyla cezalandırılır.",
+      "(12) 1524 üncü maddede öngörülen internet sitesini oluşturmayan şirketlerin yönetim organı üyeleri, yüz günden üçyüz güne kadar adli para cezasıyla ve aynı madde uyarınca internet sitesine konulması gereken içeriği usulüne uygun bir şekilde koymayan bu fıkrada sayılan failler yüz güne kadar adli para cezasıyla cezalandırılır.",
+      "(13) (Ek:27/12/2020-7262/33 md.) Bu Kanunun;",
+      "a) 486 ncı maddesinin ikinci fıkrası uyarınca bildirimde bulunmayanlar yirmi bin (222.169) Türk lirası,",
+      "b) (İptal bent: Anayasa Mahkemesinin 18/1/2024 Tarihli ve E: 2021/28, K: 2024/11 Sayılı Kararı ile.)",
+      "idari para cezasıyla cezalandırılır.",
+      "(14) Bu Kanun kapsamındaki idari para cezaları, aksine hüküm bulunmayan hâllerde, mahallin en büyük mülki amiri tarafından verilir.",
+      "(15) Bu Kanunda tanımlanan kabahatlerden birinin idari yaptırım kararı verilinceye kadar birden çok işlenmesi hâlinde, ilgili gerçek veya tüzel kişiye bir idari para cezası verilir ve ilgili hükme göre verilecek ceza iki kat artırılır. Ancak, bu kabahatin işlenmesi suretiyle bir menfaat temin edilmesi veya zarara sebebiyet verilmesi hâlinde verilecek idari para cezasının miktarı bu menfaat veya zararın üç katından az olamaz."
+     ],
+     "not": "(Değişik: 26/6/2012-6335/30 md.)"
+    },
+    {
+     "id": "ttk-m1534",
+     "baslik": "Yürürlük",
+     "benzerlik": 0.999,
+     "eski": [
+      "(1) Kenar başlıkları metne dâhil olan bu Kanun 1/7/2012 tarihinde; (…)117 yürürlüğe girer. 1524 üncü madde, bu Kanunun yürürlüğe girdiği tarihten itibaren bir yıl sonra yürürlüğe girer. Türk Ticaret Kanununun Yürürlüğü ve Uygulama Şekli Hakkında Kanun hükümleri saklıdır.",
+      "(2) Bu Kanunun Türkiye Muhasebe Standartları ile ilgili hükümlerinin yürürlüklerine aşağıdaki hükümler uygulanır. Bu Kanun;",
+      "a) (Mülga: 26/6/2012-6335/39 md.)",
+      "b) Sermaye Piyasası Kanununa göre, ihraç ettikleri sermaye piyasası araçları borsada veya teşkilatlanmış diğer bir piyasada işlem gören şirketler, aracı kurumlar, portföy yönetim şirketleri ve konsolidasyon kapsamına alınan diğer işletmeler,",
+      "c) Bankacılık Kanununun 3 üncü maddesinde tanımlanan bankalar ile bağlı ortaklıkları,",
+      "d) 3/6/2007 tarihli ve 5684 sayılı Sigortacılık Kanununda tanımlanan sigorta ve reasürans şirketleri,",
+      "e) 28/3/2001 tarihli ve 4632 sayılı Bireysel Emeklilik Tasarruf ve Yatırım Sistemi Kanununda tanımlanan emeklilik şirketleri,",
+      "bakımından 1/1/2013 tarihinde yürürlüğe girer.",
+      "(3) (…)117 bu maddenin ikinci fıkrasında sayılanlar dışında kalan her ölçüdeki gerçek ve tüzel kişi tacirler için yayımlanan ve yayımlanacak olan özel Türkiye Muhasebe Standartları 1/1/2013 tarihinde yürürlüğe girer.",
+      "(4) Bu Kanunun anonim şirketlerin denetlenmesine ilişkin 397 ilâ 406 ncı maddeleri 1/1/2013 tarihinde yürürlüğe girer.",
+      "(5) (Ek: 26/6/2012-6335/39 md.) 39 uncu maddenin ikinci fıkrasının ikinci, üçüncü ve dördüncü cümleleri 1/1/2014 tarihinde yürürlüğe girer."
+     ],
+     "yeni": [
+      "(1) Kenar başlıkları metne dâhil olan bu Kanun 1/7/2012 tarihinde; (…)118 yürürlüğe girer. 1524 üncü madde, bu Kanunun yürürlüğe girdiği tarihten itibaren bir yıl sonra yürürlüğe girer. Türk Ticaret Kanununun Yürürlüğü ve Uygulama Şekli Hakkında Kanun hükümleri saklıdır.",
+      "(2) Bu Kanunun Türkiye Muhasebe Standartları ile ilgili hükümlerinin yürürlüklerine aşağıdaki hükümler uygulanır. Bu Kanun;",
+      "a) (Mülga: 26/6/2012-6335/39 md.)",
+      "b) Sermaye Piyasası Kanununa göre, ihraç ettikleri sermaye piyasası araçları borsada veya teşkilatlanmış diğer bir piyasada işlem gören şirketler, aracı kurumlar, portföy yönetim şirketleri ve konsolidasyon kapsamına alınan diğer işletmeler,",
+      "c) Bankacılık Kanununun 3 üncü maddesinde tanımlanan bankalar ile bağlı ortaklıkları,",
+      "d) 3/6/2007 tarihli ve 5684 sayılı Sigortacılık Kanununda tanımlanan sigorta ve reasürans şirketleri,",
+      "e) 28/3/2001 tarihli ve 4632 sayılı Bireysel Emeklilik Tasarruf ve Yatırım Sistemi Kanununda tanımlanan emeklilik şirketleri,",
+      "bakımından 1/1/2013 tarihinde yürürlüğe girer.",
+      "(3) (…)118 bu maddenin ikinci fıkrasında sayılanlar dışında kalan her ölçüdeki gerçek ve tüzel kişi tacirler için yayımlanan ve yayımlanacak olan özel Türkiye Muhasebe Standartları 1/1/2013 tarihinde yürürlüğe girer.",
+      "(4) Bu Kanunun anonim şirketlerin denetlenmesine ilişkin 397 ilâ 406 ncı maddeleri 1/1/2013 tarihinde yürürlüğe girer.",
+      "(5) (Ek: 26/6/2012-6335/39 md.) 39 uncu maddenin ikinci fıkrasının ikinci, üçüncü ve dördüncü cümleleri 1/1/2014 tarihinde yürürlüğe girer."
+     ],
+     "not": null
+    }
+   ],
    "yeni": [],
    "kaldirilan": []
   }
