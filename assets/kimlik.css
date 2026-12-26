@@ -104,7 +104,8 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em}
 .consent a,.foot a:hover,.community a:hover{color:var(--ink)}
 
 /* Boşluk düzeni: bölümler arası daha sıkı, sütunlar dengeli */
-.sec{padding:clamp(2rem,4vw,3.25rem) 0}
+.sec{padding:clamp(1.25rem,2.6vw,2.25rem) 0}
+.sec + .sec{padding-top:clamp(1.25rem,2.6vw,2rem)}
 .hero{padding-bottom:clamp(1.5rem,3.5vw,2.5rem)}
 .sec__head{margin-bottom:clamp(1.25rem,2.8vw,1.9rem)}
 #deneyim .timeline li{padding-bottom:1.6rem}
