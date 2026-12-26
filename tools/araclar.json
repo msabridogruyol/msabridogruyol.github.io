@@ -1,0 +1,363 @@
+[
+  {
+    "slug": "ekonometrik-test-paketi",
+    "ad": "Ekonometrik Test Paketi",
+    "baslik": "Ekonometrik Test Paketi: durağanlık, nedensellik, eşbütünleşme ve panel testleri",
+    "aciklama": "Zaman serisi verinizde ADF, KPSS, Zivot-Andrews, Granger, Toda-Yamamoto, Johansen, ARDL, VAR, GARCH ve panel birim kök testlerini tarayıcıda çalıştıran, sonuçları otomatik yorumlayan ücretsiz araç.",
+    "giris": "Zaman serisi verinizi yükleyin; 25 ekonometrik testi tek arayüzde çalıştırın. Araç her testin sonucunu hipotez, p-değeri ve kritik değerlerle birlikte Türkçe olarak yorumlar ve tüm tabloları Excel'e aktarır.",
+    "rakamlar": [
+      [
+        "25",
+        "test ve model"
+      ],
+      [
+        "5",
+        "kategori"
+      ],
+      [
+        "0",
+        "sunucuya giden veri"
+      ]
+    ],
+    "dosyalar": {
+      "app.py": "app/app.py",
+      "ortak.py": "app/ortak.py",
+      "profil_daire.png": "app/profil_daire.png"
+    },
+    "girisDosyasi": "app.py",
+    "gereksinim": [
+      "statsmodels",
+      "scipy",
+      "plotly",
+      "openpyxl",
+      "xlsxwriter",
+      "../ortak/arch-9.0.0-py3-none-any.whl"
+    ],
+    "kaynak": "https://github.com/msabridogruyol/Ekonometrik-Modeller",
+    "kategoriler": [
+      {
+        "ad": "Durağanlık (birim kök) testleri",
+        "testler": [
+          [
+            "ADF",
+            "Genişletilmiş Dickey-Fuller testi; H₀: seride birim kök vardır."
+          ],
+          [
+            "Phillips-Perron",
+            "Otokorelasyon ve değişen varyansa karşı parametrik olmayan düzeltme yapan birim kök testi."
+          ],
+          [
+            "KPSS",
+            "H₀ olarak durağanlığı sınar; ADF ile birlikte kullanılarak sonuç doğrulanır."
+          ],
+          [
+            "DF-GLS",
+            "GLS ile trendden arındırılmış, küçük örneklemlerde daha güçlü birim kök testi."
+          ],
+          [
+            "Zivot-Andrews",
+            "Tek bir yapısal kırılmayı veriden belirleyen birim kök testi; kırılma tarihini raporlar."
+          ],
+          [
+            "Fourier ADF / KPSS",
+            "Yumuşak ve kademeli kırılmaları Fourier terimleriyle modelleyen testler."
+          ]
+        ]
+      },
+      {
+        "ad": "Nedensellik testleri",
+        "testler": [
+          [
+            "Granger",
+            "Bir serinin geçmiş değerlerinin diğerini öngörmeye katkısını F testiyle sınar."
+          ],
+          [
+            "Toda-Yamamoto",
+            "Serilerin entegrasyon derecesinden bağımsız, genişletilmiş VAR'da Wald (χ²) testi."
+          ],
+          [
+            "Hsiao",
+            "Gecikmeleri iki aşamada AIC ile seçen Granger nedensellik yaklaşımı."
+          ],
+          [
+            "Engle-Granger ECM",
+            "Hata düzeltme terimiyle kısa ve uzun dönem nedenselliği ayırır."
+          ],
+          [
+            "Breitung-Candelon",
+            "Nedenselliği frekans alanında; kısa, orta ve uzun dönem döngüler için sınar."
+          ]
+        ]
+      },
+      {
+        "ad": "Eşbütünleşme testleri",
+        "testler": [
+          [
+            "Engle-Granger",
+            "İki aşamalı kalıntı temelli eşbütünleşme testi."
+          ],
+          [
+            "Johansen",
+            "Çok değişkenli sistemde iz ve maksimum özdeğer istatistikleriyle eşbütünleşme sayısı."
+          ],
+          [
+            "Phillips-Ouliaris",
+            "Kalıntılara parametrik olmayan düzeltme uygulayan eşbütünleşme testi."
+          ],
+          [
+            "Gregory-Hansen",
+            "Eşbütünleşme ilişkisinde tek yapısal kırılmaya izin veren test."
+          ],
+          [
+            "ARDL sınır testi",
+            "I(0) ve I(1) serilerin karışık olduğu durumlarda uzun dönem ilişkiyi sınar."
+          ]
+        ]
+      },
+      {
+        "ad": "Tahmin modelleri",
+        "testler": [
+          [
+            "ARIMA / SARIMA",
+            "Mevsimsel bileşenli ya da bileşensiz tek değişkenli tahmin modeli."
+          ],
+          [
+            "VAR",
+            "Çok değişkenli vektör otoregresyon; gecikme seçimi ve tahmin."
+          ],
+          [
+            "VECM",
+            "Eşbütünleşik seriler için vektör hata düzeltme modeli."
+          ],
+          [
+            "ARCH / GARCH",
+            "Getiri serilerinde oynaklık kümelenmesini modeller."
+          ]
+        ]
+      },
+      {
+        "ad": "Panel veri testleri",
+        "testler": [
+          [
+            "Levin-Lin-Chu",
+            "Tüm birimler için ortak birim kök varsayan panel testi."
+          ],
+          [
+            "Im-Pesaran-Shin",
+            "Birimlere göre farklılaşan otoregresif katsayılara izin veren panel birim kök testi."
+          ],
+          [
+            "Fisher-ADF",
+            "Birim bazlı ADF p-değerlerini birleştiren panel testi."
+          ],
+          [
+            "Pedroni",
+            "Kalıntı temelli panel eşbütünleşme testi."
+          ],
+          [
+            "Kao",
+            "Homojen eşbütünleşme vektörü varsayan panel eşbütünleşme testi."
+          ]
+        ]
+      }
+    ],
+    "bicim": "İlk sütun dönem (yıl, ay ya da tarih), diğer sütunlar test edilecek seriler olmalıdır. Excel (.xlsx) ve CSV dosyaları desteklenir; Türkçe ondalık virgül otomatik tanınır. Panel testleri için her sütun bir birimin (ülke, il, firma) aynı değişkene ait serisidir.",
+    "ornekTablo": [
+      [
+        "donem",
+        "faiz",
+        "tufe_endeksi",
+        "kur"
+      ],
+      [
+        "2015-01",
+        "10,000",
+        "100,613",
+        "6,895"
+      ],
+      [
+        "2015-02",
+        "10,244",
+        "100,285",
+        "6,794"
+      ],
+      [
+        "…",
+        "…",
+        "…",
+        "…"
+      ]
+    ],
+    "sinirlar": "Araç eğitim, ön analiz ve hızlı kontrol amaçlıdır. Akademik ya da resmî çalışmalarda testlerin varsayımlarını (gecikme seçimi, trend ve sabit terim tercihi, yapısal kırılmalar) ayrıca değerlendirin. GARCH tahmini tarayıcıda masaüstüne göre daha yavaş çalışır."
+  },
+  {
+    "slug": "istatistik-analiz-paketi",
+    "ad": "İstatistik Analiz Paketi",
+    "baslik": "İstatistik Analiz Paketi: tanımlayıcı istatistik, hipotez testleri ve regresyon",
+    "aciklama": "Verinizde t-testi, ANOVA, Mann-Whitney, ki-kare, OLS, lojistik regresyon, normallik ve değişen varyans testlerini tarayıcıda çalıştıran, sonuçları otomatik yorumlayan ücretsiz istatistik aracı.",
+    "giris": "Verinizi yükleyin; tanımlayıcı istatistikten hipotez testlerine, regresyondan dağılım tanılarına kadar 24 analizi tek arayüzde çalıştırın. Sonuçlar Türkçe yorumlanır, grafikler ve tablolar Excel'e aktarılabilir.",
+    "rakamlar": [
+      [
+        "24",
+        "analiz"
+      ],
+      [
+        "4",
+        "kategori"
+      ],
+      [
+        "0",
+        "sunucuya giden veri"
+      ]
+    ],
+    "dosyalar": {
+      "statistics_app.py": "app/statistics_app.py",
+      "ortak.py": "app/ortak.py",
+      "profil_daire.png": "app/profil_daire.png"
+    },
+    "girisDosyasi": "statistics_app.py",
+    "gereksinim": [
+      "statsmodels",
+      "scipy",
+      "scikit-learn",
+      "plotly",
+      "openpyxl",
+      "xlsxwriter"
+    ],
+    "kaynak": "https://github.com/msabridogruyol/istatistik-analiz",
+    "kategoriler": [
+      {
+        "ad": "Tanımlayıcı istatistik",
+        "testler": [
+          [
+            "Özet istatistikler",
+            "Ortalama, medyan, standart sapma, varyasyon katsayısı, çarpıklık, basıklık ve eksik gözlem sayısı."
+          ],
+          [
+            "Korelasyon matrisi",
+            "Değişkenler arası Pearson korelasyonları ısı haritasıyla."
+          ],
+          [
+            "Kutu grafikleri ve histogramlar",
+            "Dağılım biçimini ve aykırı değerleri görselleştirir."
+          ]
+        ]
+      },
+      {
+        "ad": "Hipotez testleri",
+        "testler": [
+          [
+            "Tek örneklem t-testi",
+            "Ortalamanın belirli bir değerden farklı olup olmadığını sınar."
+          ],
+          [
+            "Bağımsız iki örneklem t-testi (Welch)",
+            "Varyansların eşit olmadığı durumda iki grup ortalamasını karşılaştırır."
+          ],
+          [
+            "Eşleştirilmiş t-testi",
+            "Aynı birimlerin önce ve sonra ölçümlerini karşılaştırır."
+          ],
+          [
+            "Tek yönlü ANOVA",
+            "Üç ya da daha fazla grubun ortalamalarını karşılaştırır; Bonferroni düzeltmeli ikili karşılaştırmalar içerir."
+          ],
+          [
+            "Kruskal-Wallis",
+            "ANOVA'nın parametrik olmayan karşılığı."
+          ],
+          [
+            "Mann-Whitney U",
+            "İki bağımsız grubun dağılımlarını parametrik olmayan yolla karşılaştırır."
+          ],
+          [
+            "Wilcoxon işaretli sıralar",
+            "Eşleştirilmiş t-testinin parametrik olmayan karşılığı."
+          ],
+          [
+            "Ki-kare bağımsızlık testi",
+            "İki değişken arasındaki ilişkiyi çapraz tabloda sınar."
+          ],
+          [
+            "F testi",
+            "İki grubun varyanslarının eşitliğini sınar."
+          ],
+          [
+            "Levene testi",
+            "Birden fazla grupta varyans homojenliğini sınar."
+          ]
+        ]
+      },
+      {
+        "ad": "Regresyon analizi",
+        "testler": [
+          [
+            "OLS",
+            "En küçük kareler regresyonu; katsayılar, R², VIF ve Durbin-Watson ile."
+          ],
+          [
+            "WLS",
+            "Değişen varyansa karşı ağırlıklı en küçük kareler."
+          ],
+          [
+            "Lojistik regresyon",
+            "İkili sonuç değişkeni için sınıflandırma; karışıklık matrisi ve ROC eğrisi."
+          ],
+          [
+            "Ridge / Lasso",
+            "Çoklu doğrusal bağlantıya karşı düzenlileştirilmiş regresyon."
+          ]
+        ]
+      },
+      {
+        "ad": "Dağılım ve varsayım testleri",
+        "testler": [
+          [
+            "Shapiro-Wilk, Kolmogorov-Smirnov, Jarque-Bera, Anderson-Darling",
+            "Normallik testleri."
+          ],
+          [
+            "White ve Breusch-Pagan",
+            "Regresyon kalıntılarında değişen varyans testleri."
+          ],
+          [
+            "Durbin-Watson ve Ljung-Box",
+            "Otokorelasyon testleri."
+          ],
+          [
+            "Q-Q grafiği",
+            "Normal dağılıma uyumun görsel kontrolü."
+          ]
+        ]
+      }
+    ],
+    "bicim": "İlk sütun gözlem numarası ya da adı, diğer sütunlar sayısal değişkenler olmalıdır. Excel (.xlsx) ve CSV dosyaları desteklenir; Türkçe ondalık virgül otomatik tanınır. Grup karşılaştırmalarında her grup ayrı bir sütundur.",
+    "ornekTablo": [
+      [
+        "gozlem",
+        "deneyim_yil",
+        "egitim_yil",
+        "maas_bin_tl"
+      ],
+      [
+        "1",
+        "15,48",
+        "12",
+        "47,99"
+      ],
+      [
+        "2",
+        "8,78",
+        "17",
+        "50,84"
+      ],
+      [
+        "…",
+        "…",
+        "…",
+        "…"
+      ]
+    ],
+    "sinirlar": "Araç eğitim, ön analiz ve hızlı kontrol amaçlıdır. Testlerin varsayımlarını (normallik, bağımsızlık, örneklem büyüklüğü) ayrıca değerlendirin. Çok büyük veri setlerinde tarayıcıda hesaplama yavaşlayabilir."
+  }
+]

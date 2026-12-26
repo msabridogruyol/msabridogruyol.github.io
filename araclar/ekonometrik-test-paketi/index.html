@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<!-- © 2026 Mustafa Sabri Doğruyol. Tüm hakları saklıdır. Kullanım koşulları: https://msabridogruyol.com/kullanim.html -->
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekonometrik Test Paketi: durağanlık, nedensellik, eşbütünleşme ve panel testleri | Mustafa Sabri Doğruyol</title>
+<meta name="description" content="Zaman serisi verinizde ADF, KPSS, Zivot-Andrews, Granger, Toda-Yamamoto, Johansen, ARDL, VAR, GARCH ve panel birim kök testlerini tarayıcıda çalıştıran, sonuçları otomatik yorumlayan ücretsiz araç.">
+<meta name="author" content="Mustafa Sabri Doğruyol">
+<meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="canonical" href="https://msabridogruyol.com/araclar/ekonometrik-test-paketi/">
+<meta property="og:title" content="Ekonometrik Test Paketi: durağanlık, nedensellik, eşbütünleşme ve panel testleri | Mustafa Sabri Doğruyol">
+<meta property="og:description" content="Zaman serisi verinizde ADF, KPSS, Zivot-Andrews, Granger, Toda-Yamamoto, Johansen, ARDL, VAR, GARCH ve panel birim kök testlerini tarayıcıda çalıştıran, sonuçları otomatik yorumlayan ücretsiz araç.">
+<meta property="og:url" content="https://msabridogruyol.com/araclar/ekonometrik-test-paketi/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://msabridogruyol.com/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14203B">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../araclar/ortak/arac.css?v=20261226">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ekonometrik Test Paketi",
+  "url": "https://msabridogruyol.com/araclar/ekonometrik-test-paketi/",
+  "description": "Zaman serisi verinizde ADF, KPSS, Zivot-Andrews, Granger, Toda-Yamamoto, Johansen, ARDL, VAR, GARCH ve panel birim kök testlerini tarayıcıda çalıştıran, sonuçları otomatik yorumlayan ücretsiz araç.",
+  "applicationCategory": "EducationalApplication",
+  "applicationSubCategory": "İstatistik ve ekonometri",
+  "operatingSystem": "Web tarayıcısı",
+  "browserRequirements": "WebAssembly destekli güncel bir tarayıcı",
+  "inLanguage": "tr",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "TRY"
+  },
+  "featureList": [
+    "ADF",
+    "Phillips-Perron",
+    "KPSS",
+    "DF-GLS",
+    "Zivot-Andrews",
+    "Fourier ADF / KPSS",
+    "Granger",
+    "Toda-Yamamoto",
+    "Hsiao",
+    "Engle-Granger ECM",
+    "Breitung-Candelon",
+    "Engle-Granger",
+    "Johansen",
+    "Phillips-Ouliaris",
+    "Gregory-Hansen",
+    "ARDL sınır testi",
+    "ARIMA / SARIMA",
+    "VAR",
+    "VECM",
+    "ARCH / GARCH",
+    "Levin-Lin-Chu",
+    "Im-Pesaran-Shin",
+    "Fisher-ADF",
+    "Pedroni",
+    "Kao"
+  ],
+  "author": {
+    "@type": "Person",
+    "name": "Mustafa Sabri Doğruyol",
+    "url": "https://msabridogruyol.com/"
+  },
+  "sameAs": "https://github.com/msabridogruyol/Ekonometrik-Modeller",
+  "softwareRequirements": "Python (Pyodide), Streamlit (stlite), statsmodels, SciPy"
+}
+</script>
+</head>
+<body>
+<header class="a-bar"><a class="a-mark" href="../../"><img src="../../img/monogram-koyu-zemin.svg" alt="" width="28" height="28"><span>Mustafa Sabri Doğruyol</span></a>
+<nav aria-label="Araçlar"><a href="../../araclar/">Araçlar</a><a href="../../yayinlar/">Yayınlar</a><a href="../../veri-koprusu/">Veri Köprüsü</a></nav></header>
+<main class="a-wrap" id="main">
+<p class="a-ust"><a href="../">Araçlar</a> · Ücretsiz · Tarayıcıda çalışır</p>
+<h1>Ekonometrik Test Paketi</h1>
+<p class="a-giris">Zaman serisi verinizi yükleyin; 25 ekonometrik testi tek arayüzde çalıştırın. Araç her testin sonucunu hipotez, p-değeri ve kritik değerlerle birlikte Türkçe olarak yorumlar ve tüm tabloları Excel'e aktarır.</p>
+<dl class="a-rakam"><div><dt>25</dt><dd>test ve model</dd></div><div><dt>5</dt><dd>kategori</dd></div><div><dt>0</dt><dd>sunucuya giden veri</dd></div></dl>
+
+<section class="a-uyg" aria-label="Ekonometrik Test Paketi uygulaması" data-arac='{&quot;giris&quot;:&quot;app.py&quot;,&quot;dosyalar&quot;:{&quot;app.py&quot;:&quot;app/app.py&quot;,&quot;ortak.py&quot;:&quot;app/ortak.py&quot;,&quot;profil_daire.png&quot;:&quot;app/profil_daire.png&quot;},&quot;gereksinim&quot;:[&quot;statsmodels&quot;,&quot;scipy&quot;,&quot;plotly&quot;,&quot;openpyxl&quot;,&quot;xlsxwriter&quot;,&quot;../ortak/arch-9.0.0-py3-none-any.whl&quot;]}'>
+  <div class="a-uyg__bas">
+    <p>Araç Python ile doğrudan tarayıcınızda çalışır. Kendi Excel ya da CSV dosyanızı yükleyebilir veya hazır örnek veriyle hemen deneyebilirsiniz.</p>
+    <button class="a-baslat" type="button">Aracı başlat</button>
+  </div>
+  <p class="a-durum" role="status" aria-live="polite"></p>
+  <div class="a-sahne" hidden></div>
+  <p class="a-gizlilik">Verileriniz cihazınızdan çıkmaz: dosya tarayıcınızda okunur ve hesaplamalar tarayıcınızda yapılır; hiçbir sunucuya gönderilmez ya da kaydedilmez.</p>
+</section>
+
+<h2>Neler yapabilirsiniz?</h2>
+<h3>Durağanlık (birim kök) testleri</h3>
+<ul class="a-testler">
+  <li><b>ADF</b><span>Genişletilmiş Dickey-Fuller testi; H₀: seride birim kök vardır.</span></li>
+  <li><b>Phillips-Perron</b><span>Otokorelasyon ve değişen varyansa karşı parametrik olmayan düzeltme yapan birim kök testi.</span></li>
+  <li><b>KPSS</b><span>H₀ olarak durağanlığı sınar; ADF ile birlikte kullanılarak sonuç doğrulanır.</span></li>
+  <li><b>DF-GLS</b><span>GLS ile trendden arındırılmış, küçük örneklemlerde daha güçlü birim kök testi.</span></li>
+  <li><b>Zivot-Andrews</b><span>Tek bir yapısal kırılmayı veriden belirleyen birim kök testi; kırılma tarihini raporlar.</span></li>
+  <li><b>Fourier ADF / KPSS</b><span>Yumuşak ve kademeli kırılmaları Fourier terimleriyle modelleyen testler.</span></li>
+</ul>
+<h3>Nedensellik testleri</h3>
+<ul class="a-testler">
+  <li><b>Granger</b><span>Bir serinin geçmiş değerlerinin diğerini öngörmeye katkısını F testiyle sınar.</span></li>
+  <li><b>Toda-Yamamoto</b><span>Serilerin entegrasyon derecesinden bağımsız, genişletilmiş VAR'da Wald (χ²) testi.</span></li>
+  <li><b>Hsiao</b><span>Gecikmeleri iki aşamada AIC ile seçen Granger nedensellik yaklaşımı.</span></li>
+  <li><b>Engle-Granger ECM</b><span>Hata düzeltme terimiyle kısa ve uzun dönem nedenselliği ayırır.</span></li>
+  <li><b>Breitung-Candelon</b><span>Nedenselliği frekans alanında; kısa, orta ve uzun dönem döngüler için sınar.</span></li>
+</ul>
+<h3>Eşbütünleşme testleri</h3>
+<ul class="a-testler">
+  <li><b>Engle-Granger</b><span>İki aşamalı kalıntı temelli eşbütünleşme testi.</span></li>
+  <li><b>Johansen</b><span>Çok değişkenli sistemde iz ve maksimum özdeğer istatistikleriyle eşbütünleşme sayısı.</span></li>
+  <li><b>Phillips-Ouliaris</b><span>Kalıntılara parametrik olmayan düzeltme uygulayan eşbütünleşme testi.</span></li>
+  <li><b>Gregory-Hansen</b><span>Eşbütünleşme ilişkisinde tek yapısal kırılmaya izin veren test.</span></li>
+  <li><b>ARDL sınır testi</b><span>I(0) ve I(1) serilerin karışık olduğu durumlarda uzun dönem ilişkiyi sınar.</span></li>
+</ul>
+<h3>Tahmin modelleri</h3>
+<ul class="a-testler">
+  <li><b>ARIMA / SARIMA</b><span>Mevsimsel bileşenli ya da bileşensiz tek değişkenli tahmin modeli.</span></li>
+  <li><b>VAR</b><span>Çok değişkenli vektör otoregresyon; gecikme seçimi ve tahmin.</span></li>
+  <li><b>VECM</b><span>Eşbütünleşik seriler için vektör hata düzeltme modeli.</span></li>
+  <li><b>ARCH / GARCH</b><span>Getiri serilerinde oynaklık kümelenmesini modeller.</span></li>
+</ul>
+<h3>Panel veri testleri</h3>
+<ul class="a-testler">
+  <li><b>Levin-Lin-Chu</b><span>Tüm birimler için ortak birim kök varsayan panel testi.</span></li>
+  <li><b>Im-Pesaran-Shin</b><span>Birimlere göre farklılaşan otoregresif katsayılara izin veren panel birim kök testi.</span></li>
+  <li><b>Fisher-ADF</b><span>Birim bazlı ADF p-değerlerini birleştiren panel testi.</span></li>
+  <li><b>Pedroni</b><span>Kalıntı temelli panel eşbütünleşme testi.</span></li>
+  <li><b>Kao</b><span>Homojen eşbütünleşme vektörü varsayan panel eşbütünleşme testi.</span></li>
+</ul>
+
+<h2>Veri biçimi</h2>
+<p>İlk sütun dönem (yıl, ay ya da tarih), diğer sütunlar test edilecek seriler olmalıdır. Excel (.xlsx) ve CSV dosyaları desteklenir; Türkçe ondalık virgül otomatik tanınır. Panel testleri için her sütun bir birimin (ülke, il, firma) aynı değişkene ait serisidir.</p>
+<table class="a-tablo"><thead><tr><th>donem</th><th>faiz</th><th>tufe_endeksi</th><th>kur</th></tr></thead><tbody><tr><td>2015-01</td><td>10,000</td><td>100,613</td><td>6,895</td></tr><tr><td>2015-02</td><td>10,244</td><td>100,285</td><td>6,794</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td></tr></tbody></table>
+<p>Araçtaki "Örnek veriyle dene" düğmesi bu biçimde, yapay olarak üretilmiş bir veri setini açar; gerçek istatistik değildir.</p>
+
+<h2>Nasıl çalışır?</h2>
+<ul class="a-liste">
+  <li>"Aracı başlat" düğmesine bastığınızda Python ortamı (Pyodide) ve istatistik kütüphaneleri tarayıcınıza yüklenir. İlk açılış bağlantınıza göre 20–40 saniye sürebilir; sonraki açılışlarda dosyalar önbellekten gelir.</li>
+  <li>Testi ve değişkenleri seçip çalıştırdığınızda sonuç tablosu, grafikler ve Türkçe otomatik yorum birlikte gösterilir.</li>
+  <li>Sonuç tablolarını Excel dosyası olarak indirebilirsiniz.</li>
+</ul>
+
+<h2>Sınırlar</h2>
+<p class="a-not">Araç eğitim, ön analiz ve hızlı kontrol amaçlıdır. Akademik ya da resmî çalışmalarda testlerin varsayımlarını (gecikme seçimi, trend ve sabit terim tercihi, yapısal kırılmalar) ayrıca değerlendirin. GARCH tahmini tarayıcıda masaüstüne göre daha yavaş çalışır.</p>
+
+<h2>Atıf</h2>
+<p class="a-atif">Doğruyol, M. S. (2026). Ekonometrik Test Paketi [Web uygulaması]. https://msabridogruyol.com/araclar/ekonometrik-test-paketi/</p>
+<p>Kaynak kod: <a href="https://github.com/msabridogruyol/Ekonometrik-Modeller" rel="noopener">GitHub</a> · Diğer araç: <a href="../istatistik-analiz-paketi/">İstatistik Analiz Paketi</a></p>
+</main>
+<footer class="a-foot"><p>Mustafa Sabri Doğruyol, İstanbul'da Kiğılı İnsan Kaynakları'nda organizasyonel gelişim ve veri analitiği uzmanı olarak çalışan bir ekonometristtir.</p>
+<p><a href="../../">msabridogruyol.com</a> · <a href="../../araclar/">Araçlar</a> · <a href="../../yayinlar/">Yayınlar</a> · <a href="../../kullanim.html">Kullanım ve telif</a> · <a href="../../gizlilik.html">Gizlilik</a></p></footer>
+<script src="../../araclar/ortak/baslat.js?v=20261226" defer></script>
+<script src="../../assets/tracker.js?v=202612032010" defer></script>
+</body>
+</html>

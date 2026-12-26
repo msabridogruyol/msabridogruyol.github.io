@@ -1,0 +1,52 @@
+/* Araç sayfaları — msabridogruyol.com */
+:root{--navy:#14203B;--gece:#0E1526;--nardo:#6B6E70;--acik:#8E9194;--altin:#B08D57;--altin-a:#CDAE7A;--zemin:#F3F3F4;--yuzey:#fff;--metin:#1b2233;--cizgi:#dcdde0}
+@media (prefers-color-scheme:dark){:root{--zemin:#0E1526;--yuzey:#141d33;--metin:#E6E7EA;--nardo:#A4A7AA;--cizgi:#26304a}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--zemin);color:var(--metin);font:400 1rem/1.65 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration-color:var(--altin);text-underline-offset:3px}
+.a-bar{background:var(--navy);padding:.8rem 1.25rem;display:flex;justify-content:space-between;align-items:center;gap:1rem}
+.a-mark{display:inline-flex;align-items:center;gap:.6rem;color:#F3F3F4;text-decoration:none;font-weight:600}
+.a-bar nav a{color:#D6D7DA;text-decoration:none;font-size:.9rem;margin-left:1rem}
+.a-bar nav a:hover{color:#fff}
+.a-wrap{max-width:62rem;margin:0 auto;padding:0 1.25rem}
+.a-ust{font-size:.85rem;color:var(--nardo);margin:2rem 0 .6rem}
+h1{font:600 clamp(1.7rem,3.6vw,2.5rem)/1.2 "Source Serif 4",Georgia,serif;color:var(--navy);margin:0 0 1rem;max-width:30ch}
+@media (prefers-color-scheme:dark){h1{color:#F3F3F4}}
+.a-giris{font-size:1.08rem;max-width:62ch;margin:0 0 1.25rem}
+.a-rakam{display:flex;flex-wrap:wrap;gap:0;margin:0 0 1.75rem;padding:0;border-top:1px solid var(--altin)}
+.a-rakam div{padding:.8rem 1.5rem .2rem 0;margin-right:1.5rem}
+.a-rakam dt{font:600 1.6rem/1 "Source Serif 4",Georgia,serif;color:var(--navy)}
+@media (prefers-color-scheme:dark){.a-rakam dt{color:var(--altin-a)}}
+.a-rakam dd{margin:.25rem 0 0;font-size:.85rem;color:var(--nardo)}
+/* Uygulama alanı */
+.a-uyg{background:var(--gece);color:#F3F3F4;border-radius:14px;overflow:hidden;margin:0 0 2.5rem;box-shadow:0 10px 30px rgba(14,21,38,.18)}
+.a-uyg__bas{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding:1.4rem 1.5rem}
+.a-uyg__bas p{margin:0;max-width:52ch;color:#D6D7DA;font-size:.95rem}
+.a-baslat{appearance:none;border:0;border-radius:8px;background:var(--altin);color:#0E1526;font-weight:700;font-size:1rem;line-height:1;font-family:inherit;padding:.95rem 1.4rem;cursor:pointer}
+.a-baslat:hover{background:var(--altin-a)}
+.a-baslat:disabled{opacity:.6;cursor:progress}
+.a-durum{padding:0 1.5rem 1.2rem;margin:0;font-size:.88rem;color:#A4A7AA}
+.a-durum:empty{display:none}
+.a-sahne{height:min(88vh,960px);min-height:620px;border-top:1px solid rgba(176,141,87,.35);background:#0E1526}
+.a-uyg.is-acik .a-uyg__bas{display:none}
+.a-gizlilik{display:flex;gap:.6rem;align-items:flex-start;padding:.9rem 1.5rem;border-top:1px solid rgba(255,255,255,.06);font-size:.84rem;color:#A4A7AA}
+/* İçerik */
+h2{font:600 1.45rem/1.3 "Source Serif 4",Georgia,serif;margin:2.5rem 0 .75rem;color:var(--navy)}
+@media (prefers-color-scheme:dark){h2{color:#F3F3F4}}
+h3{font-size:1rem;margin:1.6rem 0 .5rem}
+.a-testler{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.75rem;margin:0;padding:0;list-style:none}
+.a-testler li{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;padding:.85rem 1rem}
+.a-testler b{display:block;margin-bottom:.15rem}
+.a-testler span{font-size:.9rem;color:var(--nardo)}
+.a-tablo{border-collapse:collapse;font-size:.9rem;margin:.75rem 0;background:var(--yuzey)}
+.a-tablo th,.a-tablo td{border:1px solid var(--cizgi);padding:.4rem .7rem;text-align:right}
+.a-tablo th{background:var(--navy);color:#F3F3F4;font-weight:600}
+.a-not{border-left:2px solid var(--altin);padding:.6rem 1rem;background:var(--yuzey);max-width:70ch}
+.a-atif{font-family:"Source Serif 4",Georgia,serif;background:var(--yuzey);border-left:2px solid var(--altin);padding:.75rem 1rem}
+.a-liste{padding-left:1.2rem}
+.a-liste li{margin:.4rem 0}
+.a-foot{max-width:62rem;margin:3rem auto 0;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid var(--cizgi);color:var(--nardo);font-size:.85rem;line-height:1.6}
+.a-foot p{margin:.3rem 0}
+:focus-visible{outline:2px solid var(--altin);outline-offset:2px}
+@media (max-width:640px){.a-bar nav{display:none}.a-sahne{height:82vh;min-height:560px}}

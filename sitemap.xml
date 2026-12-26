@@ -55,6 +55,24 @@
     <priority>0.6</priority>
   </url>
   <url>
+    <loc>https://msabridogruyol.com/araclar/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/ekonometrik-test-paketi/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/istatistik-analiz-paketi/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://msabridogruyol.com/veri-koprusu/</loc>
     <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>

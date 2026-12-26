@@ -51,6 +51,7 @@ Allow: /index.html
 Allow: /cv.pdf
 Allow: /kart/$
 Allow: /yayinlar/
+Allow: /araclar/
 Allow: /img/
 Disallow: /
 

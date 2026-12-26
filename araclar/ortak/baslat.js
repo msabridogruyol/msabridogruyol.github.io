@@ -1,0 +1,59 @@
+/*! © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır.
+    Araçları tarayıcıda çalıştırır: Python (Pyodide) + Streamlit arayüzü (stlite). Veriler cihazdan çıkmaz. */
+(function () {
+  'use strict';
+  var STLITE = 'https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/';
+  var TEMA = {
+    'theme.base': 'dark',
+    'theme.primaryColor': '#B08D57',
+    'theme.backgroundColor': '#0E1526',
+    'theme.secondaryBackgroundColor': '#121B30',
+    'theme.textColor': '#F3F3F4',
+    'client.toolbarMode': 'viewer'
+  };
+
+  function mutlak(yol) { return new URL(yol, document.baseURI).href; }
+
+  function baslat(kutu) {
+    var cfg = JSON.parse(kutu.getAttribute('data-arac'));
+    var sahne = kutu.querySelector('.a-sahne');
+    var durum = kutu.querySelector('.a-durum');
+    var dugme = kutu.querySelector('.a-baslat');
+    dugme.disabled = true;
+    kutu.classList.add('is-yukleniyor');
+    durum.textContent = 'Python ortamı tarayıcınıza yükleniyor. İlk açılış 20–40 saniye sürebilir; sonraki açılışlar daha hızlıdır.';
+
+    if (!document.querySelector('link[data-stlite]')) {
+      var l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = STLITE + 'stlite.css'; l.setAttribute('data-stlite', '');
+      document.head.appendChild(l);
+    }
+    var files = {};
+    Object.keys(cfg.dosyalar).forEach(function (ad) { files[ad] = { url: mutlak(cfg.dosyalar[ad]) }; });
+    var gereksinim = cfg.gereksinim.map(function (g) { return /\.whl$/.test(g) ? mutlak(g) : g; });
+
+    import(STLITE + 'stlite.js').then(function (m) {
+      sahne.hidden = false;
+      kutu.classList.add('is-acik');
+      m.mount({
+        entrypoint: cfg.giris,
+        requirements: gereksinim,
+        files: files,
+        streamlitConfig: TEMA,
+        disableModuleAutoLoadToasts: true
+      }, sahne);
+      durum.textContent = 'Araç açılıyor… Yükleme bittiğinde "Örnek veriyle dene" düğmesiyle hemen deneyebilirsiniz.';
+      sahne.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }).catch(function () {
+      kutu.classList.remove('is-yukleniyor');
+      dugme.disabled = false;
+      durum.textContent = 'Araç yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin; kurumsal ağlarda cdn.jsdelivr.net erişimi kapalı olabilir.';
+    });
+  }
+
+  document.querySelectorAll('[data-arac]').forEach(function (kutu) {
+    var d = kutu.querySelector('.a-baslat');
+    d.addEventListener('click', function () { baslat(kutu); });
+    if (location.hash === '#baslat') baslat(kutu);
+  });
+})();

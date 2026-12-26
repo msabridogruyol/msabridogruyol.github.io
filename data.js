@@ -7,7 +7,7 @@
 window.SITE = {
   /* İçerik sürümü: data.js, yönetici panelinden yayınlanan eski içerikten yeniyse sitede bu dosya kullanılır.
      İçeriği bu dosyadan güncellediğinizde bu sayıyı bir artırın. */
-  surum: 2,
+  surum: 3,
 
   email: "info@msabridogruyol.com",
 
@@ -220,18 +220,18 @@ window.SITE = {
     {
       icon: "zaman",
       title: { tr: "Ekonometrik Test Paketi", en: "Econometric Test Suite" },
-      desc: { tr: "Durağanlık, nedensellik, eşbütünleşme ve tahmin modellerini, sonuçları otomatik yorumlayarak tek arayüzde sunan web uygulaması.", en: "A web app that runs stationarity, causality, cointegration and forecasting tests in one interface and interprets the results automatically." },
-      tags: ["Python", "Streamlit"],
-      href: "https://ekonometrik-modeller-k4ubshuq4jd3ketm7ebsqw.streamlit.app/",
-      cta: { tr: "Uygulamayı aç", en: "Open the app" }
+      desc: { tr: "Durağanlık, nedensellik, eşbütünleşme, tahmin ve panel veri testlerinden oluşan 25 analizi tarayıcıda çalıştıran, sonuçları otomatik yorumlayan araç. Veriler cihazdan çıkmaz.", en: "Runs 25 stationarity, causality, cointegration, forecasting and panel tests in the browser and interprets the results automatically. Data never leaves your device." },
+      tags: ["Python", "Tarayıcıda çalışır", "25 test"],
+      href: "araclar/ekonometrik-test-paketi/",
+      cta: { tr: "Aracı aç", en: "Open the tool" }
     },
     {
       icon: "dagilim",
       title: { tr: "İstatistik Analiz Paketi", en: "Statistics Toolkit" },
-      desc: { tr: "Tanımlayıcı istatistik, hipotez testleri, regresyon ve dağılım tanıları için web uygulaması.", en: "A web app for descriptive statistics, hypothesis tests, regression and distribution diagnostics." },
-      tags: ["Python", "Streamlit"],
-      href: "https://draxywkhqpb6kfs5nhmwgm.streamlit.app/",
-      cta: { tr: "Uygulamayı aç", en: "Open the app" }
+      desc: { tr: "Tanımlayıcı istatistik, hipotez testleri, regresyon ve dağılım tanılarından oluşan 24 analizi tarayıcıda çalıştıran, sonuçları otomatik yorumlayan araç.", en: "Runs 24 descriptive, hypothesis-testing, regression and distribution analyses in the browser and interprets the results automatically." },
+      tags: ["Python", "Tarayıcıda çalışır", "24 analiz"],
+      href: "araclar/istatistik-analiz-paketi/",
+      cta: { tr: "Aracı aç", en: "Open the tool" }
     }
   ],
 

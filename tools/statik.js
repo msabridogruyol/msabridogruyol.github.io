@@ -176,12 +176,137 @@ ${liste.map(x => `  <li><a href="${x.s}/">${esc(x.p.title)}</a><span>${esc(x.ven
   return liste.map(x => x.s);
 }
 
+
+/* ---------- 3b) araç sayfaları (/araclar/) ---------- */
+function aracKabuk({ baslik, aciklama, kanonik, ldjson, govde, derinlik }) {
+  const u = '../'.repeat(derinlik);
+  return `<!DOCTYPE html>
+<!-- © ${new Date().getFullYear()} Mustafa Sabri Doğruyol. Tüm hakları saklıdır. Kullanım koşulları: ${SITE}/kullanim.html -->
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(baslik)}</title>
+<meta name="description" content="${esc(aciklama)}">
+<meta name="author" content="Mustafa Sabri Doğruyol">
+<meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai">
+<meta name="tdm-reservation" content="1">
+<link rel="canonical" href="${kanonik}">
+<meta property="og:title" content="${esc(baslik)}">
+<meta property="og:description" content="${esc(aciklama)}">
+<meta property="og:url" content="${kanonik}">
+<meta property="og:type" content="website">
+<meta property="og:image" content="${SITE}/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14203B">
+<link rel="icon" href="${u}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="${u}favicon.ico" sizes="any">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="${u}araclar/ortak/arac.css?v=${BUGUN.replace(/-/g, '')}">
+<script type="application/ld+json">
+${JSON.stringify(ldjson, null, 2)}
+</script>
+</head>
+<body>
+<header class="a-bar"><a class="a-mark" href="${u}"><img src="${u}img/monogram-koyu-zemin.svg" alt="" width="28" height="28"><span>Mustafa Sabri Doğruyol</span></a>
+<nav aria-label="Araçlar"><a href="${u}araclar/">Araçlar</a><a href="${u}yayinlar/">Yayınlar</a><a href="${u}veri-koprusu/">Veri Köprüsü</a></nav></header>
+${govde}
+<footer class="a-foot"><p>Mustafa Sabri Doğruyol, İstanbul'da Kiğılı İnsan Kaynakları'nda organizasyonel gelişim ve veri analitiği uzmanı olarak çalışan bir ekonometristtir.</p>
+<p><a href="${u}">msabridogruyol.com</a> · <a href="${u}araclar/">Araçlar</a> · <a href="${u}yayinlar/">Yayınlar</a> · <a href="${u}kullanim.html">Kullanım ve telif</a> · <a href="${u}gizlilik.html">Gizlilik</a></p></footer>
+<script src="${u}araclar/ortak/baslat.js?v=${BUGUN.replace(/-/g, '')}" defer></script>
+<script src="${u}assets/tracker.js?v=202612032010" defer></script>
+</body>
+</html>
+`;
+}
+
+function araclar() {
+  const f = path.join(KOK, 'tools', 'araclar.json');
+  if (!fs.existsSync(f)) return [];
+  const A = JSON.parse(fs.readFileSync(f, 'utf8'));
+  const dizin = path.join(KOK, 'araclar');
+  const sl = [];
+  A.forEach((a, i) => {
+    const kanonik = `${SITE}/araclar/${a.slug}/`;
+    const diger = A[(i + 1) % A.length];
+    const tumTest = a.kategoriler.flatMap(k => k.testler.map(t => t[0]));
+    const ld = {
+      '@context': 'https://schema.org', '@type': 'WebApplication', name: a.ad, url: kanonik, description: a.aciklama,
+      applicationCategory: 'EducationalApplication', applicationSubCategory: 'İstatistik ve ekonometri', operatingSystem: 'Web tarayıcısı',
+      browserRequirements: 'WebAssembly destekli güncel bir tarayıcı', inLanguage: 'tr', isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' }, featureList: tumTest,
+      author: { '@type': 'Person', name: 'Mustafa Sabri Doğruyol', url: SITE + '/' },
+      sameAs: a.kaynak, softwareRequirements: 'Python (Pyodide), Streamlit (stlite), statsmodels, SciPy'
+    };
+    const cfg = { giris: a.girisDosyasi, dosyalar: a.dosyalar, gereksinim: a.gereksinim };
+    const tablo = `<table class="a-tablo"><thead><tr>${a.ornekTablo[0].map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${a.ornekTablo.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const govde = `<main class="a-wrap" id="main">
+<p class="a-ust"><a href="../">Araçlar</a> · Ücretsiz · Tarayıcıda çalışır</p>
+<h1>${esc(a.ad)}</h1>
+<p class="a-giris">${esc(a.giris)}</p>
+<dl class="a-rakam">${a.rakamlar.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
+
+<section class="a-uyg" aria-label="${esc(a.ad)} uygulaması" data-arac='${esc(JSON.stringify(cfg))}'>
+  <div class="a-uyg__bas">
+    <p>Araç Python ile doğrudan tarayıcınızda çalışır. Kendi Excel ya da CSV dosyanızı yükleyebilir veya hazır örnek veriyle hemen deneyebilirsiniz.</p>
+    <button class="a-baslat" type="button">Aracı başlat</button>
+  </div>
+  <p class="a-durum" role="status" aria-live="polite"></p>
+  <div class="a-sahne" hidden></div>
+  <p class="a-gizlilik">Verileriniz cihazınızdan çıkmaz: dosya tarayıcınızda okunur ve hesaplamalar tarayıcınızda yapılır; hiçbir sunucuya gönderilmez ya da kaydedilmez.</p>
+</section>
+
+<h2>Neler yapabilirsiniz?</h2>
+${a.kategoriler.map(k => `<h3>${esc(k.ad)}</h3>\n<ul class="a-testler">\n${k.testler.map(t => `  <li><b>${esc(t[0])}</b><span>${esc(t[1])}</span></li>`).join('\n')}\n</ul>`).join('\n')}
+
+<h2>Veri biçimi</h2>
+<p>${esc(a.bicim)}</p>
+${tablo}
+<p>Araçtaki "Örnek veriyle dene" düğmesi bu biçimde, yapay olarak üretilmiş bir veri setini açar; gerçek istatistik değildir.</p>
+
+<h2>Nasıl çalışır?</h2>
+<ul class="a-liste">
+  <li>"Aracı başlat" düğmesine bastığınızda Python ortamı (Pyodide) ve istatistik kütüphaneleri tarayıcınıza yüklenir. İlk açılış bağlantınıza göre 20–40 saniye sürebilir; sonraki açılışlarda dosyalar önbellekten gelir.</li>
+  <li>Testi ve değişkenleri seçip çalıştırdığınızda sonuç tablosu, grafikler ve Türkçe otomatik yorum birlikte gösterilir.</li>
+  <li>Sonuç tablolarını Excel dosyası olarak indirebilirsiniz.</li>
+</ul>
+
+<h2>Sınırlar</h2>
+<p class="a-not">${esc(a.sinirlar)}</p>
+
+<h2>Atıf</h2>
+<p class="a-atif">Doğruyol, M. S. (${new Date().getFullYear()}). ${esc(a.ad)} [Web uygulaması]. ${kanonik}</p>
+<p>Kaynak kod: <a href="${esc(a.kaynak)}" rel="noopener">GitHub</a> · Diğer araç: <a href="../${diger.slug}/">${esc(diger.ad)}</a></p>
+</main>`;
+    fs.mkdirSync(path.join(dizin, a.slug), { recursive: true });
+    fs.writeFileSync(path.join(dizin, a.slug, 'index.html'), aracKabuk({ baslik: `${a.baslik} | Mustafa Sabri Doğruyol`, aciklama: a.aciklama, kanonik, ldjson: ld, govde, derinlik: 2 }));
+    sl.push(a.slug);
+  });
+  const ldListe = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Analiz araçları', url: `${SITE}/araclar/`,
+    hasPart: A.map(a => ({ '@type': 'WebApplication', name: a.ad, url: `${SITE}/araclar/${a.slug}/` })) };
+  const govde = `<main class="a-wrap" id="main">
+<p class="a-ust">Ücretsiz · Kayıt gerektirmez · Tarayıcıda çalışır</p>
+<h1>Analiz araçları</h1>
+<p class="a-giris">Ekonometri ve istatistik analizlerini kurulum yapmadan, doğrudan tarayıcıda çalıştıran araçlar. Verileriniz cihazınızdan çıkmaz; sonuçlar Türkçe yorumlanır ve Excel'e aktarılabilir.</p>
+<ul class="a-testler">
+${A.map(a => `  <li><b><a href="${a.slug}/">${esc(a.ad)}</a></b><span>${esc(a.aciklama)}</span></li>`).join('\n')}
+</ul>
+<p style="margin-top:2rem">Açık veri paneli için: <a href="../veri-koprusu/">Veri Köprüsü</a></p>
+</main>`;
+  fs.writeFileSync(path.join(dizin, 'index.html'), aracKabuk({ baslik: 'Analiz araçları: ekonometri ve istatistik | Mustafa Sabri Doğruyol', aciklama: 'Ekonometrik testleri ve istatistik analizlerini kurulum yapmadan tarayıcıda çalıştıran ücretsiz araçlar. Veriler cihazdan çıkmaz.', kanonik: `${SITE}/araclar/`, ldjson: ldListe, govde, derinlik: 1 }));
+  return sl;
+}
+
 /* ---------- 4) sitemap ---------- */
-function sitemap(sluglar) {
+function sitemap(sluglar, aracSl) {
   const sayfalar = [
     ['/', BUGUN, 'monthly', '1.0'],
     ['/yayinlar/', BUGUN, 'monthly', '0.8'],
     ...sluglar.map(s => [`/yayinlar/${s}/`, BUGUN, 'yearly', '0.6']),
+    ['/araclar/', BUGUN, 'monthly', '0.8'],
+    ...aracSl.map(s => [`/araclar/${s}/`, BUGUN, 'monthly', '0.8']),
     ['/veri-koprusu/', BUGUN, 'weekly', '0.9'],
     ['/kart/', BUGUN, 'yearly', '0.5'],
     ['/cv.pdf', BUGUN, 'monthly', '0.6'],
@@ -204,7 +329,8 @@ ${sayfalar.map(([u, d, c, p]) => `  <url>\n    <loc>${SITE}${u}</loc>\n    <last
     const f = path.join(KOK, 'index.html');
     fs.writeFileSync(f, gom(fs.readFileSync(f, 'utf8'), veri));
     const sl = yayinlar(veri.site);
-    sitemap(sl);
-    console.log('Gömülen kutu:', Object.keys(veri.kutu).length, '· yayın sayfası:', sl.length);
+    const ar = araclar();
+    sitemap(sl, ar);
+    console.log('Gömülen kutu:', Object.keys(veri.kutu).length, '· yayın sayfası:', sl.length, '· araç sayfası:', ar.length);
   } finally { s.close(); }
 })().catch(e => { console.error(e); process.exit(1); });
