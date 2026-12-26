@@ -262,6 +262,6 @@ window.SITE = {
   community: [
     { years: "2022 – 2023", logo: "img/logo-vebet.png", role: { tr: "Kurucu başkan yardımcısı", en: "Founding vice-president" }, org: { tr: "Veri Bilimi ve Ekonometri Topluluğu (VEBET), AHBVÜ", en: "Data Science & Econometrics Society (VEBET), AHBVU" }, href: "https://veribilimveekonometri.com" },
     { years: "2019 – 2021", logo: "img/logo-riders.png", role: { tr: "Kurucu başkan", en: "Founding president" }, org: { tr: "AHBVÜ Riders Motosiklet Topluluğu", en: "AHBVU Riders Motorcycle Club" }, href: "" },
-    { years: { tr: "Devam ediyor", en: "Ongoing" }, logo: "img/logo-boldav.png", role: { tr: "Gönüllü", en: "Volunteer" }, org: { tr: "Bolvadinliler Dayanışma Vakfı (Bol-Dav)", en: "Bolvadin Solidarity Foundation (Bol-Dav)" }, href: "http://www.boldav.org.tr/" }
+    { years: { tr: "2019 – devam ediyor", en: "2019 – present" }, logo: "img/logo-boldav.png", role: { tr: "Gönüllü · başvuru ve burs yönetim sistemi", en: "Volunteer · application and scholarship system" }, org: { tr: "Bolvadinliler Dayanışma Vakfı (Bol-Dav)", en: "Bolvadin Solidarity Foundation (Bol-Dav)" }, href: "http://www.boldav.org.tr/" }
   ]
 };

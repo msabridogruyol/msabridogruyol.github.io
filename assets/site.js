@@ -38,7 +38,7 @@
     tr: {
       skip: 'İçeriğe geç', nav_about: 'Hakkımda', nav_exp: 'Deneyim', nav_ventures: 'Arkhedemia & Arkhebook',
       nav_pubs: 'Yayınlar', nav_projects: 'Projeler', nav_contact: 'İletişim', nav_vk: 'Veri Köprüsü', nav_hp: 'Hak Pusulası',
-      cta_pubs: 'Yayınlarım', cta_projects: 'Projelerim', k_pub: 'yayın ve çalışma makalesi', k_tub: 'TÜBİTAK projesinde bursiyer', k_plat: 'açık erişimli platform', cta_cv: "CV'yi indir (PDF)", cta_cv_short: "CV'yi indir", cta_mail: 'E-posta gönder',
+      cta_pubs: 'Yayınlarım', cta_projects: 'Projelerim', k_pub: 'yayın ve çalışma makalesi', k_tub: 'TÜBİTAK projesinde bursiyer', k_plat: 'yayında platform ve uygulama', cta_cv: "CV'yi indir (PDF)", cta_cv_short: "CV'yi indir", cta_mail: 'E-posta gönder',
       band_kicker: 'Son yayın', band_all: 'Tüm yayınlar', band_read: 'Makaleyi oku', h_tools: 'Araçlar',
       h_about: 'Hakkımda', h_methods: 'Çalıştığım yöntemler', h_edu: 'Eğitim',
       h_exp: 'Deneyim', h_corporate: "Kiğılı'daki çalışma alanlarım", h_community: 'Topluluk ve gönüllülük',
@@ -46,7 +46,7 @@
       h_pubs: 'Yayınlar', scholar: 'Google Scholar profili', author_page: 'Arkhedemia yazar sayfası',
       h_projects: 'Projeler',
       h_research: 'Araştırma projeleri', sub_projects: 'Kendi geliştirdiğim açık erişimli siteler ve analiz araçları.', h_tools_apps: 'Analiz araçları',
-      h_contact: 'İletişim', sub_contact: 'Veri analizi, ekonometrik modelleme ya da İK analitiği üzerine iş birliği için yazabilirsiniz.',
+      h_contact: 'İletişim', sub_contact: 'Organizasyonel gelişim, İK ve veri analitiği ya da ekonometrik modelleme üzerine iş birliği için yazabilirsiniz.',
       kart_ipucu: 'Kartı çevirmek için tıklayın', kart_unvan: 'ORGANİZASYONEL GELİŞİM VE<br>VERİ ANALİTİĞİ UZMANI', kart_aria: 'Kartvizit; çevirmek için tıklayın',
       c_mail: 'E-posta', c_scholar: 'Akademik profil', c_kart: 'Kartvizit', c_kart_link: 'Rehbere kaydet', back_top: 'Başa dön', privacy: 'Gizlilik', terms: 'Kullanım ve telif', rights: 'Tüm hakları saklıdır.', admin: 'Yönetici',
       f_all: 'Tümü', f_article: 'Makale', f_paper: 'Çalışma makalesi', f_thesis: 'Tez',
@@ -58,7 +58,7 @@
     en: {
       skip: 'Skip to content', nav_about: 'About', nav_exp: 'Experience', nav_ventures: 'Arkhedemia & Arkhebook',
       nav_pubs: 'Publications', nav_projects: 'Projects', nav_contact: 'Contact', nav_vk: 'Veri Köprüsü', nav_hp: 'Hak Pusulası',
-      cta_pubs: 'Publications', cta_projects: 'Projects', k_pub: 'publications and working papers', k_tub: 'TÜBİTAK projects as scholar', k_plat: 'open-access platforms', cta_cv: 'Download CV (PDF)', cta_cv_short: 'Download CV', cta_mail: 'Send an email',
+      cta_pubs: 'Publications', cta_projects: 'Projects', k_pub: 'publications and working papers', k_tub: 'TÜBİTAK projects as scholar', k_plat: 'live platforms and apps', cta_cv: 'Download CV (PDF)', cta_cv_short: 'Download CV', cta_mail: 'Send an email',
       band_kicker: 'Latest publication', band_all: 'All publications', band_read: 'Read the article', h_tools: 'Tools',
       h_about: 'About', h_methods: 'Methods I work with', h_edu: 'Education',
       h_exp: 'Experience', h_corporate: 'My work areas at Kiğılı', h_community: 'Community and volunteering',
@@ -66,7 +66,7 @@
       h_pubs: 'Publications', scholar: 'Google Scholar profile', author_page: 'Arkhedemia author page',
       h_projects: 'Projects',
       h_research: 'Research projects', sub_projects: 'Open-access sites and analysis tools I have built.', h_tools_apps: 'Analysis tools',
-      h_contact: 'Contact', sub_contact: 'Write to me about data analysis, econometric modelling or HR analytics collaborations.',
+      h_contact: 'Contact', sub_contact: 'Write to me about organisational development, HR and data analytics or econometric modelling.',
       kart_ipucu: 'Click the card to flip it', kart_unvan: 'ORGANISATIONAL DEVELOPMENT &amp;<br>DATA ANALYTICS SPECIALIST', kart_aria: 'Business card; click to flip',
       c_mail: 'Email', c_scholar: 'Academic profile', c_kart: 'Business card', c_kart_link: 'Save to contacts', back_top: 'Back to top', privacy: 'Privacy', terms: 'Terms & copyright', rights: 'All rights reserved.', admin: 'Admin',
       f_all: 'All', f_article: 'Article', f_paper: 'Working paper', f_thesis: 'Thesis',
@@ -106,7 +106,7 @@
     if ($('plot')) $('plot').setAttribute('aria-label', u.plot_aria);
     if ($('kart3d')) { $('kart3d').setAttribute('aria-label', u.kart_aria); $('kart3d-unvan').innerHTML = u.kart_unvan; }
 
-    var kanit = [[S.publications.length, u.k_pub], [S.research.length, u.k_tub], [S.projects.filter(function (p) { return p.featured && p.durum !== 'pasif'; }).length, u.k_plat]];
+    var kanit = [[S.publications.length, u.k_pub], [S.research.filter(function (r) { return /TÜBİTAK/.test(r.code || ''); }).length, u.k_tub], [S.projects.filter(function (p) { return p.featured && p.durum !== 'pasif'; }).length + (S.ventures || []).length, u.k_plat]];
     $('hero-kanit').innerHTML = kanit.map(function (k) { return '<div><dt>' + k[0] + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('');
     $('about-text').innerHTML = S.about.paragraphs.map(function (p) { return '<p>' + esc(t(p)) + '</p>'; }).join('');
     $('tools').innerHTML = S.about.toolGroups.map(function (g) {
