@@ -56,7 +56,7 @@ window.SITE = {
       { label: { tr: "Akademik veri", en: "Research data" }, items: ["Web of Science / InCites", "Scopus / SciVal", "MAXQDA"] }
     ],
     areas: [
-      { label: { tr: "Ekonometri", en: "Econometrics" }, n: { tr: "7 yayın", en: "7 papers" }, desc: { tr: "Panel veri, zaman serisi, eşbütünleşme ve nedensellik analizleri.", en: "Panel data, time series, cointegration and causality." } },
+      { label: { tr: "Ekonometri", en: "Econometrics" }, n: { tr: "Tez ve yayınlar", en: "Thesis & papers" }, desc: { tr: "Panel veri, zaman serisi, eşbütünleşme ve nedensellik analizleri.", en: "Panel data, time series, cointegration and causality." } },
       { label: { tr: "İK analitiği", en: "HR analytics" }, n: { tr: "Kiğılı", en: "Kiğılı" }, desc: { tr: "Performans ölçümü, nine-box, işten çıkış ve norm analizleri.", en: "Performance measurement, nine-box, attrition and headcount models." } },
       { label: { tr: "Karar modelleri", en: "Decision models" }, n: { tr: "ÇKKV", en: "MCDM" }, desc: { tr: "Fuzzy AHP ve çok kriterli karar verme ile aday değerlendirme.", en: "Fuzzy AHP and multi-criteria decision making for candidate evaluation." } },
       { label: { tr: "İş zekası", en: "Business intelligence" }, n: { tr: "Power BI", en: "Power BI" }, desc: { tr: "DAX ile veri modelleme, yönetim panelleri ve otomatik raporlar.", en: "DAX data models, management dashboards and automated reports." } },
