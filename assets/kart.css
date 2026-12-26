@@ -24,11 +24,10 @@
 .kart3d__ilet > span{display:block}
 .kart3d__mono{right:calc(6.2*var(--mm));bottom:calc(5.6*var(--mm));width:calc(13.6*var(--mm));height:calc(13.6*var(--mm))}
 .kart3d__mono img,.kart3d__mono2 img,.kart3d__qr img{display:block;width:100%;height:100%}
-.kart3d__mono2{left:50%;top:calc(5.2*var(--mm));width:calc(13.4*var(--mm));height:calc(13.4*var(--mm));transform:translateX(-50%)}
-.kart3d__cizgi2{left:50%;top:calc(21.4*var(--mm));width:calc(34*var(--mm));height:calc(.32*var(--mm));transform:translateX(-50%)}
-.kart3d__site{left:0;right:0;top:calc(23.4*var(--mm));text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:calc(2.05*var(--mm));letter-spacing:calc(.3*var(--mm));color:#C7C9CB}
-.kart3d__li{left:0;right:0;top:calc(27.5*var(--mm));text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:calc(1.83*var(--mm));color:#9DA3AE}
-.kart3d__qr{left:50%;top:calc(34.4*var(--mm));width:calc(12.6*var(--mm));height:calc(12.6*var(--mm));transform:translateX(-50%);background:#fff;border-radius:calc(.9*var(--mm));padding:calc(1.1*var(--mm));
+.kart3d__mono2{left:50%;top:calc(8.2*var(--mm));width:calc(13.4*var(--mm));height:calc(13.4*var(--mm));transform:translateX(-50%)}
+.kart3d__cizgi2{left:50%;top:calc(24.4*var(--mm));width:calc(34*var(--mm));height:calc(.32*var(--mm));transform:translateX(-50%)}
+.kart3d__site{left:0;right:0;top:calc(26.4*var(--mm));text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:calc(2.05*var(--mm));letter-spacing:calc(.3*var(--mm));color:#C7C9CB}
+.kart3d__qr{left:50%;top:calc(32.8*var(--mm));width:calc(12.6*var(--mm));height:calc(12.6*var(--mm));transform:translateX(-50%);background:#fff;border-radius:calc(.9*var(--mm));padding:calc(1.1*var(--mm));
   box-shadow:0 0 0 calc(.45*var(--mm)) #14203B,0 0 0 calc(.7*var(--mm)) #B08D57}
 .kart3d-ipucu{font-size:.85rem;color:var(--ink-2,#5E636D);margin:0}
 @media (prefers-reduced-motion:reduce){.kart3d__ic,.kart3d.is-egik .kart3d__ic{transition:none}}
