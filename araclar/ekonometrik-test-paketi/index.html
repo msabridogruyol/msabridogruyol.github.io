@@ -64,9 +64,9 @@
     "ARCH / GARCH",
     "Levin-Lin-Chu",
     "Im-Pesaran-Shin",
-    "Fisher-ADF",
-    "Pedroni",
-    "Kao"
+    "Fisher-ADF ve Choi Z",
+    "Pedroni grup-ADF",
+    "Kao ADF"
   ],
   "author": {
     "@type": "Person",
@@ -87,7 +87,7 @@
 <p class="a-giris">Zaman serisi verinizi yükleyin; 25 ekonometrik testi tek arayüzde çalıştırın. Araç her testin sonucunu hipotez, p-değeri ve kritik değerlerle birlikte Türkçe olarak yorumlar ve tüm tabloları Excel'e aktarır.</p>
 <dl class="a-rakam"><div><dt>25</dt><dd>test ve model</dd></div><div><dt>5</dt><dd>kategori</dd></div><div><dt>0</dt><dd>sunucuya giden veri</dd></div></dl>
 
-<section class="a-uyg" aria-label="Ekonometrik Test Paketi uygulaması" data-arac='{&quot;giris&quot;:&quot;app.py&quot;,&quot;dosyalar&quot;:{&quot;app.py&quot;:&quot;app/app.py&quot;,&quot;ortak.py&quot;:&quot;app/ortak.py&quot;,&quot;profil_daire.png&quot;:&quot;app/profil_daire.png&quot;},&quot;gereksinim&quot;:[&quot;statsmodels&quot;,&quot;scipy&quot;,&quot;plotly&quot;,&quot;openpyxl&quot;,&quot;xlsxwriter&quot;,&quot;../ortak/arch-9.0.0-py3-none-any.whl&quot;]}'>
+<section class="a-uyg" aria-label="Ekonometrik Test Paketi uygulaması" data-arac='{&quot;giris&quot;:&quot;app.py&quot;,&quot;dosyalar&quot;:{&quot;app.py&quot;:&quot;app/app.py&quot;,&quot;ortak.py&quot;:&quot;app/ortak.py&quot;,&quot;veri.py&quot;:&quot;app/veri.py&quot;,&quot;ekonometri.py&quot;:&quot;app/ekonometri.py&quot;,&quot;profil_daire.png&quot;:&quot;app/profil_daire.png&quot;},&quot;gereksinim&quot;:[&quot;statsmodels&quot;,&quot;scipy&quot;,&quot;plotly&quot;,&quot;openpyxl&quot;,&quot;xlsxwriter&quot;,&quot;../ortak/arch-9.0.0-py3-none-any.whl&quot;]}'>
   <div class="a-uyg__bas">
     <p>Araç Python ile doğrudan tarayıcınızda çalışır. Kendi Excel ya da CSV dosyanızı yükleyebilir veya hazır örnek veriyle hemen deneyebilirsiniz.</p>
     <button class="a-baslat" type="button">Aracı başlat</button>
@@ -105,23 +105,23 @@
   <li><b>KPSS</b><span>H₀ olarak durağanlığı sınar; ADF ile birlikte kullanılarak sonuç doğrulanır.</span></li>
   <li><b>DF-GLS</b><span>GLS ile trendden arındırılmış, küçük örneklemlerde daha güçlü birim kök testi.</span></li>
   <li><b>Zivot-Andrews</b><span>Tek bir yapısal kırılmayı veriden belirleyen birim kök testi; kırılma tarihini raporlar.</span></li>
-  <li><b>Fourier ADF / KPSS</b><span>Yumuşak ve kademeli kırılmaları Fourier terimleriyle modelleyen testler.</span></li>
+  <li><b>Fourier ADF / KPSS</b><span>Yumuşak ve kademeli kırılmaları Fourier terimleriyle modelleyen testler; kritik değer ve p-değerleri örneklem büyüklüğüne göre simülasyonla üretilir.</span></li>
 </ul>
 <h3>Nedensellik testleri</h3>
 <ul class="a-testler">
-  <li><b>Granger</b><span>Bir serinin geçmiş değerlerinin diğerini öngörmeye katkısını F testiyle sınar.</span></li>
+  <li><b>Granger</b><span>Bir serinin geçmiş değerlerinin diğerini öngörmeye katkısını F testiyle sınar; gecikme VAR bilgi kriteriyle seçilir, durağan olmayan seriler farkı alınarak kullanılır.</span></li>
   <li><b>Toda-Yamamoto</b><span>Serilerin entegrasyon derecesinden bağımsız, genişletilmiş VAR'da Wald (χ²) testi.</span></li>
   <li><b>Hsiao</b><span>Gecikmeleri iki aşamada AIC ile seçen Granger nedensellik yaklaşımı.</span></li>
-  <li><b>Engle-Granger ECM</b><span>Hata düzeltme terimiyle kısa ve uzun dönem nedenselliği ayırır.</span></li>
-  <li><b>Breitung-Candelon</b><span>Nedenselliği frekans alanında; kısa, orta ve uzun dönem döngüler için sınar.</span></li>
+  <li><b>Engle-Granger ECM</b><span>Hata düzeltme teriminin işareti ve anlamlılığıyla uzun dönem, gecikmeli farklarla kısa dönem nedenselliği ayırır.</span></li>
+  <li><b>Breitung-Candelon</b><span>Nedenselliği frekans alanında, kısa, orta ve uzun dönem döngüler için doğrusal kısıtlarla sınar.</span></li>
 </ul>
 <h3>Eşbütünleşme testleri</h3>
 <ul class="a-testler">
   <li><b>Engle-Granger</b><span>İki aşamalı kalıntı temelli eşbütünleşme testi.</span></li>
-  <li><b>Johansen</b><span>Çok değişkenli sistemde iz ve maksimum özdeğer istatistikleriyle eşbütünleşme sayısı.</span></li>
-  <li><b>Phillips-Ouliaris</b><span>Kalıntılara parametrik olmayan düzeltme uygulayan eşbütünleşme testi.</span></li>
+  <li><b>Johansen</b><span>Çok değişkenli sistemde iz ve maksimum özdeğer istatistikleriyle eşbütünleşme sayısı; gecikme VAR ile seçilir.</span></li>
+  <li><b>Phillips-Ouliaris</b><span>Kalıntılara parametrik olmayan düzeltme uygulayan Zt eşbütünleşme testi.</span></li>
   <li><b>Gregory-Hansen</b><span>Eşbütünleşme ilişkisinde tek yapısal kırılmaya izin veren test.</span></li>
-  <li><b>ARDL sınır testi</b><span>I(0) ve I(1) serilerin karışık olduğu durumlarda uzun dönem ilişkiyi sınar.</span></li>
+  <li><b>ARDL sınır testi</b><span>I(0) ve I(1) serilerin karışık olduğu durumlarda uzun dönem ilişkiyi Pesaran sınır testiyle sınar; gecikmeler AIC ile seçilir.</span></li>
 </ul>
 <h3>Tahmin modelleri</h3>
 <ul class="a-testler">
@@ -132,15 +132,15 @@
 </ul>
 <h3>Panel veri testleri</h3>
 <ul class="a-testler">
-  <li><b>Levin-Lin-Chu</b><span>Tüm birimler için ortak birim kök varsayan panel testi.</span></li>
-  <li><b>Im-Pesaran-Shin</b><span>Birimlere göre farklılaşan otoregresif katsayılara izin veren panel birim kök testi.</span></li>
-  <li><b>Fisher-ADF</b><span>Birim bazlı ADF p-değerlerini birleştiren panel testi.</span></li>
-  <li><b>Pedroni</b><span>Kalıntı temelli panel eşbütünleşme testi.</span></li>
-  <li><b>Kao</b><span>Homojen eşbütünleşme vektörü varsayan panel eşbütünleşme testi.</span></li>
+  <li><b>Levin-Lin-Chu</b><span>Tüm birimler için ortak otoregresif katsayı varsayan panel birim kök testi.</span></li>
+  <li><b>Im-Pesaran-Shin</b><span>Birimlere göre farklılaşan katsayılara izin veren t-bar testi.</span></li>
+  <li><b>Fisher-ADF ve Choi Z</b><span>Birim bazlı ADF p-değerlerini ki-kare ve normal dağılımla birleştiren testler.</span></li>
+  <li><b>Pedroni grup-ADF</b><span>Birimlere göre farklılaşan eşbütünleşme vektörüne izin veren kalıntı temelli panel testi.</span></li>
+  <li><b>Kao ADF</b><span>Homojen eşbütünleşme vektörü varsayan panel eşbütünleşme testi.</span></li>
 </ul>
 
 <h2>Veri biçimi</h2>
-<p>İlk sütun dönem (yıl, ay ya da tarih), diğer sütunlar test edilecek seriler olmalıdır. Excel (.xlsx) ve CSV dosyaları desteklenir; Türkçe ondalık virgül otomatik tanınır. Panel testleri için her sütun bir birimin (ülke, il, firma) aynı değişkene ait serisidir.</p>
+<p>Veri üç yoldan girilebilir: Excel ya da CSV dosyası yükleyerek, örnek veriyle ya da tabloyu doğrudan yapıştırarak. Dönem sütunu (yıl, ay ya da tarih) otomatik tanınır; Türkçe ondalık virgül ve binlik nokta da tanınır. Eksik değerler için doğrusal ara değer ataması, seriler için logaritma, fark ve büyüme oranı dönüşümleri seçilebilir. Panel testleri için uzun biçim (birim, dönem, değişkenler) kullanılır; birim sütunu seçildiğinde araç paneli kendisi kurar.</p>
 <table class="a-tablo"><thead><tr><th>donem</th><th>faiz</th><th>tufe_endeksi</th><th>kur</th></tr></thead><tbody><tr><td>2015-01</td><td>10,000</td><td>100,613</td><td>6,895</td></tr><tr><td>2015-02</td><td>10,244</td><td>100,285</td><td>6,794</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td></tr></tbody></table>
 <p>Araçtaki "Örnek veriyle dene" düğmesi bu biçimde, yapay olarak üretilmiş bir veri setini açar; gerçek istatistik değildir.</p>
 
@@ -152,7 +152,7 @@
 </ul>
 
 <h2>Sınırlar</h2>
-<p class="a-not">Araç eğitim, ön analiz ve hızlı kontrol amaçlıdır. Akademik ya da resmî çalışmalarda testlerin varsayımlarını (gecikme seçimi, trend ve sabit terim tercihi, yapısal kırılmalar) ayrıca değerlendirin. GARCH tahmini tarayıcıda masaüstüne göre daha yavaş çalışır.</p>
+<p class="a-not">Araç eğitim, ön analiz ve hızlı kontrol amaçlıdır. Akademik ya da resmî çalışmalarda testlerin varsayımlarını (gecikme seçimi, trend ve sabit terim tercihi, yapısal kırılmalar) ayrıca değerlendirin. Fourier ve panel testlerinin p-değerleri simülasyonla hesaplanır; aynı veride küçük farklar gösterebilir. GARCH tahmini tarayıcıda masaüstüne göre daha yavaş çalışır.</p>
 
 <h2>Atıf</h2>
 <p class="a-atif">Doğruyol, M. S. (2026). Ekonometrik Test Paketi [Web uygulaması]. https://msabridogruyol.com/araclar/ekonometrik-test-paketi/</p>

@@ -59,9 +59,9 @@
     "WLS",
     "Lojistik regresyon",
     "Ridge / Lasso",
-    "Shapiro-Wilk, Kolmogorov-Smirnov, Jarque-Bera, Anderson-Darling",
+    "Shapiro-Wilk, Lilliefors (KS), Jarque-Bera, Anderson-Darling",
     "White ve Breusch-Pagan",
-    "Durbin-Watson ve Ljung-Box",
+    "Durbin-Watson, Breusch-Godfrey ve Ljung-Box",
     "Q-Q grafiği"
   ],
   "author": {
@@ -83,7 +83,7 @@
 <p class="a-giris">Verinizi yükleyin; tanımlayıcı istatistikten hipotez testlerine, regresyondan dağılım tanılarına kadar 24 analizi tek arayüzde çalıştırın. Sonuçlar Türkçe yorumlanır, grafikler ve tablolar Excel'e aktarılabilir.</p>
 <dl class="a-rakam"><div><dt>24</dt><dd>analiz</dd></div><div><dt>4</dt><dd>kategori</dd></div><div><dt>0</dt><dd>sunucuya giden veri</dd></div></dl>
 
-<section class="a-uyg" aria-label="İstatistik Analiz Paketi uygulaması" data-arac='{&quot;giris&quot;:&quot;statistics_app.py&quot;,&quot;dosyalar&quot;:{&quot;statistics_app.py&quot;:&quot;app/statistics_app.py&quot;,&quot;ortak.py&quot;:&quot;app/ortak.py&quot;,&quot;profil_daire.png&quot;:&quot;app/profil_daire.png&quot;},&quot;gereksinim&quot;:[&quot;statsmodels&quot;,&quot;scipy&quot;,&quot;scikit-learn&quot;,&quot;plotly&quot;,&quot;openpyxl&quot;,&quot;xlsxwriter&quot;]}'>
+<section class="a-uyg" aria-label="İstatistik Analiz Paketi uygulaması" data-arac='{&quot;giris&quot;:&quot;statistics_app.py&quot;,&quot;dosyalar&quot;:{&quot;statistics_app.py&quot;:&quot;app/statistics_app.py&quot;,&quot;ortak.py&quot;:&quot;app/ortak.py&quot;,&quot;veri.py&quot;:&quot;app/veri.py&quot;,&quot;profil_daire.png&quot;:&quot;app/profil_daire.png&quot;},&quot;gereksinim&quot;:[&quot;statsmodels&quot;,&quot;scipy&quot;,&quot;scikit-learn&quot;,&quot;plotly&quot;,&quot;openpyxl&quot;,&quot;xlsxwriter&quot;]}'>
   <div class="a-uyg__bas">
     <p>Araç Python ile doğrudan tarayıcınızda çalışır. Kendi Excel ya da CSV dosyanızı yükleyebilir veya hazır örnek veriyle hemen deneyebilirsiniz.</p>
     <button class="a-baslat" type="button">Aracı başlat</button>
@@ -96,40 +96,40 @@
 <h2>Neler yapabilirsiniz?</h2>
 <h3>Tanımlayıcı istatistik</h3>
 <ul class="a-testler">
-  <li><b>Özet istatistikler</b><span>Ortalama, medyan, standart sapma, varyasyon katsayısı, çarpıklık, basıklık ve eksik gözlem sayısı.</span></li>
+  <li><b>Özet istatistikler</b><span>Ortalama, medyan, standart sapma, varyasyon katsayısı, çarpıklık, basıklık ve eksik gözlem sayısı; kategorik değişkene göre grup özetleri ve frekans tabloları.</span></li>
   <li><b>Korelasyon matrisi</b><span>Değişkenler arası Pearson korelasyonları ısı haritasıyla.</span></li>
   <li><b>Kutu grafikleri ve histogramlar</b><span>Dağılım biçimini ve aykırı değerleri görselleştirir.</span></li>
 </ul>
 <h3>Hipotez testleri</h3>
 <ul class="a-testler">
   <li><b>Tek örneklem t-testi</b><span>Ortalamanın belirli bir değerden farklı olup olmadığını sınar.</span></li>
-  <li><b>Bağımsız iki örneklem t-testi (Welch)</b><span>Varyansların eşit olmadığı durumda iki grup ortalamasını karşılaştırır.</span></li>
+  <li><b>Bağımsız iki örneklem t-testi (Welch)</b><span>Varyansların eşit olmadığı durumda iki grup ortalamasını karşılaştırır; Cohen d etki büyüklüğüyle.</span></li>
   <li><b>Eşleştirilmiş t-testi</b><span>Aynı birimlerin önce ve sonra ölçümlerini karşılaştırır.</span></li>
-  <li><b>Tek yönlü ANOVA</b><span>Üç ya da daha fazla grubun ortalamalarını karşılaştırır; Bonferroni düzeltmeli ikili karşılaştırmalar içerir.</span></li>
+  <li><b>Tek yönlü ANOVA</b><span>Üç ya da daha fazla grubun ortalamalarını karşılaştırır; Welch ANOVA, η² ve Holm düzeltmeli ikili karşılaştırmalar içerir.</span></li>
   <li><b>Kruskal-Wallis</b><span>ANOVA'nın parametrik olmayan karşılığı.</span></li>
   <li><b>Mann-Whitney U</b><span>İki bağımsız grubun dağılımlarını parametrik olmayan yolla karşılaştırır.</span></li>
   <li><b>Wilcoxon işaretli sıralar</b><span>Eşleştirilmiş t-testinin parametrik olmayan karşılığı.</span></li>
-  <li><b>Ki-kare bağımsızlık testi</b><span>İki değişken arasındaki ilişkiyi çapraz tabloda sınar.</span></li>
+  <li><b>Ki-kare bağımsızlık testi</b><span>İki kategorik değişken arasındaki ilişkiyi çapraz tabloda sınar; Cramér V ve düşük beklenen frekans uyarısı verir.</span></li>
   <li><b>F testi</b><span>İki grubun varyanslarının eşitliğini sınar.</span></li>
   <li><b>Levene testi</b><span>Birden fazla grupta varyans homojenliğini sınar.</span></li>
 </ul>
 <h3>Regresyon analizi</h3>
 <ul class="a-testler">
-  <li><b>OLS</b><span>En küçük kareler regresyonu; katsayılar, R², VIF ve Durbin-Watson ile.</span></li>
-  <li><b>WLS</b><span>Değişen varyansa karşı ağırlıklı en küçük kareler.</span></li>
-  <li><b>Lojistik regresyon</b><span>İkili sonuç değişkeni için sınıflandırma; karışıklık matrisi ve ROC eğrisi.</span></li>
-  <li><b>Ridge / Lasso</b><span>Çoklu doğrusal bağlantıya karşı düzenlileştirilmiş regresyon.</span></li>
+  <li><b>OLS</b><span>En küçük kareler regresyonu; kategorik açıklayıcılar kukla değişkenle, isteğe bağlı HC3 standart hatalar, VIF ve artık tanıları.</span></li>
+  <li><b>WLS</b><span>Değişen varyansa karşı ağırlıklı en küçük kareler; ağırlıklar veriden tahmin edilir (FGLS) ya da bir sütundan alınır.</span></li>
+  <li><b>Lojistik regresyon</b><span>İkili sonuç değişkeni için model; odds oranları, McFadden R², AUC, karışıklık matrisi ve ROC eğrisi.</span></li>
+  <li><b>Ridge / Lasso</b><span>Çoklu doğrusal bağlantıya karşı düzenlileştirilmiş regresyon; λ çapraz doğrulamayla seçilebilir.</span></li>
 </ul>
 <h3>Dağılım ve varsayım testleri</h3>
 <ul class="a-testler">
-  <li><b>Shapiro-Wilk, Kolmogorov-Smirnov, Jarque-Bera, Anderson-Darling</b><span>Normallik testleri.</span></li>
+  <li><b>Shapiro-Wilk, Lilliefors (KS), Jarque-Bera, Anderson-Darling</b><span>Normallik testleri.</span></li>
   <li><b>White ve Breusch-Pagan</b><span>Regresyon kalıntılarında değişen varyans testleri.</span></li>
-  <li><b>Durbin-Watson ve Ljung-Box</b><span>Otokorelasyon testleri.</span></li>
+  <li><b>Durbin-Watson, Breusch-Godfrey ve Ljung-Box</b><span>Regresyon artıklarında ve tek seride otokorelasyon testleri.</span></li>
   <li><b>Q-Q grafiği</b><span>Normal dağılıma uyumun görsel kontrolü.</span></li>
 </ul>
 
 <h2>Veri biçimi</h2>
-<p>İlk sütun gözlem numarası ya da adı, diğer sütunlar sayısal değişkenler olmalıdır. Excel (.xlsx) ve CSV dosyaları desteklenir; Türkçe ondalık virgül otomatik tanınır. Grup karşılaştırmalarında her grup ayrı bir sütundur.</p>
+<p>Veri üç yoldan girilebilir: Excel ya da CSV dosyası yükleyerek, örnek veriyle ya da tabloyu doğrudan yapıştırarak. Araç sayısal ve kategorik sütunları ayırır; kategorik bir sütun (ör. bölüm, cinsiyet) grup karşılaştırmalarında, ki-kare testinde ve regresyonda kullanılabilir. Gruplar ayrı sütunlarda da verilebilir. Türkçe ondalık virgül otomatik tanınır; eksik değerler için silme ya da ortalamayla doldurma seçilebilir.</p>
 <table class="a-tablo"><thead><tr><th>gozlem</th><th>deneyim_yil</th><th>egitim_yil</th><th>maas_bin_tl</th></tr></thead><tbody><tr><td>1</td><td>15,48</td><td>12</td><td>47,99</td></tr><tr><td>2</td><td>8,78</td><td>17</td><td>50,84</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td></tr></tbody></table>
 <p>Araçtaki "Örnek veriyle dene" düğmesi bu biçimde, yapay olarak üretilmiş bir veri setini açar; gerçek istatistik değildir.</p>
 

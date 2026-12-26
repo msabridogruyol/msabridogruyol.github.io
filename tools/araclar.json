@@ -22,6 +22,8 @@
     "dosyalar": {
       "app.py": "app/app.py",
       "ortak.py": "app/ortak.py",
+      "veri.py": "app/veri.py",
+      "ekonometri.py": "app/ekonometri.py",
       "profil_daire.png": "app/profil_daire.png"
     },
     "girisDosyasi": "app.py",
@@ -60,7 +62,7 @@
           ],
           [
             "Fourier ADF / KPSS",
-            "Yumuşak ve kademeli kırılmaları Fourier terimleriyle modelleyen testler."
+            "Yumuşak ve kademeli kırılmaları Fourier terimleriyle modelleyen testler; kritik değer ve p-değerleri örneklem büyüklüğüne göre simülasyonla üretilir."
           ]
         ]
       },
@@ -69,7 +71,7 @@
         "testler": [
           [
             "Granger",
-            "Bir serinin geçmiş değerlerinin diğerini öngörmeye katkısını F testiyle sınar."
+            "Bir serinin geçmiş değerlerinin diğerini öngörmeye katkısını F testiyle sınar; gecikme VAR bilgi kriteriyle seçilir, durağan olmayan seriler farkı alınarak kullanılır."
           ],
           [
             "Toda-Yamamoto",
@@ -81,11 +83,11 @@
           ],
           [
             "Engle-Granger ECM",
-            "Hata düzeltme terimiyle kısa ve uzun dönem nedenselliği ayırır."
+            "Hata düzeltme teriminin işareti ve anlamlılığıyla uzun dönem, gecikmeli farklarla kısa dönem nedenselliği ayırır."
           ],
           [
             "Breitung-Candelon",
-            "Nedenselliği frekans alanında; kısa, orta ve uzun dönem döngüler için sınar."
+            "Nedenselliği frekans alanında, kısa, orta ve uzun dönem döngüler için doğrusal kısıtlarla sınar."
           ]
         ]
       },
@@ -98,11 +100,11 @@
           ],
           [
             "Johansen",
-            "Çok değişkenli sistemde iz ve maksimum özdeğer istatistikleriyle eşbütünleşme sayısı."
+            "Çok değişkenli sistemde iz ve maksimum özdeğer istatistikleriyle eşbütünleşme sayısı; gecikme VAR ile seçilir."
           ],
           [
             "Phillips-Ouliaris",
-            "Kalıntılara parametrik olmayan düzeltme uygulayan eşbütünleşme testi."
+            "Kalıntılara parametrik olmayan düzeltme uygulayan Zt eşbütünleşme testi."
           ],
           [
             "Gregory-Hansen",
@@ -110,7 +112,7 @@
           ],
           [
             "ARDL sınır testi",
-            "I(0) ve I(1) serilerin karışık olduğu durumlarda uzun dönem ilişkiyi sınar."
+            "I(0) ve I(1) serilerin karışık olduğu durumlarda uzun dönem ilişkiyi Pesaran sınır testiyle sınar; gecikmeler AIC ile seçilir."
           ]
         ]
       },
@@ -140,28 +142,28 @@
         "testler": [
           [
             "Levin-Lin-Chu",
-            "Tüm birimler için ortak birim kök varsayan panel testi."
+            "Tüm birimler için ortak otoregresif katsayı varsayan panel birim kök testi."
           ],
           [
             "Im-Pesaran-Shin",
-            "Birimlere göre farklılaşan otoregresif katsayılara izin veren panel birim kök testi."
+            "Birimlere göre farklılaşan katsayılara izin veren t-bar testi."
           ],
           [
-            "Fisher-ADF",
-            "Birim bazlı ADF p-değerlerini birleştiren panel testi."
+            "Fisher-ADF ve Choi Z",
+            "Birim bazlı ADF p-değerlerini ki-kare ve normal dağılımla birleştiren testler."
           ],
           [
-            "Pedroni",
-            "Kalıntı temelli panel eşbütünleşme testi."
+            "Pedroni grup-ADF",
+            "Birimlere göre farklılaşan eşbütünleşme vektörüne izin veren kalıntı temelli panel testi."
           ],
           [
-            "Kao",
+            "Kao ADF",
             "Homojen eşbütünleşme vektörü varsayan panel eşbütünleşme testi."
           ]
         ]
       }
     ],
-    "bicim": "İlk sütun dönem (yıl, ay ya da tarih), diğer sütunlar test edilecek seriler olmalıdır. Excel (.xlsx) ve CSV dosyaları desteklenir; Türkçe ondalık virgül otomatik tanınır. Panel testleri için her sütun bir birimin (ülke, il, firma) aynı değişkene ait serisidir.",
+    "bicim": "Veri üç yoldan girilebilir: Excel ya da CSV dosyası yükleyerek, örnek veriyle ya da tabloyu doğrudan yapıştırarak. Dönem sütunu (yıl, ay ya da tarih) otomatik tanınır; Türkçe ondalık virgül ve binlik nokta da tanınır. Eksik değerler için doğrusal ara değer ataması, seriler için logaritma, fark ve büyüme oranı dönüşümleri seçilebilir. Panel testleri için uzun biçim (birim, dönem, değişkenler) kullanılır; birim sütunu seçildiğinde araç paneli kendisi kurar.",
     "ornekTablo": [
       [
         "donem",
@@ -188,7 +190,7 @@
         "…"
       ]
     ],
-    "sinirlar": "Araç eğitim, ön analiz ve hızlı kontrol amaçlıdır. Akademik ya da resmî çalışmalarda testlerin varsayımlarını (gecikme seçimi, trend ve sabit terim tercihi, yapısal kırılmalar) ayrıca değerlendirin. GARCH tahmini tarayıcıda masaüstüne göre daha yavaş çalışır."
+    "sinirlar": "Araç eğitim, ön analiz ve hızlı kontrol amaçlıdır. Akademik ya da resmî çalışmalarda testlerin varsayımlarını (gecikme seçimi, trend ve sabit terim tercihi, yapısal kırılmalar) ayrıca değerlendirin. Fourier ve panel testlerinin p-değerleri simülasyonla hesaplanır; aynı veride küçük farklar gösterebilir. GARCH tahmini tarayıcıda masaüstüne göre daha yavaş çalışır."
   },
   {
     "slug": "istatistik-analiz-paketi",
@@ -213,6 +215,7 @@
     "dosyalar": {
       "statistics_app.py": "app/statistics_app.py",
       "ortak.py": "app/ortak.py",
+      "veri.py": "app/veri.py",
       "profil_daire.png": "app/profil_daire.png"
     },
     "girisDosyasi": "statistics_app.py",
@@ -231,7 +234,7 @@
         "testler": [
           [
             "Özet istatistikler",
-            "Ortalama, medyan, standart sapma, varyasyon katsayısı, çarpıklık, basıklık ve eksik gözlem sayısı."
+            "Ortalama, medyan, standart sapma, varyasyon katsayısı, çarpıklık, basıklık ve eksik gözlem sayısı; kategorik değişkene göre grup özetleri ve frekans tabloları."
           ],
           [
             "Korelasyon matrisi",
@@ -252,7 +255,7 @@
           ],
           [
             "Bağımsız iki örneklem t-testi (Welch)",
-            "Varyansların eşit olmadığı durumda iki grup ortalamasını karşılaştırır."
+            "Varyansların eşit olmadığı durumda iki grup ortalamasını karşılaştırır; Cohen d etki büyüklüğüyle."
           ],
           [
             "Eşleştirilmiş t-testi",
@@ -260,7 +263,7 @@
           ],
           [
             "Tek yönlü ANOVA",
-            "Üç ya da daha fazla grubun ortalamalarını karşılaştırır; Bonferroni düzeltmeli ikili karşılaştırmalar içerir."
+            "Üç ya da daha fazla grubun ortalamalarını karşılaştırır; Welch ANOVA, η² ve Holm düzeltmeli ikili karşılaştırmalar içerir."
           ],
           [
             "Kruskal-Wallis",
@@ -276,7 +279,7 @@
           ],
           [
             "Ki-kare bağımsızlık testi",
-            "İki değişken arasındaki ilişkiyi çapraz tabloda sınar."
+            "İki kategorik değişken arasındaki ilişkiyi çapraz tabloda sınar; Cramér V ve düşük beklenen frekans uyarısı verir."
           ],
           [
             "F testi",
@@ -293,19 +296,19 @@
         "testler": [
           [
             "OLS",
-            "En küçük kareler regresyonu; katsayılar, R², VIF ve Durbin-Watson ile."
+            "En küçük kareler regresyonu; kategorik açıklayıcılar kukla değişkenle, isteğe bağlı HC3 standart hatalar, VIF ve artık tanıları."
           ],
           [
             "WLS",
-            "Değişen varyansa karşı ağırlıklı en küçük kareler."
+            "Değişen varyansa karşı ağırlıklı en küçük kareler; ağırlıklar veriden tahmin edilir (FGLS) ya da bir sütundan alınır."
           ],
           [
             "Lojistik regresyon",
-            "İkili sonuç değişkeni için sınıflandırma; karışıklık matrisi ve ROC eğrisi."
+            "İkili sonuç değişkeni için model; odds oranları, McFadden R², AUC, karışıklık matrisi ve ROC eğrisi."
           ],
           [
             "Ridge / Lasso",
-            "Çoklu doğrusal bağlantıya karşı düzenlileştirilmiş regresyon."
+            "Çoklu doğrusal bağlantıya karşı düzenlileştirilmiş regresyon; λ çapraz doğrulamayla seçilebilir."
           ]
         ]
       },
@@ -313,7 +316,7 @@
         "ad": "Dağılım ve varsayım testleri",
         "testler": [
           [
-            "Shapiro-Wilk, Kolmogorov-Smirnov, Jarque-Bera, Anderson-Darling",
+            "Shapiro-Wilk, Lilliefors (KS), Jarque-Bera, Anderson-Darling",
             "Normallik testleri."
           ],
           [
@@ -321,8 +324,8 @@
             "Regresyon kalıntılarında değişen varyans testleri."
           ],
           [
-            "Durbin-Watson ve Ljung-Box",
-            "Otokorelasyon testleri."
+            "Durbin-Watson, Breusch-Godfrey ve Ljung-Box",
+            "Regresyon artıklarında ve tek seride otokorelasyon testleri."
           ],
           [
             "Q-Q grafiği",
@@ -331,7 +334,7 @@
         ]
       }
     ],
-    "bicim": "İlk sütun gözlem numarası ya da adı, diğer sütunlar sayısal değişkenler olmalıdır. Excel (.xlsx) ve CSV dosyaları desteklenir; Türkçe ondalık virgül otomatik tanınır. Grup karşılaştırmalarında her grup ayrı bir sütundur.",
+    "bicim": "Veri üç yoldan girilebilir: Excel ya da CSV dosyası yükleyerek, örnek veriyle ya da tabloyu doğrudan yapıştırarak. Araç sayısal ve kategorik sütunları ayırır; kategorik bir sütun (ör. bölüm, cinsiyet) grup karşılaştırmalarında, ki-kare testinde ve regresyonda kullanılabilir. Gruplar ayrı sütunlarda da verilebilir. Türkçe ondalık virgül otomatik tanınır; eksik değerler için silme ya da ortalamayla doldurma seçilebilir.",
     "ornekTablo": [
       [
         "gozlem",

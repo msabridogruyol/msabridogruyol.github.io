@@ -42,31 +42,36 @@ def dosya_oku(dosya) -> pd.DataFrame:
 
 
 def ornek_veri() -> pd.DataFrame:
-    """Yapay örnek veri seti (150 gözlem). Gerçek istatistik değildir.
+    """Yapay örnek veri seti (150 çalışan). Gerçek istatistik değildir.
 
-    Her satır bir çalışan gibi düşünülmüştür; regresyon, hipotez testleri ve
-    dağılım analizlerini denemek için birbiriyle ilişkili sütunlar içerir.
+    Sayısal değişkenler birbiriyle ilişkilidir (regresyon için); bolum ve cinsiyet kategorik
+    gruplardır (grup karşılaştırmaları ve ki-kare için); terfi 0/1 sonuç değişkenidir (lojistik regresyon).
     """
     rng = np.random.default_rng(42)
     n = 150
+    bolum = rng.choice(["Satış", "Pazarlama", "Finans"], n, p=[0.45, 0.3, 0.25])
+    cinsiyet = rng.choice(["Kadın", "Erkek"], n)
     deneyim = rng.uniform(0, 20, n)
     egitim = rng.integers(8, 19, n)
-    maas = 25 + 1.2 * deneyim + 1.8 * (egitim - 8) + rng.normal(0, 4, n)
+    bolum_etki = pd.Series(bolum).map({"Satış": 0.0, "Pazarlama": 2.0, "Finans": 5.0}).values
+    maas = 25 + 1.2 * deneyim + 1.8 * (egitim - 8) + bolum_etki + rng.normal(0, 4, n)
     performans = np.clip(60 + 0.8 * deneyim + rng.normal(0, 8, n), 0, 100)
     once = np.clip(rng.normal(62, 10, n), 0, 100)
     sonra = np.clip(once + rng.normal(5, 6, n), 0, 100)
+    olasilik = 1 / (1 + np.exp(-(-6 + 0.07 * performans + 0.08 * deneyim)))
+    terfi = (rng.uniform(size=n) < olasilik).astype(int)
     df = pd.DataFrame({
-        "deneyim_yil": deneyim,
+        "bolum": bolum,
+        "cinsiyet": cinsiyet,
+        "deneyim_yil": deneyim.round(2),
         "egitim_yil": egitim.astype(float),
-        "maas_bin_tl": maas,
-        "performans_puani": performans,
-        "egitim_oncesi_puan": once,
-        "egitim_sonrasi_puan": sonra,
-        "satis_magaza_a": rng.normal(100, 15, n),
-        "satis_magaza_b": rng.normal(108, 15, n),
-        "satis_magaza_c": rng.normal(96, 20, n),
+        "maas_bin_tl": maas.round(2),
+        "performans_puani": performans.round(2),
+        "egitim_oncesi_puan": once.round(2),
+        "egitim_sonrasi_puan": sonra.round(2),
+        "terfi": terfi,
     }, index=pd.RangeIndex(1, n + 1, name="gozlem"))
-    return df.round(2)
+    return df
 
 
 def alt_bilgi_html() -> str:
