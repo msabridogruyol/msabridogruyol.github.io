@@ -318,7 +318,7 @@ ${a.kategoriler.map(k => `<h3>${esc(k.ad)}</h3>\n<ul class="a-testler">\n${k.tes
 <h2>Veri biçimi</h2>
 <p>${esc(a.bicim)}</p>
 ${tablo}
-<p>Araçtaki "Örnek veriyle dene" düğmesi bu biçimde, yapay olarak üretilmiş bir veri setini açar; gerçek istatistik değildir.</p>
+<p>Araçtaki "Örnek veri" seçeneği bu biçimde, yapay olarak üretilmiş bir veri setini açar; gerçek istatistik değildir. Veriyi dosya yüklemek yerine Excel'den kopyalayıp "Tablo yapıştır" alanına da yapıştırabilirsiniz.</p>
 
 <h2>Nasıl çalışır?</h2>
 <ul class="a-liste">

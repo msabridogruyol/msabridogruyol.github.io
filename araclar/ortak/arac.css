@@ -39,7 +39,7 @@ h3{font-size:1rem;margin:1.6rem 0 .5rem}
 .a-testler li{background:var(--yuzey);border:1px solid var(--cizgi);border-radius:10px;padding:.85rem 1rem}
 .a-testler b{display:block;margin-bottom:.15rem}
 .a-testler span{font-size:.9rem;color:var(--nardo)}
-.a-tablo{border-collapse:collapse;font-size:.9rem;margin:.75rem 0;background:var(--yuzey)}
+.a-tablo{border-collapse:collapse;font-size:.9rem;margin:.75rem 0;background:var(--yuzey);display:block;max-width:100%;overflow-x:auto;width:max-content}
 .a-tablo th,.a-tablo td{border:1px solid var(--cizgi);padding:.4rem .7rem;text-align:right}
 .a-tablo th{background:var(--navy);color:#F3F3F4;font-weight:600}
 .a-not{border-left:2px solid var(--altin);padding:.6rem 1rem;background:var(--yuzey);max-width:70ch}

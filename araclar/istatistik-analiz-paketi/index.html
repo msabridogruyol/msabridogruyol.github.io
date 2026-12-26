@@ -4,14 +4,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>İstatistik Analiz Paketi: tanımlayıcı istatistik, hipotez testleri ve regresyon | Mustafa Sabri Doğruyol</title>
-<meta name="description" content="Verinizde t-testi, ANOVA, Mann-Whitney, ki-kare, OLS, lojistik regresyon, normallik ve değişen varyans testlerini tarayıcıda çalıştıran, sonuçları otomatik yorumlayan ücretsiz istatistik aracı.">
+<title>İstatistik Analiz Paketi: t-testi, ANOVA, regresyon | Mustafa Sabri Doğruyol</title>
+<meta name="description" content="Tanımlayıcı istatistik, hipotez testleri, regresyon ve dağılım analizlerini tarayıcıda çalıştırın. Sonuçlar Türkçe yorumlanır; veriler cihazdan çıkmaz.">
 <meta name="author" content="Mustafa Sabri Doğruyol">
 <meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai">
 <meta name="tdm-reservation" content="1">
 <link rel="canonical" href="https://msabridogruyol.com/araclar/istatistik-analiz-paketi/">
-<meta property="og:title" content="İstatistik Analiz Paketi: tanımlayıcı istatistik, hipotez testleri ve regresyon | Mustafa Sabri Doğruyol">
-<meta property="og:description" content="Verinizde t-testi, ANOVA, Mann-Whitney, ki-kare, OLS, lojistik regresyon, normallik ve değişen varyans testlerini tarayıcıda çalıştıran, sonuçları otomatik yorumlayan ücretsiz istatistik aracı.">
+<meta property="og:title" content="İstatistik Analiz Paketi: t-testi, ANOVA, regresyon | Mustafa Sabri Doğruyol">
+<meta property="og:description" content="Tanımlayıcı istatistik, hipotez testleri, regresyon ve dağılım analizlerini tarayıcıda çalıştırın. Sonuçlar Türkçe yorumlanır; veriler cihazdan çıkmaz.">
 <meta property="og:url" content="https://msabridogruyol.com/araclar/istatistik-analiz-paketi/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://msabridogruyol.com/img/og.jpg">
@@ -22,14 +22,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../araclar/ortak/arac.css?v=80da6d966b">
+<link rel="stylesheet" href="../../araclar/ortak/arac.css?v=0c72a6d0f6">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "WebApplication",
   "name": "İstatistik Analiz Paketi",
   "url": "https://msabridogruyol.com/araclar/istatistik-analiz-paketi/",
-  "description": "Verinizde t-testi, ANOVA, Mann-Whitney, ki-kare, OLS, lojistik regresyon, normallik ve değişen varyans testlerini tarayıcıda çalıştıran, sonuçları otomatik yorumlayan ücretsiz istatistik aracı.",
+  "description": "Tanımlayıcı istatistik, hipotez testleri, regresyon ve dağılım analizlerini tarayıcıda çalıştırın. Sonuçlar Türkçe yorumlanır; veriler cihazdan çıkmaz.",
   "applicationCategory": "EducationalApplication",
   "applicationSubCategory": "İstatistik ve ekonometri",
   "operatingSystem": "Web tarayıcısı",
@@ -131,7 +131,7 @@
 <h2>Veri biçimi</h2>
 <p>Veri üç yoldan girilebilir: Excel ya da CSV dosyası yükleyerek, örnek veriyle ya da tabloyu doğrudan yapıştırarak. Araç sayısal ve kategorik sütunları ayırır; kategorik bir sütun (ör. bölüm, cinsiyet) grup karşılaştırmalarında, ki-kare testinde ve regresyonda kullanılabilir. Gruplar ayrı sütunlarda da verilebilir. Türkçe ondalık virgül otomatik tanınır; eksik değerler için silme ya da ortalamayla doldurma seçilebilir.</p>
 <table class="a-tablo"><thead><tr><th>gozlem</th><th>deneyim_yil</th><th>egitim_yil</th><th>maas_bin_tl</th></tr></thead><tbody><tr><td>1</td><td>15,48</td><td>12</td><td>47,99</td></tr><tr><td>2</td><td>8,78</td><td>17</td><td>50,84</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td></tr></tbody></table>
-<p>Araçtaki "Örnek veriyle dene" düğmesi bu biçimde, yapay olarak üretilmiş bir veri setini açar; gerçek istatistik değildir.</p>
+<p>Araçtaki "Örnek veri" seçeneği bu biçimde, yapay olarak üretilmiş bir veri setini açar; gerçek istatistik değildir. Veriyi dosya yüklemek yerine Excel'den kopyalayıp "Tablo yapıştır" alanına da yapıştırabilirsiniz.</p>
 
 <h2>Nasıl çalışır?</h2>
 <ul class="a-liste">
@@ -149,7 +149,7 @@
 </main>
 <footer class="a-foot"><p>Mustafa Sabri Doğruyol, İstanbul'da Kiğılı İnsan Kaynakları'nda organizasyonel gelişim ve veri analitiği uzmanı olarak çalışan bir ekonometristtir.</p>
 <p><a href="../../">msabridogruyol.com</a> · <a href="../../araclar/">Araçlar</a> · <a href="../../yayinlar/">Yayınlar</a> · <a href="../../kullanim.html">Kullanım ve telif</a> · <a href="../../gizlilik.html">Gizlilik</a></p></footer>
-<script src="../../araclar/ortak/baslat.js?v=50d8f760e8" defer></script>
+<script src="../../araclar/ortak/baslat.js?v=fd103c5557" defer></script>
 <script src="../../assets/tracker.js?v=202612032010" defer></script>
 </body>
 </html>

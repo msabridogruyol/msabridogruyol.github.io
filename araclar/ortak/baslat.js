@@ -42,7 +42,8 @@
         streamlitConfig: TEMA,
         disableModuleAutoLoadToasts: true
       }, sahne);
-      durum.textContent = 'Araç açılıyor… Yükleme bittiğinde "Örnek veriyle dene" düğmesiyle hemen deneyebilirsiniz.';
+      durum.textContent = 'Araç açılıyor… Yüklendiğinde Veri bölümünden dosyanızı yükleyebilir ya da örnek veriyi seçebilirsiniz.';
+      setTimeout(function () { durum.textContent = ''; }, 60000);
       sahne.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }).catch(function () {
       kutu.classList.remove('is-yukleniyor');

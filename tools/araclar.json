@@ -2,8 +2,8 @@
   {
     "slug": "ekonometrik-test-paketi",
     "ad": "Ekonometrik Test Paketi",
-    "baslik": "Ekonometrik Test Paketi: durağanlık, nedensellik, eşbütünleşme ve panel testleri",
-    "aciklama": "Zaman serisi verinizde ADF, KPSS, Zivot-Andrews, Granger, Toda-Yamamoto, Johansen, ARDL, VAR, GARCH ve panel birim kök testlerini tarayıcıda çalıştıran, sonuçları otomatik yorumlayan ücretsiz araç.",
+    "baslik": "Ekonometrik Test Paketi: ADF, Granger, Johansen, ARDL",
+    "aciklama": "Durağanlık, nedensellik, eşbütünleşme, tahmin ve panel veri testlerini kurulum yapmadan tarayıcıda çalıştırın. Sonuçlar Türkçe yorumlanır; ücretsizdir.",
     "giris": "Zaman serisi verinizi yükleyin; 25 ekonometrik testi tek arayüzde çalıştırın. Araç her testin sonucunu hipotez, p-değeri ve kritik değerlerle birlikte Türkçe olarak yorumlar ve tüm tabloları Excel'e aktarır.",
     "rakamlar": [
       [
@@ -195,8 +195,8 @@
   {
     "slug": "istatistik-analiz-paketi",
     "ad": "İstatistik Analiz Paketi",
-    "baslik": "İstatistik Analiz Paketi: tanımlayıcı istatistik, hipotez testleri ve regresyon",
-    "aciklama": "Verinizde t-testi, ANOVA, Mann-Whitney, ki-kare, OLS, lojistik regresyon, normallik ve değişen varyans testlerini tarayıcıda çalıştıran, sonuçları otomatik yorumlayan ücretsiz istatistik aracı.",
+    "baslik": "İstatistik Analiz Paketi: t-testi, ANOVA, regresyon",
+    "aciklama": "Tanımlayıcı istatistik, hipotez testleri, regresyon ve dağılım analizlerini tarayıcıda çalıştırın. Sonuçlar Türkçe yorumlanır; veriler cihazdan çıkmaz.",
     "giris": "Verinizi yükleyin; tanımlayıcı istatistikten hipotez testlerine, regresyondan dağılım tanılarına kadar 24 analizi tek arayüzde çalıştırın. Sonuçlar Türkçe yorumlanır, grafikler ve tablolar Excel'e aktarılabilir.",
     "rakamlar": [
       [
@@ -367,7 +367,7 @@
     "slug": "dosya-donusturucu",
     "tur": "js",
     "ad": "Dosya Dönüştürücü",
-    "baslik": "Dosya Dönüştürücü: Excel'i PDF'e, Word'ü PDF'e çevirme, PDF birleştirme",
+    "baslik": "Excel'i PDF'e çevir, PDF birleştir: Dosya Dönüştürücü",
     "aciklama": "Excel'i PDF'e, Word'ü PDF'e çevirin; PDF birleştirin, bölün, döndürün; CSV, Excel ve görsel dönüşümleri yapın. Ücretsiz, kayıtsız, dosyalar sunucuya yüklenmez.",
     "giris": "İş hayatında en sık ihtiyaç duyulan dosya dönüşümleri tek sayfada. Dosyanızı bırakın, ayarı seçin, indirin. Dönüştürme tamamen tarayıcınızda yapılır; dosyalarınız hiçbir sunucuya gönderilmez.",
     "rakamlar": [
