@@ -21,6 +21,8 @@ const puppeteer = require('puppeteer-core');
 const KOK = path.resolve(__dirname, '..');
 const SITE = 'https://msabridogruyol.com';
 const BUGUN = new Date().toISOString().slice(0, 10);
+const crypto = require('crypto');
+function surum(yol) { try { return crypto.createHash('sha1').update(fs.readFileSync(path.join(__dirname, '..', yol))).digest('hex').slice(0, 10); } catch (e) { return BUGUN.replace(/-/g, ''); } }
 
 const KUTULAR = ['hero-kanit', 'about-text', 'tools', 'areas', 'band-title', 'band-venue', 'edu', 'exp',
   'corporate', 'community', 'ventures', 'pub-count', 'pub-filters', 'pubs', 'projects-featured', 'projects', 'research', 'year'];
@@ -115,7 +117,7 @@ function sayfaKabuk({ baslik, aciklama, kanonik, ldjson, govde, derinlik }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${u}yayinlar/yayin.css?v=${BUGUN.replace(/-/g, '')}">
+<link rel="stylesheet" href="${u}yayinlar/yayin.css?v=${surum('yayinlar/yayin.css')}">
 <script type="application/ld+json">
 ${JSON.stringify(ldjson, null, 2)}
 </script>
@@ -204,7 +206,7 @@ function aracKabuk({ baslik, aciklama, kanonik, ldjson, govde, derinlik }) {
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="${u}araclar/ortak/arac.css?v=${BUGUN.replace(/-/g, '')}">
+<link rel="stylesheet" href="${u}araclar/ortak/arac.css?v=${surum('araclar/ortak/arac.css')}">
 <script type="application/ld+json">
 ${JSON.stringify(ldjson, null, 2)}
 </script>
@@ -215,7 +217,7 @@ ${JSON.stringify(ldjson, null, 2)}
 ${govde}
 <footer class="a-foot"><p>Mustafa Sabri Doğruyol, İstanbul'da Kiğılı İnsan Kaynakları'nda organizasyonel gelişim ve veri analitiği uzmanı olarak çalışan bir ekonometristtir.</p>
 <p><a href="${u}">msabridogruyol.com</a> · <a href="${u}araclar/">Araçlar</a> · <a href="${u}yayinlar/">Yayınlar</a> · <a href="${u}kullanim.html">Kullanım ve telif</a> · <a href="${u}gizlilik.html">Gizlilik</a></p></footer>
-<script src="${u}araclar/ortak/baslat.js?v=${BUGUN.replace(/-/g, '')}" defer></script>
+<script src="${u}araclar/ortak/baslat.js?v=${surum('araclar/ortak/baslat.js')}" defer></script>
 <script src="${u}assets/tracker.js?v=202612032010" defer></script>
 </body>
 </html>
