@@ -47,6 +47,10 @@ window.SITE = {
       {
         tr: "Kiğılı İnsan Kaynakları'nda performans ve yetenek yönetimi, prim modelleri, işgücü planlama ve İK raporlama sistemleri üzerinde çalışıyorum. Öncesinde SAUTEK'te Sakarya Üniversitesi'nin akademik performans ve sıralama süreçlerinde analiz desteği verdim; iki TÜBİTAK projesinde bursiyer olarak yer aldım.",
         en: "At Kiğılı HR I work on performance and talent management, incentive models, workforce planning and HR reporting systems. Before that, at SAUTEK, I supported Sakarya University's academic performance and ranking work with analysis, and I was a scholar on two TÜBİTAK projects."
+      },
+      {
+        tr: "İşimin dışında kamu yararına açık veri ve eğitim projeleri geliştiriyorum; kurucu ortağı olduğum Arkhedemia Dergisi'nde genç araştırmacıların yayın sürecine destek oluyorum.",
+        en: "Outside work I build open-data and public education projects, and at Arkhedemia, the journal I co-founded, I support young researchers through the publishing process."
       }
     ],
     toolGroups: [
@@ -114,8 +118,8 @@ window.SITE = {
       name: "Arkhedemia Dergisi",
       role: { tr: "Kurucu ortak, iş geliştirme · Şubat 2025'ten beri", en: "Co-founder, business development · since February 2025" },
       desc: {
-        tr: "Genç araştırmacıların makale, deneme ve edebi metinlerini yayımlayan bağımsız, disiplinler arası dergi. Yayın süreçlerini ve dijital platformu yönetiyorum.",
-        en: "An independent, interdisciplinary journal publishing research articles, essays and literary work by young researchers. I run its publishing workflow and digital platform."
+        tr: "Genç araştırmacıların makale, deneme ve edebi metinlerini yayımlayan bağımsız, disiplinler arası dergi. Yayın süreçlerini ve dijital platformu yönetiyorum: yazım, hakem değerlendirmesi ve yayın aşamaları Next.js ve Supabase üzerinde kurduğumuz tek bir platformda yürüyor.",
+        en: "An independent, interdisciplinary journal publishing research articles, essays and literary work by young researchers. I run its publishing workflow and digital platform: writing, peer review and publication all run on a single platform we built on Next.js and Supabase."
       },
       actions: [
         { label: { tr: "Dergiyi aç", en: "Open the journal" }, href: "arkhedemia", primary: true },

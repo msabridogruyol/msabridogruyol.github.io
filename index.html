@@ -34,7 +34,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=202612041510">
 <link rel="stylesheet" href="assets/kart.css?v=202612261240">
-<link rel="stylesheet" href="assets/kimlik.css?v=202612261300">
+<link rel="stylesheet" href="assets/kimlik.css?v=202612261310">
 <script>
   // Tema, ilk boyamadan önce uygulanır (yanıp sönmeyi önler)
   (function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
@@ -78,7 +78,7 @@
       <button class="tool" id="theme" type="button" aria-label="Temayı değiştir">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
       </button>
-      <a class="bar__cta" href="cv.pdf" download data-i18n="cta_cv_short">CV'yi indir</a>
+      <a class="bar__cta" href="cv.pdf" download="M_Sabri_Dogruyol_CV.pdf" data-i18n="cta_cv_short">CV'yi indir</a>
       <button class="tool menu" id="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü">
         <span></span><span></span>
       </button>
@@ -173,17 +173,15 @@
   <section class="sec" id="deneyim" aria-labelledby="h-exp">
     <div class="wrap">
       <div class="sec__head"><h2 id="h-exp" class="h2" data-i18n="h_exp">Deneyim</h2></div>
-      <div class="cols">
-        <div class="panel"><ol class="timeline" id="exp"></ol></div>
-        <div class="panels">
-          <div class="panel">
-            <h3 class="h3" data-i18n="h_corporate">Kiğılı'daki çalışma alanlarım</h3>
-            <ul class="ticks" id="corporate"></ul>
-          </div>
-          <div class="panel">
-            <h3 class="h3" data-i18n="h_community">Topluluk ve gönüllülük</h3>
-            <ul class="community" id="community"></ul>
-          </div>
+      <div class="panel"><ol class="timeline" id="exp"></ol></div>
+      <div class="cols cols--esit">
+        <div class="panel">
+          <h3 class="h3" data-i18n="h_corporate">Kiğılı'daki çalışma alanlarım</h3>
+          <ul class="ticks" id="corporate"></ul>
+        </div>
+        <div class="panel">
+          <h3 class="h3" data-i18n="h_community">Topluluk ve gönüllülük</h3>
+          <ul class="community" id="community"></ul>
         </div>
       </div>
     </div>
@@ -251,7 +249,7 @@
           <li><span>Google Scholar</span><a data-href="scholar" data-i18n="c_scholar">Akademik profil</a></li>
           <li><span>ORCID</span><a data-href="orcid">0000-0002-9382-1689</a></li>
           <li><span data-i18n="c_kart">Kartvizit</span><a href="kart/" data-i18n="c_kart_link">Rehbere kaydet</a></li>
-          <li><span>CV</span><a href="cv.pdf" download data-i18n="cta_cv">CV'yi indir (PDF)</a></li>
+          <li><span>CV</span><a href="cv.pdf" download="M_Sabri_Dogruyol_CV.pdf" data-i18n="cta_cv">CV'yi indir (PDF)</a></li>
         </ul>
       </div>
     </div>
@@ -272,7 +270,7 @@
 
 <noscript><p class="noscript">Bu sayfanın içeriği JavaScript ile yüklenir. Özgeçmiş için <a href="cv.pdf">cv.pdf</a> dosyasını açabilirsiniz.</p></noscript>
 <script src="assets/config.js"></script>
-<script src="data.js?v=202612261245"></script>
+<script src="data.js?v=202612261300"></script>
 <script src="assets/site.js?v=202612261240"></script>
 <script src="assets/kart.js?v=202612261300"></script>
 <script src="assets/tracker.js?v=202612032010"></script>

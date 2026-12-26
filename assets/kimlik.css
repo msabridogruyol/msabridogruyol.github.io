@@ -102,3 +102,13 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em}
 .consent button{border-radius:var(--r-sm)}
 .consent .consent__yes:hover{background:color-mix(in srgb,var(--navy) 85%,#fff);border-color:var(--navy)}
 .consent a,.foot a:hover,.community a:hover{color:var(--ink)}
+
+/* Boşluk düzeni: bölümler arası daha sıkı, sütunlar dengeli */
+.sec{padding:clamp(2rem,4vw,3.25rem) 0}
+.hero{padding-bottom:clamp(1.5rem,3.5vw,2.5rem)}
+.sec__head{margin-bottom:clamp(1.25rem,2.8vw,1.9rem)}
+#deneyim .timeline li{padding-bottom:1.6rem}
+#deneyim .timeline li:last-child{padding-bottom:0}
+#deneyim .timeline p.d{max-width:60em}
+.cols--esit{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--gap)}
+@media (max-width:1080px){.cols--esit{grid-template-columns:1fr}}
