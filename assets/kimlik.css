@@ -113,3 +113,10 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em}
 #deneyim .timeline p.d{max-width:60em}
 .cols--esit{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:var(--gap)}
 @media (max-width:1080px){.cols--esit{grid-template-columns:1fr}}
+
+/* Tam ad üst bara sığsın */
+.mark{font-size:1.02rem}
+.nav a{padding:.65rem .5rem;font-size:.88rem}
+.nav a.nav__iki{font-size:.76rem;padding:.4rem .5rem}
+.bar__cta{padding:0 1rem}
+@media (max-width:1140px){.nav a{padding:.9rem 1rem;font-size:1rem}.nav a.nav__iki{font-size:.88rem;padding:.9rem 1rem}}
