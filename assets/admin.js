@@ -470,7 +470,7 @@
       ],
       blank: function () { return { code: '', title: { tr: '', en: '' }, meta: { tr: '', en: '' } }; },
       summary: function (x) { return (x.title && x.title.tr) || 'Yeni proje'; }, meta: function (x) { return x.code; } },
-    { key: 'corporate', title: 'Kigılı sistemleri', list: true, self: I18N,
+    { key: 'corporate', title: 'Kiğılı çalışma alanları', list: true, self: I18N,
       blank: function () { return { tr: '', en: '' }; }, summary: function (x) { return x.tr || 'Yeni madde'; } },
     { key: 'about.areas', title: 'Uzmanlık şeridi', list: true,
       fields: [
@@ -524,11 +524,25 @@
   function dirty() { return CT.loaded && JSON.stringify(CT.draft) !== JSON.stringify(CT.saved); }
   function normI18n(v) { return v && typeof v === 'object' ? v : { tr: v || '', en: v || '' }; }
 
+  // Panelde yayınlanmış içerik ile data.js'i birleştir: data.js daha yeni bir sürümse (surum) onu esas al,
+  // yayındaki proje açık/kapalı durumlarını koru. Böylece eski içerik yeniden yayınlanıp yeni metinleri ezmez.
+  function icerikBirlestir(remote) {
+    var base = clone(window.SITE);
+    if (!remote) return base;
+    if ((remote.surum || 0) < (base.surum || 0)) {
+      (remote.projects || []).forEach(function (p) {
+        var q = (base.projects || []).filter(function (x) { return x.key === p.key; })[0];
+        if (q && p.durum) q.durum = p.durum;
+      });
+      return base;
+    }
+    return Object.assign(base, remote);
+  }
+
   function loadContent() {
     $('ed-body').innerHTML = '<p class="state">Yükleniyor…</p>';
     api('site_content?select=data,updated_at&id=eq.1').then(function (r) { return r.json(); }).then(function (rows) {
-      var base = clone(window.SITE);
-      var data = rows[0] && rows[0].data ? Object.assign(base, rows[0].data) : base;
+      var data = icerikBirlestir(rows[0] && rows[0].data);
       CT.saved = clone(data); CT.draft = clone(data); CT.loaded = true;
       CT.updated = rows[0] && rows[0].updated_at;
       renderEditor(); updateState();
@@ -695,7 +709,7 @@
      (İçerik sekmesinde yayınlanmamış başka değişiklik varsa onlara dokunmaz). */
   function pdurumOku() {
     return api('site_content?select=data,updated_at&id=eq.1').then(function (r) { return r.json(); }).then(function (rows) {
-      return rows[0] && rows[0].data ? Object.assign(clone(window.SITE), rows[0].data) : clone(window.SITE);
+      return icerikBirlestir(rows[0] && rows[0].data);
     });
   }
   function pdurumCiz(el, aktif) {

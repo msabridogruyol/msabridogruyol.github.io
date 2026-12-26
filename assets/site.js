@@ -4,6 +4,15 @@
   'use strict';
   // İçerik: önce tarayıcı önbelleği ya da data.js, ardından Supabase'deki güncel sürüm
   function merge(remote) {
+    // data.js, panelden yayınlanmış içerikten yeni bir sürümse onu kullan; yalnızca projelerin açık/kapalı durumunu koru
+    if (remote && (remote.surum || 0) < (window.SITE.surum || 0)) {
+      var yeni = JSON.parse(JSON.stringify(window.SITE));
+      (remote.projects || []).forEach(function (p) {
+        var q = (yeni.projects || []).filter(function (x) { return x.key === p.key; })[0];
+        if (q && p.durum) q.durum = p.durum;
+      });
+      return yeni;
+    }
     var out = Object.assign({}, window.SITE, remote || {});
     out.links = Object.assign({}, window.SITE.links, (remote && remote.links) || {});
     return out;
@@ -32,14 +41,14 @@
       cta_pubs: 'Yayınlarım', cta_projects: 'Projelerim', k_pub: 'yayın ve çalışma makalesi', k_tub: 'TÜBİTAK projesinde bursiyer', k_plat: 'açık erişimli platform', cta_cv: "CV'yi indir (PDF)", cta_cv_short: "CV'yi indir", cta_mail: 'E-posta gönder',
       band_kicker: 'Son yayın', band_all: 'Tüm yayınlar', band_read: 'Makaleyi oku', h_tools: 'Araçlar',
       h_about: 'Hakkımda', h_methods: 'Çalıştığım yöntemler', h_edu: 'Eğitim',
-      h_exp: 'Deneyim', h_corporate: "Kigılı'da kurduğum sistemlerden bazıları", h_community: 'Topluluk ve gönüllülük',
+      h_exp: 'Deneyim', h_corporate: "Kiğılı'daki çalışma alanlarım", h_community: 'Topluluk ve gönüllülük',
       h_ventures: 'Arkhedemia ve Arkhebook', sub_ventures: 'Kurucu ortağı olduğum dergi ve onun için geliştirdiğim okuma uygulaması.',
       h_pubs: 'Yayınlar', scholar: 'Google Scholar profili', author_page: 'Arkhedemia yazar sayfası',
       h_projects: 'Projeler',
       h_research: 'Araştırma projeleri', sub_projects: 'Kendi geliştirdiğim açık erişimli siteler ve analiz araçları.', h_tools_apps: 'Analiz araçları',
       h_contact: 'İletişim', sub_contact: 'Veri analizi, ekonometrik modelleme ya da İK analitiği üzerine iş birliği için yazabilirsiniz.',
       kart_ipucu: 'Kartı çevirmek için tıklayın', kart_unvan: 'ORGANİZASYONEL GELİŞİM VE<br>VERİ ANALİTİĞİ UZMANI', kart_aria: 'Kartvizit; çevirmek için tıklayın',
-      c_mail: 'E-posta', c_scholar: 'Akademik profil', back_top: 'Başa dön', privacy: 'Gizlilik', terms: 'Kullanım ve telif', rights: 'Tüm hakları saklıdır.', admin: 'Yönetici',
+      c_mail: 'E-posta', c_scholar: 'Akademik profil', c_kart: 'Kartvizit', c_kart_link: 'Rehbere kaydet', back_top: 'Başa dön', privacy: 'Gizlilik', terms: 'Kullanım ve telif', rights: 'Tüm hakları saklıdır.', admin: 'Yönetici',
       f_all: 'Tümü', f_article: 'Makale', f_paper: 'Çalışma makalesi', f_thesis: 'Tez',
       pub_count: function (n, y) { return n + ' yayın, ' + y + ' yılları arasında.'; },
       lang_btn: 'EN', lang_aria: 'Switch to English', theme_aria: 'Temayı değiştir', menu: 'Menü',
@@ -52,14 +61,14 @@
       cta_pubs: 'Publications', cta_projects: 'Projects', k_pub: 'publications and working papers', k_tub: 'TÜBİTAK projects as scholar', k_plat: 'open-access platforms', cta_cv: 'Download CV (PDF)', cta_cv_short: 'Download CV', cta_mail: 'Send an email',
       band_kicker: 'Latest publication', band_all: 'All publications', band_read: 'Read the article', h_tools: 'Tools',
       h_about: 'About', h_methods: 'Methods I work with', h_edu: 'Education',
-      h_exp: 'Experience', h_corporate: 'Some of the systems I built at Kigılı', h_community: 'Community and volunteering',
+      h_exp: 'Experience', h_corporate: 'My work areas at Kiğılı', h_community: 'Community and volunteering',
       h_ventures: 'Arkhedemia and Arkhebook', sub_ventures: 'The journal I co-founded, and the reading app I built for it.',
       h_pubs: 'Publications', scholar: 'Google Scholar profile', author_page: 'Arkhedemia author page',
       h_projects: 'Projects',
       h_research: 'Research projects', sub_projects: 'Open-access sites and analysis tools I have built.', h_tools_apps: 'Analysis tools',
       h_contact: 'Contact', sub_contact: 'Write to me about data analysis, econometric modelling or HR analytics collaborations.',
       kart_ipucu: 'Click the card to flip it', kart_unvan: 'ORGANISATIONAL DEVELOPMENT &amp;<br>DATA ANALYTICS SPECIALIST', kart_aria: 'Business card; click to flip',
-      c_mail: 'Email', c_scholar: 'Academic profile', back_top: 'Back to top', privacy: 'Privacy', terms: 'Terms & copyright', rights: 'All rights reserved.', admin: 'Admin',
+      c_mail: 'Email', c_scholar: 'Academic profile', c_kart: 'Business card', c_kart_link: 'Save to contacts', back_top: 'Back to top', privacy: 'Privacy', terms: 'Terms & copyright', rights: 'All rights reserved.', admin: 'Admin',
       f_all: 'All', f_article: 'Article', f_paper: 'Working paper', f_thesis: 'Thesis',
       pub_count: function (n, y) { return n + ' publications, ' + y + '.'; },
       lang_btn: 'TR', lang_aria: 'Türkçeye geç', theme_aria: 'Toggle theme', menu: 'Menu',
@@ -94,7 +103,7 @@
     $('lang').textContent = u.lang_btn; $('lang').setAttribute('aria-label', u.lang_aria);
     $('theme').setAttribute('aria-label', u.theme_aria);
     $('menu').setAttribute('aria-label', u.menu);
-    $('plot').setAttribute('aria-label', u.plot_aria);
+    if ($('plot')) $('plot').setAttribute('aria-label', u.plot_aria);
     if ($('kart3d')) { $('kart3d').setAttribute('aria-label', u.kart_aria); $('kart3d-unvan').innerHTML = u.kart_unvan; }
 
     var kanit = [[S.publications.length, u.k_pub], [S.research.length, u.k_tub], [S.projects.filter(function (p) { return p.featured && p.durum !== 'pasif'; }).length, u.k_plat]];
@@ -193,6 +202,7 @@
   /* ---------- Regression plot ---------- */
   function plot() {
     var svg = $('plot'), NS = 'http://www.w3.org/2000/svg';
+    if (!svg) return;
     var W = 560, H = 420, m = { l: 44, r: 16, t: 20, b: 40 };
     var iw = W - m.l - m.r, ih = H - m.t - m.b, n = 34;
     // Box–Muller normal noise

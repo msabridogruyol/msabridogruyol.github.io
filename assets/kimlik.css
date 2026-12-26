@@ -1,0 +1,104 @@
+/*! © 2026 Mustafa Sabri Doğruyol — msabridogruyol.com. Tüm hakları saklıdır. */
+/* ===== Kişisel kimlik: lacivert + nardo gri + ince altın =====
+   site.css'in üzerine yüklenir. Kaldırılırsa site eski görünümüne döner. */
+:root{
+  --bg:#F3F3F4; --surface:#FFFFFF; --soft:#E9EAEC;
+  --ink:#14203B; --ink-2:#5C6068; --rule:rgba(20,32,59,.10);
+  --navy:#14203B; --on-navy:#F3F3F4;
+  --wine:#6B6E70; --wine-ink:#55585E; --wine-soft:#ECEDEE;   /* eski bordo yerine nardo gri */
+  --gold:#B08D57; --nardo:#6B6E70; --nardo-acik:#8E9194;
+  --dot:#14203B;
+  --r:12px; --r-sm:8px;
+  --shadow:0 1px 2px rgba(20,32,59,.05),0 10px 30px -12px rgba(20,32,59,.12);
+  --shadow-lg:0 30px 60px -24px rgba(20,32,59,.35),0 12px 24px -14px rgba(20,32,59,.22);
+}
+:root[data-theme="dark"]{
+  --bg:#0E1526; --surface:#151E33; --soft:#1D2740; --ink:#ECEEF2; --ink-2:#A6AAB2; --rule:rgba(236,238,242,.10);
+  --navy:#1C2744; --on-navy:#ECEEF2; --wine:#8E9194; --wine-ink:#B8BBC0; --wine-soft:#252E44; --dot:#ECEEF2; --gold:#C2A272;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1526; --surface:#151E33; --soft:#1D2740; --ink:#ECEEF2; --ink-2:#A6AAB2; --rule:rgba(236,238,242,.10);
+    --navy:#1C2744; --on-navy:#ECEEF2; --wine:#8E9194; --wine-ink:#B8BBC0; --wine-soft:#252E44; --dot:#ECEEF2; --gold:#C2A272;
+  }
+}
+
+/* Başlıklar: kartvizitle aynı tırnaklı yazı */
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em}
+.h2{letter-spacing:-.02em}
+.sec__head .h2::after{content:"";display:block;width:56px;height:1px;margin-top:1rem;background:linear-gradient(90deg,var(--gold),var(--gold) 70%,transparent)}
+.contact__card .h2::after{background:linear-gradient(90deg,var(--gold),var(--gold) 70%,transparent)}
+.h3,.area h3,.timeline h3,.venture h3,.vitrin h3,.proj h3{letter-spacing:-.01em}
+.area h3{color:var(--ink)}
+
+/* Üst bar: hap yerine sade, hafif yuvarlatılmış */
+.bar__in{border-radius:var(--r)}
+.mark{font:600 1.12rem/1 var(--serif);letter-spacing:0}
+.mark__dot{width:32px;height:32px;border-radius:7px;background:var(--navy);padding:2px}
+.mark__dot img{width:100%;height:100%}
+.nav a,.tool,.bar__cta{border-radius:var(--r-sm)}
+.bar__cta{background:var(--navy);color:var(--on-navy)}
+.bar__cta:hover{filter:none;background:color-mix(in srgb,var(--navy) 85%,#fff)}
+.nav a.nav__vk{color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+.nav a.nav__vk:hover{background:var(--soft)}
+@media (max-width:1140px){.nav{border-radius:var(--r)}}
+
+/* Düğmeler */
+.btn{border-radius:var(--r-sm);border-width:1px}
+.btn--solid:hover{background:color-mix(in srgb,var(--navy) 85%,#fff);border-color:var(--navy);color:var(--on-navy)}
+.btn--wine{background:var(--navy);border-color:var(--navy)}
+.link{color:var(--ink);text-decoration-color:var(--gold)}
+.skip{background:var(--navy);border-radius:var(--r-sm)}
+:focus-visible{outline-color:var(--nardo-acik)}
+
+/* Son yayın bandı */
+.band__in{border-radius:var(--r)}
+.band__icon{border-radius:var(--r-sm)}
+.band .btn:hover{background:var(--soft);border-color:var(--soft);color:#14203B}
+
+/* Hero */
+.hero::before{display:none}
+.status{background:none;color:var(--ink-2);padding:0;border-radius:0;font:600 .82rem/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.status::before{width:28px;height:1px;border-radius:0;background:var(--gold);box-shadow:none}
+.hero__name{font-family:var(--serif);font-weight:600;letter-spacing:-.025em;line-height:.98}
+.hero__photo-wrap{padding:3px;background:var(--gold);box-shadow:var(--shadow)}
+.hero__photo{border-width:4px}
+.hero__kanit dt{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;color:var(--ink)}
+.hero__kanit div{border-left-color:var(--rule)}
+.kart3d-alan--hero{margin:0}
+.kart3d-alan--hero .kart3d{width:min(460px,100%)}
+
+/* Uzmanlık şeridi ve paneller */
+.area,.panel,.venture,.pubs,.vitrin,.proj{border-radius:var(--r)}
+.proj__ikon{border-radius:var(--r-sm)}
+.logo{border-radius:10px}.logo img{border-radius:7px}
+.community .logo{border-radius:9px}.community .logo img{border-radius:6px}
+.venture__top img{border-radius:12px}
+
+/* Eğitim, zaman çizelgesi, listeler */
+.edu .y,.research .c{color:var(--ink-2)}
+.edu--yatay{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:1080px){.edu--yatay{grid-template-columns:1fr}}
+.edu--yatay li,.edu--yatay li:first-child{border-left:1px solid var(--rule)}
+.edu--yatay li:first-child{border-left-color:var(--gold)}
+.when .now{background:none;color:var(--ink);padding:0;border-radius:0}
+.ticks li::before{top:.8em;width:.65rem;height:1px;border-radius:0;background:var(--gold)}
+
+/* Yayınlar */
+.filters{border-radius:var(--r-sm)}
+.filters button{border-radius:6px}
+.pub .k{border-radius:6px;background:var(--soft);color:var(--ink-2)}
+.pub a.t:hover{color:var(--ink);text-decoration-color:var(--gold)}
+.proj .tags span{border-radius:6px}
+
+/* İletişim */
+.contact__card{border-radius:var(--r)}
+.contact__card::before{display:none}
+.contact__card::after{content:"";position:absolute;left:clamp(1.8rem,5vw,3.5rem);right:clamp(1.8rem,5vw,3.5rem);bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold) 30%,var(--gold) 70%,transparent);opacity:.7}
+.contact__card .btn:hover{background:var(--soft);border-color:var(--soft);color:#14203B}
+
+/* Rıza bandı ve alt bilgi */
+.consent{border-radius:var(--r)}
+.consent button{border-radius:var(--r-sm)}
+.consent .consent__yes:hover{background:color-mix(in srgb,var(--navy) 85%,#fff);border-color:var(--navy)}
+.consent a,.foot a:hover,.community a:hover{color:var(--ink)}

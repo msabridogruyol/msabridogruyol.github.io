@@ -12,7 +12,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mustafa Sabri Doğruyol | Veri Analisti ve Ekonometrist</title>
-<meta name="description" content="Mustafa Sabri Doğruyol: veri analisti ve ekonometrist. Kigılı'da İK ve veri analitiği, akademik yayınlar, Arkhedemia Dergisi ve Arkhebook uygulaması.">
+<meta name="description" content="Mustafa Sabri Doğruyol: Kiğılı'da organizasyonel gelişim ve veri analitiği uzmanı, ekonometrist. Akademik yayınlar, açık veri projeleri, Arkhedemia Dergisi ve Arkhebook uygulaması.">
 <meta name="author" content="Mustafa Sabri Doğruyol">
 <meta name="copyright" content="© 2026 Mustafa Sabri Doğruyol. Tüm hakları saklıdır.">
 <meta name="robots" content="index, follow, max-image-preview:large, noai, noimageai">
@@ -24,14 +24,17 @@
 <meta property="og:url" content="https://msabridogruyol.com/">
 <meta property="og:type" content="profile">
 <meta property="og:image" content="https://msabridogruyol.com/img/profil.webp">
-<meta name="theme-color" content="#F2F3F7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0C1128" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="favicon.ico">
+<meta name="theme-color" content="#F3F3F4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0E1526" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=202612041510">
-<link rel="stylesheet" href="assets/kart.css?v=202612261210">
+<link rel="stylesheet" href="assets/kart.css?v=202612261300">
+<link rel="stylesheet" href="assets/kimlik.css?v=202612261300">
 <script>
   // Tema, ilk boyamadan önce uygulanır (yanıp sönmeyi önler)
   (function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
@@ -42,7 +45,7 @@
   "@type": "Person",
   "name": "Mustafa Sabri Doğruyol",
   "jobTitle": "Organizasyonel Gelişim ve Veri Analitiği Uzmanı",
-  "worksFor": { "@type": "Organization", "name": "Kigılı" },
+  "worksFor": { "@type": "Organization", "name": "Kiğılı" },
   "alumniOf": ["Gazi Üniversitesi", "Sakarya Üniversitesi"],
   "url": "https://msabridogruyol.com/",
   "sameAs": [
@@ -59,7 +62,7 @@
 
 <header class="bar">
   <div class="bar__in">
-    <a class="mark" href="#top" aria-label="Ana sayfa"><span class="mark__dot" aria-hidden="true">MS</span><span class="mark__name">M. Sabri Doğruyol</span></a>
+    <a class="mark" href="#top" aria-label="Ana sayfa"><span class="mark__dot" aria-hidden="true"><img src="img/monogram-koyu-zemin.svg" alt="" width="30" height="30"></span><span class="mark__name">M. Sabri Doğruyol</span></a>
     <nav class="nav" id="nav" aria-label="Bölümler">
       <a href="#hakkimda" data-i18n="nav_about">Hakkımda</a>
       <a href="#deneyim" data-i18n="nav_exp">Deneyim</a>
@@ -122,14 +125,26 @@
         </div>
       </div>
 
-      <div class="plot-stage">
-        <figure class="plot" aria-labelledby="plot-cap">
-          <div class="plot__head" aria-hidden="true">OLS</div>
-          <svg id="plot" viewBox="0 0 560 420" role="img" aria-label="Doğrusal regresyon grafiği"></svg>
-          <figcaption id="plot-cap" class="plot__cap">
-            <span class="plot__eq" id="plot-eq"></span>
-          </figcaption>
-        </figure>
+      <div class="kart3d-alan kart3d-alan--hero">
+        <button type="button" class="kart3d" id="kart3d" aria-pressed="false" aria-label="Kartvizit; çevirmek için tıklayın">
+          <span class="kart3d__ic">
+            <span class="kart3d__yuz kart3d__on">
+              <span class="kart3d__ad">Mustafa Sabri Doğruyol</span>
+              <span class="kart3d__cizgi"><svg viewBox="0 0 30 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L30,.5 L0,1Z" fill="#B08D57"/></svg></span>
+              <span class="kart3d__unvan" id="kart3d-unvan">ORGANİZASYONEL GELİŞİM VE<br>VERİ ANALİTİĞİ UZMANI</span>
+              <span class="kart3d__ilet"><span>+90 537 272 83 36</span><span class="js-mail-text"></span><span>msabridogruyol.com</span></span>
+              <span class="kart3d__mono"><img src="img/monogram.svg" alt="" width="120" height="120"></span>
+            </span>
+            <span class="kart3d__yuz kart3d__arka">
+              <span class="kart3d__mono2"><img src="img/monogram-koyu-zemin.svg" alt="" width="120" height="120"></span>
+              <span class="kart3d__cizgi2"><svg viewBox="0 0 34 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,.5 L17,0 L34,.5 L17,1Z" fill="#B08D57"/></svg></span>
+              <span class="kart3d__site">MSABRIDOGRUYOL.COM</span>
+              <span class="kart3d__li">linkedin.com/in/msabridogruyol99</span>
+              <span class="kart3d__qr"><img src="img/kart-qr.svg" alt="msabridogruyol.com/kart adresine giden QR kod" width="25" height="25"></span>
+            </span>
+          </span>
+        </button>
+        <p class="kart3d-ipucu" data-i18n="kart_ipucu">Kartı çevirmek için tıklayın</p>
       </div>
     </div>
   </section>
@@ -163,7 +178,7 @@
         <div class="panel"><ol class="timeline" id="exp"></ol></div>
         <div class="panels">
           <div class="panel">
-            <h3 class="h3" data-i18n="h_corporate">Kigılı'da kurduğum sistemlerden bazıları</h3>
+            <h3 class="h3" data-i18n="h_corporate">Kiğılı'daki çalışma alanlarım</h3>
             <ul class="ticks" id="corporate"></ul>
           </div>
           <div class="panel">
@@ -224,27 +239,6 @@
   <!-- CONTACT -->
   <section class="sec" id="iletisim" aria-labelledby="h-contact">
     <div class="wrap">
-      <div class="kart3d-alan">
-        <button type="button" class="kart3d" id="kart3d" aria-pressed="false" aria-label="Kartvizit; çevirmek için tıklayın">
-          <span class="kart3d__ic">
-            <span class="kart3d__yuz kart3d__on">
-              <span class="kart3d__ad">Mustafa Sabri Doğruyol</span>
-              <span class="kart3d__cizgi"><svg viewBox="0 0 30 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L30,.5 L0,1Z" fill="#B08D57"/></svg></span>
-              <span class="kart3d__unvan" id="kart3d-unvan">ORGANİZASYONEL GELİŞİM VE<br>VERİ ANALİTİĞİ UZMANI</span>
-              <span class="kart3d__ilet"><span>+90 537 272 83 36</span><span class="js-mail-text"></span><span>msabridogruyol.com</span></span>
-              <span class="kart3d__mono"><img src="img/monogram.svg" alt="" width="120" height="120"></span>
-            </span>
-            <span class="kart3d__yuz kart3d__arka">
-              <span class="kart3d__mono2"><img src="img/monogram-koyu-zemin.svg" alt="" width="120" height="120"></span>
-              <span class="kart3d__cizgi2"><svg viewBox="0 0 34 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,.5 L17,0 L34,.5 L17,1Z" fill="#B08D57"/></svg></span>
-              <span class="kart3d__site">MSABRIDOGRUYOL.COM</span>
-              <span class="kart3d__li">linkedin.com/in/msabridogruyol99</span>
-              <span class="kart3d__qr"><img src="img/kart-qr.svg" alt="msabridogruyol.com/kart adresine giden QR kod" width="25" height="25"></span>
-            </span>
-          </span>
-        </button>
-        <p class="kart3d-ipucu" data-i18n="kart_ipucu">Kartı çevirmek için tıklayın</p>
-      </div>
       <div class="contact__card">
         <div>
           <h2 id="h-contact" class="h2" data-i18n="h_contact">İletişim</h2>
@@ -257,6 +251,7 @@
           <li><span>GitHub</span><a data-href="github">msabridogruyol</a></li>
           <li><span>Google Scholar</span><a data-href="scholar" data-i18n="c_scholar">Akademik profil</a></li>
           <li><span>ORCID</span><a data-href="orcid">0000-0002-9382-1689</a></li>
+          <li><span data-i18n="c_kart">Kartvizit</span><a href="kart/" data-i18n="c_kart_link">Rehbere kaydet</a></li>
           <li><span>CV</span><a href="cv.pdf" download data-i18n="cta_cv">CV'yi indir (PDF)</a></li>
         </ul>
       </div>
@@ -278,9 +273,9 @@
 
 <noscript><p class="noscript">Bu sayfanın içeriği JavaScript ile yüklenir. Özgeçmiş için <a href="cv.pdf">cv.pdf</a> dosyasını açabilirsiniz.</p></noscript>
 <script src="assets/config.js"></script>
-<script src="data.js?v=202612040820"></script>
-<script src="assets/site.js?v=202612261030"></script>
-<script src="assets/kart.js?v=202612261210"></script>
+<script src="data.js?v=202612261300"></script>
+<script src="assets/site.js?v=202612261300"></script>
+<script src="assets/kart.js?v=202612261300"></script>
 <script src="assets/tracker.js?v=202612032010"></script>
 </body>
 </html>
