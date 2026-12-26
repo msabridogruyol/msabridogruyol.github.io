@@ -94,7 +94,7 @@ def interpret_results(test_name: str, df_res: pd.DataFrame, alpha: float) -> str
                     f"Kritik değer (%5) = {c5}. "
                 )
                 if durag:
-                    yorum_c += f"**H₀ reddedildi** — seri %{int((1-p)*100)} güven düzeyinde durağandır (I(0))."
+                    yorum_c += f"**H₀ reddedildi** — seri %{alpha*100:g} anlamlılık düzeyinde durağandır (I(0))."
                 else:
                     yorum_c += f"**H₀ reddedilemedi** — seri durağan değildir, fark alınması gerekebilir."
                 var_lines.append(yorum_c)
@@ -151,7 +151,7 @@ def interpret_results(test_name: str, df_res: pd.DataFrame, alpha: float) -> str
             try: p_f = f"{float(p):.4f}"
             except: p_f = str(p)
             sonuc = (
-                f"**Nedensellik tespit edildi** (%{int((1-float(p))*100)} güven düzeyi). "
+                f"**Nedensellik tespit edildi** (%{alpha*100:g} anlamlılık düzeyinde). "
                 f"{pair.split('→')[0].strip()}, {pair.split('→')[1].strip()} serisini açıklamada istatistiksel olarak anlamlı katkı sağlamaktadır."
             ) if anl else (
                 f"**Nedensellik tespit edilemedi.** "

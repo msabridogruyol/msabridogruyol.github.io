@@ -28,7 +28,7 @@ h1{font:600 clamp(1.7rem,3.6vw,2.5rem)/1.2 "Source Serif 4",Georgia,serif;color:
 .a-baslat:disabled{opacity:.6;cursor:progress}
 .a-durum{padding:0 1.5rem 1.2rem;margin:0;font-size:.88rem;color:#A4A7AA}
 .a-durum:empty{display:none}
-.a-sahne{height:min(88vh,960px);min-height:620px;border-top:1px solid rgba(176,141,87,.35);background:#0E1526}
+.a-sahne{height:min(88vh,960px);min-height:620px;position:relative;border-top:1px solid rgba(176,141,87,.35);background:#0E1526}
 .a-uyg.is-acik .a-uyg__bas{display:none}
 .a-gizlilik{display:flex;gap:.6rem;align-items:flex-start;padding:.9rem 1.5rem;border-top:1px solid rgba(255,255,255,.06);font-size:.84rem;color:#A4A7AA}
 /* İçerik */
@@ -50,3 +50,7 @@ h3{font-size:1rem;margin:1.6rem 0 .5rem}
 .a-foot p{margin:.3rem 0}
 :focus-visible{outline:2px solid var(--altin);outline-offset:2px}
 @media (max-width:640px){.a-bar nav{display:none}.a-sahne{height:82vh;min-height:560px}}
+/* stlite uygulaması kutuyu doldursun (Streamlit varsayılanı pencere yüksekliğidir) */
+.a-sahne{position:relative;overflow:hidden}
+.a-sahne .stlite-root{position:absolute;inset:0}
+.a-sahne .stApp{position:absolute!important;inset:0!important;height:auto!important;min-height:0!important}
