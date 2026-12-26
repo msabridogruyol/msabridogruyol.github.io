@@ -1,0 +1,40 @@
+{
+  "halk-algisi-ve-ticari-kopukluk-guney-kore-japonya": {
+    "ozet": "Güney Kore ile Japonya arasındaki tarihsel ve siyasi gerginliğin iki ülke arasındaki ticareti etkileyip etkilemediği incelenmiştir. GDELT medya veri tabanından türetilen bir kamuoyu algısı göstergesiyle 2017–2025 dönemine ait aylık veriler kullanılmıştır. Medya tonundaki olumsuzlaşmanın ve 2019 ihracat kısıtlaması krizinin ikili ticaret hacmini kısa ve uzun dönemde anlamlı biçimde etkilemediği bulunmuştur.",
+    "yontem": "ARDL sınır testi yaklaşımı ve Granger nedensellik testleri; GDELT tabanlı algı göstergesi, aylık veri (2017–2025).",
+    "konular": ["Ekonometri", "Dış ticaret", "ARDL", "Granger nedensellik", "GDELT", "Güney Kore", "Japonya"],
+    "atif": "Doğruyol, M. S. (2026). Halk Algısı ve Ticari Kopukluk: Güney Kore-Japonya Üzerine Bir Ekonometrik Analiz. Arkhedemia Dergisi, 007."
+  },
+  "ik-yonetiminde-pozisyon-bazli-aday-degerlendirme-fuzzy-ahp": {
+    "ozet": "İnsan kaynakları yönetiminde pozisyona özgü aday değerlendirmesi için Big Five kişilik modelini çok kriterli karar verme yöntemleriyle birleştiren bir karar destek modeli önerilmiştir. Kriter ağırlıkları Fuzzy AHP ile belirlenmiş, adaylar TOPSIS ve VIKOR ile sıralanmış, sonuçların kararlılığı bootstrap ile sınanmıştır. Yöntemler arasında yüksek uyum (ρ = 0,83) gözlenmiştir.",
+    "yontem": "Fuzzy AHP, TOPSIS, VIKOR ve bootstrap destekli duyarlılık analizi; Big Five kişilik boyutları.",
+    "konular": ["İK analitiği", "Aday değerlendirme", "Çok kriterli karar verme", "Fuzzy AHP", "TOPSIS", "VIKOR", "Bootstrap"],
+    "atif": "Doğruyol, M. S. (2026). İK Yönetiminde Pozisyon Bazlı Aday Değerlendirme: Fuzzy AHP ve ÇKKV Yöntemleri ile Bootstrap Destekli Bir Model Önerisi. Arkhedemia Dergisi, 006."
+  },
+  "how-did-foreign-and-domestic-institutional-changes-impact": {
+    "dil": "en",
+    "konular": ["Economic history", "Ottoman bonds", "Institutional change", "Risk perception", "Econometrics"],
+    "atif": "Doğruyol, M. S. (2025). How Did Foreign and Domestic Institutional Changes Impact Investor Risk Perception in the Late Ottoman Period? SSRN Working Paper No. 5272905."
+  },
+  "ekonomik-buyumenin-yoksulluk-uzerine-etkisi": {
+    "konular": ["Ekonomik büyüme", "Yoksulluk", "Ekonometri"],
+    "atif": "Doğruyol, M. S. (2025). Ekonomik Büyümenin Yoksulluk Üzerine Etkisi. Arkhedemia Dergisi, 002."
+  },
+  "mulkiyet-haklari-ile-ekonomik-buyumenin-ampirik-iliskisi": {
+    "konular": ["Mülkiyet hakları", "Ekonomik büyüme", "Kurumsal iktisat", "Ekonometri"],
+    "atif": "Doğruyol, M. S. (2025). Mülkiyet Hakları ile Ekonomik Büyümenin Ampirik İlişkisi. Arkhedemia Dergisi, 001."
+  },
+  "kurumsal-degisimlerin-ve-politik-sorunlarin-yansimalari-osmanli-tahvilleri": {
+    "ozet": "İkinci Meşrutiyet ve gelir vergisi gibi kurumsal reformların ve politik gelişmelerin yatırımcıların Osmanlı tahvillerine ilişkin risk algısını nasıl etkilediği incelenmiştir. İstanbul, Londra, Paris ve Berlin borsalarında işlem gören Osmanlı tahvillerinin 1903–1914 dönemine ait günlük fiyat verileri kullanılmıştır.",
+    "yontem": "ARCH/GARCH oynaklık modelleri ve kısıt testleri; dört borsadan günlük tahvil fiyatları (1903–1914).",
+    "konular": ["İktisat tarihi", "Osmanlı tahvilleri", "Kurumsal değişim", "ARCH/GARCH", "Oynaklık", "Risk algısı"],
+    "atif": "Doğruyol, M. S. (2024). Kurumsal Değişimlerin ve Politik Sorunların Yansımaları: Osmanlı Tahvilleri ile Ekonometrik Uygulamalı Tarihsel Değerlendirme (1903–1914). Yüksek lisans tezi, Sakarya Üniversitesi. Danışman: Avni Önder Hanedar."
+  },
+  "sakarya-universitesinde-ogrenim-goren-balkan-ulkeleri-uyruklu-ogrencilerin": {
+    "ortakYazarlar": ["Hakan Demir"],
+    "ozet": "Sakarya Üniversitesi'nde öğrenim gören Balkan ülkeleri uyruklu öğrencilerin sosyo-kültürel ve ekonomik durumu incelenmiştir. Bosna-Hersek, Kosova, Kuzey Makedonya ve Sırbistan uyruklu 34 öğrenciye 37 soruluk bir anket uygulanmıştır. Bulgular, öğrencilerin Türkiye'nin toplumsal ve kültürel yapısına yabancı olmadığını ve bunda ortak Osmanlı mirasının belirleyici olduğunu göstermektedir.",
+    "yontem": "Anket (34 öğrenci, 37 soru) ve betimsel analiz.",
+    "konular": ["Uluslararası öğrenciler", "Balkanlar", "Yükseköğretim", "Sakarya Üniversitesi"],
+    "atif": "Demir, H. ve Doğruyol, M. S. (2023). Sakarya Üniversitesinde Öğrenim Gören Balkan Ülkeleri Uyruklu Öğrencilerin Sosyo-Kültürel ve Ekonomik Durumu. Sakarya İktisat Dergisi, 12(2), 253–271."
+  }
+}

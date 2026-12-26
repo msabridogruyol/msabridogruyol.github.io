@@ -23,7 +23,18 @@
 <meta property="og:description" content="Organizasyonel gelişim, İK ve veri analitiği, ekonometri. Yayınlar, açık veri projeleri, Arkhedemia ve Arkhebook.">
 <meta property="og:url" content="https://msabridogruyol.com/">
 <meta property="og:type" content="profile">
-<meta property="og:image" content="https://msabridogruyol.com/img/profil.webp">
+<meta property="og:image" content="https://msabridogruyol.com/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Mustafa Sabri Doğruyol — Organizasyonel Gelişim ve Veri Analitiği Uzmanı">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="Mustafa Sabri Doğruyol">
+<meta property="profile:first_name" content="Mustafa Sabri">
+<meta property="profile:last_name" content="Doğruyol">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mustafa Sabri Doğruyol | Organizasyonel Gelişim ve Veri Analitiği">
+<meta name="twitter:description" content="Organizasyonel gelişim, İK ve veri analitiği, ekonometri. Yayınlar, açık veri projeleri, Arkhedemia ve Arkhebook.">
+<meta name="twitter:image" content="https://msabridogruyol.com/img/og.jpg">
 <meta name="theme-color" content="#F3F3F4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0E1526" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -34,7 +45,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=202612041510">
 <link rel="stylesheet" href="assets/kart.css?v=202612261240">
-<link rel="stylesheet" href="assets/kimlik.css?v=202612261340">
+<link rel="stylesheet" href="assets/kimlik.css?v=202612261445">
 <script>
   // Tema, ilk boyamadan önce uygulanır (yanıp sönmeyi önler)
   (function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
@@ -42,17 +53,163 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Mustafa Sabri Doğruyol",
-  "jobTitle": "Organizasyonel Gelişim ve Veri Analitiği Uzmanı",
-  "worksFor": { "@type": "Organization", "name": "Kiğılı" },
-  "alumniOf": ["Gazi Üniversitesi", "Sakarya Üniversitesi"],
-  "url": "https://msabridogruyol.com/",
-  "sameAs": [
-    "https://www.linkedin.com/in/msabridogruyol99",
-    "https://github.com/msabridogruyol",
-    "https://scholar.google.com/citations?user=fi-3L8cAAAAJ",
-    "https://orcid.org/0000-0002-9382-1689"
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://msabridogruyol.com/#site",
+      "url": "https://msabridogruyol.com/",
+      "name": "Mustafa Sabri Doğruyol",
+      "inLanguage": "tr",
+      "publisher": {
+        "@id": "https://msabridogruyol.com/#kisi"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://msabridogruyol.com/#sayfa",
+      "url": "https://msabridogruyol.com/",
+      "name": "Mustafa Sabri Doğruyol | Organizasyonel Gelişim ve Veri Analitiği",
+      "isPartOf": {
+        "@id": "https://msabridogruyol.com/#site"
+      },
+      "mainEntity": {
+        "@id": "https://msabridogruyol.com/#kisi"
+      },
+      "inLanguage": "tr",
+      "dateModified": "2026-12-26"
+    },
+    {
+      "@type": "Person",
+      "@id": "https://msabridogruyol.com/#kisi",
+      "name": "Mustafa Sabri Doğruyol",
+      "givenName": "Mustafa Sabri",
+      "familyName": "Doğruyol",
+      "alternateName": [
+        "M. Sabri Doğruyol",
+        "Sabri Doğruyol",
+        "Mustafa Sabri Dogruyol"
+      ],
+      "description": "Mustafa Sabri Doğruyol, İstanbul'da Kiğılı İnsan Kaynakları'nda organizasyonel gelişim ve veri analitiği uzmanı olarak çalışan bir ekonometristtir. İK analitiği, performans ve ücret sistemleri, ekonometrik modelleme ve açık veri projeleri üzerine çalışır.",
+      "jobTitle": "Organizasyonel Gelişim ve Veri Analitiği Uzmanı",
+      "worksFor": {
+        "@type": "Organization",
+        "name": "Kiğılı",
+        "url": "https://www.kigili.com"
+      },
+      "workLocation": {
+        "@type": "Place",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "İstanbul",
+          "addressCountry": "TR"
+        }
+      },
+      "alumniOf": [
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Sakarya Üniversitesi",
+          "sameAs": "https://www.sakarya.edu.tr"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Gazi Üniversitesi",
+          "sameAs": "https://gazi.edu.tr"
+        }
+      ],
+      "hasCredential": [
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "Ekonometri Yüksek Lisans",
+          "recognizedBy": {
+            "@type": "CollegeOrUniversity",
+            "name": "Sakarya Üniversitesi"
+          }
+        },
+        {
+          "@type": "EducationalOccupationalCredential",
+          "credentialCategory": "degree",
+          "name": "Ekonometri Lisans",
+          "recognizedBy": {
+            "@type": "CollegeOrUniversity",
+            "name": "Gazi Üniversitesi"
+          }
+        }
+      ],
+      "knowsAbout": [
+        "Organizasyonel gelişim",
+        "İnsan kaynakları analitiği",
+        "Performans yönetimi",
+        "Ücret ve prim sistemleri",
+        "Ekonometri",
+        "Zaman serisi analizi",
+        "Panel veri analizi",
+        "ARCH/GARCH",
+        "Çok kriterli karar verme",
+        "Power BI",
+        "Python",
+        "Açık veri",
+        "İktisat tarihi"
+      ],
+      "knowsLanguage": [
+        "tr",
+        "en"
+      ],
+      "email": "mailto:info@msabridogruyol.com",
+      "image": "https://msabridogruyol.com/img/profil.webp",
+      "url": "https://msabridogruyol.com/",
+      "mainEntityOfPage": {
+        "@id": "https://msabridogruyol.com/#sayfa"
+      },
+      "memberOf": {
+        "@type": "Organization",
+        "name": "Arkhedemia Dergisi",
+        "url": "https://arkhedemia-dergisi.vercel.app/"
+      },
+      "sameAs": [
+        "https://www.linkedin.com/in/msabridogruyol99",
+        "https://github.com/msabridogruyol",
+        "https://scholar.google.com/citations?user=fi-3L8cAAAAJ",
+        "https://orcid.org/0000-0002-9382-1689",
+        "https://arkhedemia-dergisi.vercel.app/yazarlar/mustafa-sabri-dogruyol"
+      ],
+      "subjectOf": {
+        "@type": "CollectionPage",
+        "url": "https://msabridogruyol.com/yayinlar/",
+        "name": "Yayınlar"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Arkhebook: Okuma Günlüğü",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "iOS, Android",
+      "author": {
+        "@id": "https://msabridogruyol.com/#kisi"
+      },
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "TRY"
+      },
+      "sameAs": [
+        "https://apps.apple.com/tr/app/arkhebook-okuma-g%C3%BCnl%C3%BC%C4%9F%C3%BC/id6848018672?l=tr",
+        "https://play.google.com/store/apps/details?id=com.arkhebook.app"
+      ],
+      "url": "https://arkhedemia-dergisi.vercel.app/uygulama"
+    },
+    {
+      "@type": "WebApplication",
+      "name": "Veri Köprüsü",
+      "url": "https://msabridogruyol.com/veri-koprusu/",
+      "applicationCategory": "ReferenceApplication",
+      "operatingSystem": "Web",
+      "isAccessibleForFree": true,
+      "author": {
+        "@id": "https://msabridogruyol.com/#kisi"
+      },
+      "description": "Türkiye'nin 81 ili ve 973 ilçesi için kamu kurumlarının açık verilerini harita, il profili, karşılaştırma ve raporlarla sunan ücretsiz açık veri paneli."
+    }
   ]
 }
 </script>
@@ -94,12 +251,12 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5C6.5 4.5 9.3 4.7 12 6.5v13c-2.7-1.8-5.5-2-8-1z"/><path d="M20 5.5c-2.5-1-5.3-.8-8 1v13c2.7-1.8 5.5-2 8-1z"/></svg>
       </div>
       <div class="band__txt">
-        <p class="band__kicker"><span data-i18n="band_kicker">Son yayın</span><small id="band-venue"></small></p>
-        <p class="band__title" id="band-title"></p>
+        <p class="band__kicker"><span data-i18n="band_kicker">Son yayın</span><small id="band-venue"><!--s-->Arkhedemia Dergisi, Sayı 007, Temmuz 2026<!--/s--></small></p>
+        <p class="band__title" id="band-title"><!--s-->Halk Algısı ve Ticari Kopukluk: Güney Kore-Japonya Üzerine Bir Ekonometrik Analiz<!--/s--></p>
       </div>
       <div class="band__acts">
         <a class="ghost" href="#yayinlar" data-i18n="band_all">Tüm yayınlar</a>
-        <a class="btn btn--sm" id="band-link" target="_blank" rel="noopener" data-i18n="band_read">Makaleyi oku</a>
+        <a class="btn btn--sm" id="band-link" href="https://arkhedemia-dergisi.vercel.app/yazi/halk-algisi-ve-ticari-kopukluk-guney-kore-japonya-uzerine-bir-ekonometrik-analiz" target="_blank" rel="noopener" data-i18n="band_read">Makaleyi oku</a>
       </div>
     </div>
   </div>
@@ -111,14 +268,14 @@
         <div class="hero__id">
           <div class="hero__photo-wrap"><img class="hero__photo" src="img/profil.webp" width="168" height="168" alt="Mustafa Sabri Doğruyol"></div>
           <div class="hero__id-txt">
-            <p class="status" data-bind="hero.status"></p>
-            <p class="hero__role" data-bind="hero.role"></p>
+            <p class="status" data-bind="hero.status"><!--s-->Kiğılı'da organizasyonel gelişim<!--/s--></p>
+            <p class="hero__role" data-bind="hero.role"><!--s-->İK ve veri analitiği, ekonometri, karar destek sistemleri<!--/s--></p>
           </div>
         </div>
         <h1 class="hero__name"><span>Mustafa Sabri</span><span>Doğruyol</span></h1>
-        <p class="hero__lead" data-bind="hero.lead"></p>
-        <p class="hero__detail" data-bind="hero.detail"></p>
-        <dl class="hero__kanit" id="hero-kanit"></dl>
+        <p class="hero__lead" data-bind="hero.lead"><!--s-->Kurumların dağınık verisini, yönetimin her hafta kullandığı karar sistemlerine dönüştürüyorum.<!--/s--></p>
+        <p class="hero__detail" data-bind="hero.detail"><!--s-->Performans ve ücret modellerinden yönetim panellerine, ekonometrik tahminden açık veri platformlarına kadar sahada kurduğum sistemleri akademik yöntemle destekliyorum.<!--/s--></p>
+        <dl class="hero__kanit" id="hero-kanit"><!--s--><div><dt>7</dt><dd>yayın ve çalışma makalesi</dd></div><div><dt>2</dt><dd>TÜBİTAK projesinde bursiyer</dd></div><div><dt>3</dt><dd>yayında platform ve uygulama</dd></div><!--/s--></dl>
         <div class="hero__actions">
           <a class="btn btn--solid" href="#yayinlar" data-i18n="cta_pubs">Yayınlarım</a>
           <a class="btn" href="#projeler" data-i18n="cta_projects">Projelerim</a>
@@ -149,22 +306,22 @@
   </section>
 
   <!-- Uzmanlık şeridi -->
-  <div class="areas" id="areas" aria-label="Uzmanlık alanları"></div>
+  <div class="areas" id="areas" aria-label="Uzmanlık alanları"><!--s--><div class="areas__track" role="list"><article class="area" role="listitem"><div class="area__top"><h3>Ekonometri</h3><span class="area__n">Tez ve yayınlar</span></div><p>Panel veri, zaman serisi, eşbütünleşme ve nedensellik analizleri.</p></article><article class="area" role="listitem"><div class="area__top"><h3>İK analitiği</h3><span class="area__n">Kiğılı</span></div><p>Performans ölçümü, nine-box, işten çıkış ve norm analizleri.</p></article><article class="area" role="listitem"><div class="area__top"><h3>Karar modelleri</h3><span class="area__n">ÇKKV</span></div><p>Fuzzy AHP ve çok kriterli karar verme ile aday değerlendirme.</p></article><article class="area" role="listitem"><div class="area__top"><h3>İş zekası</h3><span class="area__n">Power BI</span></div><p>DAX ile veri modelleme, yönetim panelleri ve otomatik raporlar.</p></article><article class="area" role="listitem"><div class="area__top"><h3>Bilimetri</h3><span class="area__n">SAUTEK</span></div><p>Web of Science, InCites ve SciVal ile yayın ve atıf analizi.</p></article><article class="area" role="listitem"><div class="area__top"><h3>Uygulama geliştirme</h3><span class="area__n">Arkhebook</span></div><p>Android ve iOS okuma uygulaması, web platformları ve analiz araçları.</p></article><article class="area" aria-hidden="true"><div class="area__top"><h3>Ekonometri</h3><span class="area__n">Tez ve yayınlar</span></div><p>Panel veri, zaman serisi, eşbütünleşme ve nedensellik analizleri.</p></article><article class="area" aria-hidden="true"><div class="area__top"><h3>İK analitiği</h3><span class="area__n">Kiğılı</span></div><p>Performans ölçümü, nine-box, işten çıkış ve norm analizleri.</p></article><article class="area" aria-hidden="true"><div class="area__top"><h3>Karar modelleri</h3><span class="area__n">ÇKKV</span></div><p>Fuzzy AHP ve çok kriterli karar verme ile aday değerlendirme.</p></article><article class="area" aria-hidden="true"><div class="area__top"><h3>İş zekası</h3><span class="area__n">Power BI</span></div><p>DAX ile veri modelleme, yönetim panelleri ve otomatik raporlar.</p></article><article class="area" aria-hidden="true"><div class="area__top"><h3>Bilimetri</h3><span class="area__n">SAUTEK</span></div><p>Web of Science, InCites ve SciVal ile yayın ve atıf analizi.</p></article><article class="area" aria-hidden="true"><div class="area__top"><h3>Uygulama geliştirme</h3><span class="area__n">Arkhebook</span></div><p>Android ve iOS okuma uygulaması, web platformları ve analiz araçları.</p></article></div><!--/s--></div>
 
   <!-- ABOUT -->
   <section class="sec" id="hakkimda" aria-labelledby="h-about">
     <div class="wrap">
       <div class="sec__head"><h2 id="h-about" class="h2" data-i18n="h_about">Hakkımda</h2></div>
       <div class="cols">
-        <div class="panel prose" id="about-text"></div>
+        <div class="panel prose" id="about-text"><!--s--><p>Ekonometri lisansımı Gazi Üniversitesi'nde, yüksek lisansımı Sakarya Üniversitesi'nde tamamladım. Yüksek lisans tezimde Osmanlı tahvil piyasalarında reformların yatırımcı risk algısına etkisini ARCH/GARCH modelleriyle inceledim.</p><p>Kiğılı İnsan Kaynakları'nda performans ve yetenek yönetimi, prim modelleri, işgücü planlama ve İK raporlama sistemleri üzerinde çalışıyorum. Öncesinde SAUTEK'te Sakarya Üniversitesi'nin akademik performans ve sıralama süreçlerinde analiz desteği verdim; iki TÜBİTAK projesinde bursiyer olarak yer aldım.</p><p>İşimin dışında kamu yararına açık veri ve eğitim projeleri geliştiriyorum; kurucu ortağı olduğum Arkhedemia Dergisi'nde genç araştırmacıların yayın sürecine destek oluyorum.</p><!--/s--></div>
         <div class="panel">
           <h3 class="h3" data-i18n="h_tools">Araçlar</h3>
-          <dl class="tools" id="tools"></dl>
+          <dl class="tools" id="tools"><!--s--><div><dt>Modelleme</dt><dd>Python, R, Stata, E-Views, SPSS, Gretl, MATLAB</dd></div><div><dt>İş zekası</dt><dd>Power BI (DAX), Excel / VBA, SQL, Tableau, Qlik</dd></div><div><dt>Yapay zekâ destekli geliştirme</dt><dd>Python / PyQt5, Next.js, PHP, Supabase, GitHub Actions, Streamlit</dd></div><div><dt>Akademik veri</dt><dd>Web of Science / InCites, Scopus / SciVal, MAXQDA</dd></div><!--/s--></dl>
         </div>
       </div>
       <div class="panel panel--edu">
         <h3 class="h3" data-i18n="h_edu">Eğitim</h3>
-        <ol class="edu edu--yatay" id="edu"></ol>
+        <ol class="edu edu--yatay" id="edu"><!--s--><li><span class="y">2024</span><div><strong>Yüksek lisans, Ekonometri</strong><span class="s">Sakarya Üniversitesi</span></div></li><li><span class="y">2022</span><div><strong>Lisans, Ekonometri</strong><span class="s">Gazi Üniversitesi (fakülte öğrenim süresince AHBVÜ'ye devredildi)</span></div></li><!--/s--></ol>
       </div>
     </div>
   </section>
@@ -173,15 +330,15 @@
   <section class="sec" id="deneyim" aria-labelledby="h-exp">
     <div class="wrap">
       <div class="sec__head"><h2 id="h-exp" class="h2" data-i18n="h_exp">Deneyim</h2></div>
-      <div class="panel"><ol class="timeline" id="exp"></ol></div>
+      <div class="panel"><ol class="timeline" id="exp"><!--s--><li><div class="logo"><img src="img/logo-kigili.png" alt="" width="38" height="38" loading="lazy"></div><div><p class="when">Eyl 2025 – <span class="now">Bugün</span></p><h3>Organizasyonel Gelişim ve Veri Analitiği Uzmanı</h3><p class="org">Kiğılı, İnsan Kaynakları, İstanbul</p><p class="d">Nine-box, performans değerlendirme ve mağaza karnesi sistemlerini; prim modellerini ve maliyet simülasyonlarını kurdum. İşe alım, eğitim, İSG, kalite, bordro ve personel süreçlerinin veri girişini, onayını ve raporlamasını tek bir yazılımda topladım; birçok kurumsal kaynaktan veriyi otomatik çeken raporlama akışları kurdum.</p></div></li><li><div class="logo"><img src="img/logo-sautek.png" alt="" width="38" height="38" loading="lazy"></div><div><p class="when">Kas 2022 – Eyl 2025</p><h3>Uzman Veri Analisti</h3><p class="org">SAUTEK, Sakarya Üniversitesi Kurumsal Veri Yönetimi Ofisi</p><p class="d">Uluslararası sıralamalar ve YÖK Araştırma Üniversitesi hedefi için rakip üniversite analizleri ve regresyon tahminleri hazırladım; hedeflerin belirlendiği üst yönetim toplantılarına analiz desteği verdim. Tüm fakültelerde akademisyenlere veri yönetimi eğitimleri verdim.</p></div></li><li><div class="logo"><img src="img/logo-kuveytturk.png" alt="" width="38" height="38" loading="lazy"></div><div><p class="when">Ağu 2019 – Haz 2021</p><h3>Müşteri Temsilcisi Yetkilisi</h3><p class="org">Kuveyt Türk Katılım Bankası, Ankara</p><p class="d">Çağrı merkezinde bireysel müşteri ilişkileri; lisans eğitimiyle birlikte.</p></div></li><!--/s--></ol></div>
       <div class="cols cols--esit">
         <div class="panel">
           <h3 class="h3" data-i18n="h_corporate">Kiğılı'daki çalışma alanlarım</h3>
-          <ul class="ticks" id="corporate"></ul>
+          <ul class="ticks" id="corporate"><!--s--><li>Performans ve yetenek yönetimi: nine-box, performans değerlendirme, mağaza karnesi</li><li>Prim ve ücret modelleri, senaryo ve maliyet simülasyonları</li><li>Norm kadro, iş yükü ve vardiya planlama</li><li>Uçtan uca aday takibi ve mülakat süreci tasarımı</li><li>İK raporlama sistemi: veri girişi, onay ve otomatik raporlar</li><li>İşten çıkış, satış gücü ve çalışma düzeni analizleri</li><!--/s--></ul>
         </div>
         <div class="panel">
           <h3 class="h3" data-i18n="h_community">Topluluk ve gönüllülük</h3>
-          <ul class="community" id="community"></ul>
+          <ul class="community" id="community"><!--s--><li><div class="logo"><img src="img/logo-vebet.png" alt="" width="28" height="28" loading="lazy"></div><div><strong>Kurucu başkan yardımcısı</strong><span class="meta"><a href="https://veribilimveekonometri.com" target="_blank" rel="noopener">Veri Bilimi ve Ekonometri Topluluğu (VEBET), AHBVÜ</a>, 2022 – 2023</span></div></li><li><div class="logo"><img src="img/logo-riders.png" alt="" width="28" height="28" loading="lazy"></div><div><strong>Kurucu başkan</strong><span class="meta">AHBVÜ Riders Motosiklet Topluluğu, 2019 – 2021</span></div></li><li><div class="logo"><img src="img/logo-boldav.png" alt="" width="28" height="28" loading="lazy"></div><div><strong>Gönüllü · başvuru ve burs yönetim sistemi</strong><span class="meta"><a href="http://www.boldav.org.tr/" target="_blank" rel="noopener">Bolvadinliler Dayanışma Vakfı (Bol-Dav)</a>, 2019 – devam ediyor</span></div></li><!--/s--></ul>
         </div>
       </div>
     </div>
@@ -194,7 +351,7 @@
         <h2 id="h-ventures" class="h2" data-i18n="h_ventures">Arkhedemia ve Arkhebook</h2>
         <p class="sec__sub" data-i18n="sub_ventures">Kurucu ortağı olduğum dergi ve onun için geliştirdiğim okuma uygulaması.</p>
       </div>
-      <div class="ventures" id="ventures"></div>
+      <div class="ventures" id="ventures"><!--s--><article class="venture"><div class="venture__top"><img src="img/logo-arkhedemia.png" alt="" width="64" height="64" loading="lazy"><div><h3>Arkhedemia Dergisi</h3><p class="r">Kurucu ortak, iş geliştirme · Şubat 2025'ten beri</p></div></div><p class="d">Genç araştırmacıların makale, deneme ve edebi metinlerini yayımlayan bağımsız, disiplinler arası dergi. Yayın süreçlerini ve dijital platformu yönetiyorum: yazım, hakem değerlendirmesi ve yayın aşamaları Next.js ve Supabase üzerinde kurduğumuz tek bir platformda yürüyor.</p><div class="venture__acts"><a class="btn btn--solid" href="https://arkhedemia-dergisi.vercel.app/" target="_blank" rel="noopener">Dergiyi aç</a><a class="btn" href="https://arkhedemia-dergisi.vercel.app/yazarlar/mustafa-sabri-dogruyol" target="_blank" rel="noopener">Yazar sayfam</a></div></article><article class="venture venture--app"><div class="venture__top"><img src="img/arkhebook.png" alt="" width="64" height="64" loading="lazy"><div><h3>Arkhebook</h3><p class="r">Tasarım ve geliştirme · Android ve iOS</p></div></div><p class="d">Okuma günlüğü ve kitap takip uygulaması: okuma süresi ve planı, istatistikler, PDF/EPUB okuyucu, alıntı notları ve arkadaş ligleri. Google Play ve App Store'da yayında.</p><div class="venture__acts"><a class="btn btn--solid" href="https://play.google.com/store/apps/details?id=com.arkhebook.app" target="_blank" rel="noopener">Google Play'den indir</a><a class="btn" href="https://apps.apple.com/tr/app/arkhebook-okuma-g%C3%BCnl%C3%BC%C4%9F%C3%BC/id6848018672?l=tr" target="_blank" rel="noopener">App Store'dan indir</a><a class="btn" href="https://arkhedemia-dergisi.vercel.app/uygulama" target="_blank" rel="noopener">Uygulama sayfası</a></div></article><!--/s--></div>
     </div>
   </section>
 
@@ -204,11 +361,11 @@
       <div class="sec__head sec__head--row">
         <div>
           <h2 id="h-pubs" class="h2" data-i18n="h_pubs">Yayınlar</h2>
-          <p class="sec__sub" id="pub-count"></p>
+          <p class="sec__sub" id="pub-count"><!--s-->7 yayın, 2023–2026 yılları arasında.<!--/s--></p>
         </div>
-        <div class="filters" role="group" aria-label="Yayın türü" id="pub-filters"></div>
+        <div class="filters" role="group" aria-label="Yayın türü" id="pub-filters"><!--s--><button type="button" data-f="all" aria-pressed="true">Tümü<span class="n">7</span></button><button type="button" data-f="article" aria-pressed="false">Makale<span class="n">5</span></button><button type="button" data-f="paper" aria-pressed="false">Çalışma makalesi<span class="n">1</span></button><button type="button" data-f="thesis" aria-pressed="false">Tez<span class="n">1</span></button><!--/s--></div>
       </div>
-      <ol class="pubs" id="pubs"></ol>
+      <ol class="pubs" id="pubs"><!--s--><li class="pub" data-type="article"><span class="y">2026</span><div><a class="t" href="https://arkhedemia-dergisi.vercel.app/yazi/halk-algisi-ve-ticari-kopukluk-guney-kore-japonya-uzerine-bir-ekonometrik-analiz" target="_blank" rel="noopener">Halk Algısı ve Ticari Kopukluk: Güney Kore-Japonya Üzerine Bir Ekonometrik Analiz</a><p class="v">Arkhedemia Dergisi, Sayı 007, Temmuz 2026</p></div><span class="k">Makale</span></li><li class="pub" data-type="article"><span class="y">2026</span><div><a class="t" href="https://arkhedemia-dergisi.vercel.app/yazi/ik-yonetiminde-pozisyon-bazli-aday-degerlendirme" target="_blank" rel="noopener">İK Yönetiminde Pozisyon Bazlı Aday Değerlendirme: Fuzzy AHP ve ÇKKV Yöntemleri ile Bootstrap Destekli Bir Model Önerisi</a><p class="v">Arkhedemia Dergisi, Sayı 006, Mayıs 2026</p></div><span class="k">Makale</span></li><li class="pub" data-type="paper"><span class="y">2025</span><div><a class="t" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5272905" target="_blank" rel="noopener">How Did Foreign and Domestic Institutional Changes Impact Investor Risk Perception in the Late Ottoman Period?</a><p class="v">SSRN (Elsevier), çalışma makalesi, 2025</p></div><span class="k">Çalışma makalesi</span></li><li class="pub" data-type="article"><span class="y">2025</span><div><a class="t" href="https://arkhedemia-dergisi.vercel.app/yazi/ekonomik-buyumenin-yoksulluk-uzerine-etkisi" target="_blank" rel="noopener">Ekonomik Büyümenin Yoksulluk Üzerine Etkisi</a><p class="v">Arkhedemia Dergisi, Sayı 002, Nisan 2025</p></div><span class="k">Makale</span></li><li class="pub" data-type="article"><span class="y">2025</span><div><a class="t" href="https://arkhedemia-dergisi.vercel.app/yazi/mulkiyet-haklari-ile-ekonomik-buyumenin-ampirik-iliskisi" target="_blank" rel="noopener">Mülkiyet Hakları ile Ekonomik Büyümenin Ampirik İlişkisi</a><p class="v">Arkhedemia Dergisi, Sayı 001, Mart 2025</p></div><span class="k">Makale</span></li><li class="pub" data-type="thesis"><span class="y">2024</span><div><a class="t" href="https://tez.yok.gov.tr/UlusalTezMerkezi/TezGoster?key=usXiZIM9Lp0wk-YzRoaT-zrgAe9BlOk2l7jsGC409JooRd0c7vX7vCJbhmPRO4ME" target="_blank" rel="noopener">Kurumsal Değişimlerin ve Politik Sorunların Yansımaları: Osmanlı Tahvilleri ile Ekonometrik Uygulamalı Tarihsel Değerlendirme (1903–1914)</a><p class="v">Yüksek lisans tezi, Sakarya Üniversitesi, Ağustos 2024 · Danışman: Avni Önder Hanedar</p></div><span class="k">Tez</span></li><li class="pub" data-type="article"><span class="y">2023</span><div><a class="t" href="https://dergipark.org.tr/tr/pub/sid/article/1319217" target="_blank" rel="noopener">Sakarya Üniversitesinde Öğrenim Gören Balkan Ülkeleri Uyruklu Öğrencilerin Sosyo-Kültürel ve Ekonomik Durumu</a><p class="v">Hakan Demir ile · Sakarya İktisat Dergisi, Cilt 12, Sayı 2, 2023, ss. 253–271</p></div><span class="k">Makale</span></li><!--/s--></ol>
       <p class="pubs__more">
         <a class="link" data-href="scholar" data-i18n="scholar">Google Scholar profili</a>
         <a class="link" data-href="orcid">ORCID</a>
@@ -224,11 +381,11 @@
         <h2 id="h-projects" class="h2" data-i18n="h_projects">Projeler</h2>
         <p class="sec__sub" data-i18n="sub_projects">Kendi geliştirdiğim açık erişimli siteler ve analiz araçları.</p>
       </div>
-      <div class="vitrinler" id="projects-featured"></div>
-      <div class="projects" id="projects"></div>
+      <div class="vitrinler" id="projects-featured"><!--s--><article class="vitrin vitrin--vk"><a class="vitrin__amblem" href="veri-koprusu/" tabindex="-1" aria-hidden="true"><img class="vitrin__acik" src="veri-koprusu/assets/img/amblem.webp" alt="" width="200" height="200" loading="lazy"><img class="vitrin__koyu" src="veri-koprusu/assets/img/amblem-beyaz.webp" alt="" width="200" height="200" loading="lazy"></a><div class="vitrin__govde"><h3>Veri Köprüsü</h3><p>81 il için açık kamu verilerini temalara ayrılmış haritalar, il ve ilçe profilleri, göstergeler arası ilişkiler ve dünya karşılaştırmasıyla sunan veri paneli.</p><dl class="vitrin__rakam"><div><dt>81</dt><dd>il profili</dd></div><div><dt>3B</dt><dd>harita</dd></div><div><dt>PDF</dt><dd>il raporu</dd></div></dl><a class="btn btn--solid" href="veri-koprusu/">Paneli aç</a></div></article><!--/s--></div>
+      <div class="projects" id="projects"><!--s--><article class="proj"><span class="proj__ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-6 4 3 5-7 4 4"></path><path d="M3 21h18"></path></svg></span><div class="proj__govde"><h3>Ekonometrik Test Paketi</h3><p>Durağanlık, nedensellik, eşbütünleşme ve tahmin modellerini, sonuçları otomatik yorumlayarak tek arayüzde sunan web uygulaması.</p><div class="tags"><span>Python</span><span>Streamlit</span></div><a class="btn btn--sm" href="https://ekonometrik-modeller-k4ubshuq4jd3ketm7ebsqw.streamlit.app/" target="_blank" rel="noopener">Uygulamayı aç</a></div></article><article class="proj"><span class="proj__ikon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M9 20V5M14 20v-8M19 20v-4"></path><path d="M3 20h18"></path></svg></span><div class="proj__govde"><h3>İstatistik Analiz Paketi</h3><p>Tanımlayıcı istatistik, hipotez testleri, regresyon ve dağılım tanıları için web uygulaması.</p><div class="tags"><span>Python</span><span>Streamlit</span></div><a class="btn btn--sm" href="https://draxywkhqpb6kfs5nhmwgm.streamlit.app/" target="_blank" rel="noopener">Uygulamayı aç</a></div></article><!--/s--></div>
       <div class="panel" style="margin-top:var(--gap)">
         <h3 class="h3" data-i18n="h_research">Araştırma projeleri</h3>
-        <ul class="research" id="research"></ul>
+        <ul class="research" id="research"><!--s--><li><span class="c">TÜBİTAK 1001</span><div><strong>Sürdürülebilir Afet Yönetimi Planlamasında İnsani Güvenliğin İnşası: Kahramanmaraş Konteyner Kentleri Örneği</strong><span class="m">Bursiyer, Mayıs 2024 – Mayıs 2025, saha araştırması</span></div></li><li><span class="c">TÜBİTAK 3005</span><div><strong>Politik Risklerin Türkiye Ekonomisine Yansımaları: Reel ve Finansal Piyasalara Etkileri, 1925–1980</strong><span class="m">Bursiyer, Kasım 2022 – Eylül 2023, ekonometrik modelleme ve tarihsel veri analizi</span></div></li><li><span class="c">Rapor</span><div><strong>Kahramanmaraş İli Demografik Özellikler Raporu, 2020–2024</strong><span class="m">145 sayfa; veri derleme, analiz ve yazım</span></div></li><!--/s--></ul>
       </div>
     </div>
   </section>
@@ -257,9 +414,13 @@
 </main>
 
 <footer class="foot">
+  <div class="wrap">
+    <p class="foot__bio" data-i18n="foot_bio">Mustafa Sabri Doğruyol, İstanbul'da Kiğılı İnsan Kaynakları'nda organizasyonel gelişim ve veri analitiği uzmanı olarak çalışan bir ekonometristtir. İK analitiği, performans ve ücret sistemleri, ekonometrik modelleme ve açık veri projeleri üzerine çalışır.</p>
+  </div>
   <div class="wrap foot__in">
-    <span>© <span id="year"></span> Mustafa Sabri Doğruyol. <span data-i18n="rights">Tüm hakları saklıdır.</span></span>
+    <span>© <span id="year"><!--s-->2026<!--/s--></span> Mustafa Sabri Doğruyol. <span data-i18n="rights">Tüm hakları saklıdır.</span></span>
     <span class="foot__links">
+      <a href="yayinlar/" data-i18n="foot_pubs">Yayın listesi</a>
       <a href="kullanim.html" data-i18n="terms">Kullanım ve telif</a>
       <a href="gizlilik.html" data-i18n="privacy">Gizlilik</a>
       <a href="#top" data-i18n="back_top">Başa dön</a>
@@ -268,10 +429,10 @@
   </div>
 </footer>
 
-<noscript><p class="noscript">Bu sayfanın içeriği JavaScript ile yüklenir. Özgeçmiş için <a href="cv.pdf">cv.pdf</a> dosyasını açabilirsiniz.</p></noscript>
+<noscript><p class="noscript">Dil değiştirme ve yayın filtreleri JavaScript gerektirir. Özgeçmiş için <a href="cv.pdf">cv.pdf</a> dosyasını açabilirsiniz.</p></noscript>
 <script src="assets/config.js"></script>
-<script src="data.js?v=202612261300"></script>
-<script src="assets/site.js?v=202612261240"></script>
+<script src="data.js?v=202612261450"></script>
+<script src="assets/site.js?v=202612261445"></script>
 <script src="assets/kart.js?v=202612261300"></script>
 <script src="assets/tracker.js?v=202612032010"></script>
 </body>

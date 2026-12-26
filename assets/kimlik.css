@@ -120,3 +120,7 @@ h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.012em}
 .nav a.nav__iki{font-size:.76rem;padding:.4rem .5rem}
 .bar__cta{padding:0 1rem}
 @media (max-width:1140px){.nav a{padding:.9rem 1rem;font-size:1rem}.nav a.nav__iki{font-size:.88rem;padding:.9rem 1rem}}
+
+/* Alt bilgi: kısa tanım */
+.foot__bio{max-width:70ch;margin:0;padding-top:2rem;border-top:1px solid var(--rule);color:var(--ink-2);font:400 .84rem/1.6 var(--sans)}
+.foot .wrap:first-child + .foot__in{padding-top:1.25rem}

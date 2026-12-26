@@ -90,3 +90,15 @@ Tek seferlik Supabase kurulumu için `supabase/KURULUM.md` dosyasına bakın.
 ## GitHub'a yüklerken
 
 Depodaki eski dosyalar artık kullanılmıyor, silinebilir: kök dizindeki `logo-*.png`, `profil_daire.png` ve `veri-köprüsü.html`.
+
+## Statik içerik ve SEO derlemesi
+
+Ana sayfanın içeriği `data.js`'ten JavaScript ile çizilir. Arama ve yapay zekâ botlarının da okuyabilmesi için
+çizilen içerik `index.html`'e `<!--s-->…<!--/s-->` işaretleriyle gömülür; `/yayinlar/` sayfaları ve `sitemap.xml`
+aynı betikle üretilir. `data.js` veya `tools/yayin-ozetleri.json` her değiştiğinde çalıştırın:
+
+    NODE_PATH=/tmp/pp/node_modules node tools/statik.js
+
+Hak Pusulası hukukçu onayına kadar `noindex`tir ve sitemap'te yoktur. Yayına alınırken: `hak-pusulasi/index.html`'deki
+robots etiketini `index` yapın, `data.js`'te `durum: "aktif"` yazın, `tools/statik.js` içindeki sitemap listesine
+`/hak-pusulasi/` ekleyin ve betiği yeniden çalıştırın.

@@ -192,7 +192,7 @@ window.SITE = {
   /* Çalışan uygulamalar ve açık projeler */
   projects: [
     {
-      featured: true, key: "hp",
+      featured: true, key: "hp", durum: "pasif", /* Hukukçu onayına kadar pasif. Yönetici panelindeki anahtar canlı sitede bunu ezer; yayına alınınca burayı da "aktif" yapıp tools/statik.js'i yeniden çalıştırın. */
       title: { tr: "Hak Pusulası", en: "Hak Pusulası (Rights Compass)" },
       desc: { tr: "Anayasa, Türk Medeni Kanunu, Türk Ceza Kanunu, İş Kanunu ve KVKK dahil 14 temel kanunu çocuk, genç ve yetişkin için sade bir dille, örneklerle ve resmî metniyle anlatan eğitim sitesi.", en: "An education site explaining 14 core Turkish laws in plain language for children, teens and adults, with examples and the official text." },
       facts: [

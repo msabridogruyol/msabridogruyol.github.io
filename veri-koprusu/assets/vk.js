@@ -245,7 +245,7 @@
     ST.ds.ilce_gostergeler = ST.ds.ilce_gostergeler || []; ST.ds.koy_alanlar = ST.ds.koy_alanlar || []; ST.ds.detay = ST.ds.detay || {};
     delete ST.ds.detay_veri;
     ST.has = ST.ds.gostergeler.length > 0;
-    if (DEMO) $('demo-note').hidden = false;
+    if (DEMO) { $('demo-note').hidden = false; $('demo-note').firstElementChild.innerHTML = '<strong>Örnek veri.</strong> Bu görünüm tasarımı önizlemek için üretilmiş sentetik verilerle çalışıyor; sayılar gerçek istatistik değildir.'; }
     if (PREVIEW && raw.gostergeler) { $('demo-note').hidden = false; $('demo-note').firstElementChild.innerHTML = '<strong>Önizleme.</strong> Bu görünüm yönetim panelinde yüklediğiniz, henüz yayınlanmamış veriyi gösteriyor. Ziyaretçiler hâlâ yayındaki veriyi görüyor.'; }
     buildThemes();
     setup();

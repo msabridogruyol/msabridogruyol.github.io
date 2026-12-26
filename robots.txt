@@ -6,17 +6,12 @@
 
 # Yapay zekâ eğitim ve toplu veri toplama botları: tüm site kapalı
 User-agent: GPTBot
-User-agent: ChatGPT-User
-User-agent: OAI-SearchBot
 User-agent: ClaudeBot
-User-agent: Claude-Web
 User-agent: anthropic-ai
 User-agent: Google-Extended
 User-agent: Applebot-Extended
 User-agent: CCBot
 User-agent: Bytespider
-User-agent: PerplexityBot
-User-agent: Perplexity-User
 User-agent: Meta-ExternalAgent
 User-agent: Meta-ExternalFetcher
 User-agent: FacebookBot
@@ -39,6 +34,24 @@ User-agent: MJ12bot
 User-agent: DotBot
 User-agent: magpie-crawler
 User-agent: Scrapy
+Disallow: /
+
+# Yapay zekâ arama ve yanıt botları: yalnızca tanıtım sayfaları açık.
+# Bu botlar soruya yanıt verirken kaynak gösterir; eğitim için kullanılmaz.
+# Veri Köprüsü ve Hak Pusulası içeriği bu botlara kapalıdır.
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: Claude-Web
+Allow: /$
+Allow: /index.html
+Allow: /cv.pdf
+Allow: /kart/$
+Allow: /yayinlar/
+Allow: /img/
 Disallow: /
 
 # Arama motorları: sayfalar açık, ham veri ve araç klasörleri kapalı

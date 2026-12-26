@@ -1,0 +1,28 @@
+/* Yayın sayfaları — sade, hızlı, yazdırılabilir */
+:root{--navy:#14203B;--nardo:#6B6E70;--acik:#8E9194;--altin:#B08D57;--zemin:#F3F3F4;--yuzey:#fff;--metin:#1b2233}
+@media (prefers-color-scheme:dark){:root{--zemin:#0E1526;--yuzey:#141d33;--metin:#E6E7EA;--nardo:#A4A7AA}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--zemin);color:var(--metin);font:400 1.02rem/1.65 "Source Serif 4",Georgia,"Times New Roman",serif}
+a{color:inherit;text-decoration-color:var(--altin);text-underline-offset:3px}
+.y-bar{background:var(--navy);padding:.8rem 1.25rem}
+.y-mark{display:inline-flex;align-items:center;gap:.6rem;color:#F3F3F4;text-decoration:none;font:600 1rem/1 system-ui,-apple-system,"Segoe UI",sans-serif}
+.y-wrap{max-width:46rem;margin:0 auto;padding:2.25rem 1.25rem 3rem}
+.y-ust{font:500 .85rem/1.4 system-ui,sans-serif;color:var(--nardo);margin:0 0 .75rem}
+h1{font-weight:600;font-size:clamp(1.5rem,3.4vw,2.1rem);line-height:1.25;color:var(--navy);margin:0 0 1rem;padding-bottom:.9rem;border-bottom:1px solid var(--altin)}
+@media (prefers-color-scheme:dark){h1{color:#F3F3F4}}
+h2{font-size:1.1rem;margin:2rem 0 .4rem;color:var(--nardo);font-family:system-ui,sans-serif;font-weight:600}
+.y-yazar{font-weight:600;margin:.2rem 0}
+.y-venue{color:var(--nardo);margin:.1rem 0 1rem}
+.y-etiket{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.25rem 0}
+.y-etiket span{font:500 .78rem/1 system-ui,sans-serif;border:1px solid var(--acik);border-radius:99px;padding:.35rem .6rem;color:var(--nardo)}
+.y-btn{display:inline-block;margin-top:.5rem;background:var(--navy);color:#F3F3F4;text-decoration:none;padding:.6rem 1rem;border-radius:8px;font:600 .9rem/1 system-ui,sans-serif}
+.y-atif{background:var(--yuzey);border-left:2px solid var(--altin);padding:.75rem 1rem;font-size:.95rem}
+.y-giris{color:var(--nardo)}
+.y-liste{padding-left:1.2rem}
+.y-liste li{margin:0 0 1rem}
+.y-liste a{font-weight:600}
+.y-liste span{display:block;color:var(--nardo);font-size:.92rem}
+.y-foot{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 2.5rem;border-top:1px solid var(--acik);color:var(--nardo);font:400 .85rem/1.6 system-ui,sans-serif}
+.y-foot p{margin:.3rem 0}
+:focus-visible{outline:2px solid var(--altin);outline-offset:2px}
