@@ -52,3 +52,5 @@ Disallow: /veri-koprusu/veri/
 Disallow: /veri-koprusu/ornek-veri.json
 
 Sitemap: https://msabridogruyol.com/sitemap.xml
+
+Disallow: /kart/matbaa/
