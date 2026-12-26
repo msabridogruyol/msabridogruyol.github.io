@@ -180,7 +180,7 @@ ${liste.map(x => `  <li><a href="${x.s}/">${esc(x.p.title)}</a><span>${esc(x.ven
 
 
 /* ---------- 3b) araç sayfaları (/araclar/) ---------- */
-function aracKabuk({ baslik, aciklama, kanonik, ldjson, govde, derinlik }) {
+function aracKabuk({ baslik, aciklama, kanonik, ldjson, govde, derinlik, ekBetik }) {
   const u = '../'.repeat(derinlik);
   return `<!DOCTYPE html>
 <!-- © ${new Date().getFullYear()} Mustafa Sabri Doğruyol. Tüm hakları saklıdır. Kullanım koşulları: ${SITE}/kullanim.html -->
@@ -217,11 +217,62 @@ ${JSON.stringify(ldjson, null, 2)}
 ${govde}
 <footer class="a-foot"><p>Mustafa Sabri Doğruyol, İstanbul'da Kiğılı İnsan Kaynakları'nda organizasyonel gelişim ve veri analitiği uzmanı olarak çalışan bir ekonometristtir.</p>
 <p><a href="${u}">msabridogruyol.com</a> · <a href="${u}araclar/">Araçlar</a> · <a href="${u}yayinlar/">Yayınlar</a> · <a href="${u}kullanim.html">Kullanım ve telif</a> · <a href="${u}gizlilik.html">Gizlilik</a></p></footer>
-<script src="${u}araclar/ortak/baslat.js?v=${surum('araclar/ortak/baslat.js')}" defer></script>
+${ekBetik ? `<script src="${ekBetik}" defer></script>` : `<script src="${u}araclar/ortak/baslat.js?v=${surum('araclar/ortak/baslat.js')}" defer></script>`}
 <script src="${u}assets/tracker.js?v=202612032010" defer></script>
 </body>
 </html>
 `;
+}
+
+function jsArac(a, kanonik, diger, dizin) {
+  const betik = `araclar/${a.slug}/donusturucu.js`;
+  const app = {
+    '@type': 'WebApplication', '@id': kanonik + '#uygulama', name: a.ad, url: kanonik, description: a.aciklama,
+    applicationCategory: 'UtilitiesApplication', applicationSubCategory: 'Dosya dönüştürme', operatingSystem: 'Web tarayıcısı',
+    browserRequirements: 'Güncel bir web tarayıcısı (Chrome, Edge, Firefox, Safari)', inLanguage: 'tr', isAccessibleForFree: true,
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' }, featureList: a.donusumler.map(d => d.ad),
+    author: { '@type': 'Person', name: 'Mustafa Sabri Doğruyol', url: SITE + '/' }
+  };
+  const sss = { '@type': 'FAQPage', '@id': kanonik + '#sss', mainEntity: a.sss.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) };
+  const ld = { '@context': 'https://schema.org', '@graph': [app, sss] };
+  const kis = a.donusumler.map(d => `  <a href="#${d.id}" data-d="${d.id}"><span class="d-bicim">${d.bicim.map((b, k) => (k ? '<s aria-hidden="true">→</s>' : '') + `<i data-b="${b[0]}">${esc(b[1])}</i>`).join('')}</span><b>${esc(d.ad)}</b></a>`).join('\n');
+  const govde = `<main class="a-wrap" id="main">
+<p class="a-ust"><a href="../">Araçlar</a> · Ücretsiz · Tarayıcıda çalışır</p>
+<h1>${esc(a.ad)}</h1>
+<p class="a-giris">${esc(a.giris)}</p>
+<dl class="a-rakam">${a.rakamlar.map(r => `<div><dt>${esc(r[0])}</dt><dd>${esc(r[1])}</dd></div>`).join('')}</dl>
+
+<section class="a-uyg d-kutu" id="donusturucu" aria-label="${esc(a.ad)}">
+<nav class="d-kisayollar" aria-label="Dönüşüm türleri">
+${kis}
+</nav>
+<div class="d-alan"><noscript><p class="d-not">Dönüştürücü JavaScript ile çalışır; tarayıcınızda JavaScript’i etkinleştirin.</p></noscript></div>
+<p class="a-gizlilik">Dosyalarınız cihazınızdan çıkmaz: okuma ve dönüştürme tarayıcınızda yapılır; hiçbir sunucuya yüklenmez ya da kaydedilmez.</p>
+</section>
+
+<h2>Neler yapabilirsiniz?</h2>
+<ul class="a-testler">
+${a.donusumler.map(d => `  <li><b><a href="#${d.id}">${esc(d.ad)}</a></b><span>${esc(d.aciklama)}</span></li>`).join('\n')}
+</ul>
+
+<h2>Nasıl çalışır?</h2>
+<ul class="a-liste">
+${a.nasil.map(x => `  <li>${esc(x)}</li>`).join('\n')}
+</ul>
+
+<h2>Desteklenen dosyalar</h2>
+<p>${esc(a.bicim)}</p>
+
+<h2>Sınırlar</h2>
+<p class="a-not">${esc(a.sinirlar)}</p>
+
+<h2>Sık sorulan sorular</h2>
+${a.sss.map(q => `<h3>${esc(q[0])}</h3>\n<p>${esc(q[1])}</p>`).join('\n')}
+
+<p style="margin-top:2rem">Kullanılan açık kaynak bileşenler ve lisansları: <a href="lib/LISANSLAR.txt">LISANSLAR.txt</a> · Diğer araç: <a href="../${diger.slug}/">${esc(diger.ad)}</a></p>
+</main>`;
+  fs.mkdirSync(path.join(dizin, a.slug), { recursive: true });
+  fs.writeFileSync(path.join(dizin, a.slug, 'index.html'), aracKabuk({ baslik: `${a.baslik} | Mustafa Sabri Doğruyol`, aciklama: a.aciklama, kanonik, ldjson: ld, govde, derinlik: 2, ekBetik: `../../${betik}?v=${surum(betik)}` }));
 }
 
 function araclar() {
@@ -233,6 +284,7 @@ function araclar() {
   A.forEach((a, i) => {
     const kanonik = `${SITE}/araclar/${a.slug}/`;
     const diger = A[(i + 1) % A.length];
+    if (a.tur === 'js') { jsArac(a, kanonik, diger, dizin); sl.push(a.slug); return; }
     const tumTest = a.kategoriler.flatMap(k => k.testler.map(t => t[0]));
     const ld = {
       '@context': 'https://schema.org', '@type': 'WebApplication', name: a.ad, url: kanonik, description: a.aciklama,
@@ -286,18 +338,18 @@ ${tablo}
     fs.writeFileSync(path.join(dizin, a.slug, 'index.html'), aracKabuk({ baslik: `${a.baslik} | Mustafa Sabri Doğruyol`, aciklama: a.aciklama, kanonik, ldjson: ld, govde, derinlik: 2 }));
     sl.push(a.slug);
   });
-  const ldListe = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Analiz araçları', url: `${SITE}/araclar/`,
+  const ldListe = { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Araçlar', url: `${SITE}/araclar/`,
     hasPart: A.map(a => ({ '@type': 'WebApplication', name: a.ad, url: `${SITE}/araclar/${a.slug}/` })) };
   const govde = `<main class="a-wrap" id="main">
 <p class="a-ust">Ücretsiz · Kayıt gerektirmez · Tarayıcıda çalışır</p>
-<h1>Analiz araçları</h1>
-<p class="a-giris">Ekonometri ve istatistik analizlerini kurulum yapmadan, doğrudan tarayıcıda çalıştıran araçlar. Verileriniz cihazınızdan çıkmaz; sonuçlar Türkçe yorumlanır ve Excel'e aktarılabilir.</p>
+<h1>Araçlar</h1>
+<p class="a-giris">Ekonometri ve istatistik analizlerini, Excel, Word, PDF ve görsel dönüşümlerini kurulum yapmadan doğrudan tarayıcıda çalıştıran ücretsiz araçlar. Dosyalarınız ve verileriniz cihazınızdan çıkmaz.</p>
 <ul class="a-testler">
 ${A.map(a => `  <li><b><a href="${a.slug}/">${esc(a.ad)}</a></b><span>${esc(a.aciklama)}</span></li>`).join('\n')}
 </ul>
 <p style="margin-top:2rem">Açık veri paneli için: <a href="../veri-koprusu/">Veri Köprüsü</a></p>
 </main>`;
-  fs.writeFileSync(path.join(dizin, 'index.html'), aracKabuk({ baslik: 'Analiz araçları: ekonometri ve istatistik | Mustafa Sabri Doğruyol', aciklama: 'Ekonometrik testleri ve istatistik analizlerini kurulum yapmadan tarayıcıda çalıştıran ücretsiz araçlar. Veriler cihazdan çıkmaz.', kanonik: `${SITE}/araclar/`, ldjson: ldListe, govde, derinlik: 1 }));
+  fs.writeFileSync(path.join(dizin, 'index.html'), aracKabuk({ baslik: 'Ücretsiz araçlar: ekonometri, istatistik ve dosya dönüştürme | Mustafa Sabri Doğruyol', aciklama: 'Ekonometrik testleri, istatistik analizlerini ve Excel, Word, PDF dönüşümlerini kurulum yapmadan tarayıcıda çalıştıran ücretsiz araçlar. Dosyalar cihazdan çıkmaz.', kanonik: `${SITE}/araclar/`, ldjson: ldListe, govde, derinlik: 1 }));
   return sl;
 }
 

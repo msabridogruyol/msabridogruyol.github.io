@@ -7,7 +7,7 @@
 window.SITE = {
   /* İçerik sürümü: data.js, yönetici panelinden yayınlanan eski içerikten yeniyse sitede bu dosya kullanılır.
      İçeriği bu dosyadan güncellediğinizde bu sayıyı bir artırın. */
-  surum: 3,
+  surum: 4,
 
   email: "info@msabridogruyol.com",
 
@@ -231,6 +231,14 @@ window.SITE = {
       desc: { tr: "Tanımlayıcı istatistik, hipotez testleri, regresyon ve dağılım tanılarından oluşan 24 analizi tarayıcıda çalıştıran, sonuçları otomatik yorumlayan araç.", en: "Runs 24 descriptive, hypothesis-testing, regression and distribution analyses in the browser and interprets the results automatically." },
       tags: ["Python", "Tarayıcıda çalışır", "24 analiz"],
       href: "araclar/istatistik-analiz-paketi/",
+      cta: { tr: "Aracı aç", en: "Open the tool" }
+    },
+    {
+      key: "donusturucu", icon: "donustur",
+      title: { tr: "Dosya Dönüştürücü", en: "File Converter" },
+      desc: { tr: "Excel'i ve Word'ü PDF'e çevirme, PDF birleştirme, bölme ve döndürme, CSV ve görsel dönüşümleri. Dosyalar sunucuya yüklenmez; dönüştürme tarayıcıda yapılır.", en: "Convert Excel and Word to PDF; merge, split and rotate PDFs; CSV and image conversions. Files are never uploaded; everything runs in the browser." },
+      tags: ["Excel → PDF", "PDF birleştir", "9 dönüşüm"],
+      href: "araclar/dosya-donusturucu/",
       cta: { tr: "Aracı aç", en: "Open the tool" }
     }
   ],

@@ -152,7 +152,8 @@
 
     var IKON = {
       zaman: '<path d="M3 17l5-6 4 3 5-7 4 4"/><path d="M3 21h18"/>',
-      dagilim: '<path d="M4 20V10M9 20V5M14 20v-8M19 20v-4"/><path d="M3 20h18"/>'
+      dagilim: '<path d="M4 20V10M9 20V5M14 20v-8M19 20v-4"/><path d="M3 20h18"/>',
+      donustur: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6l-2-2"/><path d="M15 16H9l2 2"/>'
     };
     var tags = function (p) { return '<div class="tags">' + p.tags.map(function (g) { return '<span>' + esc(g) + '</span>'; }).join('') + '</div>'; };
     var aktif = S.projects.filter(function (p) { return p.durum !== 'pasif'; });

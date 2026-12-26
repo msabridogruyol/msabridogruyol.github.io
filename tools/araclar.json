@@ -362,5 +362,194 @@
       ]
     ],
     "sinirlar": "Araç eğitim, ön analiz ve hızlı kontrol amaçlıdır. Testlerin varsayımlarını (normallik, bağımsızlık, örneklem büyüklüğü) ayrıca değerlendirin. Çok büyük veri setlerinde tarayıcıda hesaplama yavaşlayabilir."
+  },
+  {
+    "slug": "dosya-donusturucu",
+    "tur": "js",
+    "ad": "Dosya Dönüştürücü",
+    "baslik": "Dosya Dönüştürücü: Excel'i PDF'e, Word'ü PDF'e çevirme, PDF birleştirme",
+    "aciklama": "Excel'i PDF'e, Word'ü PDF'e çevirin; PDF birleştirin, bölün, döndürün; CSV, Excel ve görsel dönüşümleri yapın. Ücretsiz, kayıtsız, dosyalar sunucuya yüklenmez.",
+    "giris": "İş hayatında en sık ihtiyaç duyulan dosya dönüşümleri tek sayfada. Dosyanızı bırakın, ayarı seçin, indirin. Dönüştürme tamamen tarayıcınızda yapılır; dosyalarınız hiçbir sunucuya gönderilmez.",
+    "rakamlar": [
+      [
+        "9",
+        "dönüşüm"
+      ],
+      [
+        "0",
+        "sunucuya yüklenen dosya"
+      ],
+      [
+        "0 TL",
+        "kayıt yok, sınır yok"
+      ]
+    ],
+    "donusumler": [
+      {
+        "id": "excel-pdf",
+        "ad": "Excel → PDF",
+        "bicim": [
+          [
+            "xls",
+            "XLS"
+          ],
+          [
+            "pdf",
+            "PDF"
+          ]
+        ],
+        "aciklama": "Excel, ODS ve CSV tablolarını Türkçe karakterli, düzenli PDF'e çevirir; başlık satırı her sayfada tekrarlanır, geniş tablolar sayfaya sığdırılır."
+      },
+      {
+        "id": "word-pdf",
+        "ad": "Word → PDF",
+        "bicim": [
+          [
+            "doc",
+            "DOC"
+          ],
+          [
+            "pdf",
+            "PDF"
+          ]
+        ],
+        "aciklama": "Word (.docx) belgesindeki başlık, paragraf, liste, tablo ve görselleri seçilebilir metinli PDF'e aktarır."
+      },
+      {
+        "id": "gorsel-pdf",
+        "ad": "Görsel → PDF",
+        "bicim": [
+          [
+            "img",
+            "JPG"
+          ],
+          [
+            "pdf",
+            "PDF"
+          ]
+        ],
+        "aciklama": "Fotoğraf, taranmış belge ve ekran görüntülerini istediğiniz sırayla tek PDF'te toplar; iPhone HEIC fotoğraflarını da tanır."
+      },
+      {
+        "id": "pdf-birlestir",
+        "ad": "PDF birleştir",
+        "bicim": [
+          [
+            "pdf",
+            "PDF"
+          ],
+          [
+            "pdf",
+            "PDF"
+          ]
+        ],
+        "aciklama": "Birden fazla PDF'i sürükleyip sıralayarak tek dosyada birleştirir."
+      },
+      {
+        "id": "pdf-duzenle",
+        "ad": "PDF böl ve düzenle",
+        "bicim": [
+          [
+            "pdf",
+            "PDF"
+          ],
+          [
+            "pdf",
+            "PDF"
+          ]
+        ],
+        "aciklama": "Sayfaları küçük resimlerle görün; seçin, silin, döndürün, aralıklara bölün."
+      },
+      {
+        "id": "pdf-gorsel",
+        "ad": "PDF → Görsel",
+        "bicim": [
+          [
+            "pdf",
+            "PDF"
+          ],
+          [
+            "img",
+            "JPG"
+          ]
+        ],
+        "aciklama": "PDF sayfalarını 96, 150 ya da 300 dpi JPG veya PNG görsellere çevirir."
+      },
+      {
+        "id": "excel-csv",
+        "ad": "Excel → CSV",
+        "bicim": [
+          [
+            "xls",
+            "XLS"
+          ],
+          [
+            "csv",
+            "CSV"
+          ]
+        ],
+        "aciklama": "Çalışma sayfalarını noktalı virgül ya da virgül ayraçlı CSV'ye çevirir; UTF-8 ya da Windows-1254 kodlama seçilebilir."
+      },
+      {
+        "id": "csv-excel",
+        "ad": "CSV → Excel",
+        "bicim": [
+          [
+            "csv",
+            "CSV"
+          ],
+          [
+            "xls",
+            "XLS"
+          ]
+        ],
+        "aciklama": "Ayraç ve Türkçe karakter kodlamasını kendiliğinden tanır; sayı ve tarihleri hesaplanabilir Excel hücrelerine çevirir."
+      },
+      {
+        "id": "gorsel-donustur",
+        "ad": "Görsel dönüştür",
+        "bicim": [
+          [
+            "img",
+            "HEIC"
+          ],
+          [
+            "img",
+            "JPG"
+          ]
+        ],
+        "aciklama": "JPG, PNG, WEBP ve HEIC arasında dönüştürür; görsel boyutunu ve dosya ağırlığını küçültür."
+      }
+    ],
+    "nasil": [
+      "Üstteki kutucuklardan dönüşümü seçin, dosyanızı alana sürükleyin ya da bilgisayarınızdan seçin.",
+      "Kâğıt boyutu, yön, sayfa seçimi gibi ayarları belirleyip dönüştür düğmesine basın.",
+      "Hazır dosyayı indirin; birden fazla dosya oluştuysa hepsini tek ZIP olarak alabilirsiniz.",
+      "Dönüştürme için gereken bileşenler ilk kullanımda bir kez yüklenir; sonraki kullanımlarda tarayıcı önbelleğinden gelir."
+    ],
+    "bicim": "Excel (XLSX, XLSM, XLS), OpenDocument (ODS), CSV ve TSV; Word (DOCX); PDF; JPG, PNG, WEBP, GIF, BMP, AVIF ve iPhone HEIC görselleri. Türkçe karakterler PDF'te ve CSV'de doğru görünür; Windows-1254 kodlu eski CSV dosyaları da okunur.",
+    "sinirlar": "Excel → PDF dönüşümünde hücre değerleri ve sayı biçimleri aktarılır; hücre renkleri, yazı tipleri, grafikler ve resimler aktarılmaz. Word → PDF dönüşümünde metin, başlık, liste, tablo ve görseller korunur; sayfa düzeni, üst ve alt bilgi, hizalama ve özel yazı tipleri korunmaz. Eski Word biçimi (.doc) ile parola korumalı PDF ve Office dosyaları açılamaz. Çok büyük dosyalarda işlem hızı cihazınızın belleğine ve işlemcisine bağlıdır.",
+    "sss": [
+      [
+        "Dosyalarım bir sunucuya yükleniyor mu?",
+        "Hayır. Dosyalar tarayıcınızda okunur ve dönüştürülür; hiçbir sunucuya gönderilmez, kaydedilmez. Sayfa yüklendikten sonra internet bağlantısı kesilse bile dönüştürme çalışmaya devam eder."
+      ],
+      [
+        "Excel dosyasını PDF'e nasıl çeviririm?",
+        "Excel → PDF kutucuğunu seçin, dosyanızı bırakın, aktarılacak çalışma sayfalarını işaretleyin ve PDF'e dönüştür düğmesine basın. Geniş tablolar sayfa genişliğine sığdırılır, ilk satır her sayfada başlık olarak tekrarlanır."
+      ],
+      [
+        "Birden fazla PDF'i nasıl birleştiririm?",
+        "PDF birleştir kutucuğunu seçip dosyaları bırakın, sıralarını oklarla ayarlayın ve Birleştir düğmesine basın."
+      ],
+      [
+        "Türkçe karakterler bozuluyor mu?",
+        "Hayır. PDF çıktılarında Türkçe karakterleri içeren bir yazı tipi kullanılır; CSV dosyalarında Excel'in doğru açacağı UTF-8 ya da eski sistemler için Windows-1254 kodlama seçilebilir."
+      ],
+      [
+        "Ücretli mi, dosya sayısı ya da boyut sınırı var mı?",
+        "Ücretsizdir ve kayıt gerektirmez. Sabit bir dosya sınırı yoktur; işlenebilecek boyut cihazınızın belleğine bağlıdır."
+      ]
+    ]
   }
 ]
