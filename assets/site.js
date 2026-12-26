@@ -53,7 +53,7 @@
       pub_count: function (n, y) { return n + ' yayın, ' + y + ' yılları arasında.'; },
       lang_btn: 'EN', lang_aria: 'Switch to English', theme_aria: 'Temayı değiştir', menu: 'Menü',
       plot_x: 'x', plot_y: 'y', plot_aria: 'Doğrusal regresyon grafiği',
-      title: 'Mustafa Sabri Doğruyol | Veri Analisti ve Ekonometrist'
+      title: 'Mustafa Sabri Doğruyol | Organizasyonel Gelişim ve Veri Analitiği'
     },
     en: {
       skip: 'Skip to content', nav_about: 'About', nav_exp: 'Experience', nav_ventures: 'Arkhedemia & Arkhebook',
@@ -73,7 +73,7 @@
       pub_count: function (n, y) { return n + ' publications, ' + y + '.'; },
       lang_btn: 'TR', lang_aria: 'Türkçeye geç', theme_aria: 'Toggle theme', menu: 'Menu',
       plot_x: 'x', plot_y: 'y', plot_aria: 'Linear regression chart',
-      title: 'Mustafa Sabri Doğruyol | Data Analyst and Econometrician'
+      title: 'Mustafa Sabri Doğruyol | Organisational Development and Data Analytics'
     }
   };
 
