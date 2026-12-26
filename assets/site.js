@@ -38,6 +38,7 @@
       h_projects: 'Projeler',
       h_research: 'Araştırma projeleri', sub_projects: 'Kendi geliştirdiğim açık erişimli siteler ve analiz araçları.', h_tools_apps: 'Analiz araçları',
       h_contact: 'İletişim', sub_contact: 'Veri analizi, ekonometrik modelleme ya da İK analitiği üzerine iş birliği için yazabilirsiniz.',
+      kart_ipucu: 'Kartı çevirmek için tıklayın', kart_unvan: 'ORGANİZASYONEL GELİŞİM VE<br>VERİ ANALİTİĞİ UZMANI', kart_aria: 'Kartvizit; çevirmek için tıklayın',
       c_mail: 'E-posta', c_scholar: 'Akademik profil', back_top: 'Başa dön', privacy: 'Gizlilik', terms: 'Kullanım ve telif', rights: 'Tüm hakları saklıdır.', admin: 'Yönetici',
       f_all: 'Tümü', f_article: 'Makale', f_paper: 'Çalışma makalesi', f_thesis: 'Tez',
       pub_count: function (n, y) { return n + ' yayın, ' + y + ' yılları arasında.'; },
@@ -57,6 +58,7 @@
       h_projects: 'Projects',
       h_research: 'Research projects', sub_projects: 'Open-access sites and analysis tools I have built.', h_tools_apps: 'Analysis tools',
       h_contact: 'Contact', sub_contact: 'Write to me about data analysis, econometric modelling or HR analytics collaborations.',
+      kart_ipucu: 'Click the card to flip it', kart_unvan: 'ORGANISATIONAL DEVELOPMENT &amp;<br>DATA ANALYTICS SPECIALIST', kart_aria: 'Business card; click to flip',
       c_mail: 'Email', c_scholar: 'Academic profile', back_top: 'Back to top', privacy: 'Privacy', terms: 'Terms & copyright', rights: 'All rights reserved.', admin: 'Admin',
       f_all: 'All', f_article: 'Article', f_paper: 'Working paper', f_thesis: 'Thesis',
       pub_count: function (n, y) { return n + ' publications, ' + y + '.'; },
@@ -93,6 +95,7 @@
     $('theme').setAttribute('aria-label', u.theme_aria);
     $('menu').setAttribute('aria-label', u.menu);
     $('plot').setAttribute('aria-label', u.plot_aria);
+    if ($('kart3d')) { $('kart3d').setAttribute('aria-label', u.kart_aria); $('kart3d-unvan').innerHTML = u.kart_unvan; }
 
     var kanit = [[S.publications.length, u.k_pub], [S.research.length, u.k_tub], [S.projects.filter(function (p) { return p.featured && p.durum !== 'pasif'; }).length, u.k_plat]];
     $('hero-kanit').innerHTML = kanit.map(function (k) { return '<div><dt>' + k[0] + '</dt><dd>' + esc(k[1]) + '</dd></div>'; }).join('');

@@ -1,0 +1,34 @@
+/* 3D kartvizit — basılı kartla aynı ölçüler (85 x 55 mm). 1 mm = 100cqw / 85 */
+.kart3d-alan{display:flex;flex-direction:column;align-items:center;gap:.9rem;margin:0 auto clamp(2rem,5vw,3rem)}
+.kart3d{all:unset;box-sizing:border-box;display:block;width:min(460px,88vw);aspect-ratio:85/55;perspective:1400px;cursor:pointer;container-type:inline-size;-webkit-tap-highlight-color:transparent}
+.kart3d:focus-visible{outline:3px solid #8E9194;outline-offset:8px;border-radius:12px}
+.kart3d *{box-sizing:border-box}
+.kart3d__ic{--mm:1.17647cqw;position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;
+  transform:rotateX(var(--rx,0deg)) rotateY(calc(var(--ry,0deg) + var(--flip,0deg)));
+  transition:transform .8s cubic-bezier(.2,.75,.2,1)}
+.kart3d.is-egik .kart3d__ic{transition:transform .14s ease-out}
+.kart3d.is-cevrik{--flip:180deg}
+.kart3d__yuz{position:absolute;inset:0;display:block;border-radius:calc(2.2*var(--mm));overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  box-shadow:0 0 0 1px rgba(20,32,59,.08),0 30px 60px -22px rgba(20,32,59,.45),0 12px 24px -14px rgba(20,32,59,.28)}
+.kart3d__yuz::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.35),rgba(255,255,255,0) 55%);opacity:var(--parla,0);transition:opacity .3s}
+.kart3d__arka::after{background:radial-gradient(circle at var(--gx,30%) var(--gy,20%),rgba(255,255,255,.1),rgba(255,255,255,0) 55%)}
+.kart3d__on{background:#FAFAFA;color:#14203B}
+.kart3d__arka{background:#14203B;transform:rotateY(180deg)}
+.kart3d__on > span,.kart3d__arka > span{position:absolute;display:block}
+.kart3d__ad{left:calc(7*var(--mm));top:calc(7.4*var(--mm));font-family:'Source Serif 4',Georgia,serif;font-weight:600;font-size:calc(4.66*var(--mm));line-height:1.1;white-space:nowrap}
+.kart3d__cizgi{left:calc(7*var(--mm));top:calc(14.6*var(--mm));width:calc(30*var(--mm));height:calc(.32*var(--mm))}
+.kart3d__cizgi svg,.kart3d__cizgi2 svg{display:block;width:100%;height:100%}
+.kart3d__unvan{left:calc(7*var(--mm));top:calc(17.1*var(--mm));font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;font-size:calc(1.8*var(--mm));letter-spacing:calc(.28*var(--mm));line-height:1.45;color:#6B6E70;text-align:left}
+.kart3d__ilet{left:calc(7*var(--mm));bottom:calc(6.2*var(--mm));font-family:'Plus Jakarta Sans',sans-serif;font-size:calc(2.15*var(--mm));line-height:1.66;color:#3E4144;text-align:left}
+.kart3d__ilet > span{display:block}
+.kart3d__mono{right:calc(6.2*var(--mm));bottom:calc(5.6*var(--mm));width:calc(13.6*var(--mm));height:calc(13.6*var(--mm))}
+.kart3d__mono img,.kart3d__mono2 img,.kart3d__qr img{display:block;width:100%;height:100%}
+.kart3d__mono2{left:50%;top:calc(5.2*var(--mm));width:calc(13.4*var(--mm));height:calc(13.4*var(--mm));transform:translateX(-50%)}
+.kart3d__cizgi2{left:50%;top:calc(21.4*var(--mm));width:calc(34*var(--mm));height:calc(.32*var(--mm));transform:translateX(-50%)}
+.kart3d__site{left:0;right:0;top:calc(23.4*var(--mm));text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:calc(2.05*var(--mm));letter-spacing:calc(.3*var(--mm));color:#C7C9CB}
+.kart3d__li{left:0;right:0;top:calc(27.5*var(--mm));text-align:center;font-family:'Plus Jakarta Sans',sans-serif;font-size:calc(1.83*var(--mm));color:#9DA3AE}
+.kart3d__qr{left:50%;top:calc(34.4*var(--mm));width:calc(12.6*var(--mm));height:calc(12.6*var(--mm));transform:translateX(-50%);background:#fff;border-radius:calc(.9*var(--mm));padding:calc(1.1*var(--mm));
+  box-shadow:0 0 0 calc(.45*var(--mm)) #14203B,0 0 0 calc(.7*var(--mm)) #B08D57}
+.kart3d-ipucu{font-size:.85rem;color:var(--ink-2,#5E636D);margin:0}
+@media (prefers-reduced-motion:reduce){.kart3d__ic,.kart3d.is-egik .kart3d__ic{transition:none}}

@@ -31,6 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css?v=202612041510">
+<link rel="stylesheet" href="assets/kart.css?v=202612261210">
 <script>
   // Tema, ilk boyamadan önce uygulanır (yanıp sönmeyi önler)
   (function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();
@@ -223,6 +224,27 @@
   <!-- CONTACT -->
   <section class="sec" id="iletisim" aria-labelledby="h-contact">
     <div class="wrap">
+      <div class="kart3d-alan">
+        <button type="button" class="kart3d" id="kart3d" aria-pressed="false" aria-label="Kartvizit; çevirmek için tıklayın">
+          <span class="kart3d__ic">
+            <span class="kart3d__yuz kart3d__on">
+              <span class="kart3d__ad">Mustafa Sabri Doğruyol</span>
+              <span class="kart3d__cizgi"><svg viewBox="0 0 30 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 L30,.5 L0,1Z" fill="#B08D57"/></svg></span>
+              <span class="kart3d__unvan" id="kart3d-unvan">ORGANİZASYONEL GELİŞİM VE<br>VERİ ANALİTİĞİ UZMANI</span>
+              <span class="kart3d__ilet"><span>+90 537 272 83 36</span><span class="js-mail-text"></span><span>msabridogruyol.com</span></span>
+              <span class="kart3d__mono"><img src="img/monogram.svg" alt="" width="120" height="120"></span>
+            </span>
+            <span class="kart3d__yuz kart3d__arka">
+              <span class="kart3d__mono2"><img src="img/monogram-koyu-zemin.svg" alt="" width="120" height="120"></span>
+              <span class="kart3d__cizgi2"><svg viewBox="0 0 34 1" preserveAspectRatio="none" aria-hidden="true"><path d="M0,.5 L17,0 L34,.5 L17,1Z" fill="#B08D57"/></svg></span>
+              <span class="kart3d__site">MSABRIDOGRUYOL.COM</span>
+              <span class="kart3d__li">linkedin.com/in/msabridogruyol99</span>
+              <span class="kart3d__qr"><img src="img/kart-qr.svg" alt="msabridogruyol.com/kart adresine giden QR kod" width="25" height="25"></span>
+            </span>
+          </span>
+        </button>
+        <p class="kart3d-ipucu" data-i18n="kart_ipucu">Kartı çevirmek için tıklayın</p>
+      </div>
       <div class="contact__card">
         <div>
           <h2 id="h-contact" class="h2" data-i18n="h_contact">İletişim</h2>
@@ -257,7 +279,8 @@
 <noscript><p class="noscript">Bu sayfanın içeriği JavaScript ile yüklenir. Özgeçmiş için <a href="cv.pdf">cv.pdf</a> dosyasını açabilirsiniz.</p></noscript>
 <script src="assets/config.js"></script>
 <script src="data.js?v=202612040820"></script>
-<script src="assets/site.js?v=202612041420"></script>
+<script src="assets/site.js?v=202612261030"></script>
+<script src="assets/kart.js?v=202612261210"></script>
 <script src="assets/tracker.js?v=202612032010"></script>
 </body>
 </html>
