@@ -71,7 +71,7 @@
     "yontem": "Granger, Fourier Toda-Yamamoto ve Hatemi-J nedensellik testleri; Johansen eşbütünleşme analizi."
   },
   "kurumsal-degisimlerin-ve-politik-sorunlarin-yansimalari-osmanli-tahvilleri": {
-    "ozet": "İkinci Meşrutiyet ve gelir vergisi gibi kurumsal reformların ve politik gelişmelerin yatırımcıların Osmanlı tahvillerine ilişkin risk algısını nasıl etkilediği incelenmiştir. İstanbul, Londra, Paris ve Berlin borsalarında işlem gören Osmanlı tahvillerinin 1903–1914 dönemine ait günlük fiyat verileri kullanılmıştır.",
+    "ozet": "Osmanlı İmparatorluğu'nda 1903–1914 döneminde gerçekleşen İkinci Meşrutiyet ve kişisel gelir vergisi gibi kurumsal reformların ve politik gelişmelerin, tahvil yatırımcılarının risk algısını nasıl etkilediği incelenmiştir. İstanbul, Londra, Paris ve Berlin borsalarında işlem gören Osmanlı konsolide tahvilinin günlük fiyatlarındaki oynaklık analiz edilmiştir. Reformlar başarılı olsaydı tahvil fiyatlarının yükselmesi ve oynaklığın azalması beklenirken, bulgular reformların etkinliği konusunda şüphe uyandırmaktadır: İkinci Meşrutiyet, gelir vergisi reformu, Rus-Japon Savaşı, 1907 finansal krizi, Birinci Balkan Savaşı ve Bab-ı Ali Baskını farklı borsalarda oynaklığı artırmıştır. İstanbul ve Paris yatırımcılarının tepkileri benzerdir. Sonuçlar, savaşların etkisindeki siyasi ortamın reformların olası olumlu etkilerini sınırladığını göstermektedir.",
     "yontem": "ARCH/GARCH oynaklık modelleri ve kısıt testleri; dört borsadan günlük tahvil fiyatları (1903–1914).",
     "konular": [
       "İktisat tarihi",
