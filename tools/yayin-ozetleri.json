@@ -51,13 +51,13 @@
     "konular": [
       "Ekonomik büyüme",
       "Yoksulluk",
-      "Gelir dağılımı",
+      "Gelir eşitsizliği",
       "ARDL",
       "Ekonometri"
     ],
     "atif": "Doğruyol, M. S. (2025). Ekonomik Büyümenin Yoksulluk Üzerine Etkisi. Arkhedemia Dergisi, 002.",
-    "ozet": "Ekonomik büyümenin yoksulluğu ne ölçüde azalttığı ABD, Fransa ve Çin örneklerinde ekonometrik bir yaklaşımla incelenmiştir. Çalışma, GSYH artışının istihdam ve gelir yoluyla yoksulluğu azaltma potansiyeli taşıdığını; ancak sonucu asıl belirleyenin büyümenin toplumun farklı kesimlerine ne ölçüde yayıldığı olduğunu öne sürmektedir.",
-    "yontem": "ARDL modeli; ABD, Fransa ve Çin verileri."
+    "ozet": "ABD, Fransa ve Çin'de 1987–2021 döneminde ekonomik büyüme (GSYH), gelir eşitsizliği (Gini katsayısı) ve yoksulluk oranı arasındaki ilişki incelenmiştir. Sınır testi sonuçlarına göre üç ülkede de değişkenler arasında uzun dönemli bir ilişki vardır. ABD'de GSYH ile yoksulluk oranı arasında anlamlı bir nedensellik ilişkisi saptanmış, gelir eşitsizliğiyle bir bağlantı bulunmamıştır. Fransa'da kısa dönemde yoksulluk oranının gecikmeli değerleri büyümeyi olumlu etkilemekte, sosyal refah politikaları gelir dağılımını istikrarlı tutmaktadır. Çin'de gelir eşitsizliğinden büyümeye güçlü bir nedensellik bulunmuş, eşitsizlikteki artışların kısa dönemde büyümeyi olumsuz etkilediği görülmüştür. Sonuçlar, büyümenin yoksulluğu kendiliğinden azaltmadığını; etkisinin ülkenin kurumsal yapısına ve gelirin nasıl dağıldığına bağlı olduğunu göstermektedir.",
+    "yontem": "Dünya Bankası verileri (1987–2021, logaritmik); ADF, Fourier ADF ve PP birim kök testleri; Granger ve Fourier Toda-Yamamoto nedensellik testleri; ARDL sınır testi ve hata düzeltme modeli; CUSUM, Ramsey RESET ve Breusch-Godfrey tanı testleri."
   },
   "mulkiyet-haklari-ile-ekonomik-buyumenin-ampirik-iliskisi": {
     "konular": [
