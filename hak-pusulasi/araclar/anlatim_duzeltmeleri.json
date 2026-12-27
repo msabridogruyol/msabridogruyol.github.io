@@ -155998,5 +155998,273 @@
   "dayanak": "Metin notu: (Ek:23/5/2024-7511/17 md.)",
   "tarih": "2026-12-06",
   "kaynak": "değişiklik satırı denetimi"
+ },
+ {
+  "id": "kvkk-m14",
+  "seviye": "cocuk",
+  "alan": "ozet",
+  "eski": "Bilgilerini kullanan kurum ya da şirkete (veri sorumlusuna) önce başvurmalısın. Başvurunu reddederse, cevabı yetersizse ya da süresinde cevap vermezse, kanundaki süreler içinde Kişisel Verileri Koruma Kuruluna şikâyette bulunabilirsin.",
+  "yeni": "Kurula şikâyet edebilmek için önce bilgilerini kullanan kurum ya da şirkete (veri sorumlusuna) başvurmak gerekir. Başvuru reddedilirse, cevap yetersiz bulunursa ya da süresinde cevap verilmezse, kanundaki süreler içinde Kişisel Verileri Koruma Kuruluna şikâyette bulunulabilir.",
+  "neden": "Kipi kişiye yönelik öğütten (başvurmalısın) kanunun koşuluna çevrildi; içerik m. 14/1-2 ile aynı.",
+  "dayanak": "Madde metni",
+  "tarih": "2026-12-27",
+  "kaynak": "hukukçu öncesi son kontrol"
+ },
+ {
+  "id": "tbk-m68",
+  "seviye": "cocuk",
+  "alan": "ozet",
+  "eski": "Başkasının hayvanı bahçene zarar verirse, zarar ödenene kadar hayvanı tutabilirsin. Ama hemen sahibine haber vermelisin.",
+  "yeni": "Başkasının hayvanı bahçene zarar verirse, zarar ödenene kadar hayvanı tutabilirsin. Ama kanun, bu durumda hayvanın sahibine hemen haber vermeyi zorunlu tutar.",
+  "neden": "Öğüt kipi (haber vermelisin) kanundaki yükümlülük ifadesine (bilgi vermek zorundadır) çevrildi.",
+  "dayanak": "Madde metni",
+  "tarih": "2026-12-27",
+  "kaynak": "hukukçu öncesi son kontrol"
+ },
+ {
+  "id": "tck-m98",
+  "seviye": "cocuk",
+  "alan": "ozet",
+  "eski": "Kendi başının çaresine bakamayacak durumdaki birini gördüğünde, koşulların elverdiği ölçüde yardım etmeli ya da durumu hemen ilgili makamlara (örneğin 112'yi arayarak) bildirmelisin. İkisini de yapmamak suçtur.",
+  "yeni": "Kanuna göre, kendi başının çaresine bakamayacak durumdaki birine koşulların elverdiği ölçüde yardım etmek ya da durumu hemen ilgili makamlara (örneğin 112'yi arayarak) bildirmek gerekir. İkisini de yapmamak suçtur.",
+  "neden": "Öğüt kipi (yardım etmeli/bildirmelisin) kanun ifadesine çevrildi. 'İkisini de yapmamak suçtur' okuması hukukçu soru listesinde (A2) açık soru olarak duruyor.",
+  "dayanak": "Madde metni",
+  "tarih": "2026-12-27",
+  "kaynak": "hukukçu öncesi son kontrol"
+ },
+ {
+  "id": "tkhk-m18",
+  "seviye": "cocuk",
+  "alan": "hikaye",
+  "eski": "Fikrini değiştirmek için yedi gün hakkın vardır; ama ürünü normalden fazla kullanmamalısın.",
+  "yeni": "Selin taksitle aldığı süpürgeden vazgeçti ve yedi gün dolmadan satıcıya bildirdi. Süpürgeyi yalnızca kutusundan çıkarıp bakmıştı.",
+  "neden": "Hikâye öğüt cümlesiydi (kullanmamalısın); m. 18/1-3'teki süre, bildirim ve olağan gözden geçirme koşulunu anlatan örneğe çevrildi.",
+  "dayanak": "Madde metni",
+  "tarih": "2026-12-27",
+  "kaynak": "hukukçu öncesi son kontrol"
+ },
+ {
+  "id": "tmk-m981",
+  "seviye": "cocuk",
+  "alan": "ozet",
+  "eski": "Elindeki bir eşyayı biri zorla almaya çalışırsa, eşyanı korumak için gerektiği kadar güç kullanabilirsin. Ama gereğinden fazla güç kullanmamalısın.",
+  "yeni": "Elindeki bir eşyayı biri zorla almaya çalışırsa, eşyanı korumak için güç kullanabilirsin. Ama kanun, durumun haklı göstermediği ölçüde güç kullanılmasına izin vermez.",
+  "neden": "Öğüt kipi (kullanmamalısın) kanundaki sınır ifadesine (kaçınmak zorundadır) çevrildi.",
+  "dayanak": "Madde metni",
+  "tarih": "2026-12-27",
+  "kaynak": "hukukçu öncesi son kontrol"
+ },
+ {
+  "id": "tmk-m983",
+  "seviye": "cocuk",
+  "alan": "ozet",
+  "eski": "Biri eşyanı almasa bile, kullanmanı engelleyerek rahatsız ederse, ona karşı dava açabilirsin.",
+  "yeni": "Biri eşyanı kullanmanı engelleyerek rahatsız ederse, o eşya üzerinde bir hakkı olduğunu söylese bile ona karşı dava açılabilir.",
+  "neden": "'Eşyanı almasa bile' metinde yok; metin 'şey üzerinde bir hak iddia etse bile' diyor. Kişiye yönelik 'dava açabilirsin' kanun ifadesine çevrildi.",
+  "dayanak": "Madde metni",
+  "tarih": "2026-12-27",
+  "kaynak": "hukukçu öncesi son kontrol"
+ },
+ {
+  "id": "iyuk-m10",
+  "seviye": "cocuk",
+  "alan": "hikaye",
+  "eski": "Bundan sonra dava açabilirsiniz.",
+  "yeni": "Ayşe'nin annesi belediyeye bir dilekçe verdi. Otuz gün içinde cevap gelmeyince, isteği kanuna göre reddedilmiş sayıldı.",
+  "neden": "Hikâye yönlendirme cümlesiydi ('Bundan sonra dava açabilirsiniz'); m. 10/2'deki 30 günlük zımni ret kuralını anlatan örneğe çevrildi.",
+  "dayanak": "Madde metni",
+  "tarih": "2026-12-27",
+  "kaynak": "hukukçu öncesi son kontrol"
+ },
+ {
+  "id": "ttk-m33",
+  "seviye": "yetiskin",
+  "alan": "ozet",
+  "eski": "Tescili zorunlu olup süresinde istenmeyen veya m.32/3'e aykırı bir hususu öğrenen sicil müdürü, ilgilileri uygun bir sürede yükümlülüğü yerine getirmeye veya tescil sebebinin bulunmadığını ispata çağırır. Süresinde istemde bulunmayan ve kaçınma sebebi bildirmeyen kişiye, sicil müdürünün teklifiyle mülki amir idari para cezası verir (2026 için 22.194 TL). Kaçınma sebebi bildirilirse asliye ticaret mahkemesi dosya üzerinden karar verir.",
+  "yeni": "Tescili zorunlu olup süresinde istenmeyen veya m.32/3'e aykırı bir hususu öğrenen sicil müdürü, ilgilileri uygun bir sürede yükümlülüğü yerine getirmeye veya tescil sebebinin bulunmadığını ispata çağırır. Süresinde istemde bulunmayan ve kaçınma sebebi bildirmeyen kişiye, sicil müdürünün teklifiyle mülki amir idari para cezası verir (2027 için 28.370 TL). Kaçınma sebebi bildirilirse asliye ticaret mahkemesi dosya üzerinden karar verir.",
+  "neden": "2027 yılı idari para cezası tutarları metne işlendi; anlatımdaki tutar ve yıl güncellendi.",
+  "dayanak": "10/12/2026 tarihli ve 33456 sayılı RG, 6102 sayılı Kanuna göre 2027 yılında uygulanacak idari para cezalarına ilişkin tebliğ",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "ttk-m38",
+  "seviye": "yetiskin",
+  "alan": "ozet",
+  "eski": "Tescil ve kayıt için gerçeğe aykırı beyanda bulunanlara idari para cezası verilir (2026 için 44.443 TL); zarar görenlerin tazminat hakları saklıdır. Kaydın m.32/3'e aykırılığını öğrenip düzeltilmesini istemeyenler ile değişiklik, terkin veya yeniden tescil yükümlülüğünü yerine getirmeyenler, kusurları nedeniyle üçüncü kişilerin zararlarını tazminle yükümlüdür.",
+  "yeni": "Tescil ve kayıt için gerçeğe aykırı beyanda bulunanlara idari para cezası verilir (2027 için 56.811 TL); zarar görenlerin tazminat hakları saklıdır. Kaydın m.32/3'e aykırılığını öğrenip düzeltilmesini istemeyenler ile değişiklik, terkin veya yeniden tescil yükümlülüğünü yerine getirmeyenler, kusurları nedeniyle üçüncü kişilerin zararlarını tazminle yükümlüdür.",
+  "neden": "2027 yılı idari para cezası tutarları metne işlendi; anlatımdaki tutar ve yıl güncellendi.",
+  "dayanak": "10/12/2026 tarihli ve 33456 sayılı RG, 6102 sayılı Kanuna göre 2027 yılında uygulanacak idari para cezalarına ilişkin tebliğ",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "ttk-m51",
+  "seviye": "yetiskin",
+  "alan": "ozet",
+  "eski": "Mahkemeler, memurlar, ticaret ve sanayi odaları, noterler ve Türk Patent Enstitüsü, görevleri sırasında bir unvanın tescil edilmediğini veya kanuna aykırı tescil ya da kullanıldığını öğrenirse yetkili makamlara bildirir. M.39–45 veya 48'i ihlal edenlere idari para cezası verilir (2026 için 44.443 TL). M.46'yı ihlal eden veya m.49'a aykırı unvan devreden, devralan ve kullananlar üç aydan iki yıla kadar hapis veya adli para cezasıyla cezalandırılır.",
+  "yeni": "Mahkemeler, memurlar, ticaret ve sanayi odaları, noterler ve Türk Patent Enstitüsü, görevleri sırasında bir unvanın tescil edilmediğini veya kanuna aykırı tescil ya da kullanıldığını öğrenirse yetkili makamlara bildirir. M.39–45 veya 48'i ihlal edenlere idari para cezası verilir (2027 için 56.811 TL). M.46'yı ihlal eden veya m.49'a aykırı unvan devreden, devralan ve kullananlar üç aydan iki yıla kadar hapis veya adli para cezasıyla cezalandırılır.",
+  "neden": "2027 yılı idari para cezası tutarları metne işlendi; anlatımdaki tutar ve yıl güncellendi.",
+  "dayanak": "10/12/2026 tarihli ve 33456 sayılı RG, 6102 sayılı Kanuna göre 2027 yılında uygulanacak idari para cezalarına ilişkin tebliğ",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "ttk-m562",
+  "seviye": "genc",
+  "alan": "aciklama",
+  "eski": "M.64, 65, 66, 86 ve 88'deki yükümlülüklere (defter tutma, envanter, belge ibrazı vb.) aykırılık 2026 yılı için 88.997 TL idari para cezası gerektirir. M.199'un birinci ve dördüncü fıkralarına aykırılık, denetime engel olma, m.358'e aykırı olarak pay sahiplerine borç verme, defterlerin hiç bulunmaması ve internet sitesi yükümlülüklerine uymama adli para cezasıyla; kuruluş, sermaye artırımı ve azaltımı, birleşme gibi işlemlere ilişkin m.549 belgelerini sahte düzenleme ve defterlere kasten yanlış kayıt bir ila üç yıl hapis, m.550'ye aykırılık üç ay ila iki yıl hapis veya adli para cezasıyla, m.552'ye aykırı olarak halka çağrıyla para toplama altı ay ila iki yıl hapisle cezalandırılır. M.486/2 uyarınca bildirimde bulunmamanın cezası 173.801 TL idari para cezasıdır. İdari para cezalarını kural olarak mülki amir verir; aynı kabahat karar verilinceye kadar birden çok işlenirse tek ceza verilir ve iki katına çıkar.",
+  "yeni": "M.64, 65, 66, 86 ve 88'deki yükümlülüklere (defter tutma, envanter, belge ibrazı vb.) aykırılık 2027 yılı için 113.764 TL idari para cezası gerektirir. M.199'un birinci ve dördüncü fıkralarına aykırılık, denetime engel olma, m.358'e aykırı olarak pay sahiplerine borç verme, defterlerin hiç bulunmaması ve internet sitesi yükümlülüklerine uymama adli para cezasıyla; kuruluş, sermaye artırımı ve azaltımı, birleşme gibi işlemlere ilişkin m.549 belgelerini sahte düzenleme ve defterlere kasten yanlış kayıt bir ila üç yıl hapis, m.550'ye aykırılık üç ay ila iki yıl hapis veya adli para cezasıyla, m.552'ye aykırı olarak halka çağrıyla para toplama altı ay ila iki yıl hapisle cezalandırılır. M.486/2 uyarınca bildirimde bulunmamanın cezası 222.169 TL idari para cezasıdır. İdari para cezalarını kural olarak mülki amir verir; aynı kabahat karar verilinceye kadar birden çok işlenirse tek ceza verilir ve iki katına çıkar.",
+  "neden": "2027 yılı idari para cezası tutarları metne işlendi; anlatımdaki tutar ve yıl güncellendi.",
+  "dayanak": "10/12/2026 tarihli ve 33456 sayılı RG, 6102 sayılı Kanuna göre 2027 yılında uygulanacak idari para cezalarına ilişkin tebliğ",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "ttk-m562",
+  "seviye": "yetiskin",
+  "alan": "ozet",
+  "eski": "M.64, 65, 66, 86 ve 88 yükümlülüklerine aykırılık 88.997 TL (2026) idari para cezası gerektirir. M.199/1 ve 4'e aykırılık en az iki yüz gün; m.210 denetimine engel olma, m.358'e aykırı olarak pay sahiplerine borç verme, m.395/2'nin birinci veya ikinci cümlesini ihlal ile defterlerin bulunmaması veya saklanmaması en az üç yüz gün adli para cezası gerektirir. M.527 ihlali TCK m.239'a göre cezalandırılır. M.549 belgelerinde sahtecilik ve defterlere kasten gerçeğe aykırı kayıt bir-üç yıl, m.550 ihlali üç ay-iki yıl hapis veya adli para, m.551 en az doksan gün adli para, m.552 altı ay-iki yıl hapis cezası gerektirir. M.1524'teki internet sitesini oluşturmayan şirketlerin yönetim organı üyeleri yüz-üç yüz gün, içeriği usulüne uygun koymayanlar yüz güne kadar adli para cezasıyla cezalandırılır. M.486/2 bildirimi yapılmazsa 173.801 TL idari para cezası verilir. İdari para cezalarını aksine hüküm yoksa mahallin en büyük mülki amiri verir; kabahat idari yaptırım kararına kadar birden çok işlenirse tek ceza verilir ve iki kat artırılır, menfaat veya zararın üç katından az olamaz.",
+  "yeni": "M.64, 65, 66, 86 ve 88 yükümlülüklerine aykırılık 113.764 TL (2027) idari para cezası gerektirir. M.199/1 ve 4'e aykırılık en az iki yüz gün; m.210 denetimine engel olma, m.358'e aykırı olarak pay sahiplerine borç verme, m.395/2'nin birinci veya ikinci cümlesini ihlal ile defterlerin bulunmaması veya saklanmaması en az üç yüz gün adli para cezası gerektirir. M.527 ihlali TCK m.239'a göre cezalandırılır. M.549 belgelerinde sahtecilik ve defterlere kasten gerçeğe aykırı kayıt bir-üç yıl, m.550 ihlali üç ay-iki yıl hapis veya adli para, m.551 en az doksan gün adli para, m.552 altı ay-iki yıl hapis cezası gerektirir. M.1524'teki internet sitesini oluşturmayan şirketlerin yönetim organı üyeleri yüz-üç yüz gün, içeriği usulüne uygun koymayanlar yüz güne kadar adli para cezasıyla cezalandırılır. M.486/2 bildirimi yapılmazsa 222.169 TL idari para cezası verilir. İdari para cezalarını aksine hüküm yoksa mahallin en büyük mülki amiri verir; kabahat idari yaptırım kararına kadar birden çok işlenirse tek ceza verilir ve iki kat artırılır, menfaat veya zararın üç katından az olamaz.",
+  "neden": "2027 yılı idari para cezası tutarları metne işlendi; anlatımdaki tutar ve yıl güncellendi.",
+  "dayanak": "10/12/2026 tarihli ve 33456 sayılı RG, 6102 sayılı Kanuna göre 2027 yılında uygulanacak idari para cezalarına ilişkin tebliğ",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "ttk-m562",
+  "seviye": "yetiskin",
+  "alan": "ornek",
+  "eski": "Tutarlar 2026 yılı Ticaret Bakanlığı Tebliğiyle belirlenmiştir; (13-b) bendi Anayasa Mahkemesince iptal edilmiştir.",
+  "yeni": "Tutarlar 2027 yılı Ticaret Bakanlığı Tebliğiyle belirlenmiştir; (13-b) bendi Anayasa Mahkemesince iptal edilmiştir.",
+  "neden": "2027 yılı idari para cezası tutarları metne işlendi; anlatımdaki tutar ve yıl güncellendi.",
+  "dayanak": "10/12/2026 tarihli ve 33456 sayılı RG, 6102 sayılı Kanuna göre 2027 yılında uygulanacak idari para cezalarına ilişkin tebliğ",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "tkhk-m77",
+  "seviye": "genc",
+  "alan": "aciklama",
+  "eski": "Kanuna aykırılıklar için her işlem veya sözleşme başına idari para cezaları öngörülmüştür; 1/1/2026'dan itibaren uygulanacak tutarlar Kanun metninin sonundaki tabloda yer alır. Reklam ve haksız ticari uygulamalarda Reklam Kurulu, yayının yapıldığı mecraya göre değişen alt-üst sınırlar arasında ceza, durdurma ve internet içeriklerinde erişim engeli uygulayabilir. Kanuna (m. 50) aykırı olarak mülkiyet payına bağlı ayni hak sağlayan veya ön ödemeli devre tatil sözleşmesi kuranlara ya da buna aracılık edenlere 3-6 yıl hapis cezası verilir. Piramit satış sistemleri için TCK hükümleri uygulanır. Reklam ve haksız ticari uygulama cezaları, haksız şart cezası, devre tatil cezaları gibi bazı cezalar hariç olmak üzere, bir yıldaki toplam ceza (Kanun metnindeki tutarla) 80.000 TL'yi aşıyorsa, bu miktardan az ve 120 milyon TL'den fazla olmamak üzere, kişinin bir önceki yıl gayrisafi gelirinin %5'ini; bankalar, tüketici kredisi veren finansal kuruluşlar ve kart çıkaran kuruluşlarda öz kaynağın binde beşini aşamaz.",
+  "yeni": "Kanuna aykırılıklar için her işlem veya sözleşme başına idari para cezaları öngörülmüştür; 1/1/2027'den itibaren uygulanacak tutarlar Kanun metninin sonundaki tabloda yer alır. Reklam ve haksız ticari uygulamalarda Reklam Kurulu, yayının yapıldığı mecraya göre değişen alt-üst sınırlar arasında ceza, durdurma ve internet içeriklerinde erişim engeli uygulayabilir. Kanuna (m. 50) aykırı olarak mülkiyet payına bağlı ayni hak sağlayan veya ön ödemeli devre tatil sözleşmesi kuranlara ya da buna aracılık edenlere 3-6 yıl hapis cezası verilir. Piramit satış sistemleri için TCK hükümleri uygulanır. Reklam ve haksız ticari uygulama cezaları, haksız şart cezası, devre tatil cezaları gibi bazı cezalar hariç olmak üzere, bir yıldaki toplam ceza (Kanun metnindeki tutarla) 80.000 TL'yi aşıyorsa, bu miktardan az ve 120 milyon TL'den fazla olmamak üzere, kişinin bir önceki yıl gayrisafi gelirinin %5'ini; bankalar, tüketici kredisi veren finansal kuruluşlar ve kart çıkaran kuruluşlarda öz kaynağın binde beşini aşamaz.",
+  "neden": "2027 yılı idari para cezası tablosu metne işlendi; anlatımdaki tutar, tarih ve tebliğ güncellendi.",
+  "dayanak": "25/12/2026 tarihli ve 33471 sayılı RG, 6502 sayılı Kanunun 77 nci maddesine göre 2027 yılında uygulanacak idari para cezalarına ilişkin tebliğ",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "tkhk-m77",
+  "seviye": "genc",
+  "alan": "ornek",
+  "eski": "Fiyat etiketi koymamak gibi aykırılıklarda 2026 yılı için işlem başına 3.973 TL ceza uygulanır.",
+  "yeni": "Fiyat etiketi koymamak gibi aykırılıklarda 2027 yılı için işlem başına 5.078 TL ceza uygulanır.",
+  "neden": "2027 yılı idari para cezası tablosu metne işlendi; anlatımdaki tutar, tarih ve tebliğ güncellendi.",
+  "dayanak": "25/12/2026 tarihli ve 33471 sayılı RG, 6502 sayılı Kanunun 77 nci maddesine göre 2027 yılında uygulanacak idari para cezalarına ilişkin tebliğ",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "tkhk-m77",
+  "seviye": "yetiskin",
+  "alan": "ornek",
+  "eski": "Bu maddedeki parasal sınırların 1/1/2026'dan itibaren uygulanacak tutarları Kanun metninin sonundaki tabloda (23/12/2025 tarihli Tebliğ) yer alır. Madde 7392, 7511 ve 7529 sayılı Kanunlarla çok kez değiştirilmiştir.",
+  "yeni": "Bu maddedeki parasal sınırların 1/1/2027'den itibaren uygulanacak tutarları Kanun metninin sonundaki tabloda (25/12/2026 tarihli Tebliğ) yer alır. Madde 7392, 7511 ve 7529 sayılı Kanunlarla çok kez değiştirilmiştir.",
+  "neden": "2027 yılı idari para cezası tablosu metne işlendi; anlatımdaki tutar, tarih ve tebliğ güncellendi.",
+  "dayanak": "25/12/2026 tarihli ve 33471 sayılı RG, 6502 sayılı Kanunun 77 nci maddesine göre 2027 yılında uygulanacak idari para cezalarına ilişkin tebliğ",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "tkhk-m88",
+  "seviye": "yetiskin",
+  "alan": "ornek",
+  "eski": "Kanun metninin sonunda, 23/12/2025 tarihli Tebliğe göre 1/1/2026'dan itibaren uygulanacak m. 77 idari para cezası tutarlarını gösteren tablo yer almaktadır (ör. m. 77/1-a: 3.973 TL; m. 77/5: 1.987.014 TL ve 446.627 TL).",
+  "yeni": "Kanun metninin sonunda, 25/12/2026 tarihli Tebliğe göre 1/1/2027'den itibaren uygulanacak m. 77 idari para cezası tutarlarını gösteren tablo yer almaktadır (ör. m. 77/1-a: 5.078 TL; m. 77/5: 2.539.999 TL ve 570.923 TL).",
+  "neden": "2027 yılı idari para cezası tablosu metne işlendi; anlatımdaki tutar, tarih ve tebliğ güncellendi.",
+  "dayanak": "25/12/2026 tarihli ve 33471 sayılı RG, 6502 sayılı Kanunun 77 nci maddesine göre 2027 yılında uygulanacak idari para cezalarına ilişkin tebliğ",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "ttk-g15",
+  "seviye": "cocuk",
+  "alan": "ozet",
+  "eski": "Sermayesi kanundaki en az tutarın altında kalan anonim ve limited şirketler, 2026 sonuna kadar sermayelerini artırmak zorundadır. Artırmazlarsa sona ermiş (kapanmış) sayılırlar. Ticaret Bakanlığı bu süreyi birer yıl olmak üzere en çok iki kez uzatabilir.",
+  "yeni": "Sermayesi kanundaki en az tutarın altında kalan anonim ve limited şirketler, kanundaki süre içinde (31/12/2026) sermayelerini artırmak zorundadır. Artırmazlarsa sona ermiş (kapanmış) sayılırlar. Ticaret Bakanlığı bu süreyi birer yıl olmak üzere en çok iki kez uzatabilir.",
+  "neden": "Kanundaki tarih korunarak anlatıldı; Bakanlığın süreyi uzattığı bilgisi güncel bilgi notuna eklendi.",
+  "dayanak": "Madde metni (1) ve (3)",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "ttk-g15",
+  "seviye": null,
+  "alan": "guncel_not",
+  "eski": null,
+  "yeni": [
+   {
+    "metin": "Ticaret Bakanlığı, bu maddenin üçüncü fıkrasındaki yetkiye dayanarak birinci fıkradaki süreyi 31/12/2027 tarihine kadar uzatmıştır.",
+    "dayanak": "Anonim ve Limited Şirketlerin Sermayelerini Yeni Asgari Tutarlara Yükseltme Süresinin Uzatılmasına İlişkin Tebliğ (RG 17/10/2026, sayı 33403)"
+   }
+  ],
+  "neden": "Süre uzatımı kanun metninde yer almaz; güncel bilgi notu olarak eklendi.",
+  "dayanak": "RG 17/10/2026, sayı 33403",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "ssgss-g108",
+  "seviye": null,
+  "alan": "guncel_not",
+  "eski": null,
+  "yeni": [
+   {
+    "metin": "Cumhurbaşkanı, bu maddedeki uygulama süresini 31/12/2027 tarihine kadar uzatmıştır.",
+    "dayanak": "12145 sayılı Cumhurbaşkanı Kararı (RG 24/12/2026, sayı 33470)"
+   }
+  ],
+  "neden": "Süre uzatımı kanun metninde yer almaz; güncel bilgi notu olarak eklendi.",
+  "dayanak": "RG 24/12/2026, sayı 33470",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "ssgss-g108",
+  "seviye": "cocuk",
+  "alan": "ozet",
+  "eski": "Fabrika gibi üretim yapan ve gerekli şartları taşıyan işverenlere, 2026 sonuna kadar işçi primlerinde daha fazla indirim yapılır.",
+  "yeni": "Fabrika gibi üretim yapan ve gerekli şartları taşıyan işverenlere, 2026 sonuna kadar işçi primlerinde daha fazla indirim yapılır; Cumhurbaşkanı bu süreyi 2027 sonuna kadar uzatabilir.",
+  "neden": "Metindeki uzatma yetkisi çocuk özetinde eksikti.",
+  "dayanak": "Madde metni",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "tkhk-m68",
+  "seviye": "genc",
+  "alan": "ornek",
+  "eski": "1/1/2026'dan itibaren uygulanacak parasal sınırlar, 23/12/2025 tarihli Resmî Gazete'de yayımlanan Ticaret Bakanlığı Tebliği ile ilan edilmiştir.",
+  "yeni": "1/1/2027'den itibaren uygulanacak parasal sınırlar, 25/12/2026 tarihli Resmî Gazete'de yayımlanan Ticaret Bakanlığı Tebliği ile ilan edilmiştir.",
+  "neden": "2027 yılı sınırlarını ilan eden tebliğe göre güncellendi.",
+  "dayanak": "RG 25/12/2026, sayı 33471",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
+ },
+ {
+  "id": "tkhk-m68",
+  "seviye": null,
+  "alan": "guncel_not",
+  "eski": null,
+  "yeni": [
+   {
+    "metin": "2027 yılı için yapılacak başvurularda değeri 237.000 Türk lirasının altında bulunan uyuşmazlıklarda il veya ilçe tüketici hakem heyetleri görevlidir.",
+    "dayanak": "6502 Sayılı Kanunun 68 inci ve Tüketici Hakem Heyetleri Yönetmeliğinin 6 ncı Maddelerinde Yer Alan Parasal Sınırların Artırılmasına İlişkin Tebliğ (RG 25/12/2026, sayı 33471), m. 3"
+   }
+  ],
+  "neden": "Yıllık parasal sınır kanun metninde yer almaz; güncel bilgi notu olarak eklendi.",
+  "dayanak": "RG 25/12/2026, sayı 33471",
+  "tarih": "2026-12-27",
+  "kaynak": "mevzuat güncellemesi 2027"
  }
 ]
