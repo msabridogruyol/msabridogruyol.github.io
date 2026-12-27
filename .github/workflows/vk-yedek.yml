@@ -1,0 +1,39 @@
+# Veri Köprüsü — yayındaki verinin yedeği
+# Her gün Supabase'teki yayınlanmış veri setini okur ve veri-koprusu/veri.json'a yazar.
+# Site Supabase'e ulaşamazsa bu dosyadan açılır. Veri değişmediyse commit oluşmaz.
+# Yalnızca okur: Supabase'e yazmaz, gizli anahtar kullanmaz (assets/config.js'teki herkese açık anahtar).
+name: Veri Köprüsü yedeği
+
+on:
+  schedule:
+    - cron: '37 2 * * *'
+  push:
+    branches: [main]
+    paths: ['veri-koprusu/araclar/yedek_al.py', '.github/workflows/vk-yedek.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: vk-yedek
+  cancel-in-progress: false
+
+jobs:
+  yedekle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python veri-koprusu/araclar/yedek_al.py
+      - run: |
+          cp veri-koprusu/veri.json /tmp/veri.json
+          git fetch -q origin main && git checkout -q -f -B main origin/main
+          cp /tmp/veri.json veri-koprusu/veri.json
+          git add veri-koprusu/veri.json
+          git diff --cached --quiet && { echo "Veri değişmemiş."; exit 0; }
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Veri Köprüsü yedeği: $(date -u +%Y-%m-%d)"
+          git push -q origin main
