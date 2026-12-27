@@ -1303,7 +1303,7 @@
   window.addEventListener('drop', function (e) { if (!kok.contains(e.target)) e.preventDefault(); });
 
   kok.classList.add('is-hazir');
-  ac(location.hash.slice(1));
+  ac(location.hash.slice(1) || kok.getAttribute('data-varsayilan') || '');
 
   // Test ve hata ayıklama için iç işlevler
   window.__donusturucu = { csvCoz: csvCoz, ayracBul: ayracBul, sayiTani: sayiTani, tarihTani: tarihTani, ondalikBul: ondalikBul, aralikCoz: aralikCoz, cp1254: cp1254, jpegYon: jpegYon };

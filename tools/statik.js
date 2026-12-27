@@ -253,7 +253,7 @@ ${kis}
 
 <h2>Neler yapabilirsiniz?</h2>
 <ul class="a-testler">
-${a.donusumler.map(d => `  <li><b><a href="#${d.id}">${esc(d.ad)}</a></b><span>${esc(d.aciklama)}</span></li>`).join('\n')}
+${a.donusumler.map(d => `  <li><b><a href="${d.sayfa ? d.sayfa.yol + '/' : '#' + d.id}">${esc(d.sayfa ? d.sayfa.h1 : d.ad)}</a></b><span>${esc(d.aciklama)}</span></li>`).join('\n')}
 </ul>
 
 <h2>Nasıl çalışır?</h2>
@@ -274,6 +274,61 @@ ${a.sss.map(q => `<h3>${esc(q[0])}</h3>\n<p>${esc(q[1])}</p>`).join('\n')}
 </main>`;
   fs.mkdirSync(path.join(dizin, a.slug), { recursive: true });
   fs.writeFileSync(path.join(dizin, a.slug, 'index.html'), aracKabuk({ baslik: `${a.baslik} | Mustafa Sabri Doğruyol`, aciklama: a.aciklama, kanonik, ldjson: ld, govde, derinlik: 2, ekBetik: `../../${betik}?v=${surum(betik)}` }));
+  return a.donusumler.filter(d => d.sayfa).map(d => donusumSayfasi(a, d, kanonik, kis, betik, dizin));
+}
+
+/* Dosya dönüştürücünün her dönüşümü için ayrı sayfa (ör. /araclar/dosya-donusturucu/excel-pdf-cevir/).
+   Araç aynı; sayfa açılınca ilgili dönüşüm seçili gelir (data-varsayilan). */
+function donusumSayfasi(a, d, anaKanonik, kis, betik, dizin) {
+  const s = d.sayfa, kanonik = `${anaKanonik}${s.yol}/`;
+  const gizlilikS = ['Dosyalarım bir sunucuya yükleniyor mu?', 'Hayır. Dosyalar tarayıcınızda okunur ve dönüştürülür; hiçbir sunucuya gönderilmez, kaydedilmez.'];
+  const sss = s.sss.concat([gizlilikS]);
+  const ld = { '@context': 'https://schema.org', '@graph': [
+    { '@type': 'WebApplication', '@id': kanonik + '#uygulama', name: s.h1, url: kanonik, description: s.aciklama,
+      applicationCategory: 'UtilitiesApplication', applicationSubCategory: 'Dosya dönüştürme', operatingSystem: 'Web tarayıcısı',
+      inLanguage: 'tr', isAccessibleForFree: true, offers: { '@type': 'Offer', price: '0', priceCurrency: 'TRY' },
+      isPartOf: { '@id': anaKanonik + '#uygulama' }, author: { '@type': 'Person', name: 'Mustafa Sabri Doğruyol', url: SITE + '/' } },
+    { '@type': 'FAQPage', '@id': kanonik + '#sss', mainEntity: sss.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Araçlar', item: `${SITE}/araclar/` },
+      { '@type': 'ListItem', position: 2, name: a.ad, item: anaKanonik },
+      { '@type': 'ListItem', position: 3, name: s.h1, item: kanonik }] }
+  ] };
+  const digerleri = a.donusumler.filter(x => x.sayfa && x.id !== d.id);
+  const govde = `<main class="a-wrap" id="main">
+<p class="a-ust"><a href="../../">Araçlar</a> · <a href="../">${esc(a.ad)}</a> · Ücretsiz · Tarayıcıda çalışır</p>
+<h1>${esc(s.h1)}</h1>
+<p class="a-giris">${esc(s.giris)}</p>
+
+<section class="a-uyg d-kutu" id="donusturucu" data-varsayilan="${d.id}" aria-label="${esc(s.h1)}">
+<nav class="d-kisayollar" aria-label="Dönüşüm türleri">
+${kis}
+</nav>
+<div class="d-alan"><noscript><p class="d-not">Dönüştürücü JavaScript ile çalışır; tarayıcınızda JavaScript’i etkinleştirin.</p></noscript></div>
+<p class="a-gizlilik">Dosyalarınız cihazınızdan çıkmaz: okuma ve dönüştürme tarayıcınızda yapılır; hiçbir sunucuya yüklenmez ya da kaydedilmez.</p>
+</section>
+
+<h2>Nasıl yapılır?</h2>
+<ol class="a-liste">
+${s.adimlar.map(x => `  <li>${esc(x)}</li>`).join('\n')}
+</ol>
+
+<h2>Sık sorulan sorular</h2>
+${sss.map(q => `<h3>${esc(q[0])}</h3>\n<p>${esc(q[1])}</p>`).join('\n')}
+
+<h2>Sınırlar</h2>
+<p class="a-not">${esc(a.sinirlar)}</p>
+
+<h2>Diğer dönüşümler</h2>
+<ul class="a-testler">
+${digerleri.map(x => `  <li><b><a href="../${x.sayfa.yol}/">${esc(x.sayfa.h1)}</a></b><span>${esc(x.aciklama)}</span></li>`).join('\n')}
+</ul>
+
+<p style="margin-top:2rem">Tüm dönüşümler tek sayfada: <a href="../">${esc(a.ad)}</a> · Açık kaynak bileşenler ve lisansları: <a href="../lib/LISANSLAR.txt">LISANSLAR.txt</a></p>
+</main>`;
+  fs.mkdirSync(path.join(dizin, a.slug, s.yol), { recursive: true });
+  fs.writeFileSync(path.join(dizin, a.slug, s.yol, 'index.html'), aracKabuk({ baslik: `${s.baslik} | Mustafa Sabri Doğruyol`, aciklama: s.aciklama, kanonik, ldjson: ld, govde, derinlik: 3, ekBetik: `../../../${betik}?v=${surum(betik)}` }));
+  return `${a.slug}/${s.yol}`;
 }
 
 function araclar() {
@@ -285,7 +340,7 @@ function araclar() {
   A.forEach((a, i) => {
     const kanonik = `${SITE}/araclar/${a.slug}/`;
     const diger = A[(i + 1) % A.length];
-    if (a.tur === 'js') { jsArac(a, kanonik, diger, dizin); sl.push(a.slug); return; }
+    if (a.tur === 'js') { const alt = jsArac(a, kanonik, diger, dizin); sl.push(a.slug, ...alt); return; }
     const tumTest = a.kategoriler.flatMap(k => k.testler.map(t => t[0]));
     const ld = {
       '@context': 'https://schema.org', '@type': 'WebApplication', name: a.ad, url: kanonik, description: a.aciklama,

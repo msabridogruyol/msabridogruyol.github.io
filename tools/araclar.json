@@ -398,7 +398,29 @@
             "PDF"
           ]
         ],
-        "aciklama": "Excel, ODS ve CSV tablolarını Türkçe karakterli, düzenli PDF'e çevirir; başlık satırı her sayfada tekrarlanır, geniş tablolar sayfaya sığdırılır."
+        "aciklama": "Excel, ODS ve CSV tablolarını Türkçe karakterli, düzenli PDF'e çevirir; başlık satırı her sayfada tekrarlanır, geniş tablolar sayfaya sığdırılır.",
+        "sayfa": {
+          "yol": "excel-pdf-cevir",
+          "baslik": "Excel'i PDF'e Çevir: Ücretsiz, Kayıtsız, Türkçe Karakterli",
+          "h1": "Excel'i PDF'e çevir",
+          "aciklama": "Excel (XLSX, XLS) ve CSV tablolarını tarayıcınızda düzenli bir PDF'e çevirin. Türkçe karakterler korunur, başlık satırı her sayfada tekrarlanır; dosya yüklenmez.",
+          "giris": "Excel tablonuzu yazdırmaya ya da paylaşmaya hazır bir PDF'e çevirin. Geniş tablolar sayfa genişliğine sığdırılır, ilk satır her sayfada başlık olarak tekrarlanır, sayılar Türkçe biçimde (1.234,56) yazılır. Dönüştürme tarayıcınızda yapılır; dosyanız hiçbir sunucuya gönderilmez.",
+          "adimlar": [
+            "Excel dosyanızı alana sürükleyin ya da bilgisayarınızdan seçin.",
+            "Aktarılacak çalışma sayfalarını, kâğıt boyutunu ve yönü seçin; gizli ve boş sayfalar baştan işaretsiz gelir.",
+            "PDF'e dönüştür düğmesine basın ve dosyayı indirin."
+          ],
+          "sss": [
+            [
+              "Birden fazla çalışma sayfası tek PDF'te toplanabilir mi?",
+              "Evet. İşaretlediğiniz her çalışma sayfası aynı PDF'te ayrı bölüm olarak yer alır."
+            ],
+            [
+              "Hücre renkleri ve grafikler aktarılıyor mu?",
+              "Hayır. Hücre değerleri ve sayı biçimleri aktarılır; renkler, yazı tipleri, grafikler ve resimler aktarılmaz."
+            ]
+          ]
+        }
       },
       {
         "id": "word-pdf",
@@ -413,7 +435,29 @@
             "PDF"
           ]
         ],
-        "aciklama": "Word (.docx) belgesindeki başlık, paragraf, liste, tablo ve görselleri seçilebilir metinli PDF'e aktarır."
+        "aciklama": "Word (.docx) belgesindeki başlık, paragraf, liste, tablo ve görselleri seçilebilir metinli PDF'e aktarır.",
+        "sayfa": {
+          "yol": "word-pdf-cevir",
+          "baslik": "Word'ü PDF'e Çevir: DOCX'ten PDF'e Ücretsiz Dönüştürme",
+          "h1": "Word'ü PDF'e çevir",
+          "aciklama": "Word (.docx) belgelerini tarayıcınızda seçilebilir metinli PDF'e çevirin. Başlık, liste, tablo ve görseller korunur; dosya sunucuya yüklenmez, kayıt gerekmez.",
+          "giris": "Word belgenizi her cihazda aynı görünen bir PDF'e çevirin. Başlıklar, paragraflar, listeler, tablolar ve görseller aktarılır; PDF'teki metin seçilebilir ve aranabilir kalır. Dönüştürme tarayıcınızda yapılır; belgeniz hiçbir sunucuya gönderilmez.",
+          "adimlar": [
+            "Word (.docx) dosyanızı alana bırakın.",
+            "Kâğıt boyutunu, kenar boşluğunu ve yazı boyutunu seçin.",
+            "PDF'e dönüştür düğmesine basın ve dosyayı indirin."
+          ],
+          "sss": [
+            [
+              "Eski .doc dosyaları çevrilebilir mi?",
+              "Hayır, yalnızca .docx biçimi desteklenir. .doc dosyasını Word'de açıp .docx olarak kaydettikten sonra çevirebilirsiniz."
+            ],
+            [
+              "Sayfa düzeni birebir korunuyor mu?",
+              "İçerik korunur; ancak üst ve alt bilgi, özel yazı tipleri ve hizalama gibi sayfa düzeni ayrıntıları birebir aktarılmaz."
+            ]
+          ]
+        }
       },
       {
         "id": "gorsel-pdf",
@@ -428,7 +472,29 @@
             "PDF"
           ]
         ],
-        "aciklama": "Fotoğraf, taranmış belge ve ekran görüntülerini istediğiniz sırayla tek PDF'te toplar; iPhone HEIC fotoğraflarını da tanır."
+        "aciklama": "Fotoğraf, taranmış belge ve ekran görüntülerini istediğiniz sırayla tek PDF'te toplar; iPhone HEIC fotoğraflarını da tanır.",
+        "sayfa": {
+          "yol": "jpg-pdf-cevir",
+          "baslik": "JPG'yi PDF'e Çevir: Fotoğrafları Tek PDF'te Birleştir",
+          "h1": "JPG'yi PDF'e çevir",
+          "aciklama": "JPG, PNG, WEBP ve iPhone HEIC fotoğraflarını istediğiniz sırayla tek PDF'te toplayın. Taranmış belgeler ve ekran görüntüleri için; dosyalar sunucuya yüklenmez.",
+          "giris": "Fotoğraflarınızı, taranmış belgelerinizi ya da ekran görüntülerinizi tek bir PDF dosyasında toplayın. Sırayı kendiniz belirlersiniz; telefondan çekilen fotoğrafların yönü kendiliğinden düzeltilir, iPhone HEIC fotoğrafları da tanınır. Dönüştürme tarayıcınızda yapılır.",
+          "adimlar": [
+            "Görselleri alana bırakın; birden fazla dosya seçebilirsiniz.",
+            "Sıralarını oklarla ayarlayın, kâğıt boyutunu ve kenar boşluğunu seçin.",
+            "PDF oluştur düğmesine basın ve dosyayı indirin."
+          ],
+          "sss": [
+            [
+              "iPhone fotoğrafları (HEIC) destekleniyor mu?",
+              "Evet. HEIC fotoğraflar tarayıcıda çözülüp PDF'e eklenir."
+            ],
+            [
+              "Kaç görsel ekleyebilirim?",
+              "Sabit bir sınır yoktur; çok sayıda yüksek çözünürlüklü görselde işlem süresi cihazınızın belleğine bağlıdır."
+            ]
+          ]
+        }
       },
       {
         "id": "pdf-birlestir",
@@ -443,7 +509,29 @@
             "PDF"
           ]
         ],
-        "aciklama": "Birden fazla PDF'i sürükleyip sıralayarak tek dosyada birleştirir."
+        "aciklama": "Birden fazla PDF'i sürükleyip sıralayarak tek dosyada birleştirir.",
+        "sayfa": {
+          "yol": "pdf-birlestir",
+          "baslik": "PDF Birleştir: Birden Fazla PDF'i Tek Dosyada Toplayın",
+          "h1": "PDF birleştir",
+          "aciklama": "Birden fazla PDF dosyasını sürükleyip sıralayarak tek PDF'te birleştirin. Ücretsiz, kayıtsız; dosyalarınız tarayıcınızda işlenir, sunucuya yüklenmez.",
+          "giris": "Faturaları, raporları ya da taranmış sayfaları tek bir PDF dosyasında toplayın. Dosyaların sırasını belirleyin, birleştir düğmesine basın. İşlem tarayıcınızda yapılır; belgeleriniz hiçbir sunucuya gönderilmez.",
+          "adimlar": [
+            "Birleştirilecek PDF dosyalarını alana bırakın.",
+            "Dosyaların sırasını oklarla ayarlayın.",
+            "Birleştir düğmesine basın ve tek PDF'i indirin."
+          ],
+          "sss": [
+            [
+              "Parola korumalı PDF'ler birleştirilebilir mi?",
+              "Hayır. Parola korumalı dosyaları önce parolasını kaldırarak kaydetmeniz gerekir."
+            ],
+            [
+              "Birleştirme kaliteyi düşürür mü?",
+              "Hayır. Sayfalar yeniden sıkıştırılmadan olduğu gibi kopyalanır."
+            ]
+          ]
+        }
       },
       {
         "id": "pdf-duzenle",
@@ -458,7 +546,29 @@
             "PDF"
           ]
         ],
-        "aciklama": "Sayfaları küçük resimlerle görün; seçin, silin, döndürün, aralıklara bölün."
+        "aciklama": "Sayfaları küçük resimlerle görün; seçin, silin, döndürün, aralıklara bölün.",
+        "sayfa": {
+          "yol": "pdf-bol",
+          "baslik": "PDF Böl: Sayfa Ayır, Sil ve Döndür",
+          "h1": "PDF böl ve düzenle",
+          "aciklama": "PDF sayfalarını küçük resimlerle görün; istediğiniz sayfaları ayırın, silin, döndürün ya da aralıklara bölün. Ücretsiz; dosya tarayıcınızda işlenir.",
+          "giris": "Bir PDF'ten yalnızca ihtiyacınız olan sayfaları ayırın, gereksiz sayfaları silin ya da yan dönmüş sayfaları düzeltin. Sayfaları küçük resimlerle görerek seçersiniz; \"1-3, 5\" gibi aralıklarla birden fazla dosyaya da bölebilirsiniz. İşlem tarayıcınızda yapılır.",
+          "adimlar": [
+            "PDF dosyanızı alana bırakın; sayfalar küçük resim olarak görünür.",
+            "Sayfaları seçin; silin, döndürün ya da bölme aralıklarını yazın.",
+            "Kaydet düğmesine basın; birden fazla dosya oluşursa ZIP olarak indirin."
+          ],
+          "sss": [
+            [
+              "PDF'i birden fazla dosyaya nasıl bölerim?",
+              "Çıktı olarak \"Aralıklara böl\"ü seçip aralıkları virgülle ayırarak yazın (örneğin 1-3, 4-6). Her aralık ayrı bir PDF olur. Her sayfayı ayrı PDF olarak da kaydedebilirsiniz."
+            ],
+            [
+              "Döndürme kaliteyi etkiler mi?",
+              "Hayır. Sayfanın içeriği değişmez, yalnızca yönü güncellenir."
+            ]
+          ]
+        }
       },
       {
         "id": "pdf-gorsel",
@@ -473,7 +583,29 @@
             "JPG"
           ]
         ],
-        "aciklama": "PDF sayfalarını 96, 150 ya da 300 dpi JPG veya PNG görsellere çevirir."
+        "aciklama": "PDF sayfalarını 96, 150 ya da 300 dpi JPG veya PNG görsellere çevirir.",
+        "sayfa": {
+          "yol": "pdf-jpg-cevir",
+          "baslik": "PDF'i JPG'ye Çevir: Sayfaları Görsele Dönüştür",
+          "h1": "PDF'i JPG'ye çevir",
+          "aciklama": "PDF sayfalarını 96, 150 ya da 300 dpi JPG veya PNG görsellere çevirin. Sunum, sosyal medya ve mesajlaşma için; dosya sunucuya yüklenmez.",
+          "giris": "PDF sayfalarını sunumda, mesajda ya da sosyal medyada kullanabileceğiniz görsellere çevirin. Çözünürlüğü (96, 150 ya da 300 dpi) ve biçimi (JPG ya da PNG) seçebilir, yalnızca istediğiniz sayfaları dönüştürebilirsiniz. İşlem tarayıcınızda yapılır.",
+          "adimlar": [
+            "PDF dosyanızı alana bırakın.",
+            "Sayfa aralığını, çözünürlüğü ve görsel biçimini seçin.",
+            "Görsellere dönüştür düğmesine basın; görselleri tek tek ya da ZIP olarak indirin."
+          ],
+          "sss": [
+            [
+              "Hangi çözünürlüğü seçmeliyim?",
+              "Ekranda gösterim için 150 dpi, baskı için 300 dpi yeterlidir. 96 dpi en küçük dosyayı verir."
+            ],
+            [
+              "JPG mi PNG mi?",
+              "Fotoğraf içeren sayfalarda JPG daha küçük dosya verir; metin ve çizim ağırlıklı sayfalarda PNG daha keskin görünür."
+            ]
+          ]
+        }
       },
       {
         "id": "excel-csv",
@@ -488,7 +620,29 @@
             "CSV"
           ]
         ],
-        "aciklama": "Çalışma sayfalarını noktalı virgül ya da virgül ayraçlı CSV'ye çevirir; UTF-8 ya da Windows-1254 kodlama seçilebilir."
+        "aciklama": "Çalışma sayfalarını noktalı virgül ya da virgül ayraçlı CSV'ye çevirir; UTF-8 ya da Windows-1254 kodlama seçilebilir.",
+        "sayfa": {
+          "yol": "excel-csv-cevir",
+          "baslik": "Excel'i CSV'ye Çevir: Noktalı Virgül, UTF-8 ve Windows-1254",
+          "h1": "Excel'i CSV'ye çevir",
+          "aciklama": "Excel sayfalarını noktalı virgül ya da virgül ayraçlı CSV'ye çevirin; UTF-8 ya da Windows-1254 seçin. Türkçe karakterler bozulmaz, dosya yüklenmez.",
+          "giris": "Excel dosyanızı başka bir yazılıma, veritabanına ya da sisteme aktarmak için CSV'ye çevirin. Ayraç (noktalı virgül, virgül ya da sekme) ve karakter kodlaması seçilebilir; eski sistemlerin beklediği Windows-1254 kodlamada Türkçe karakterler doğru yazılır. İşlem tarayıcınızda yapılır.",
+          "adimlar": [
+            "Excel dosyanızı alana bırakın.",
+            "Çalışma sayfasını, ayracı ve kodlamayı seçin.",
+            "CSV'ye dönüştür düğmesine basın ve dosyayı indirin."
+          ],
+          "sss": [
+            [
+              "Türkçe Excel için hangi ayracı seçmeliyim?",
+              "Türkçe Excel ondalık ayracı olarak virgül kullandığı için alan ayracı olarak noktalı virgül önerilir."
+            ],
+            [
+              "CSV'yi Excel'de açınca Türkçe karakterler bozuluyor, ne yapmalıyım?",
+              "UTF-8 (BOM'lu) ya da Windows-1254 kodlamasını seçin; Excel ikisini de doğru açar."
+            ]
+          ]
+        }
       },
       {
         "id": "csv-excel",
@@ -503,7 +657,29 @@
             "XLS"
           ]
         ],
-        "aciklama": "Ayraç ve Türkçe karakter kodlamasını kendiliğinden tanır; sayı ve tarihleri hesaplanabilir Excel hücrelerine çevirir."
+        "aciklama": "Ayraç ve Türkçe karakter kodlamasını kendiliğinden tanır; sayı ve tarihleri hesaplanabilir Excel hücrelerine çevirir.",
+        "sayfa": {
+          "yol": "csv-excel-cevir",
+          "baslik": "CSV'yi Excel'e Çevir: Türkçe Karakterli, Ayraç Otomatik",
+          "h1": "CSV'yi Excel'e çevir",
+          "aciklama": "CSV dosyalarını hesaplanabilir Excel tablosuna çevirin. Ayraç ve Türkçe karakter kodlaması kendiliğinden tanınır; sayılar ve tarihler hücre değerine dönüşür.",
+          "giris": "CSV dosyanızı sayıların ve tarihlerin hesaplanabildiği bir Excel tablosuna çevirin. Ayraç (noktalı virgül, virgül, sekme) ve karakter kodlaması kendiliğinden tanınır; 1.234,56 gibi Türkçe sayılar sayıya, tarihler gerçek tarihe dönüşür. Telefon ve kimlik numaraları gibi baştaki sıfırı önemli değerler metin olarak korunur.",
+          "adimlar": [
+            "CSV dosyanızı alana bırakın; ayraç ve kodlama otomatik tanınır.",
+            "Gerekirse ondalık işaretini seçin; birden fazla dosyayı tek Excel'de toplamak için birleştirme kutusunu işaretleyin.",
+            "Excel'e dönüştür düğmesine basın ve XLSX dosyasını indirin."
+          ],
+          "sss": [
+            [
+              "Baştaki sıfırlar kayboluyor mu?",
+              "Hayır. Telefon, posta kodu ve kimlik numarası gibi baştaki sıfırı olan değerler metin olarak korunur."
+            ],
+            [
+              "Birden fazla CSV tek Excel dosyasında toplanabilir mi?",
+              "Evet. \"Tek Excel'de birleştir\" seçeneğini işaretlediğinizde her CSV aynı dosyada ayrı bir çalışma sayfası olur."
+            ]
+          ]
+        }
       },
       {
         "id": "gorsel-donustur",
@@ -518,7 +694,29 @@
             "JPG"
           ]
         ],
-        "aciklama": "JPG, PNG, WEBP ve HEIC arasında dönüştürür; görsel boyutunu ve dosya ağırlığını küçültür."
+        "aciklama": "JPG, PNG, WEBP ve HEIC arasında dönüştürür; görsel boyutunu ve dosya ağırlığını küçültür.",
+        "sayfa": {
+          "yol": "heic-jpg-cevir",
+          "baslik": "HEIC'i JPG'ye Çevir, Görsel Boyutu Küçült",
+          "h1": "HEIC'i JPG'ye çevir ve görselleri küçült",
+          "aciklama": "iPhone HEIC fotoğraflarını JPG'ye çevirin; JPG, PNG ve WEBP arasında dönüştürün, görsel boyutunu ve dosya ağırlığını küçültün. Fotoğraflar sunucuya yüklenmez.",
+          "giris": "iPhone'un HEIC fotoğraflarını her yerde açılan JPG'ye çevirin ya da görselleri JPG, PNG ve WEBP biçimleri arasında dönüştürün. E-posta ve form yüklemeleri için en uzun kenarı ve kaliteyi ayarlayarak dosya boyutunu küçültebilirsiniz. Fotoğraflarınız tarayıcınızda işlenir.",
+          "adimlar": [
+            "Görselleri alana bırakın; birden fazla dosya seçebilirsiniz.",
+            "Hedef biçimi, kaliteyi ve gerekirse en uzun kenarı seçin.",
+            "Dönüştür düğmesine basın; görselleri tek tek ya da ZIP olarak indirin."
+          ],
+          "sss": [
+            [
+              "HEIC fotoğrafları neden açılmıyor?",
+              "HEIC, iPhone'un varsayılan biçimidir ve Windows ile birçok web sitesi tarafından açılmaz. JPG'ye çevirdiğinizde her yerde açılır."
+            ],
+            [
+              "Görseli küçültünce konum bilgisi kalıyor mu?",
+              "Hayır. Dönüştürülen görsellerde konum gibi EXIF bilgileri yer almaz."
+            ]
+          ]
+        }
       }
     ],
     "nasil": [
