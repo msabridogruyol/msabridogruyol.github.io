@@ -144,7 +144,8 @@ function yayinlar(S) {
     const venue = (p.venue && (p.venue.tr || p.venue)) || '';
     const kanonik = `${SITE}/yayinlar/${s}/`;
     const o = oz[s] || {};
-    const yazarlar = [KISI].concat((o.ortakYazarlar || []).map(n => ({ '@type': 'Person', name: n })));
+    const adlar = o.yazarlar || ['Mustafa Sabri Doğruyol'].concat(o.ortakYazarlar || []);
+    const yazarlar = adlar.map(n => n === 'Mustafa Sabri Doğruyol' ? KISI : { '@type': 'Person', name: n });
     const ld = {
       '@context': 'https://schema.org', '@type': SCHEMA_TUR[p.type] || 'ScholarlyArticle',
       headline: p.title.slice(0, 110), name: p.title, author: yazarlar, datePublished: String(p.year), inLanguage: o.dil || 'tr',
@@ -155,7 +156,7 @@ function yayinlar(S) {
     const aciklama = (o.ozet || `${p.title}. ${venue}.`).slice(0, 158);
     const govde = `<p class="y-ust"><a href="../">Yayınlar</a> · ${esc(TUR_AD[p.type] || 'Yayın')} · ${p.year}</p>
 <h1>${esc(p.title)}</h1>
-<p class="y-yazar">Mustafa Sabri Doğruyol${(o.ortakYazarlar || []).length ? ', ' + esc(o.ortakYazarlar.join(', ')) : ''}</p>
+<p class="y-yazar">${esc(adlar.join(', '))}</p>
 <p class="y-venue">${esc(venue)}</p>
 ${o.ozet ? `<h2>Özet</h2>\n<p>${esc(o.ozet)}</p>` : ''}
 ${o.yontem ? `<h2>Yöntem</h2>\n<p>${esc(o.yontem)}</p>` : ''}

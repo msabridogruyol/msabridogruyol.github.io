@@ -2,39 +2,99 @@
   "halk-algisi-ve-ticari-kopukluk-guney-kore-japonya": {
     "ozet": "Güney Kore ile Japonya arasındaki tarihsel ve siyasi gerginliğin iki ülke arasındaki ticareti etkileyip etkilemediği incelenmiştir. GDELT medya veri tabanından türetilen bir kamuoyu algısı göstergesiyle 2017–2025 dönemine ait aylık veriler kullanılmıştır. Medya tonundaki olumsuzlaşmanın ve 2019 ihracat kısıtlaması krizinin ikili ticaret hacmini kısa ve uzun dönemde anlamlı biçimde etkilemediği bulunmuştur.",
     "yontem": "ARDL sınır testi yaklaşımı ve Granger nedensellik testleri; GDELT tabanlı algı göstergesi, aylık veri (2017–2025).",
-    "konular": ["Ekonometri", "Dış ticaret", "ARDL", "Granger nedensellik", "GDELT", "Güney Kore", "Japonya"],
+    "konular": [
+      "Ekonometri",
+      "Dış ticaret",
+      "ARDL",
+      "Granger nedensellik",
+      "GDELT",
+      "Güney Kore",
+      "Japonya"
+    ],
     "atif": "Doğruyol, M. S. (2026). Halk Algısı ve Ticari Kopukluk: Güney Kore-Japonya Üzerine Bir Ekonometrik Analiz. Arkhedemia Dergisi, 007."
   },
   "ik-yonetiminde-pozisyon-bazli-aday-degerlendirme-fuzzy-ahp": {
     "ozet": "İnsan kaynakları yönetiminde pozisyona özgü aday değerlendirmesi için Big Five kişilik modelini çok kriterli karar verme yöntemleriyle birleştiren bir karar destek modeli önerilmiştir. Kriter ağırlıkları Fuzzy AHP ile belirlenmiş, adaylar TOPSIS ve VIKOR ile sıralanmış, sonuçların kararlılığı bootstrap ile sınanmıştır. Yöntemler arasında yüksek uyum (ρ = 0,83) gözlenmiştir.",
     "yontem": "Fuzzy AHP, TOPSIS, VIKOR ve bootstrap destekli duyarlılık analizi; Big Five kişilik boyutları.",
-    "konular": ["İK analitiği", "Aday değerlendirme", "Çok kriterli karar verme", "Fuzzy AHP", "TOPSIS", "VIKOR", "Bootstrap"],
+    "konular": [
+      "İK analitiği",
+      "Aday değerlendirme",
+      "Çok kriterli karar verme",
+      "Fuzzy AHP",
+      "TOPSIS",
+      "VIKOR",
+      "Bootstrap"
+    ],
     "atif": "Doğruyol, M. S. (2026). İK Yönetiminde Pozisyon Bazlı Aday Değerlendirme: Fuzzy AHP ve ÇKKV Yöntemleri ile Bootstrap Destekli Bir Model Önerisi. Arkhedemia Dergisi, 006."
   },
   "how-did-foreign-and-domestic-institutional-changes-impact": {
     "dil": "en",
-    "konular": ["Economic history", "Ottoman bonds", "Institutional change", "Risk perception", "Econometrics"],
-    "atif": "Doğruyol, M. S. (2025). How Did Foreign and Domestic Institutional Changes Impact Investor Risk Perception in the Late Ottoman Period? SSRN Working Paper No. 5272905."
+    "konular": [
+      "Economic history",
+      "Ottoman bonds",
+      "Institutional change",
+      "Risk perception",
+      "Econometrics"
+    ],
+    "atif": "Hanedar, A. Ö., Yaldız Hanedar, E., Ertuğrul, H. M., Terzioğlu, M. K. ve Doğruyol, M. S. (2025). How Did Foreign and Domestic Institutional Changes Impact Investor Risk Perception in the Late Ottoman Period? SSRN Working Paper No. 5272905.",
+    "yazarlar": [
+      "Avni Önder Hanedar",
+      "Elmas Yaldız Hanedar",
+      "Hasan Murat Ertuğrul",
+      "Mehmet Kenan Terzioğlu",
+      "Mustafa Sabri Doğruyol"
+    ],
+    "ozet": "Osmanlı İmparatorluğu'nun son döneminde dış alacaklıların kurdurduğu Düyun-u Umumiye, devletin kendi borç yönetimi aracı olarak kurduğu Rüsum-u Sitte İdaresi ve anayasal değişikliklerin tahvil yatırımcılarının risk algısını nasıl etkilediği incelenmiştir. Osmanlı Konsolide Tahvili'nin 1875–1914 döneminde Londra, Paris, Berlin ve İstanbul borsalarındaki fiyatlarına volatilite modelleri uygulanmıştır. Bulgular, reformlar ister dışarıdan dayatılmış ister yerli olsun tahvil fiyatlarındaki oynaklığın yüksek kaldığını; sabit kur sisteminin istikrara katkısının savaşlar gibi dış etkenlerle sınırlandığını ve 19. yüzyılda finansal piyasalar arasındaki bağlantı zayıf olduğundan dört piyasanın birbirinden farklı tepkiler verdiğini göstermektedir.",
+    "yontem": "Volatilite modelleri; Osmanlı Konsolide Tahvili'nin 1875–1914 dönemi Londra, Paris, Berlin ve İstanbul fiyat verileri."
   },
   "ekonomik-buyumenin-yoksulluk-uzerine-etkisi": {
-    "konular": ["Ekonomik büyüme", "Yoksulluk", "Ekonometri"],
-    "atif": "Doğruyol, M. S. (2025). Ekonomik Büyümenin Yoksulluk Üzerine Etkisi. Arkhedemia Dergisi, 002."
+    "konular": [
+      "Ekonomik büyüme",
+      "Yoksulluk",
+      "Gelir dağılımı",
+      "ARDL",
+      "Ekonometri"
+    ],
+    "atif": "Doğruyol, M. S. (2025). Ekonomik Büyümenin Yoksulluk Üzerine Etkisi. Arkhedemia Dergisi, 002.",
+    "ozet": "Ekonomik büyümenin yoksulluğu ne ölçüde azalttığı ABD, Fransa ve Çin örneklerinde ekonometrik bir yaklaşımla incelenmiştir. Çalışma, GSYH artışının istihdam ve gelir yoluyla yoksulluğu azaltma potansiyeli taşıdığını; ancak sonucu asıl belirleyenin büyümenin toplumun farklı kesimlerine ne ölçüde yayıldığı olduğunu öne sürmektedir.",
+    "yontem": "ARDL modeli; ABD, Fransa ve Çin verileri."
   },
   "mulkiyet-haklari-ile-ekonomik-buyumenin-ampirik-iliskisi": {
-    "konular": ["Mülkiyet hakları", "Ekonomik büyüme", "Kurumsal iktisat", "Ekonometri"],
-    "atif": "Doğruyol, M. S. (2025). Mülkiyet Hakları ile Ekonomik Büyümenin Ampirik İlişkisi. Arkhedemia Dergisi, 001."
+    "konular": [
+      "Mülkiyet hakları",
+      "Ekonomik büyüme",
+      "Kurumsal iktisat",
+      "Ekonometri"
+    ],
+    "atif": "Doğruyol, M. S. (2025). Mülkiyet Hakları ile Ekonomik Büyümenin Ampirik İlişkisi. Arkhedemia Dergisi, 001.",
+    "ozet": "Arjantin, İran, İsviçre ve Singapur'da 2002–2022 döneminde ekonomik özgürlük ile kişi başına GSYH arasındaki ilişki incelenmiştir. İran ve Arjantin'de iki değişken arasında anlamlı bir ilişki bulunmazken, İsviçre ve Singapur'da güçlü mülkiyet haklarının ekonomik büyümeyi desteklediği görülmüştür. Sonuçlar, mülkiyet haklarının korunmasının uzun vadeli ekonomik istikrar ve yatırım ortamı açısından kritik olduğunu göstermektedir.",
+    "yontem": "Granger, Fourier Toda-Yamamoto ve Hatemi-J nedensellik testleri; Johansen eşbütünleşme analizi."
   },
   "kurumsal-degisimlerin-ve-politik-sorunlarin-yansimalari-osmanli-tahvilleri": {
     "ozet": "İkinci Meşrutiyet ve gelir vergisi gibi kurumsal reformların ve politik gelişmelerin yatırımcıların Osmanlı tahvillerine ilişkin risk algısını nasıl etkilediği incelenmiştir. İstanbul, Londra, Paris ve Berlin borsalarında işlem gören Osmanlı tahvillerinin 1903–1914 dönemine ait günlük fiyat verileri kullanılmıştır.",
     "yontem": "ARCH/GARCH oynaklık modelleri ve kısıt testleri; dört borsadan günlük tahvil fiyatları (1903–1914).",
-    "konular": ["İktisat tarihi", "Osmanlı tahvilleri", "Kurumsal değişim", "ARCH/GARCH", "Oynaklık", "Risk algısı"],
+    "konular": [
+      "İktisat tarihi",
+      "Osmanlı tahvilleri",
+      "Kurumsal değişim",
+      "ARCH/GARCH",
+      "Oynaklık",
+      "Risk algısı"
+    ],
     "atif": "Doğruyol, M. S. (2024). Kurumsal Değişimlerin ve Politik Sorunların Yansımaları: Osmanlı Tahvilleri ile Ekonometrik Uygulamalı Tarihsel Değerlendirme (1903–1914). Yüksek lisans tezi, Sakarya Üniversitesi. Danışman: Avni Önder Hanedar."
   },
   "sakarya-universitesinde-ogrenim-goren-balkan-ulkeleri-uyruklu-ogrencilerin": {
-    "ortakYazarlar": ["Hakan Demir"],
+    "ortakYazarlar": [
+      "Hakan Demir"
+    ],
     "ozet": "Sakarya Üniversitesi'nde öğrenim gören Balkan ülkeleri uyruklu öğrencilerin sosyo-kültürel ve ekonomik durumu incelenmiştir. Bosna-Hersek, Kosova, Kuzey Makedonya ve Sırbistan uyruklu 34 öğrenciye 37 soruluk bir anket uygulanmıştır. Bulgular, öğrencilerin Türkiye'nin toplumsal ve kültürel yapısına yabancı olmadığını ve bunda ortak Osmanlı mirasının belirleyici olduğunu göstermektedir.",
     "yontem": "Anket (34 öğrenci, 37 soru) ve betimsel analiz.",
-    "konular": ["Uluslararası öğrenciler", "Balkanlar", "Yükseköğretim", "Sakarya Üniversitesi"],
+    "konular": [
+      "Uluslararası öğrenciler",
+      "Balkanlar",
+      "Yükseköğretim",
+      "Sakarya Üniversitesi"
+    ],
     "atif": "Demir, H. ve Doğruyol, M. S. (2023). Sakarya Üniversitesinde Öğrenim Gören Balkan Ülkeleri Uyruklu Öğrencilerin Sosyo-Kültürel ve Ekonomik Durumu. Sakarya İktisat Dergisi, 12(2), 253–271."
   }
 }
