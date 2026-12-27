@@ -7,7 +7,7 @@
 window.SITE = {
   /* İçerik sürümü: data.js, yönetici panelinden yayınlanan eski içerikten yeniyse sitede bu dosya kullanılır.
      İçeriği bu dosyadan güncellediğinizde bu sayıyı bir artırın. */
-  surum: 5,
+  surum: 6,
 
   email: "info@msabridogruyol.com",
 
@@ -33,8 +33,8 @@ window.SITE = {
       en: "I turn scattered organisational data into decision systems that management uses every week."
     },
     detail: {
-      tr: "Performans ve prim modellerinden yönetim panellerine, ekonometrik tahminden açık veri platformlarına kadar sahada kurduğum sistemleri akademik yöntemle destekliyorum.",
-      en: "From performance and incentive models to management dashboards, from econometric forecasting to open-data platforms, I back the systems I build in the field with academic method."
+      tr: "Ölçme ve değerlendirme sistemlerinden yönetim panellerine, ekonometrik tahminden açık veri platformlarına kadar sahada kurduğum sistemleri akademik yöntemle destekliyorum.",
+      en: "From assessment and evaluation systems to management dashboards, from econometric forecasting to open-data platforms, I back the systems I build in the field with academic method."
     }
   },
 
@@ -45,8 +45,8 @@ window.SITE = {
         en: "I studied Econometrics at Gazi University (BSc) and Sakarya University (MSc). My master's thesis used ARCH/GARCH models to study how reforms shaped investor risk perception in Ottoman bond markets."
       },
       {
-        tr: "Kiğılı İnsan Kaynakları'nda performans ve yetenek yönetimi, prim modelleri, işgücü planlama ve İK raporlama sistemleri üzerinde çalışıyorum. Öncesinde SAUTEK'te Sakarya Üniversitesi'nin akademik performans ve sıralama süreçlerinde analiz desteği verdim; iki TÜBİTAK projesinde bursiyer olarak yer aldım.",
-        en: "At Kiğılı HR I work on performance and talent management, incentive models, workforce planning and HR reporting systems. Before that, at SAUTEK, I supported Sakarya University's academic performance and ranking work with analysis, and I was a scholar on two TÜBİTAK projects."
+        tr: "Kiğılı İnsan Kaynakları'nda performans ve yetenek yönetimi, ölçme ve değerlendirme, işgücü planlama ve İK raporlama sistemleri üzerinde çalışıyorum. Öncesinde SAUTEK'te Sakarya Üniversitesi'nin akademik performans ve sıralama süreçlerinde analiz desteği verdim; iki TÜBİTAK projesinde bursiyer olarak yer aldım.",
+        en: "At Kiğılı HR I work on performance and talent management, assessment and evaluation, workforce planning and HR reporting systems. Before that, at SAUTEK, I supported Sakarya University's academic performance and ranking work with analysis, and I was a scholar on two TÜBİTAK projects."
       },
       {
         tr: "İşimin dışında kamu yararına açık veri ve eğitim projeleri geliştiriyorum; kurucu ortağı olduğum Arkhedemia Dergisi'nde genç araştırmacıların yayın sürecine destek oluyorum.",
@@ -85,8 +85,8 @@ window.SITE = {
       title: { tr: "Organizasyonel Gelişim ve Veri Analitiği Uzmanı", en: "Organisational Development & Data Analytics Specialist" },
       org: { tr: "Kiğılı, İnsan Kaynakları, İstanbul", en: "Kiğılı, Human Resources, Istanbul" },
       desc: {
-        tr: "Nine-box, performans değerlendirme ve mağaza karnesi sistemlerini; prim modellerini ve maliyet simülasyonlarını kurdum. İşe alım, eğitim, İSG, kalite, bordro ve personel süreçlerinin veri girişini, onayını ve raporlamasını tek bir yazılımda topladım; birçok kurumsal kaynaktan veriyi otomatik çeken raporlama akışları kurdum.",
-        en: "I built the nine-box, performance appraisal and store scorecard systems, incentive models and cost simulations. I brought data entry, approval and reporting for recruitment, training, OHS, quality, payroll and personnel into a single application, with reporting flows that pull data automatically from many enterprise sources."
+        tr: "Nine-box, performans değerlendirme ve mağaza karnesi sistemlerini; değerlendirme ve mülakat puanlama ölçeklerini kurdum. İşe alım, eğitim, İSG, kalite, bordro ve personel süreçlerinin veri girişini, onayını ve raporlamasını tek bir yazılımda topladım; birçok kurumsal kaynaktan veriyi otomatik çeken raporlama akışları kurdum.",
+        en: "I built the nine-box, performance appraisal and store scorecard systems, and evaluation and interview scoring scales. I brought data entry, approval and reporting for recruitment, training, OHS, quality, payroll and personnel into a single application, with reporting flows that pull data automatically from many enterprise sources."
       }
     },
     {
@@ -264,7 +264,7 @@ window.SITE = {
   /* Kurumsal sistemler (Kiğılı) — kısa liste */
   corporate: [
     { tr: "Performans ve yetenek yönetimi: nine-box, performans değerlendirme, mağaza karnesi", en: "Performance and talent: nine-box, appraisal, store scorecards" },
-    { tr: "Prim ve teşvik modelleri, senaryo ve maliyet simülasyonları", en: "Incentive models, scenario and cost simulations" },
+    { tr: "Ölçme ve değerlendirme: potansiyel, yetkinlik, performans ve mülakat puanlama ölçekleri", en: "Assessment and evaluation: scoring scales for potential, competency, performance and interviews" },
     { tr: "Norm kadro, iş yükü ve vardiya planlama", en: "Headcount norms, workload and shift planning" },
     { tr: "Uçtan uca aday takibi ve mülakat süreci tasarımı", en: "End-to-end candidate tracking and interview process design" },
     { tr: "İK raporlama sistemi: veri girişi, onay ve otomatik raporlar", en: "HR reporting system: data entry, approval and automated reports" },
