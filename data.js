@@ -7,7 +7,7 @@
 window.SITE = {
   /* İçerik sürümü: data.js, yönetici panelinden yayınlanan eski içerikten yeniyse sitede bu dosya kullanılır.
      İçeriği bu dosyadan güncellediğinizde bu sayıyı bir artırın. */
-  surum: 4,
+  surum: 5,
 
   email: "info@msabridogruyol.com",
 
@@ -33,8 +33,8 @@ window.SITE = {
       en: "I turn scattered organisational data into decision systems that management uses every week."
     },
     detail: {
-      tr: "Performans ve ücret modellerinden yönetim panellerine, ekonometrik tahminden açık veri platformlarına kadar sahada kurduğum sistemleri akademik yöntemle destekliyorum.",
-      en: "From performance and pay models to management dashboards, from econometric forecasting to open-data platforms, I back the systems I build in the field with academic method."
+      tr: "Performans ve prim modellerinden yönetim panellerine, ekonometrik tahminden açık veri platformlarına kadar sahada kurduğum sistemleri akademik yöntemle destekliyorum.",
+      en: "From performance and incentive models to management dashboards, from econometric forecasting to open-data platforms, I back the systems I build in the field with academic method."
     }
   },
 
@@ -264,7 +264,7 @@ window.SITE = {
   /* Kurumsal sistemler (Kiğılı) — kısa liste */
   corporate: [
     { tr: "Performans ve yetenek yönetimi: nine-box, performans değerlendirme, mağaza karnesi", en: "Performance and talent: nine-box, appraisal, store scorecards" },
-    { tr: "Prim ve ücret modelleri, senaryo ve maliyet simülasyonları", en: "Incentive and pay models, scenario and cost simulations" },
+    { tr: "Prim ve teşvik modelleri, senaryo ve maliyet simülasyonları", en: "Incentive models, scenario and cost simulations" },
     { tr: "Norm kadro, iş yükü ve vardiya planlama", en: "Headcount norms, workload and shift planning" },
     { tr: "Uçtan uca aday takibi ve mülakat süreci tasarımı", en: "End-to-end candidate tracking and interview process design" },
     { tr: "İK raporlama sistemi: veri girişi, onay ve otomatik raporlar", en: "HR reporting system: data entry, approval and automated reports" },
