@@ -7,12 +7,12 @@
 window.SITE = {
   /* İçerik sürümü: data.js, yönetici panelinden yayınlanan eski içerikten yeniyse sitede bu dosya kullanılır.
      İçeriği bu dosyadan güncellediğinizde bu sayıyı bir artırın. */
-  surum: 6,
+  surum: 7,
 
   email: "info@msabridogruyol.com",
 
   links: {
-    linkedin: "https://www.linkedin.com/in/msabridogruyol99",
+    linkedin: "https://www.linkedin.com/in/mustafa-sabri-dogruyol",
     github: "https://github.com/msabridogruyol",
     scholar: "https://scholar.google.com/citations?user=fi-3L8cAAAAJ",
     orcid: "https://orcid.org/0000-0002-9382-1689",
