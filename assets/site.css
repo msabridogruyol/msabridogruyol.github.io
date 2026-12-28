@@ -408,3 +408,16 @@ ul,ol{margin:0;padding:0;list-style:none}
   .foot__in>*{line-height:1.5}
   .foot__links{display:flex;flex-wrap:wrap;gap:.4rem 1.1rem}
 }
+
+/* Mobil düzen düzeltmeleri (28.12.2026): KPI'lar tek satırda eşit, düğmeler eşit genişlikte, yayın filtreleri dengeli ızgarada */
+@media (max-width:560px){
+  .hero__kanit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:none}
+  .hero__kanit div{min-width:0;padding:.1rem .7rem 0}
+  .hero__kanit div:first-child{padding-left:0}
+  .hero__kanit dt{font-size:1.75rem}
+  .hero__kanit dd{font-size:.8rem}
+  .venture__acts .btn{flex:1 1 calc(50% - .3rem);justify-content:center;text-align:center}
+  .venture--app .venture__acts .btn{flex-basis:100%}
+  .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:20px}
+  .filters button{border-radius:14px;padding:.7rem .6rem;text-align:center}
+}
