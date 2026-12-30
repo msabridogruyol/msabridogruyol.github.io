@@ -1613,3 +1613,7 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 .vka-gz li a:hover{background:var(--surface)}
 .vka-gz b{display:block;font:600 .84rem/1.3 var(--sans)}
 .vka-gz small{display:block;margin-top:.15rem;font:.74rem/1.35 var(--sans);color:var(--muted,#5b6270)}
+
+.vka-kbn{margin:.5rem 0;padding:.45rem .6rem;border-radius:10px;background:color-mix(in srgb,var(--accent,#7a1c34) 8%,transparent);font-size:.84rem}
+.vka-link .vka-kb{font:600 .78rem var(--sans)}
+.vka-bekle{color:var(--muted,#5b6270);font-style:italic}

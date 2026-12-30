@@ -1226,6 +1226,29 @@
     return n && ps > 0 ? { v: s / ps * ORAN.k, tur: 'oran', n: n } : null;
   };
 
+  /* Kişi başı yardımcıları (asistan ve sıralamalar için): genel "Değerler" seçiminden bağımsız,
+     her zaman ham değeri nüfusa böler. Gösterge zaten oranlanmış gösteriliyorsa (seçim açık) false döner. */
+  D.kbUygun = function (g) { return D.oranlanabilir(g) && !D.oranlaniyor(g) && !!ORAN.nk; };
+  D.kbEk = oranEk;
+  D.kbIl = function (ds, kod, yil, k) {
+    var a = valuesHam(ds, kod, yil), p = popIl(ds, yil); if (!a || !p) return null;
+    var out = new Array(81); for (var i = 0; i < 81; i++) out[i] = a[i] != null && p[i] > 0 ? a[i] / p[i] * k : null; return out;
+  };
+  D.kbTr = function (ds, g, yil, k) {
+    var t = turkiyeHam(ds, g, yil), p = popTr(ds, yil);
+    return t && t.tur === 'toplam' && p > 0 ? { v: t.v / p * k, tur: 'oran' } : null;
+  };
+  D.kbIlce = function (det, kod, yil, k) {
+    var m = ilceValsHam(det, kod, yil), p = popIlce(det, yil); if (!m || !p) return null;
+    var out = {}; Object.keys(m).forEach(function (ik) { if (m[ik] != null && p[ik] > 0) out[ik] = m[ik] / p[ik] * k; }); return out;
+  };
+  D.kbIlceNufus = function (det, yil) { return ORAN.nki ? popIlce(det, yil) : null; };
+  D.ilceValsHam = function (det, kod, yil) { return ilceValsHam(det, kod, yil); };
+  D.valuesHam = function (ds, kod, yil) { return valuesHam(ds, kod, yil); };
+  D.ilceYearsHam = function (det, kod) { return ilceYearsHam(det, kod); };
+  /* Ölçek: kişi başı değer 1'in üstündeyse kişi başına, değilse 1.000 ya da 100.000 kişide */
+  D.kbOlcek = function (ornek) { return ornek == null ? 1000 : ornek >= 1 ? 1 : ornek * 1000 >= 1 ? 1000 : 100000; };
+
   D.NF = NF;
   root.VK = D;
   if (typeof module !== 'undefined') module.exports = D;
