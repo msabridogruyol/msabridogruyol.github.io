@@ -46,3 +46,23 @@ jobs:
     steps:
       - id: yayin
         uses: actions/deploy-pages@v4
+  # IndexNow: güncellenen sayfaları Bing ve diğer IndexNow arama motorlarına bildirir (yalnızca kod/içerik gönderiminde).
+  bildir:
+    needs: yayinla
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          ANAHTAR=c8d808b2759baea2c46bdcda4c1b1554
+          URLLER=$(grep -o '<loc>[^<]*</loc>' sitemap.xml | sed 's#</\?loc>##g' | python3 -c "import sys,json;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))")
+          python3 - "$ANAHTAR" "$URLLER" <<'PY'
+          import json, sys, urllib.request
+          k, urls = sys.argv[1], json.loads(sys.argv[2])
+          govde = json.dumps({"host": "msabridogruyol.com", "key": k, "keyLocation": f"https://msabridogruyol.com/{k}.txt", "urlList": urls}).encode()
+          istek = urllib.request.Request("https://api.indexnow.org/indexnow", data=govde, headers={"Content-Type": "application/json; charset=utf-8"})
+          try:
+              with urllib.request.urlopen(istek, timeout=30) as y: print("IndexNow:", y.status, len(urls), "adres")
+          except Exception as e: print("IndexNow bildirilemedi:", e)
+          PY
