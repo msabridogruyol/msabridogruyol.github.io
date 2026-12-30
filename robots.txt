@@ -58,6 +58,7 @@ Allow: /llms.txt
 Allow: /kullanim.html
 Allow: /veri-koprusu/$
 Allow: /veri-koprusu/index.html
+Allow: /veri-koprusu/hakkinda.html
 Disallow: /
 
 # Arama motorları: sayfalar açık, ham veri ve araç klasörleri kapalı

@@ -8,6 +8,7 @@
 - [Yayınlar](https://msabridogruyol.com/yayinlar/): makale, tez ve bildiriler
 - [Araçlar](https://msabridogruyol.com/araclar/): tarayıcıda çalışan ücretsiz dosya dönüştürücü ve diğer araçlar
 - [Veri Köprüsü](https://msabridogruyol.com/veri-koprusu/): Türkiye'nin il ve ilçeleri için veri paneli
+- [Veri Köprüsü hakkında](https://msabridogruyol.com/veri-koprusu/hakkinda.html): sık sorulan sorular, telif ve gizlilik
 
 ## Veri Köprüsü
 

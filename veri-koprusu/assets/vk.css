@@ -1606,15 +1606,6 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 .vka-link .vka-kb{font:600 .78rem var(--sans)}
 .vka-bekle{color:var(--muted,#5b6270);font-style:italic}
 
-/* alt bilgi: hakkında ve telif */
-.vk-hk{padding-top:1.6rem}
-.vk-hk details{border-top:1px solid var(--rule);padding-top:1rem}
-.vk-hk summary{cursor:pointer;font:600 .86rem/1.4 var(--sans);color:var(--ink-2);list-style-position:outside}
-.vk-hk summary:hover{color:var(--ink)}
-.vk-hk__ic{max-width:72ch;margin-top:.8rem;font:400 .86rem/1.6 var(--sans);color:var(--ink-2)}
-.vk-hk__ic p{margin:0 0 .7rem}
-.vk-hk__ic b{color:var(--ink)}
-.vk-hk__h{margin:1.1rem 0 .5rem;font:700 .9rem var(--sans);color:var(--ink)}
 .vk-sss{margin:0 0 1rem}
 .vk-sss dt{font-weight:600;color:var(--ink);margin-top:.6rem}
 .vk-sss dd{margin:.15rem 0 0}

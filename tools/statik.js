@@ -418,6 +418,7 @@ function sitemap(sluglar, aracSl) {
     ['/araclar/', BUGUN, 'monthly', '0.8'],
     ...aracSl.map(s => [`/araclar/${s}/`, BUGUN, 'monthly', '0.8']),
     ['/veri-koprusu/', BUGUN, 'weekly', '0.9'],
+    ['/veri-koprusu/hakkinda.html', BUGUN, null, '0.4'],
     ['/kart/', BUGUN, 'yearly', '0.5'],
     ['/cv.pdf', BUGUN, 'monthly', '0.6'],
     ['/gizlilik.html', '2026-11-14', null, '0.3'],
