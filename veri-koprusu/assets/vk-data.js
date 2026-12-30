@@ -1117,6 +1117,115 @@
     return d[m][n];
   }
 
+  /* ------------------------------------------------------------------
+     Nüfusa oranlama (28.12.2026)
+     Sayım ve tutar türündeki (toplanabilir) göstergeler, aynı yılın nüfusuna bölünür: kişi başına,
+     1.000 ya da 100.000 kişide. Oranlama veriye erişilen üç ortak noktada yapılır (D.values, D.ilceVals,
+     D.turkiye), böylece haritalar, profiller, sıralamalar, karşılaştırmalar ve raporlar aynı değeri görür.
+     Yüzde, binde, endeks, yaş, yıl, sıra gibi zaten oran ya da ölçek olan göstergeler ve nüfusun kendisi
+     oranlanmaz. Nüfus verisi o yıl yoksa en yakın yıl (en çok 3 yıl uzak) kullanılır.
+     Açıkken uygun göstergelerin birimi geçici olarak "… / 1.000 kişi" olur ve toplanabilir sayılmaz
+     (bölge değerleri toplam yerine nüfus ağırlıklı hesaplanır); kapatılınca özgün değerler geri gelir.
+     ------------------------------------------------------------------ */
+  var ORAN = { k: 0, ds: null, nk: null, nki: null, igBy: {}, onb: new Map(), ionb: new WeakMap() };
+  var ORAN_DIS = /^(%|‰|yüzde|binde|endeks|yaş|yıl|gün|ay|saat|sıra|kademe|puan|°c|oran|katsayı|kişi\/km²|kişi\/km2|km²\/kişi|tl\/m²)$/i;
+  var valuesHam = D.values, yearsHam = D.years, turkiyeHam = D.turkiye;
+  var ilceValsHam = D.ilceVals, ilceYearsHam = D.ilceYears, ilceIlDegeriHam = D.ilceIlDegeri;
+  D.ORAN_SECENEK = [[0, 'Ham değer'], [1, 'Kişi başına'], [1000, '1.000 kişide'], [100000, '100.000 kişide']];
+  function oranEk(k) { return k === 1 ? 'kişi başına' : k === 1000 ? '1.000 kişide' : '100.000 kişide'; }
+  /* Gösterge oranlanabilir mi (seçimden bağımsız; özgün tanıma bakar) */
+  D.oranlanabilir = function (g) {
+    if (!g) return false;
+    var h = g._ham || g;
+    return !!h.toplanabilir && !g.pay_dagilim && !g.formul && !g.turetilmis && g.kod !== ORAN.nk && g.kod !== ORAN.nki &&
+      !ORAN_DIS.test(String(h.birim || '').trim()) && !/oranı?$|oranı \(|payı?$|yoğunluğu|ortalaması?$|başına/i.test(g.ad || '');
+  };
+  D.oranlaniyor = function (g) { return !!ORAN.k && !!g && !!g._ham; };
+  D.oranK = function () { return ORAN.k; };
+  D.oranEtiket = function () { return ORAN.k ? oranEk(ORAN.k) : ''; };
+  function enYakin(ys, y) {
+    var b = null; for (var i = 0; i < ys.length; i++) if (b == null || Math.abs(ys[i] - y) < Math.abs(b - y) || (Math.abs(ys[i] - y) === Math.abs(b - y) && ys[i] < b)) b = ys[i];
+    return b != null && Math.abs(b - y) <= 3 ? b : null;
+  }
+  function popIl(ds, y) { var py = enYakin(yearsHam(ds, ORAN.nk), +y); return py == null ? null : valuesHam(ds, ORAN.nk, py); }
+  function popTr(ds, y) {
+    var py = enYakin(yearsHam(ds, ORAN.nk), +y); if (py == null) return null;
+    var t = ((ds.turkiye || {})[ORAN.nk] || {})[py]; if (t != null) return t;
+    var a = valuesHam(ds, ORAN.nk, py), s = 0, n = 0; (a || []).forEach(function (v) { if (v != null) { s += v; n++; } });
+    return n === 81 ? s : null;
+  }
+  function popIlce(det, y) { var py = enYakin(ilceYearsHam(det, ORAN.nki), +y); return py == null ? null : ilceValsHam(det, ORAN.nki, py); }
+
+  /* Oranlamayı hazırlar: veri seti ve il/ilçe nüfus göstergelerinin kodları */
+  D.oranHazirla = function (ds, nk, nki) {
+    ORAN.ds = ds; ORAN.nk = nk; ORAN.nki = nki; ORAN.igBy = {};
+    (ds.ilce_gostergeler || []).forEach(function (g) { ORAN.igBy[g.kod] = g; });
+  };
+  /* Seçimi uygular: 0 (ham), 1, 1000 ya da 100000. Uygun göstergelerin birimi geçici olarak değişir. */
+  D.oranAyarla = function (k) {
+    k = [0, 1, 1000, 100000].indexOf(+k) >= 0 ? +k : 0;
+    var ds = ORAN.ds; if (!ds || (k && !ORAN.nk)) k = 0;
+    ORAN.k = k; ORAN.onb = new Map(); ORAN.ionb = new WeakMap();
+    if (!ds) return k;
+    ds.gostergeler.concat(ds.ilce_gostergeler || []).forEach(function (g) {
+      if (g._ham) { g.birim = g._ham.birim; g.ondalik = g._ham.ondalik; g.toplanabilir = g._ham.toplanabilir; delete g._ham; }
+      if (!k || !D.oranlanabilir(g)) return;
+      g._ham = { birim: g.birim, ondalik: g.ondalik, toplanabilir: g.toplanabilir };
+      g.birim = (g.birim ? g.birim + ' ' : '') + '(' + oranEk(k) + ')';
+      g.ondalik = null; g.toplanabilir = false;
+    });
+    return k;
+  };
+
+  D.values = function (ds, kod, yil) {
+    var a = valuesHam(ds, kod, yil);
+    if (!a || !ORAN.k || ds !== ORAN.ds) return a;
+    var g = ds.byKod && ds.byKod[kod]; if (!g || !g._ham) return a;
+    var key = kod + '|' + yil; if (ORAN.onb.has(key)) return ORAN.onb.get(key);
+    var p = popIl(ds, yil), out = null;
+    if (p) { out = new Array(81); for (var i = 0; i < 81; i++) out[i] = a[i] != null && p[i] > 0 ? a[i] / p[i] * ORAN.k : null; }
+    ORAN.onb.set(key, out); return out;
+  };
+  D.years = function (ds, kod) {
+    var ys = yearsHam(ds, kod);
+    if (!ORAN.k || ds !== ORAN.ds) return ys;
+    var g = ds.byKod && ds.byKod[kod]; if (!g || !g._ham) return ys;
+    var pys = yearsHam(ds, ORAN.nk); return ys.filter(function (y) { return enYakin(pys, y) != null; });
+  };
+  D.turkiye = function (ds, g, yil) {
+    if (!ORAN.k || !g || !g._ham || ds !== ORAN.ds) return turkiyeHam(ds, g, yil);
+    var t = ((ds.turkiye || {})[g.kod] || {})[yil];
+    if (t == null) {
+      var a = valuesHam(ds, g.kod, yil), s = 0, n = 0; (a || []).forEach(function (v) { if (v != null) { s += v; n++; } });
+      if (n === 81 || (g.eksik_sifir && n)) t = s;
+    }
+    var p = popTr(ds, yil);
+    return t != null && p > 0 ? { v: t / p * ORAN.k, tur: 'oran' } : null;
+  };
+  D.ilceVals = function (det, kod, yil) {
+    var m = ilceValsHam(det, kod, yil);
+    if (!m || !ORAN.k || !ORAN.nki) return m;
+    var g = ORAN.igBy[kod]; if (!g || !g._ham) return m;
+    var c = ORAN.ionb.get(det); if (!c) { c = {}; ORAN.ionb.set(det, c); }
+    var key = kod + '|' + yil; if (key in c) return c[key];
+    var p = popIlce(det, yil), out = null;
+    if (p) { out = {}; Object.keys(m).forEach(function (ik) { if (m[ik] != null && p[ik] > 0) out[ik] = m[ik] / p[ik] * ORAN.k; }); }
+    c[key] = out; return out;
+  };
+  D.ilceYears = function (det, kod) {
+    var ys = ilceYearsHam(det, kod);
+    if (!ORAN.k || !ORAN.nki) return ys;
+    var g = ORAN.igBy[kod]; if (!g || !g._ham) return ys;
+    var pys = ilceYearsHam(det, ORAN.nki); return ys.filter(function (y) { return enYakin(pys, y) != null; });
+  };
+  /* İl düzeyi değer (ilçelerden): oranlıyken ilçe toplamı / ilçe nüfusu toplamı */
+  D.ilceIlDegeri = function (det, g, yil) {
+    if (!ORAN.k || !g || !g._ham) return ilceIlDegeriHam(det, g, yil);
+    var m = ilceValsHam(det, g.kod, yil), p = popIlce(det, yil); if (!m || !p) return null;
+    var s = 0, ps = 0, n = 0; Object.keys(m).forEach(function (ik) { if (m[ik] != null && p[ik] > 0) { s += m[ik]; ps += p[ik]; n++; } });
+    return n && ps > 0 ? { v: s / ps * ORAN.k, tur: 'oran', n: n } : null;
+  };
+
   D.NF = NF;
   root.VK = D;
   if (typeof module !== 'undefined') module.exports = D;

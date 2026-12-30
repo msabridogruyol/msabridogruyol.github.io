@@ -39,7 +39,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../assets/site.css?v=202612280945">
-<link rel="stylesheet" href="assets/vk.css?v=202612121300">
+<link rel="stylesheet" href="assets/vk.css?v=202612301030">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -84,14 +84,15 @@
     <nav class="nav" id="nav" aria-label="Veri Köprüsü bölümleri">
       <a href="#/" data-route="genel">Genel bakış</a>
       <a href="#/il" data-route="il">İl ve ilçeler</a>
+      <a href="#/siralama" data-route="sira">Sıralamalar</a>
       <a href="#/karsilastir" data-route="kars">Karşılaştır</a>
       <a href="#/analizler" data-route="analiz">Analizler</a>
       <a href="#/rapor/turkiye" data-route="kent">Raporlar</a>
       <a href="#/urunler" data-route="urun">Ürünler</a>
-      <a href="#/hemsehri" data-route="hemsehri">Hemşehri haritası</a>
+      <a href="#/hemsehri" data-route="hemsehri">Hemşehri</a>
       <a href="#/iliskiler" data-route="iliski">İlişkiler</a>
       <a href="#/dunya" data-route="dunya">Dünya</a>
-      <a href="#/kaynaklar" data-route="kaynak">Veri ve kaynaklar</a>
+      <a href="#/kaynaklar" data-route="kaynak">Kaynaklar</a>
     </nav>
     <div class="bar__tools">
       <button class="tool" id="theme" type="button" aria-label="Temayı değiştir"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
@@ -102,6 +103,8 @@
 </header>
 
 <div class="wrap vk-themes-wrap"><nav class="vk-themes" id="themes" aria-label="Temalar"></nav></div>
+
+<div class="wrap vk-arac"><label class="vk-oransec" title="Sayı ve tutar göstergelerini nüfusa oranla"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 7a3 3 0 1 0 0-.01M16 20a3 3 0 1 0 0-.01M5 19 19 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Değerler:</span><select id="oran" aria-label="Göstergeleri nüfusa oranla"></select></label><div class="vk-oran-not" id="oran-not" hidden></div></div>
 
 <div class="wrap" id="demo-note" hidden>
   <p class="vk-demo" role="note"></p>
@@ -251,6 +254,7 @@
           <div class="vk-il-pick">
             <label class="fld-inline"><span>İl</span><select id="il-sel" data-track="İl seçimi"></select></label>
             <label class="fld-inline"><span>Karşılaştır</span><select id="il-cmp" data-track="İl karşılaştırma"><option value="">Türkiye</option></select></label>
+            <a class="btn btn--sm vk-cmpbtn" id="il-sira" href="#/siralama" data-track="İl: sıralama geçmişi">Sıralama geçmişi</a>
             <a class="btn btn--sm vk-cmpbtn" id="il-kars" href="#/karsilastir" data-track="İl: yan yana karşılaştır">Yan yana karşılaştır</a>
             <a class="btn btn--sm vk-kentbtn" id="il-kent" href="#/" data-track="İl: kent raporu">Kent raporu</a>
             <button class="btn btn--sm vk-pdfbtn" type="button" id="il-pdf" data-track="İl: PDF rapor"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>İl raporunu indir (PDF)</button>
@@ -353,6 +357,7 @@
           <p class="vk-kats" id="ilcep-kat"></p>
           <div class="vk-il-pick">
             <label class="fld-inline"><span>İlçe</span><select id="ilcep-sel" data-track="İlçe seçimi"></select></label>
+            <a class="btn btn--sm vk-cmpbtn" id="ilce-sira" href="#/siralama" data-track="İlçe: sıralama geçmişi">Sıralama geçmişi</a>
             <a class="btn btn--sm vk-cmpbtn" id="ilce-kars" href="#/karsilastir" data-track="İlçe: yan yana karşılaştır">Başka ilçelerle karşılaştır</a>
             <a class="btn btn--sm vk-kentbtn" id="ilcep-rapor" href="#/" data-track="İlçe: ilçe raporu">İlçe raporu</a>
             <button class="btn btn--sm vk-pdfbtn" type="button" id="ilcep-pdf" data-track="İlçe: PDF rapor"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>İlçe raporunu indir (PDF)</button>
@@ -509,6 +514,10 @@
   <!-- ANALİZLER -->
   <section class="vk-view" id="vk-urun" data-view="urun" aria-label="Tarım ürünleri" hidden>
     <div class="wrap"><div class="vk-kent" id="urun"></div></div>
+  </section>
+
+  <section class="vk-view" id="vk-sira" data-view="sira" aria-label="İl ve ilçe sıralamaları" hidden>
+    <div class="wrap"><div class="vk-sr" id="sira"></div></div>
   </section>
 
   <section class="vk-view" id="vk-hemsehri" data-view="hemsehri" aria-label="Hemşehri haritası" hidden>
@@ -842,9 +851,9 @@
 
 <script src="../assets/config.js"></script>
 <script src="../assets/proje-durum.js?v=202612231650" data-proje="vk"></script>
-<script src="assets/vk-data.js?v=202612041445"></script>
+<script src="assets/vk-data.js?v=202612301030"></script>
 <script src="assets/vk-wiki.js?v=202612021300"></script>
-<script src="assets/vk.js?v=202612261430"></script>
+<script src="assets/vk.js?v=202612301030"></script>
 <script src="assets/vk-denge.js?v=202612041740"></script>
 <script src="assets/vk-asistan.js?v=202612041405"></script>
 <script src="../assets/tracker.js?v=202612032010"></script>

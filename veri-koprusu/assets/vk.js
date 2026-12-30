@@ -248,11 +248,37 @@
     if (DEMO) { $('demo-note').hidden = false; $('demo-note').firstElementChild.innerHTML = '<strong>Örnek veri.</strong> Bu görünüm tasarımı önizlemek için üretilmiş sentetik verilerle çalışıyor; sayılar gerçek istatistik değildir.'; }
     if (PREVIEW && raw.gostergeler) { $('demo-note').hidden = false; $('demo-note').firstElementChild.innerHTML = '<strong>Önizleme.</strong> Bu görünüm yönetim panelinde yüklediğiniz, henüz yayınlanmamış veriyi gösteriyor. Ziyaretçiler hâlâ yayındaki veriyi görüyor.'; }
     buildThemes();
+    oranKur();
     setup();
     route();
     yuklendi();
   }).catch(yuklendi);
   setTimeout(yuklendi, 20000);   // ağ takılırsa sayfa yine görünsün
+
+  /* Nüfusa oranlama seçimi (üst çubuk). Seçim tarayıcıda hatırlanır; ?oran=1000 ile bağlantıdan da açılabilir. */
+  function oranKur() {
+    VK.oranHazirla(ST.ds, ilNufusKod(), VK.nufusKod(ST.ds, 'ilce'));
+    var q = parseHash().q, k = 0;
+    if (q.oran != null) k = +q.oran; else { try { k = +(localStorage.getItem('vk-oran') || 0); } catch (e) { k = 0; } }
+    var sel = $('oran');
+    if (sel) {
+      sel.innerHTML = VK.ORAN_SECENEK.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[0] ? 'Nüfusa oranlı: ' + o[1] : 'Ham değer (oranlama yok)') + '</option>'; }).join('');
+      sel.addEventListener('change', function () { oranSec(+sel.value); olay('oran', sel.options[sel.selectedIndex].text); });
+    }
+    document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-oran-kapat]')) oranSec(0); });
+    oranSec(k, true);
+  }
+  function oranSec(k, ilk) {
+    k = VK.oranAyarla(k);
+    try { localStorage.setItem('vk-oran', String(k)); } catch (e) { /* gizli mod */ }
+    var sel = $('oran'); if (sel) { sel.value = String(k); sel.parentNode.classList.toggle('is-on', !!k); }
+    var n = $('oran-not');
+    if (n) {
+      n.hidden = !k;
+      n.innerHTML = k ? '<p><strong>Nüfusa oranlanmış değerler (' + esc(VK.oranEtiket()) + ').</strong> Sayı ve tutar göstergeleri aynı yılın nüfusuna bölündü; yüzde, endeks, yaş gibi oran ve ölçek göstergeleri değişmedi. <button type="button" class="vk-oran-kapat" data-oran-kapat>Ham değerlere dön</button></p>' : '';
+    }
+    if (!ilk) { ST.noScroll = true; route(); }
+  }
 
   function buildThemes() {
     var ds = ST.ds, order = (ds.temalar || []).map(function (t) { return t.ad; }), seen = {};
@@ -315,9 +341,9 @@
     var r = parseHash(), p0 = r.p[0] || '';
     // bulunamayan adres: uyarı gösterip ana sayfaya yönlendir (sessizce başka bir sayfa açmak yerine)
     var yok = function (m) { ST.bulunamadi = m; setHash('', null, true); return route(); };
-    if (p0 === 'il' && r.p[1] && !VK.bySlug[r.p[1]]) return yok('"' + r.p[1] + '" adında bir il bulunamadı. Haritadan ya da aramadan il seçebilirsiniz.');
+    if ((p0 === 'il' || p0 === 'siralama') && r.p[1] && !VK.bySlug[r.p[1]]) return yok('"' + r.p[1] + '" adında bir il bulunamadı. Haritadan ya da aramadan il seçebilirsiniz.');
     if (p0 === 'tema' && r.p[1] && ST.temalar && !ST.temalar.some(function (x) { return x.slug === r.p[1]; })) return yok('"' + r.p[1] + '" adında bir tema bulunamadı.');
-    if (p0 && !/^(tema|il|karsilastir|urun|urunler|rapor|analiz|analizler|iliskiler|dunya|kaynaklar|kaynak|hemsehri)$/.test(p0)) return yok('Aradığınız sayfa bulunamadı.');
+    if (p0 && !/^(tema|il|karsilastir|urun|urunler|rapor|analiz|analizler|iliskiler|dunya|kaynaklar|kaynak|hemsehri|siralama)$/.test(p0)) return yok('Aradığınız sayfa bulunamadı.');
     bulunamadiGoster();
     if (r.q.il) { var il = VK.bySlug[r.q.il]; if (il) ST.il = il.kod - 1; }
     document.querySelectorAll('.vk-tab').forEach(function (a) { a.removeAttribute('aria-current'); });
@@ -385,6 +411,17 @@
       if (r.q.x && ST.ds.byKod[r.q.x] && r.q.y && ST.ds.byKod[r.q.y]) { ST.sxInit = true; $('sx').value = r.q.x; $('sy').value = r.q.y; }
       show('iliski'); setAccent('#2a78d6'); renderIliski();
       setMeta('Göstergeler arası ilişkiler | Veri Köprüsü', '81 il için iki göstergenin ilişkisini dağılım grafiği ve korelasyonla inceleyin.');
+    } else if (p0 === 'siralama' && ST.has) {
+      // sıralamalar: #/siralama/<il>, #/siralama/<il>/<ilçe>; ?k=bolge (bölge içinde), f=tum, t=<tema>, s=sira|ad, g=<gösterge>
+      if (r.p[1] && VK.bySlug[r.p[1]]) ST.il = VK.bySlug[r.p[1]].kod - 1;
+      if (ST.il == null) ST.il = 33;
+      var sil = VK.iller[ST.il], silc = r.p[2] ? (VK.ilceByPlaka[ST.il + 1] || []).filter(function (x) { return x.slug === r.p[2]; })[0] : null;
+      if (r.p[2] && !silc) { setHash('siralama/' + sil.slug, null, true); return route(); }
+      show('sira'); setAccent('#7D1D33');
+      var sk = $('sira'); if (!sk.firstChild) sk.innerHTML = '<p class="vk-meta">Sıralamalar hesaplanıyor…</p>';
+      siraYukle().then(function () { return window.VKSira.ciz(sk, { il: ST.il, ilce: silc, q: r.q }); }).catch(function () { sk.innerHTML = '<p class="vk-none">Sıralamalar yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>'; });
+      var sad = silc ? ilceAdi(silc) : sil.ad;
+      setMeta(sad + ' sıralamaları: yıllar içinde iyileşme ve gerileme | Veri Köprüsü', sad + ' için her göstergede ' + (silc ? 'il içindeki' : 'Türkiye ve bölge içindeki') + ' sıra ve bu sıranın yıllara göre değişimi; iyileşen ve gerileyen göstergeler.');
     } else if (p0 === 'hemsehri' && ST.has) {
       show('hemsehri'); setAccent('#7D1D33');
       var hk = $('hemsehri');
@@ -1469,6 +1506,7 @@
     renderInsights($('ins-il'), VK.insights(ST.ds, idx).slice(0, 5), idx);
     $('il-kat').innerHTML = VK.kategoriler(ST.ds, 'il').map(function (k) { var v = k.deger(idx); return v == null ? '' : '<a href="#/karsilastir?' + new URLSearchParams({ d: 'il', s: il.slug + ',g:' + k.key + ':' + v }) + '" title="' + esc(k.ad) + ': ' + esc(v) + ' ortalamasıyla karşılaştır" data-track="İl kategorisi">' + esc(v) + '</a>'; }).join('');
     if ($('il-kent')) $('il-kent').href = '#/rapor/' + il.slug;
+    if ($('il-sira')) $('il-sira').href = '#/siralama/' + il.slug;
     $('il-kars').href = '#/karsilastir?' + new URLSearchParams(ST.cmp !== '' ? { d: 'il', s: il.slug + ',' + VK.iller[+ST.cmp].slug } : { d: 'il', s: il.slug, oto: '1' });
     renderIlIlce();
 
@@ -2343,6 +2381,7 @@
     $('ilcep-sel').innerHTML = (VK.ilceByPlaka[plaka] || []).map(function (z) { return '<option value="' + z.kod + '"' + (z === x ? ' selected' : '') + '>' + esc(z.ad) + '</option>'; }).join('');
     $('ilce-locator').innerHTML = ''; $('ilcep-durum').innerHTML = ''; $('ilcep-egilim').hidden = true;
     $('ilce-kars').hidden = !ST.ds.detay[plaka];
+    if ($('ilce-sira')) { $('ilce-sira').hidden = !ST.ds.detay[plaka]; $('ilce-sira').href = '#/siralama/' + VK.byKod[plaka].slug + '/' + x.slug; }
     $('ilce-kars').href = '#/karsilastir?' + new URLSearchParams({ d: 'ilce', s: String(x.kod), oto: '1' });
     Promise.all([ilceGeo(plaka), loadDetay(plaka)]).then(function (r) {
       if (ST.ipTok !== tok || !r[0]) return;
@@ -3189,6 +3228,8 @@
   var hemsehriP = null;
   function hemsehriYukle() { if (!hemsehriP) hemsehriP = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-hemsehri.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { hemsehriP = null; no(new Error('hemsehri')); }; document.head.appendChild(sc); }); return hemsehriP; }
   var urunP = null;
+  var siraP = null;
+  function siraYukle() { if (!siraP) siraP = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-sira.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { siraP = null; no(); }; document.head.appendChild(sc); }); return siraP; }
   function urunYukle() { if (!urunP) urunP = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-urun.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { urunP = null; no(new Error('urun')); }; document.head.appendChild(sc); }); return urunP; }
   function analiz2Yukle() { if (!analiz2P) analiz2P = new Promise(function (ok, no) { var sc = document.createElement('script'); sc.src = 'assets/vk-analiz.js?v=' + VKSURUM; sc.onload = ok; sc.onerror = function () { analiz2P = null; no(new Error('analiz')); }; document.head.appendChild(sc); }); return analiz2P; }
   function mixHex(a, b, t) { var A = toOklab(a), B = toOklab(b); return fromOklab(A[0] + (B[0] - A[0]) * t, A[1] + (B[1] - A[1]) * t, A[2] + (B[2] - A[2]) * t); }
