@@ -228,11 +228,6 @@
 .vk-illist{display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.9rem;max-width:none!important}
 .vk-illist a{color:var(--ink-2);text-decoration:none}
 .vk-illist a:hover{color:var(--wine-ink);text-decoration:underline}
-.vk-pbi{background:var(--surface);border-radius:20px;padding:1rem 1.2rem;box-shadow:var(--shadow)}
-.vk-pbi summary{cursor:pointer;font-weight:700}
-.vk-pbi .seg{margin:1rem 0 .8rem;display:inline-flex}
-.vk-pbi__frame{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:var(--bg)}
-.vk-pbi__frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 /* İpucu */
 .vk-tip{position:fixed;z-index:90;pointer-events:none;background:var(--navy);color:var(--on-navy);font:600 .82rem/1.4 var(--sans);padding:.55rem .75rem;border-radius:10px;box-shadow:var(--shadow-lg);max-width:280px}
@@ -1538,17 +1533,10 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 .vk-grid line.vk-sifir{stroke:var(--ink-2,#666);stroke-opacity:.55;stroke-dasharray:none}
 
 /* ---------- Nüfusa oranlama seçimi ve bilgi şeridi (30.12.2026) ---------- */
-.vk-oransec{display:inline-flex;align-items:center;gap:.3rem;height:40px;padding:0 .3rem 0 .6rem;border:1px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink-2);cursor:pointer}
-.vk-oransec select{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--ink);font:700 .8rem/1 var(--sans);padding:.4rem .3rem;cursor:pointer}
-.vk-oransec.is-on{border-color:var(--wine);background:var(--wine-soft,#f6e9ec);color:var(--wine-ink)}
-.vk-oransec.is-on select{color:var(--wine-ink)}
-.vk-oransec:focus-within{outline:2px solid var(--acc);outline-offset:2px}
 .vk-arac{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .8rem;margin-top:.7rem}
 .vk-arac .vk-oran-not{flex:1 1 22rem}
-.vk-oransec span{font:600 .8rem var(--sans);color:inherit}
 .vk-oran-not p{margin:0;padding:.6rem .9rem;border-radius:12px;background:var(--wine-soft,#f6e9ec);color:var(--ink);font-size:.86rem;line-height:1.45;border-left:3px solid var(--wine)}
 .vk-oran-kapat{appearance:none;border:0;background:none;padding:0;margin-left:.3rem;color:var(--wine-ink);font:700 .86rem var(--sans);text-decoration:underline;cursor:pointer}
-@media (max-width:720px){.vk-oransec select{font-size:.78rem}}
 
 /* ---------- Sıralamalar ---------- */
 .vk-sr-kapsam{font:600 .85rem var(--sans);color:var(--ink-2)}
@@ -1626,3 +1614,21 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 .vk-hk__ic{max-width:72ch;margin-top:.8rem;font:400 .86rem/1.6 var(--sans);color:var(--ink-2)}
 .vk-hk__ic p{margin:0 0 .7rem}
 .vk-hk__ic b{color:var(--ink)}
+.vk-hk__h{margin:1.1rem 0 .5rem;font:700 .9rem var(--sans);color:var(--ink)}
+.vk-sss{margin:0 0 1rem}
+.vk-sss dt{font-weight:600;color:var(--ink);margin-top:.6rem}
+.vk-sss dd{margin:.15rem 0 0}
+
+/* nüfusa oranlama seçici */
+.vk-oransec{display:inline-flex;align-items:center;gap:.55rem;min-height:40px;padding:.25rem .3rem .25rem .75rem;border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink-2);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.vk-oransec__ik{flex:none;opacity:.75}
+.vk-oransec__et{font:600 .82rem/1.2 var(--sans);white-space:nowrap}
+.vk-oransec__kutu{position:relative;display:inline-flex;align-items:center}
+.vk-oransec select{appearance:none;-webkit-appearance:none;margin:0;border:1px solid var(--rule);border-radius:8px;background:var(--bg);color:var(--ink);font:700 .82rem/1.2 var(--sans);padding:.45rem 2rem .45rem .7rem;cursor:pointer;min-width:9.5rem}
+.vk-oransec select:hover{border-color:var(--ink-3,#8a90a0)}
+.vk-oransec select:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.vk-oransec__ok{position:absolute;right:.6rem;pointer-events:none;color:var(--ink-2)}
+.vk-oransec.is-on{border-color:var(--wine);background:var(--wine-soft,#f6e9ec);color:var(--wine-ink)}
+.vk-oransec.is-on select{border-color:var(--wine);color:var(--wine-ink);background:var(--surface)}
+.vk-oransec.is-on .vk-oransec__ok{color:var(--wine-ink)}
+@media (max-width:560px){.vk-oransec{width:100%}.vk-oransec__kutu{margin-left:auto}.vk-oransec select{min-width:0}}

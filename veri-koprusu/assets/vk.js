@@ -262,7 +262,7 @@
     if (q.oran != null) k = +q.oran; else { try { k = +(localStorage.getItem('vk-oran') || 0); } catch (e) { k = 0; } }
     var sel = $('oran');
     if (sel) {
-      sel.innerHTML = VK.ORAN_SECENEK.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[0] ? 'Nüfusa oranlı: ' + o[1] : 'Ham değer (oranlama yok)') + '</option>'; }).join('');
+      sel.innerHTML = VK.ORAN_SECENEK.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[0] ? o[1] : 'Hayır, ham değer') + '</option>'; }).join('');
       sel.addEventListener('change', function () { oranSec(+sel.value); olay('oran', sel.options[sel.selectedIndex].text); });
     }
     document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-oran-kapat]')) oranSec(0); });
@@ -271,7 +271,7 @@
   function oranSec(k, ilk) {
     k = VK.oranAyarla(k);
     try { localStorage.setItem('vk-oran', String(k)); } catch (e) { /* gizli mod */ }
-    var sel = $('oran'); if (sel) { sel.value = String(k); sel.parentNode.classList.toggle('is-on', !!k); }
+    var sel = $('oran'); if (sel) { sel.value = String(k); var ks = sel.closest('.vk-oransec'); if (ks) ks.classList.toggle('is-on', !!k); }
     var n = $('oran-not');
     if (n) {
       n.hidden = !k;
@@ -434,7 +434,6 @@
       setMeta('Türkiye ve dünya | Veri Köprüsü', 'Türkiye\'nin OECD, AB, G20 ve komşu ülkelerle karşılaştırması.');
     } else if (p0 === 'kaynaklar') {
       show('kaynak'); setAccent('#2a78d6'); renderKaynak();
-      if (r.q.pbi != null) { $('pbi').open = true; var pb = $('pbi-tabs').querySelector('[data-i="' + r.q.pbi + '"]'); if (pb) pb.click(); setTimeout(function () { $('pbi').scrollIntoView({ block: 'start' }); }, 50); ST.noScroll = true; }
       setMeta('Veri ve kaynaklar | Veri Köprüsü', 'Veri Köprüsü göstergeleri, kaynakları, hesaplama yöntemleri ve indirilebilir veri.');
     } else {
       show('genel'); setAccent('#2a78d6'); renderGenel();
@@ -638,17 +637,6 @@
     // Dünya
     ['wg', 'wgr', 'wc'].forEach(function (id) { $(id).onchange = function () { renderDunya(id); }; });
 
-    // Power BI
-    var PBI = [
-      'https://app.powerbi.com/view?embedImagePlaceholder=true&pageName=b8f50e469915dbc92586&r=eyJrIjoiOTIxYWExMmMtOTMzNC00NWZhLTgxNjItMDZmZTk0MmIzMjhlIiwidCI6IjJiMWM4OTc4LThiYTUtNDM2OS04ZjhlLTJjNmY3OGMyMmY4NiIsImMiOjl9',
-      'https://app.powerbi.com/view?embedImagePlaceholder=true&r=eyJrIjoiOGQwNjhiNDMtMDAyYS00YzViLTg1ZjAtZTVjYzdiMzY5YTRlIiwidCI6IjJiMWM4OTc4LThiYTUtNDM2OS04ZjhlLTJjNmY3OGMyMmY4NiIsImMiOjl9'
-    ];
-    $('pbi').addEventListener('toggle', function () { if (this.open && !$('pbi-frame').src) $('pbi-frame').src = PBI[0]; });
-    $('pbi-tabs').addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return;
-      this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); }); $('pbi-frame').src = PBI[+b.dataset.i];
-    });
-    if (!ST.has) $('pbi').open = true;
 
     // İpucu
     document.addEventListener('mousemove', function (e) {
@@ -2250,8 +2238,7 @@
     var list = VK.ilceByPlaka[plaka] || [], nk = det ? det.koyler.length : 0;
     $('ilce-sub').innerHTML = has
       ? esc(list.length + ' ilçe' + (nk ? ' ve ' + nf(nk, 0) + ' köy' : '') + ' için veri var. Bir ilçeye tıklayınca ilçe profili ve köyleri açılır.')
-      : esc(il.ad + ' için ilçe verisi henüz yüklenmedi. Haritada ' + list.length + ' ilçenin sınırları görünüyor; bir ilçeye tıklayınca yüzölçümü bilgisi açılır.') +
-        (plaka === 3 ? ' <a class="link" href="#/kaynaklar?pbi=1" data-track="Afyonkarahisar Power BI">Önceki Afyonkarahisar Power BI panelini açın.</a>' : '');
+      : esc(il.ad + ' için ilçe verisi henüz yüklenmedi. Haritada ' + list.length + ' ilçenin sınırları görünüyor; bir ilçeye tıklayınca yüzölçümü bilgisi açılır.');
     $('ilce-ctrl').hidden = !has; $('ilce-more').hidden = !has; $('ilce-kpi').hidden = !has;
     var g = null, ys = [], y = null, vals = null, rk = null;
     if (has) {
@@ -2448,8 +2435,7 @@
     var koyler = det ? det.koyler.filter(function (k) { return k.ilce === x.kod; }) : [];
     var alan = VK.ilceAlan(det, x.kod), ilAlan = (VK.ilceByPlaka[x.plaka] || []).reduce(function (a, z) { var v = VK.ilceAlan(det, z.kod); return a + (v ? v.v : 0); }, 0);
     $('ilcep-empty').hidden = has || koyler.length > 0;
-    $('ilcep-empty').innerHTML = '<h2>Bu ilçe için veri henüz yüklenmedi</h2><p>' + esc(ilceAdi(x)) + ' için şimdilik yalnızca haritadan hesaplanan yüzölçümü gösteriliyor. İlçe ve köy verileri yönetim panelinden Excel ile eklenir.</p>' +
-      (x.plaka === 3 ? '<a class="btn" href="#/kaynaklar?pbi=1">Önceki Afyonkarahisar Power BI panelini aç</a>' : '');
+    $('ilcep-empty').innerHTML = '<h2>Bu ilçe için veri henüz yüklenmedi</h2><p>' + esc(ilceAdi(x)) + ' için şimdilik yalnızca haritadan hesaplanan yüzölçümü gösteriliyor. İlçe ve köy verileri yönetim panelinden Excel ile eklenir.</p>';
     $('ilcep-grid').hidden = !has;
     var dd = {}; if (det) dd[x.plaka] = det;
     $('ilcep-kat').innerHTML = VK.kategoriler(ST.ds, 'ilce', dd).filter(function (k) { return k.key !== 'il'; }).map(function (k) { var v = k.deger(x.kod); return v == null ? '' : (has ? '<a href="#/karsilastir?' + new URLSearchParams({ d: 'ilce', s: x.kod + ',g:' + k.key + ':' + v }) + '" title="' + esc(k.ad) + ': ' + esc(v) + ' ortalamasıyla karşılaştır" data-track="İlçe kategorisi">' + esc(v) + '</a>' : '<span title="' + esc(k.ad) + '">' + esc(v) + '</span>'); }).join('');

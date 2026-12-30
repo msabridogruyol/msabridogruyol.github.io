@@ -74,7 +74,7 @@
   }
   function renderStatus() {
     var s = summary(S.live);
-    $('vk-status').textContent = S.live ? 'Son yayın: ' + A().fmtDate(new Date(S.liveAt)) + '.' : 'Henüz veri yayınlanmadı. Sayfa şu an önceki Power BI panelini gösteriyor.';
+    $('vk-status').textContent = S.live ? 'Son yayın: ' + A().fmtDate(new Date(S.liveAt)) + '.' : 'Henüz veri yayınlanmadı. Sayfa yedek veriden açılıyor.';
     var k = [['Tema', s.tema || '—', ''], ['Gösterge', s.gosterge || '—', s.oran ? s.oran + ' tanesi formülle hesaplanan oran' : ''], ['Yıl aralığı', s.y0 ? s.y0 + '–' + s.y1 : '—', ''], ['Tanımlı ilişki', s.iliski || '—', 'Otomatik yorumlar için'], ['İlçe ve köy', s.detayIl ? s.detayIl + ' il' : '—', s.detayIl ? s.ilceG + ' ilçe göstergesi' + (s.koy ? ', ' + nf(s.koy, 0) + ' köy' : '') : 'İlçe sayfalarıyla eklenir'], ['Dünya göstergesi', s.dunya || '—', 'Dünya Bankası']];
     $('vk-kpis').innerHTML = k.map(function (x) { return '<div class="kpi"><p class="kpi__l">' + x[0] + '</p><p class="kpi__v">' + esc(x[1]) + '</p><p class="kpi__s">' + esc(x[2]) + '</p></div>'; }).join('');
   }
