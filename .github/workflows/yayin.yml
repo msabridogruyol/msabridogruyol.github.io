@@ -1,0 +1,48 @@
+# Site yayını: depodaki okunabilir kaynaktan küçültülmüş ve telif notlu siteyi derleyip GitHub Pages'e yayınlar.
+# İç dosyalar (veri toplayıcılar, araçlar, kurulum notları, iş akışları) yayına girmez. Ayrıntı: tools/yayin.mjs
+# Gereken ayar (bir kez): Settings → Pages → Build and deployment → Source: "GitHub Actions".
+name: Site yayını
+
+on:
+  push:
+    branches: [main]
+  # Veri iş akışlarının bot kayıtları push tetiklemez; bittiklerinde site yeniden derlenir.
+  workflow_run:
+    workflows: ["Veri topla", "Veri Köprüsü yedeği", "Hak Pusulası mevzuat takibi", "Hemşehri verisi", "Belediye bağlantıları", "Kaynak keşfi", "Yerel program"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: site-yayini
+  cancel-in-progress: true
+
+jobs:
+  derle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-audit --no-fund terser@5 html-minifier-terser@7 lightningcss@1
+      - run: node tools/yayin.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  yayinla:
+    needs: derle
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.yayin.outputs.page_url }}
+    steps:
+      - id: yayin
+        uses: actions/deploy-pages@v4

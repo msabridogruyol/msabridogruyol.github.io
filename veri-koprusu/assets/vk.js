@@ -3498,7 +3498,6 @@
   }
   function renderKaynak() {
     renderKaynaklar();
-    if (!ST.durum && !ST.durumYuk) { ST.durumYuk = true; fileJson('veri/otomatik/durum.json').then(function (d) { if (d) { ST.durum = d; if (!$('vk-kaynak').hidden) renderKaynaklar(); } }); }
     renderMeta();
     $('il-links').innerHTML = VK.iller.map(function (il) { return '<a href="#/il/' + il.slug + '">' + esc(il.ad) + '</a>'; }).join('');
   }
