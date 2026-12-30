@@ -1617,3 +1617,12 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 .vka-kbn{margin:.5rem 0;padding:.45rem .6rem;border-radius:10px;background:color-mix(in srgb,var(--accent,#7a1c34) 8%,transparent);font-size:.84rem}
 .vka-link .vka-kb{font:600 .78rem var(--sans)}
 .vka-bekle{color:var(--muted,#5b6270);font-style:italic}
+
+/* alt bilgi: hakkında ve telif */
+.vk-hk{padding-top:1.6rem}
+.vk-hk details{border-top:1px solid var(--rule);padding-top:1rem}
+.vk-hk summary{cursor:pointer;font:600 .86rem/1.4 var(--sans);color:var(--ink-2);list-style-position:outside}
+.vk-hk summary:hover{color:var(--ink)}
+.vk-hk__ic{max-width:72ch;margin-top:.8rem;font:400 .86rem/1.6 var(--sans);color:var(--ink-2)}
+.vk-hk__ic p{margin:0 0 .7rem}
+.vk-hk__ic b{color:var(--ink)}

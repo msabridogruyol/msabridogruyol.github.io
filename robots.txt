@@ -38,7 +38,8 @@ Disallow: /
 
 # Yapay zekâ arama ve yanıt botları: yalnızca tanıtım sayfaları açık.
 # Bu botlar soruya yanıt verirken kaynak gösterir; eğitim için kullanılmaz.
-# Veri Köprüsü ve Hak Pusulası içeriği bu botlara kapalıdır.
+# Veri Köprüsü'nün yalnızca tanıtım sayfası açıktır (genel bilgi ve telif notu); veri, kod ve
+# Hak Pusulası içeriği bu botlara kapalıdır.
 User-agent: OAI-SearchBot
 User-agent: ChatGPT-User
 User-agent: PerplexityBot
@@ -53,6 +54,10 @@ Allow: /kart/$
 Allow: /yayinlar/
 Allow: /araclar/
 Allow: /img/
+Allow: /llms.txt
+Allow: /kullanim.html
+Allow: /veri-koprusu/$
+Allow: /veri-koprusu/index.html
 Disallow: /
 
 # Arama motorları: sayfalar açık, ham veri ve araç klasörleri kapalı
