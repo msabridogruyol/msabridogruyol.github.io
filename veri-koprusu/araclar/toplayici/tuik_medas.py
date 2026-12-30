@@ -174,7 +174,14 @@ def topla(katalog, oturum, klasor=None):
         # Ürünler her ilde yetişmez: az sayıda il/ilçede üretilen ürünler de alınır.
         en_az = (60, 150) if grup in ('H', 'TR', 'BD', 'AL') else (3, 10)
         p.il_gosterge(dict(g), topla_yil([il[k] for k in kodlar]), None, en_az_il=en_az[0])
-        p.ilce_gosterge(dict(g, kod=kod.replace('trm_', 'trm_ilce_', 1)), topla_yil([ilce[k] for k in kodlar]), en_az=en_az[1])
+        iy = topla_yil([ilce[k] for k in kodlar])
+        # İlçe haritasında eski yıl güncel gibi görünmesin: ilçe serisi 4 yıldan eskiyse yalnızca il düzeyinde kalır
+        # (ör. süt üretimi ilçe düzeyinde 2019'da, deve ve domuz 2020'de kesilmiş).
+        son_ilce = max((int(y) for y, kv in iy.items() if len(kv) >= en_az[1]), default=0)
+        if son_ilce and son_ilce < __import__('datetime').date.today().year - 4:
+            p.mesaj(f'{ad}: ilçe düzeyinde son veri {son_ilce}; yalnızca il düzeyinde alındı.')
+        else:
+            p.ilce_gosterge(dict(g, kod=kod.replace('trm_', 'trm_ilce_', 1)), iy, en_az=en_az[1])
 
     for x in kat:
         if x['kod'] in CIP_DE_VAR:
