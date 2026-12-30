@@ -16,6 +16,7 @@ import urllib.request
 
 KOK = pathlib.Path(__file__).resolve().parents[2]
 CIKTI = KOK / 'veri-koprusu' / 'veri.json'
+DETAY = KOK / 'veri-koprusu' / 'veri' / 'detay'
 
 
 def ayarlar():
@@ -70,5 +71,29 @@ def main():
           f'{CIKTI.stat().st_size / 1e6:.1f} MB, güncelleme {zaman}')
 
 
+def detaylar(url, key, veri):
+    """İl ayrıntıları (ilçe ve köy verisi, satır 100+plaka): veri/detay/NN.json.
+    Site Supabase'e ulaşamazsa ilçe sayfaları ve asistan bu dosyaları kullanır."""
+    DETAY.mkdir(parents=True, exist_ok=True)
+    say, boyut = 0, 0
+    for pl in sorted((veri.get('detay') or {}).keys(), key=int):
+        r = oku(url, key, f'data&id=eq.{100 + int(pl)}')
+        d = r[0].get('data') if r else None
+        if not d:
+            print(f'  {pl}: ayrıntı satırı yok, atlandı')
+            continue
+        if d.get('parcalar'):
+            print(f'  {pl}: parçalı ayrıntı yedeklenmiyor')
+            continue
+        d.setdefault('plaka', int(pl))
+        f = DETAY / f'{int(pl):02d}.json'
+        f.write_text(json.dumps(d, ensure_ascii=False, separators=(',', ':')), encoding='utf-8')
+        say += 1
+        boyut += f.stat().st_size
+    print(f'{DETAY.relative_to(KOK)}: {say} il, {boyut / 1e6:.1f} MB')
+
+
 if __name__ == '__main__':
     main()
+    u, k = ayarlar()
+    detaylar(u, k, json.loads(CIKTI.read_text(encoding='utf-8')))

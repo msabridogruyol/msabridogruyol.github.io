@@ -1,5 +1,5 @@
 # Veri Köprüsü — yayındaki verinin yedeği
-# Her gün Supabase'teki yayınlanmış veri setini okur ve veri-koprusu/veri.json'a yazar.
+# Her gün Supabase'teki yayınlanmış veri setini okur; veri-koprusu/veri.json ve il ayrıntılarını (veri/detay/NN.json) yazar.
 # Site Supabase'e ulaşamazsa bu dosyadan açılır. Veri değişmediyse commit oluşmaz.
 # Yalnızca okur: Supabase'e yazmaz, gizli anahtar kullanmaz (assets/config.js'teki herkese açık anahtar).
 name: Veri Köprüsü yedeği
@@ -22,7 +22,7 @@ concurrency:
 jobs:
   yedekle:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,9 +31,11 @@ jobs:
       - run: python veri-koprusu/araclar/yedek_al.py
       - run: |
           cp veri-koprusu/veri.json /tmp/veri.json
+          rm -rf /tmp/detay && cp -r veri-koprusu/veri/detay /tmp/detay
           git fetch -q origin main && git checkout -q -f -B main origin/main
           cp /tmp/veri.json veri-koprusu/veri.json
-          git add veri-koprusu/veri.json
+          mkdir -p veri-koprusu/veri/detay && cp /tmp/detay/*.json veri-koprusu/veri/detay/
+          git add veri-koprusu/veri.json veri-koprusu/veri/detay
           git diff --cached --quiet && { echo "Veri değişmemiş."; exit 0; }
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Veri Köprüsü yedeği: $(date -u +%Y-%m-%d)"
           git push -q origin main

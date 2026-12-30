@@ -1535,7 +1535,7 @@
     var inline = ST.raw.detay_veri && ST.raw.detay_veri[plaka], p;
     if (inline) p = Promise.resolve(inline);
     else if (!ST.ds.detay[plaka] || DEMO || PREVIEW) p = Promise.resolve(null);
-    else p = fromSupabase(100 + plaka);
+    else p = fromSupabase(100 + plaka).then(function (d) { if (!d) throw 0; return d; }).catch(function () { return fileJson('veri/detay/' + ('0' + plaka).slice(-2) + '.json'); });
     DET[plaka] = p.then(function (d) { return d ? VK.prepareDetay(ST.ds, d) : null; }).catch(function () { return null; });
     return DET[plaka];
   }
