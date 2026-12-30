@@ -2238,7 +2238,7 @@
     var list = VK.ilceByPlaka[plaka] || [], nk = det ? det.koyler.length : 0;
     $('ilce-sub').innerHTML = has
       ? esc(list.length + ' ilçe' + (nk ? ' ve ' + nf(nk, 0) + ' köy' : '') + ' için veri var. Bir ilçeye tıklayınca ilçe profili ve köyleri açılır.')
-      : esc(il.ad + ' için ilçe verisi henüz yüklenmedi. Haritada ' + list.length + ' ilçenin sınırları görünüyor; bir ilçeye tıklayınca yüzölçümü bilgisi açılır.');
+      : esc(il.ad + ' için ilçe verisi şu anda gösterilemiyor. Haritada ' + list.length + ' ilçenin sınırları görünüyor; bir ilçeye tıklayınca yüzölçümü bilgisi açılır.');
     $('ilce-ctrl').hidden = !has; $('ilce-more').hidden = !has; $('ilce-kpi').hidden = !has;
     var g = null, ys = [], y = null, vals = null, rk = null;
     if (has) {
@@ -2435,7 +2435,7 @@
     var koyler = det ? det.koyler.filter(function (k) { return k.ilce === x.kod; }) : [];
     var alan = VK.ilceAlan(det, x.kod), ilAlan = (VK.ilceByPlaka[x.plaka] || []).reduce(function (a, z) { var v = VK.ilceAlan(det, z.kod); return a + (v ? v.v : 0); }, 0);
     $('ilcep-empty').hidden = has || koyler.length > 0;
-    $('ilcep-empty').innerHTML = '<h2>Bu ilçe için veri henüz yüklenmedi</h2><p>' + esc(ilceAdi(x)) + ' için şimdilik yalnızca haritadan hesaplanan yüzölçümü gösteriliyor. İlçe ve köy verileri yönetim panelinden Excel ile eklenir.</p>';
+    $('ilcep-empty').innerHTML = '<h2>İlçe verisi şu anda gösterilemiyor</h2><p>' + esc(ilceAdi(x)) + ' için şimdilik haritadan hesaplanan yüzölçümü gösteriliyor. Birkaç dakika sonra sayfayı yenileyerek tekrar deneyin.</p>';
     $('ilcep-grid').hidden = !has;
     var dd = {}; if (det) dd[x.plaka] = det;
     $('ilcep-kat').innerHTML = VK.kategoriler(ST.ds, 'ilce', dd).filter(function (k) { return k.key !== 'il'; }).map(function (k) { var v = k.deger(x.kod); return v == null ? '' : (has ? '<a href="#/karsilastir?' + new URLSearchParams({ d: 'ilce', s: x.kod + ',g:' + k.key + ':' + v }) + '" title="' + esc(k.ad) + ': ' + esc(v) + ' ortalamasıyla karşılaştır" data-track="İlçe kategorisi">' + esc(v) + '</a>' : '<span title="' + esc(k.ad) + '">' + esc(v) + '</span>'); }).join('');
@@ -3396,8 +3396,8 @@
     { id: 'tobb', ad: 'TOBB Şirket İstatistikleri', kurum: 'Türkiye Odalar ve Borsalar Birliği', url: 'https://www.tobb.org.tr/BilgiErisimMudurlugu/Sayfalar/KurulanKapananSirketistatistikleri.php', yontem: 'oto', es: /^tobb$/, kapsam: 'İl bazında yıllık kurulan, kapanan ve tasfiyeye giren şirket; gerçek kişi ticari işletme ve kooperatif.' },
     { id: 'meb', ad: 'MEB Milli Eğitim İstatistikleri', kurum: 'Milli Eğitim Bakanlığı', url: 'https://istatistik.meb.gov.tr', yontem: 'oto', es: /^meb$/, kapsam: 'İl bazında okul, derslik, öğrenci ve öğretmen sayıları.' },
     { id: 'afad', ad: 'AFAD Deprem Kataloğu', kurum: 'Afet ve Acil Durum Yönetimi Başkanlığı', url: 'https://deprem.afad.gov.tr/event-instrumental', yontem: 'oto', es: /^afad$/, kapsam: 'Büyüklüğü 4 ve üzeri depremlerin il ve ilçelere göre yıllık sayısı, yılın en büyük depremi.' },
-    { id: 'derbis', ad: 'DERBİS Dernek İstatistikleri', kurum: 'İçişleri Bakanlığı Sivil Toplumla İlişkiler Genel Müdürlüğü', url: 'https://derbis.dernekler.gov.tr', yontem: 'yerel', es: /derbis/, kapsam: 'İl ve ilçe bazında faal dernek, fesih, üye sayısı, kamu yararına dernekler ve faaliyet alanları. Site yurt dışına kapalı olduğundan yönetici bilgisayarındaki toplayıcıyla çekilir.' },
-    { id: 'sanayi', ad: 'Yatırım Teşvik Belgeleri', kurum: 'Sanayi ve Teknoloji Bakanlığı', url: 'https://www.sanayi.gov.tr/istatistikler/yatirim-istatistikleri', yontem: 'yerel', es: /sanayi ve teknoloji/, kapsam: '2019–2023 düzenlenen, tamamlanan ve iptal edilen teşvik belgeleri; il ve ilçe bazında belge sayısı, yatırım tutarı, öngörülen istihdam. Bilgisayardaki toplayıcıyla çekilir.' },
+    { id: 'derbis', ad: 'DERBİS Dernek İstatistikleri', kurum: 'İçişleri Bakanlığı Sivil Toplumla İlişkiler Genel Müdürlüğü', url: 'https://derbis.dernekler.gov.tr', yontem: 'yerel', es: /derbis/, kapsam: 'İl ve ilçe bazında faal dernek, fesih, üye sayısı, kamu yararına dernekler ve faaliyet alanları.' },
+    { id: 'sanayi', ad: 'Yatırım Teşvik Belgeleri', kurum: 'Sanayi ve Teknoloji Bakanlığı', url: 'https://www.sanayi.gov.tr/istatistikler/yatirim-istatistikleri', yontem: 'yerel', es: /sanayi ve teknoloji/, kapsam: '2019–2023 düzenlenen, tamamlanan ve iptal edilen teşvik belgeleri; il ve ilçe bazında belge sayısı, yatırım tutarı, öngörülen istihdam.' },
     { id: 'tuik_db', ad: 'TÜİK Veri Portalı tabloları', kurum: 'Türkiye İstatistik Kurumu', url: 'https://veriportali.tuik.gov.tr', yontem: 'oto', es: /dagitim yonetim/, kapsam: 'Veri portalındaki il tabloları: eğitim durumu, sağlık, adalet, kültür.' },
     { id: 'tuik_medas', ad: 'TÜİK Tarım İstatistikleri (MEDAS)', kurum: 'Türkiye İstatistik Kurumu', url: 'https://biruni.tuik.gov.tr/medas/', yontem: 'oto', es: /medas|tarim istatistik/, kapsam: 'Bitkisel üretim, hayvancılık, tarımsal alet ve makine; il ve ilçe.' },
     { id: 'tuik_bulten', ad: 'TÜİK Haber Bültenleri', kurum: 'Türkiye İstatistik Kurumu', url: 'https://veriportali.tuik.gov.tr', yontem: 'oto', es: /haber bulten/, kapsam: 'Bültenlerin il tabloları: iç göç, sinema, tiyatro, kütüphane, müze, ceza infaz.' },
@@ -3416,13 +3416,6 @@
     { id: 'dunya', ad: 'Dünya Bankası Açık Veri', kurum: 'World Bank', url: 'https://data.worldbank.org', yontem: 'panel', lisans: 'CC BY 4.0', kapsam: 'Türkiye ile diğer ülkelerin karşılaştırması.' },
     { id: 'wiki', ad: 'Wikidata ve Wikipedia', kurum: 'Wikimedia Vakfı', url: 'https://www.wikidata.org', yontem: 'canli', lisans: 'CC0 / CC BY-SA', kapsam: 'İl ve ilçe tanıtım metinleri, kuruluş yılı, fotoğraflar.' },
     { id: 'sinir', ad: 'İdari sınırlar', kurum: 'OCHA HDX (COD-AB), alpers/Turkey-Maps-GeoJSON', url: 'https://data.humdata.org/dataset/cod-ab-tur', yontem: 'sabit', lisans: 'CC BY-IGO / Apache 2.0', kapsam: 'İl ve ilçe harita sınırları, yaklaşık yüzölçümleri.' }
-  ];
-  var PLAN = [
-    ['Mahalle ve köy nüfusu', 'TÜİK MEDAS (ADNKS)', 'Köy ve mahalle düzeyinde nüfus.'],
-    ['Lisanslı sporcu ve spor tesisi', 'Gençlik ve Spor Bakanlığı', 'İl kırılımı düzenli ve makine okunur biçimde yayımlanmıyor.'],
-    ['İl bazında ithalat', 'Ticaret Bakanlığı / TÜİK', 'İl kırılımında yalnızca ihracat yayımlanıyor.'],
-    ['Seçim sonuçları', 'YSK', 'İndirmede doğrulama kodu var; seçim başına elle yüklenir.'],
-    ['İl bazında finans serileri', 'TCMB EVDS', 'Kullanıcıya özel API anahtarı gerekir.']
   ];
   var YONTEM = { oto: ['Otomatik', 'Her ay sistem toplar'], yerel: ['Bilgisayar toplayıcısı', 'Yönetici bilgisayarından çekilir'], panel: ['Yönetim paneli', 'Panelden çekilip yayınlanır'], canli: ['Canlı', 'Sayfa açılırken okunur'], sabit: ['Sabit dosya', 'Sitede saklanır'] };
   function kNorm(x) { return String(x || '').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').trim(); }
@@ -3461,20 +3454,20 @@
     var kart = function (k) {
       var d = du[k.id], o = oto[k.id], ym = YONTEM[k.yontem], n = k.id === 'dunya' ? wb : (say[k.id] || 0), ni = ilceSay[k.id] || 0;
       var durum = '';
-      if (d) {
+      if (false && d) {
         var cls = d.durum === 'tamam' ? 'ok' : d.durum === 'kismi' ? 'warn' : 'err';
         var txt = d.durum === 'tamam' ? 'Son toplama başarılı' : d.durum === 'kismi' ? 'Son toplama kısmi' : 'Son denemede hata';
         durum = '<span class="vk-kdur ' + cls + '"></span>' + txt + ', ' + tarihTR(d.son_deneme || d.alindi);
         if (o && d.alindi && new Date(d.alindi) > new Date(o.alindi || 0)) durum += '. <strong>Yeni veri yayın bekliyor.</strong>';
-      } else if (k.yontem === 'oto') durum = '<span class="vk-kdur"></span>Henüz toplanmadı';
+      }
       var satir = [];
       if (k.yontem !== 'canli' && k.yontem !== 'sabit') satir.push('<div><dt>' + (k.id === 'dunya' ? 'Gösterge (ülke)' : 'İl göstergesi') + '</dt><dd>' + fmtN(n) + '</dd></div>');
       if (ni) satir.push('<div><dt>İlçe göstergesi</dt><dd>' + fmtN(ni) + '</dd></div>');
       if (yil[k.id]) satir.push('<div><dt>Yıllar</dt><dd>' + yil[k.id][0] + (yil[k.id][1] !== yil[k.id][0] ? '–' + yil[k.id][1] : '') + '</dd></div>');
       if (o && o.alindi) satir.push('<div><dt>Yayındaki veri</dt><dd>' + tarihTR(o.alindi) + '</dd></div>');
       else if (k.id === 'dunya' && ds.dunya && ds.dunya.guncelleme) satir.push('<div><dt>Yayındaki veri</dt><dd>' + tarihTR(ds.dunya.guncelleme) + '</dd></div>');
-      return '<article class="vk-kkart' + (n || ni || k.yontem === 'canli' || k.yontem === 'sabit' ? '' : ' is-bos') + '">' +
-        '<header><h3>' + esc(k.ad) + '</h3><span class="vk-ktag vk-ktag--' + k.yontem + '" title="' + esc(ym[1]) + '">' + ym[0] + '</span></header>' +
+      return '<article class="vk-kkart">' +
+        '<header><h3>' + esc(k.ad) + '</h3></header>' +
         '<p class="vk-kkurum">' + esc(k.kurum) + (k.lisans ? ' · ' + esc(k.lisans) : '') + '</p><p class="vk-kkapsam">' + esc(k.kapsam) + '</p>' +
         (satir.length ? '<dl class="vk-kdl">' + satir.join('') + '</dl>' : '') +
         (durum ? '<p class="vk-kdurum">' + durum + '</p>' : '') +
@@ -3483,8 +3476,8 @@
     };
     var elle = Object.keys(elleAd).sort(function (a, b) { return elleAd[b] - elleAd[a]; });
     var html = KAYIT.map(kart).join('');
-    if (say.elle) html += '<article class="vk-kkart"><header><h3>Elle yüklenen veriler</h3><span class="vk-ktag vk-ktag--panel">Yönetim paneli</span></header>' +
-      '<p class="vk-kkurum">Excel şablonuyla yüklenen ve formülle türetilen göstergeler</p>' +
+    if (say.elle) html += '<article class="vk-kkart"><header><h3>Diğer kaynaklar ve hesaplanan göstergeler</h3></header>' +
+      '<p class="vk-kkurum">Diğer kamu kurumlarının yayınları ve Veri Köprüsü\'nde hesaplanan oranlar</p>' +
       '<p class="vk-kkapsam">' + esc(elle.slice(0, 6).map(function (a) { return a + ' (' + elleAd[a] + ')'; }).join(', ') || 'Türetilmiş oranlar') + (elle.length > 6 ? ' ve ' + (elle.length - 6) + ' kaynak daha' : '') + '.</p>' +
       '<dl class="vk-kdl"><div><dt>İl göstergesi</dt><dd>' + fmtN(say.elle) + '</dd></div>' + (yil.elle ? '<div><dt>Yıllar</dt><dd>' + yil.elle[0] + '–' + yil.elle[1] + '</dd></div>' : '') + '</dl>' +
       '<footer><button type="button" class="link" data-kz="elle">Göstergeleri listele</button><span></span></footer></article>';
@@ -3492,10 +3485,9 @@
     var otoN = KAYIT.filter(function (k) { return k.yontem === 'oto'; }).reduce(function (s, k) { return s + (say[k.id] || 0) + (ilceSay[k.id] || 0); }, 0);
     var topN = ds.gostergeler.length + (ds.ilce_gostergeler || []).length;
     $('kz-ozet').innerHTML = '<div><b>' + fmtN(KAYIT.length + (say.elle ? 1 : 0)) + '</b><span>kaynak</span></div><div><b>' + fmtN(topN) + '</b><span>gösterge (il + ilçe)</span></div>' +
-      '<div><b>%' + (topN ? Math.round(otoN / topN * 100) : 0) + '</b><span>otomatik toplanan</span></div><div><b>' + (ST.durum && ST.durum.guncelleme ? tarihTR(ST.durum.guncelleme) : '—') + '</b><span>son otomatik toplama</span></div>';
-    $('kz-plan-list').innerHTML = PLAN.map(function (p) { return '<li><strong>' + esc(p[0]) + '</strong> (' + esc(p[1]) + '): ' + esc(p[2]) + '</li>'; }).join('');
+      '<div><b>' + fmtN(ds.gostergeler.length) + '</b><span>il göstergesi</span></div><div><b>' + (ds.guncelleme ? tarihTR(ds.guncelleme) : '—') + '</b><span>son güncelleme</span></div>';
     var sel = $('meta-kaynak'), mevcut = sel.value;
-    sel.innerHTML = '<option value="">Tüm kaynaklar</option>' + KAYIT.filter(function (k) { return say[k.id] && k.id !== 'dunya'; }).map(function (k) { return '<option value="' + k.id + '">' + esc(k.ad) + ' (' + say[k.id] + ')</option>'; }).join('') + (say.elle ? '<option value="elle">Elle yüklenen (' + say.elle + ')</option>' : '');
+    sel.innerHTML = '<option value="">Tüm kaynaklar</option>' + KAYIT.filter(function (k) { return say[k.id] && k.id !== 'dunya'; }).map(function (k) { return '<option value="' + k.id + '">' + esc(k.ad) + ' (' + say[k.id] + ')</option>'; }).join('') + (say.elle ? '<option value="elle">Diğer kaynaklar (' + say.elle + ')</option>' : '');
     sel.value = mevcut;
     $('kz-kartlar').onclick = function (e) {
       var b = e.target.closest('[data-kz]'); if (!b) return;
