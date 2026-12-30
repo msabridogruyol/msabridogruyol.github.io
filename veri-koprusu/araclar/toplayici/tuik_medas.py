@@ -51,6 +51,69 @@ BIRLESIK = [
 # TÜİK CİP toplayıcısının zaten aldığı kodlar: gösterge olarak yinelenmesin (ayrıntı dökümünde kalır)
 CIP_DE_VAR = {'HYV-GK1696800-O32507'}
 
+# MEDAS "Canlı hayvan sayısı (baş)" kırılımları (CPA 2008) ve "Hayvansal üretim" kalemleri.
+# Toplam kodlar (Sığır sayısı vb.) CİP'te yalnızca il düzeyinde gelir; kırılım kodları ilçe düzeyinde de gelir.
+# İl toplamları kırılımların toplamıyla birebir aynıdır (Afyonkarahisar sığır 2024 sonu: 378.009, 30/12/2026'da doğrulandı).
+HAYVAN_KIRILIM = {  # gösterge no (GK...) -> CPA kodu
+    1696706: '01.41.10.01.01', 1696707: '01.41.10.01.02', 1696709: '01.41.10.02.01', 1696710: '01.41.10.02.02',
+    1696712: '01.41.10.03.01', 1696713: '01.41.10.03.02', 1696715: '01.41.10.04.01', 1696716: '01.41.10.04.02',
+    1696718: '01.45.11.01.01', 1696719: '01.45.11.01.02', 1696720: '01.45.11.01.03', 1696721: '01.45.11.01.04', 1696722: '01.45.11.01.05',
+    1696724: '01.45.11.02.01', 1696725: '01.45.11.02.02', 1696726: '01.45.11.02.03', 1696727: '01.45.11.02.04', 1696728: '01.45.11.02.05',
+    1696730: '01.45.12.01.01', 1696731: '01.45.12.01.02', 1696732: '01.45.12.01.03', 1696733: '01.45.12.01.04', 1696734: '01.45.12.01.05',
+    1696736: '01.45.12.02.01', 1696737: '01.45.12.02.02', 1696738: '01.45.12.02.03', 1696739: '01.45.12.02.04', 1696740: '01.45.12.02.05',
+    1696745: '01.42.11.01.01', 1696746: '01.42.11.01.02', 1696747: '01.42.11.01.03', 1696748: '01.42.11.02.01', 1696749: '01.42.11.02.02',
+    1696750: '01.42.11.02.03', 1696751: '01.42.11.03.01', 1696752: '01.42.11.03.02', 1696753: '01.42.11.03.03', 1696754: '01.42.11.04.01',
+    1696755: '01.42.11.04.02', 1696756: '01.42.11.04.03', 1696757: '01.42.12.01.01', 1696758: '01.42.12.01.02', 1696759: '01.42.12.02.01',
+    1696760: '01.42.12.02.02', 1696761: '01.42.12.03.01', 1696762: '01.42.12.03.02', 1696763: '01.42.12.04.01', 1696764: '01.42.12.04.02',
+    1696765: '01.43.10.01.01', 1696766: '01.43.10.01.02', 1696767: '01.43.10.01.03', 1696768: '01.43.10.01.04', 1696769: '01.43.10.02.01',
+    1696770: '01.43.10.02.02', 1696771: '01.43.10.03.01', 1696772: '01.43.10.03.02', 1696773: '01.44.10.00.01', 1696774: '01.44.10.00.02',
+    1696775: '01.44.10.00.03', 1696784: '01.46.10.00.01', 1696785: '01.46.10.00.02',
+}
+
+
+def _cpa(*desenler):
+    import re
+    return [k for k, c in HAYVAN_KIRILIM.items() if any(re.match(d, c) for d in desenler)]
+
+
+SIGIR = r'^01\.4(1\.10|2\.1[12])\.0[123]\.'
+MANDA = r'^01\.4(1\.10|2\.1[12])\.04\.'
+# (ad, kodlar, açıklama) — eski il göstergelerinin adları korunur, kodları değişmez
+HAYVAN_GOSTERGE = [
+    ('Büyükbaş hayvan sayısı', _cpa(SIGIR, MANDA), 'sığır ve manda toplamı'),
+    ('Küçükbaş hayvan sayısı', _cpa(r'^01\.45\.1[12]\.'), 'koyun ve keçi toplamı'),
+    ('Sığır sayısı', _cpa(SIGIR), 'kültür, melez ve yerli ırk; buzağı ve danalar dahil'),
+    ('Kültür ırkı sığır sayısı', _cpa(r'^01\.4(1\.10|2\.1[12])\.01\.'), 'saf kültür ırkı; buzağı ve danalar dahil'),
+    ('Kültür melezi sığır sayısı', _cpa(r'^01\.4(1\.10|2\.1[12])\.02\.'), 'kültür melezi; buzağı ve danalar dahil'),
+    ('Yerli ırk sığır sayısı', _cpa(r'^01\.4(1\.10|2\.1[12])\.03\.'), 'yerli ırk; buzağı ve danalar dahil'),
+    ('Süt ineği sayısı', _cpa(r'^01\.41\.10\.0[123]\.01'), '2 yaş ve üzeri dişi sığır (inek); manda hariç'),
+    ('Manda sayısı', _cpa(MANDA), 'manda yavruları dahil'),
+    ('Koyun sayısı', _cpa(r'^01\.45\.11\.'), 'merinos ve yerli ırk; kuzular dahil'),
+    ('Merinos koyun sayısı', _cpa(r'^01\.45\.11\.01\.'), 'kuzular dahil'),
+    ('Yerli ırk koyun sayısı', _cpa(r'^01\.45\.11\.02\.'), 'yerli ve diğer ırklar; kuzular dahil'),
+    ('Keçi sayısı', _cpa(r'^01\.45\.12\.'), 'tiftik ve kıl keçisi; oğlaklar dahil'),
+    ('Tiftik keçisi sayısı', _cpa(r'^01\.45\.12\.01\.'), 'oğlaklar dahil'),
+    ('Kıl keçisi sayısı', _cpa(r'^01\.45\.12\.02\.'), 'kıl keçisi ve diğerleri; oğlaklar dahil'),
+    ('At sayısı', _cpa(r'^01\.43\.10\.01\.'), 'taylar dahil'),
+    ('Katır ve eşek sayısı', _cpa(r'^01\.43\.10\.0[23]\.'), 'katır ve eşek toplamı'),
+    ('Deve sayısı', _cpa(r'^01\.44\.'), 'deve ve devegiller'),
+    ('Domuz sayısı', _cpa(r'^01\.46\.'), ''),
+]
+URETIM = [  # (ad, birim, gösterge no'ları)
+    ('İnek sütü üretimi', 'Ton', [378131479, 378131480, 378131477]),
+    ('Manda sütü üretimi', 'Ton', [378131481]),
+    ('Koyun sütü üretimi', 'Ton', [378131486, 378131478]),
+    ('Keçi sütü üretimi', 'Ton', [378131482, 378131489]),
+    ('Yapağı üretimi', 'Ton', [378131483, 378131490]),
+    ('Tiftik üretimi', 'Ton', [378131484]),
+    ('Keçi kılı üretimi', 'Ton', [378131485]),
+    ('Bal üretimi', 'Ton', [378131487]),
+    ('Balmumu üretimi', 'Ton', [378131491]),
+    ('Arı kovanı sayısı', 'Adet', [378131492, 378131493]),
+    ('İpek böceği kozası üretimi', 'Ton', [378131488]),
+]
+ESKI_TOPLAM = {'Büyükbaş hayvan sayısı', 'Küçükbaş hayvan sayısı', 'Sığır sayısı', 'Manda sayısı', 'Koyun sayısı', 'Keçi sayısı'}
+
 
 def katalog_yukle():
     yol = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'medas_katalog.json')
@@ -116,7 +179,7 @@ def topla(katalog, oturum, klasor=None):
     for x in kat:
         if x['kod'] in CIP_DE_VAR:
             continue
-        if x['grup'] == 'H':
+        if x['grup'] == 'H' and x['ad'] not in ESKI_TOPLAM:
             gosterge(p.kod(x['ad']), x['ad'], x['birim'], 'H', [x['kod']], 'hayvancılık istatistikleri; yıl sonu (Aralık) değeri. Aralık değeri henüz yayımlanmamış içinde bulunulan yılda Haziran dönemi gösterilir.')
         elif x['grup'] == 'AL':
             gosterge(p.kod(x['ad']), x['ad'], 'Dekar', 'AL', [x['kod']], 'bitkisel üretim istatistikleri, tarım alanı.')
@@ -126,6 +189,35 @@ def topla(katalog, oturum, klasor=None):
         kodlar = [ad_kod[(grup, a)] for a in adlar if (grup, a) in ad_kod]
         gosterge(p.kod('uretim', ad), f'{ad} üretimi', 'Ton', grup, kodlar,
                  'bitkisel üretim istatistikleri, üretim miktarı' + (f' ({", ".join(adlar)} toplamı).' if len(adlar) > 1 else '.'))
+
+    # Hayvan sayıları ve hayvansal üretim: MEDAS kırılımlarından il ve ilçe düzeyinde (toplamlar kırılımların toplamıdır)
+    hk = {}
+    for no in list(HAYVAN_KIRILIM) + [n for _, _, l in URETIM for n in l]:
+        kod = f'HYV-GK{no}-O3250{1 if no in HAYVAN_KIRILIM else 2}'
+        try:
+            if no in HAYVAN_KIRILIM:
+                d3 = stok_veri(oturum, {'gostergeNo': kod}, 3)
+                d4 = stok_veri(oturum, {'gostergeNo': kod}, 4)
+            else:
+                d3 = coz(veri(oturum, {'gostergeNo': kod}, 3))
+                d4 = coz(veri(oturum, {'gostergeNo': kod}, 4))
+        except Ulasilamiyor as e:
+            p.mesaj(str(e), True)
+            break
+        except Exception as e:  # noqa: BLE001
+            hata.append(f'{kod} ({str(e)[:40]})')
+            continue
+        il[kod] = {y: {k: v for k, v in kv.items() if 1 <= k <= 81} for y, kv in d3.items() if y >= en_eski}
+        ilce[kod] = {y: {es[k]: v for k, v in kv.items() if k in es} for y, kv in d4.items() if y >= en_eski}
+        hk[no] = kod
+    for ad, nolar, ack in HAYVAN_GOSTERGE:
+        kodlar = [hk[n] for n in nolar if n in hk]
+        gosterge(p.kod(ad), ad, 'Baş', 'H', kodlar,
+                 'hayvancılık istatistikleri, canlı hayvan sayısı' + (f' ({ack})' if ack else '') +
+                 '; ırk, yaş ve cinsiyet kırılımlarının toplamı; yıl sonu (Aralık) değeri. Aralık değeri henüz yayımlanmamış içinde bulunulan yılda Haziran dönemi gösterilir.')
+    for ad, birim, nolar in URETIM:
+        kodlar = [hk[n] for n in nolar if n in hk]
+        gosterge(p.kod(ad), ad, birim, 'H', kodlar, 'hayvancılık istatistikleri, hayvansal üretim' + (' (çeşitlerin toplamı).' if len(kodlar) > 1 else '.'))
 
     # Birleşik göstergeye girmeyen bütün ürünler ve bütün alet-makine kalemleri de ayrı gösterge olur
     # (az yerde üretilen ürün ve az bulunan makineler de alınır; güncelliğini yitirmiş seriler ilce_gosterge/il_gosterge'de elenir).
