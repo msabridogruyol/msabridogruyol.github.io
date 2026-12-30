@@ -302,10 +302,10 @@
    "kaynak_id": "tuik_medas",
    "kaynak": "TÜİK Tarım İstatistikleri (MEDAS)",
    "url": "https://biruni.tuik.gov.tr/medas/",
-   "alindi": "2026-12-30T18:55:33Z",
+   "alindi": "2026-12-30T19:00:16Z",
    "durum": "tamam",
    "il_gosterge": 334,
-   "ilce_gosterge": 313,
+   "ilce_gosterge": 307,
    "yillar": [
     "2010",
     "2026"
@@ -328,12 +328,12 @@
     "Tütün üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 13. il 2016: 341 → 2400 → 265; 44. il 2019: 2681 → 72 → 2502; 49. il 2019: 160 → 7 → 165",
     "Kanola üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 17. il 2017: 11113 → 1655 → 8865; 11. il 2021: 539 → 42 → 498",
     "Fiğ (yeşil ot) üretimi: son verisi 2013 yılına ait; güncelliğini yitirmiş seri alınmadı.",
-    "Fiğ (yeşil ot) üretimi: son verisi 2013 yılına ait; güncelliğini yitirmiş seri alınmadı.",
+    "Fiğ (yeşil ot) üretimi: ilçe düzeyinde son veri 2013; yalnızca il düzeyinde alındı.",
     "Limon üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 8. il 2021: 20 → 129 → 18",
     "Kiraz üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 5. il 2014: 28880 → 4261 → 34390; 50. il 2014: 718 → 75 → 624; 56. il 2021: 66 → 902 → 93"
    ],
    "dosya": "tuik_medas.json",
-   "boyut": 22813768,
+   "boyut": 22200557,
    "ekler": [
     "tuik_medas_katalog.json",
     "tuik_medas_tarim_01.json",
@@ -418,7 +418,7 @@
     "tuik_medas_tarim_80.json",
     "tuik_medas_tarim_81.json"
    ],
-   "sure_sn": 658
+   "sure_sn": 152
   },
   "derbis": {
    "kaynak_id": "derbis",
@@ -804,5 +804,5 @@
    "sure_sn": 5
   }
  },
- "guncelleme": "2026-12-30T18:55:34Z"
+ "guncelleme": "2026-12-30T19:00:17Z"
 }
