@@ -1,0 +1,17 @@
+# Geçici: TÜİK MEDAS'a GitHub sunucularından erişilebiliyor mu? (test sonrası silinecek)
+name: Erişim testi
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          for u in "https://biruni.tuik.gov.tr/medas/?locale=tr" "https://cip.tuik.gov.tr/" "https://biruni.tuik.gov.tr/medas/zkau"; do
+            printf '%s -> ' "$u"; curl -s -o /tmp/o -m 30 -w '%{http_code} %{size_download}B %{time_total}s\n' "$u" || echo "HATA $?"
+          done
+          head -c 600 /tmp/o; echo
+          curl -s -m 30 "https://biruni.tuik.gov.tr/medas/?locale=tr" | grep -o 'zk[A-Za-z_.]*\|dtid[^,]*' | sort -u | head -20

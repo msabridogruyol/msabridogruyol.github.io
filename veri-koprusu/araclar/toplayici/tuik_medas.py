@@ -127,6 +127,23 @@ def topla(katalog, oturum, klasor=None):
         gosterge(p.kod('uretim', ad), f'{ad} üretimi', 'Ton', grup, kodlar,
                  'bitkisel üretim istatistikleri, üretim miktarı' + (f' ({", ".join(adlar)} toplamı).' if len(adlar) > 1 else '.'))
 
+    # Birleşik göstergeye girmeyen bütün ürünler ve bütün alet-makine kalemleri de ayrı gösterge olur
+    # (az yerde üretilen ürün ve az bulunan makineler de alınır; güncelliğini yitirmiş seriler ilce_gosterge/il_gosterge'de elenir).
+    birlesik_ad = {a for _, _, adlar in BIRLESIK for a in adlar}
+    for x in kat:
+        if x['kod'] in CIP_DE_VAR:
+            continue
+        if x['grup'] in ('T', 'M', 'S') and x['ad'] not in birlesik_ad:
+            gosterge(p.kod('uretim', x['ad']), f"{x['ad']} üretimi", x['birim'], x['grup'], [x['kod']],
+                     'bitkisel üretim istatistikleri, üretim miktarı.')
+        elif x['grup'] == 'A':
+            gosterge(p.kod('alet', x['ad']), f"{x['ad']} sayısı", 'Adet', 'A', [x['kod']],
+                     'tarımsal alet ve makine istatistikleri.')
+        elif x['grup'] in ('TR', 'BD'):
+            ad = x['ad'] if x['grup'] == 'TR' else x['ad']
+            gosterge(p.kod('alet', x['ad']), f"{ad} sayısı", 'Adet', x['grup'], [x['kod']],
+                     'tarımsal alet ve makine istatistikleri; tür ve güç ya da yaş grubuna göre.')
+
     # Ek: katalog ve il başına son yılın bütün dökümü
     # Son yıl: verisi büyük ölçüde yayımlanmış en yeni yıl (yayımlanmamış/eksik yılın il sayısı düşük kalır)
     sayi = {}
