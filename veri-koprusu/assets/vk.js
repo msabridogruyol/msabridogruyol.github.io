@@ -1502,7 +1502,7 @@
     $('il-themes').innerHTML = kartBolumleri(ST.ds.gostergeler, function (g, t) {
       var ys = VK.years(ST.ds, g.kod); if (!ys.length) return '';
       var y = ys[ys.length - 1], arr = VK.values(ST.ds, g.kod, y), v = arr ? arr[idx] : null, rk = VK.ranks(arr, g.yon), r = rk.r[idx];
-      if (v == null) return '';
+      if (v == null || (v === 0 && g.kategori === 'Tarım')) return '';
       var tr = VK.turkiye(ST.ds, g, y), extra;
       if (g.toplanabilir && tr && tr.v && v != null) extra = 'Türkiye\'nin ' + VK.pctEk(v / tr.v * 100, 2);
       else if (tr && v != null && tr.v != null) extra = trKarsi(v, tr.v, g);
@@ -1706,7 +1706,7 @@
         var k = a.gs.map(function (g) { return kart(g, t); }).filter(Boolean);
         if (!k.length) return '';
         var grid = '<div class="vk-kgrid">' + k.join('') + '</div>';
-        return t.altlar.length > 1 ? '<details class="vk-ilalt" open><summary><span>' + esc(a.ad) + '</span><small>' + k.length + ' gösterge</small></summary>' + grid + '</details>' : grid;
+        return t.altlar.length > 1 ? '<details class="vk-ilalt"' + (k.length <= 16 ? ' open' : '') + '><summary><span>' + esc(a.ad) + '</span><small>' + k.length + ' gösterge</small></summary>' + grid + '</details>' : grid;
       }).filter(Boolean);
       if (!ic.length) return;
       bolumler.push({ t: t, html: '<section class="vk-ilth" id="' + on + '-' + t.slug + '" style="--c:' + t.renk + '"><div class="vk-ilth__h"><span class="vk-tcard__ico">' + t.ikon + '</span><h2>' + esc(t.ad) + '</h2>' + (bas ? bas(t) : '') + '</div>' + ic.join('') + '</section>' });
@@ -2449,7 +2449,7 @@
       cards.push(durumKart('Köy sayısı', nf(koyler.length, 0), 'köy', ksum != null ? 'Köylerde ' + nf(ksum, 0) + ' kişi (' + ky + ')' + (nSon && ky === nYs[nYs.length - 1] ? ', ilçe nüfusunun ' + VK.pctEk(ksum / nSon * 100, 1) : '') : '', null, '#6b8e23'));
     }
     var kart = function (g) {
-      var ys = VK.ilceYears(det, g.kod), y = ys[ys.length - 1], m = VK.ilceVals(det, g.kod, y) || {}, v = m[x.kod]; if (v == null) return '';
+      var ys = VK.ilceYears(det, g.kod), y = ys[ys.length - 1], m = VK.ilceVals(det, g.kod, y) || {}, v = m[x.kod]; if (v == null || (v === 0 && g.kategori === 'Tarım')) return '';
       var rk = VK.ilceRanks(m, g.yon), r = rk.r[x.kod], m0 = VK.ilceVals(det, g.kod, ys[0]) || {};
       var ch = ys.length > 1 && yuzdeAnlamli(v, m0[x.kod]) ? (v - m0[x.kod]) / m0[x.kod] * 100 : null;
       var tone = ch == null || !g.yon || g.yon === 'notr' ? '' : ((g.yon === 'yuksek_iyi') === (ch > 0) ? ' up' : ' down');
