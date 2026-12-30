@@ -302,21 +302,15 @@
    "kaynak_id": "tuik_medas",
    "kaynak": "TÜİK Tarım İstatistikleri (MEDAS)",
    "url": "https://biruni.tuik.gov.tr/medas/",
-   "alindi": "2026-12-04T07:10:30Z",
+   "alindi": "2026-12-30T18:55:33Z",
    "durum": "tamam",
-   "il_gosterge": 64,
-   "ilce_gosterge": 58,
+   "il_gosterge": 334,
+   "ilce_gosterge": 313,
    "yillar": [
     "2010",
     "2026"
    ],
    "mesajlar": [
-    "Büyükbaş hayvan sayısı: ilçe düzeyinde yeterli veri yok, alınmadı.",
-    "Küçükbaş hayvan sayısı: ilçe düzeyinde yeterli veri yok, alınmadı.",
-    "Sığır sayısı: ilçe düzeyinde yeterli veri yok, alınmadı.",
-    "Manda sayısı: ilçe düzeyinde yeterli veri yok, alınmadı.",
-    "Koyun sayısı: ilçe düzeyinde yeterli veri yok, alınmadı.",
-    "Keçi sayısı: ilçe düzeyinde yeterli veri yok, alınmadı.",
     "Çiğ süt üretimi: il düzeyinde yeterli veri yok, alınmadı.",
     "Çiğ süt üretimi: ilçe düzeyinde yeterli veri yok, alınmadı.",
     "Et tavuğu sayısı: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 19. il 2016: 337000 → 800 → 233000; 31. il 2018: 368000 → 55001 → 277900",
@@ -330,10 +324,16 @@
     "Mercimek üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 79. il 2014: 5585 → 1030 → 5796",
     "Ayçiçeği üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 77. il 2012: 80 → 3 → 70",
     "Şeker pancarı üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 54. il 2015: 47706 → 4500 → 35890; 45. il 2018: 242 → 4415 → 184; 81. il 2018: 553 → 81 → 417",
-    "Patates üretimi: 1 hatalı değer çıkarıldı."
+    "Patates üretimi: 1 hatalı değer çıkarıldı.",
+    "Tütün üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 13. il 2016: 341 → 2400 → 265; 44. il 2019: 2681 → 72 → 2502; 49. il 2019: 160 → 7 → 165",
+    "Kanola üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 17. il 2017: 11113 → 1655 → 8865; 11. il 2021: 539 → 42 → 498",
+    "Fiğ (yeşil ot) üretimi: son verisi 2013 yılına ait; güncelliğini yitirmiş seri alınmadı.",
+    "Fiğ (yeşil ot) üretimi: son verisi 2013 yılına ait; güncelliğini yitirmiş seri alınmadı.",
+    "Limon üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 8. il 2021: 20 → 129 → 18",
+    "Kiraz üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 5. il 2014: 28880 → 4261 → 34390; 50. il 2014: 718 → 75 → 624; 56. il 2021: 66 → 902 → 93"
    ],
    "dosya": "tuik_medas.json",
-   "boyut": 6416472,
+   "boyut": 22813768,
    "ekler": [
     "tuik_medas_katalog.json",
     "tuik_medas_tarim_01.json",
@@ -418,7 +418,7 @@
     "tuik_medas_tarim_80.json",
     "tuik_medas_tarim_81.json"
    ],
-   "sure_sn": 1629
+   "sure_sn": 658
   },
   "derbis": {
    "kaynak_id": "derbis",
@@ -804,5 +804,5 @@
    "sure_sn": 5
   }
  },
- "guncelleme": "2026-12-12T08:37:41Z"
+ "guncelleme": "2026-12-30T18:55:34Z"
 }
