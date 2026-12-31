@@ -755,7 +755,7 @@
    "kaynak_id": "tuik_bulten",
    "kaynak": "TÜİK Haber Bültenleri İl Tabloları",
    "url": "https://veriportali.tuik.gov.tr",
-   "alindi": "2026-12-31T10:50:47Z",
+   "alindi": "2026-12-31T10:54:55Z",
    "durum": "tamam",
    "il_gosterge": 25,
    "ilce_gosterge": 0,
@@ -774,14 +774,21 @@
     "Kütüphane İstatistikleri: 5 dönem okundu.",
     "Kültürel Miras İstatistikleri: 5 dönem okundu.",
     "Ölüm ve Ölüm Nedeni İstatistikleri: 7 dönem okundu.",
+    "Cezaevine giren hükümlü (suçun işlendiği ile göre): son verisi 2020 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
+    "Cezaevine giren hükümlü: öldürme (suçun işlendiği il): son verisi 2020 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
+    "Cezaevine giren hükümlü: yaralama (suçun işlendiği il): son verisi 2020 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
+    "Cezaevine giren hükümlü: hırsızlık (suçun işlendiği il): son verisi 2020 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
+    "Cezaevine giren hükümlü: dolandırıcılık (suçun işlendiği il): son verisi 2020 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
     "Cezaevine giren hükümlü: dolandırıcılık (suçun işlendiği il): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 9. il 2012: 64 → 4 → 50; 45. il 2012: 65 → 6 → 74",
+    "Cezaevine giren hükümlü: uyuşturucu suçları (suçun işlendiği il): son verisi 2020 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
     "Ceza İnfaz Kurumu İstatistikleri: \"İBBS, 3. Düzeyde, Suç Türü ve Suçun İşlendiği ile Göre Ceza İnfaz Kuru\" okundu (60 gösterge-yıl).",
+    "Cezaevine giren hükümlü (ikamet iline göre): son verisi 2020 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
     "Ceza İnfaz Kurumu İstatistikleri: \"İBBS 3. Düzeyde, Daimi İkametgah ve Suç Türüne Göre Ceza İnfaz Kurumun\" okundu (10 gösterge-yıl)."
    ],
    "dosya": "tuik_bulten.json",
-   "boyut": 71345,
+   "boyut": 73037,
    "ekler": [],
-   "sure_sn": 59
+   "sure_sn": 53
   },
   "turkpatent": {
    "kaynak_id": "turkpatent",
@@ -876,5 +883,5 @@
    "sure_sn": 69
   }
  },
- "guncelleme": "2026-12-31T10:50:47Z"
+ "guncelleme": "2026-12-31T10:54:55Z"
 }
