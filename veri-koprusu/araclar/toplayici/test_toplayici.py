@@ -746,7 +746,7 @@ def test_eski_seri():
         kontrol('eski seri: 2018 biten seri 2026da eski', ortak.eski_seri_mi({'2010': 1, '2018': 2}, 2026) and not ortak.eski_seri_mi({'2019': 1}, 2026))
         p = ortak.Paket('x', 'X', 'https://x', 'x_')
         ok = p.il_gosterge({'kod': 'x_a', 'ad': 'A'}, {2010: {i: i for i in range(1, 82)}})
-        kontrol('eski seri: Paket almaz', not ok and not p.d['gostergeler'] and any('güncelliğini' in m for m in p.d['mesajlar']), str(p.d.get('mesajlar')))
+        kontrol('eski seri: Paket uyarıyla alır', ok and p.d['gostergeler'][0].get('guncel_degil') == 2010 and 'güncellenmiyor' in p.d['gostergeler'][0]['aciklama'], str(p.d.get('mesajlar')))
     finally:
         ortak.ESKI_SERI_YAS = 100
 

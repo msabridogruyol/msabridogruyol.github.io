@@ -1623,3 +1623,9 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 .vk-oransec.is-on select{border-color:var(--wine);color:var(--wine-ink);background:var(--surface)}
 .vk-oransec.is-on .vk-oransec__ok{color:var(--wine-ink)}
 @media (max-width:560px){.vk-oransec{width:100%}.vk-oransec__kutu{margin-left:auto}.vk-oransec select{min-width:0}}
+
+/* Artık güncellenmeyen seri uyarısı */
+.vk-eski{display:inline-block;margin-left:.35em;padding:.05em .45em;border-radius:999px;font-size:.72em;font-weight:600;line-height:1.5;
+  color:#8a4b00;background:#fff1d6;border:1px solid #f0c987;vertical-align:middle;white-space:nowrap}
+.vk-eski--not{white-space:normal;margin-left:.25em;font-weight:500;border-radius:6px}
+[data-theme="dark"] .vk-eski{color:#ffd28a;background:#3a2a10;border-color:#6b4d1a}

@@ -410,11 +410,35 @@ def kopya_denetle(d):
 KAMU_ALT = {'Vergi gelirleri', 'Merkezi yönetim', 'Yerel yönetim bütçeleri'}
 
 
+AFET_KAZA = 'Afet ve kaza'
+
+
+def afet_alt(g):
+    """Afet ve kaza temasına giren göstergenin alt başlığı (girmiyorsa None)."""
+    kod, ad = g.get('kod') or '', g.get('ad') or ''
+    if kod.startswith('dask_'):
+        return 'Deprem sigortası'
+    if kod.startswith('afad_') or re.search(r'\bdeprem', ad, re.I) and kod.startswith(('afad', 'trm_afad')):
+        return 'Deprem'
+    if kod.startswith('ogm_yangin') or re.search(r'orman yangın', ad, re.I):
+        return 'Yangın'
+    if kod.startswith(('trafik_', 'cip_kaza_', 'cip_ilce_kaza_', 'tuik_trafik_kaza')) or re.search(r'trafik kaza|ölümlü yaralanmalı', ad, re.I):
+        return 'Trafik kazaları'
+    return None
+
+
 def tema_duzelt(g):
     """Göstergenin temasını ortak kurallara göre düzeltir; değiştiyse açıklama döndürür."""
     eski, ad, alt = g.get('kategori'), g.get('ad') or '', g.get('alttema') or ''
     yeni = eski
-    if alt in KAMU_ALT:
+    af = afet_alt(g)
+    if af:
+        yeni = AFET_KAZA
+        if g.get('alttema') != af:
+            g['alttema'] = af
+            if yeni == eski:
+                return f'alt başlık: {alt or "—"} → {af}'
+    elif alt in KAMU_ALT:
         yeni = 'Kamu maliyesi'
     elif alt == 'Gelişmişlik (SEGE)' or re.search(r'beşeri kalkınma', ad, re.I):
         yeni = 'Kalkınma'
@@ -428,6 +452,14 @@ def tema_duzelt(g):
 
 # Güncelliğini yitirmiş seriler alınmaz: son yılı bu yıldan 7 yıl önceden eski olan (2026'da 2018 ve öncesinde biten)
 ESKI_SERI_YAS = 7
+
+
+def eski_isaretle(g, son):
+    """Kaynağın artık yayımlamadığı seri: sitede "güncellenmiyor" uyarısıyla gösterilir."""
+    g['guncel_degil'] = int(son)
+    uyari = f'Bu veri kaynakta artık güncellenmiyor; son yayımlanan yıl {son}.'
+    if uyari not in (g.get('aciklama') or ''):
+        g['aciklama'] = ((g.get('aciklama') or '').rstrip() + ' ' + uyari).strip()
 
 
 def eski_seri_mi(yillar, bugun=None):
@@ -486,10 +518,9 @@ class Paket:
             self.mesaj(f'{g["ad"]}: il düzeyinde yeterli veri yok, alınmadı.')
             self.kodlar.discard(g['kod'])
             return False
-        if eski_seri_mi(out):
-            self.mesaj(f'{g["ad"]}: son verisi {max(out)} yılına ait; güncelliğini yitirmiş seri alınmadı.')
-            self.kodlar.discard(g['kod'])
-            return False
+        if eski_seri_mi(out) or g.get('guncel_degil'):
+            eski_isaretle(g, max(int(y) for y in out))
+            self.mesaj(f'{g["ad"]}: son verisi {max(out)} yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.')
         sabit = {v for a in out.values() for v in a if v is not None}
         if len(sabit) <= 1 and max(sum(1 for v in a if v is not None) for a in out.values()) >= 20:
             self.mesaj(f'{g["ad"]}: bütün il ve yıllarda aynı değer ({next(iter(sabit), "—")}); bilgi taşımadığı için alınmadı.')
@@ -522,9 +553,9 @@ class Paket:
         if not out:
             self.mesaj(f'{g["ad"]}: ilçe düzeyinde yeterli veri yok, alınmadı.')
             return False
-        if eski_seri_mi(out):
-            self.mesaj(f'{g["ad"]}: son verisi {max(out)} yılına ait; güncelliğini yitirmiş seri alınmadı.')
-            return False
+        if eski_seri_mi(out) or g.get('guncel_degil'):
+            eski_isaretle(g, max(int(y) for y in out))
+            self.mesaj(f'{g["ad"]} (ilçe): son verisi {max(out)} yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.')
         g['yon'] = YON.get(g.get('yon') or 'notr', g.get('yon') or 'notr')
         g.setdefault('toplanabilir', False)
         if self.d.get('url', '').startswith('http'):

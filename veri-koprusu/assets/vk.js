@@ -33,6 +33,9 @@
     if (yuzdeAnlamli(v, trv) && (v - trv) / trv * 100 >= 1000) { var k = v / trv; return 'Türkiye\'nin ' + nf(k, k < 10 ? 1 : 0) + ' katı'; }
     return 'Türkiye\'ye göre ' + farkMetin(v, trv, g);
   }
+  // Kaynağın artık yayımlamadığı seri: kartta ve gösterge başlığında uyarı
+  function eskiRozet(g) { return g && g.guncel_degil ? ' <span class="vk-eski" title="Bu veri kaynakta artık güncellenmiyor; son yayımlanan yıl ' + g.guncel_degil + '.">Güncellenmiyor</span>' : ''; }
+  function eskiNot(g) { return g && g.guncel_degil ? ' <span class="vk-eski vk-eski--not">Bu veri kaynakta artık güncellenmiyor; son yayımlanan yıl ' + g.guncel_degil + '.</span>' : ''; }
   function yilBeri(y) { return VK.de(y) + 'n beri'; }   // 2010'dan beri, 2000'den beri
 
   var ST = { ds: null, map: null, temalar: [], tema: null, g: null, yi: null, il: 2, cmp: '', mode: '2d', dir: 'top', sort: { k: 'sira', asc: true } };
@@ -42,7 +45,7 @@
      ------------------------------------------------------------------ */
   // Tema renkleri: her tema kendi rengiyle tanınır (sekme, başlık bandı, kartlar, harita). Sıra önemli: ilk eşleşen kazanır.
   var COLORS = [
-    ['guvenlik', '#0E7C86'], ['egitim', '#1F6FD1'], ['saglik', '#C2334D'], ['nufus', '#6A4FD3'], ['ekonomi', '#D9682F'],
+    ['afet', '#A8432A'], ['guvenlik', '#0E7C86'], ['egitim', '#1F6FD1'], ['saglik', '#C2334D'], ['nufus', '#6A4FD3'], ['ekonomi', '#D9682F'],
     ['kultur', '#9C4FB8'], ['cevre', '#2E8B57'], ['istihdam', '#A87B00'], ['sosyal', '#C2457A'], ['ulasim', '#4A5D78'],
     ['tarim', '#6B8E23'], ['turizm', '#0A9CC2'], ['finans', '#24508C'], ['konut', '#8A5A3C'], ['sanayi', '#7A5C3E'],
     ['adalet', '#5B5F75'], ['enerji', '#E07B00'], ['sivil', '#8E3B5E'], ['bilim', '#0B6E4F'], ['kalkinma', '#E0533D'], ['kamu', '#356D8C']
@@ -56,7 +59,8 @@
     istihdam: 'Sigortalı çalışanlar, iş yerleri, işsizlik ve işgücü piyasasına ilişkin göstergeler.',
     sosyal: 'Emekli ve hak sahipleri, sosyal yardımlar ve sosyal güvenlik kapsamı.',
     cevre: 'Su, atık, hava ve arazi kullanımına ilişkin çevre göstergeleri.',
-    ulasim: 'Taşıt sayıları, karayolu, trafik kazaları ve ulaşım altyapısı.',
+    ulasim: 'Taşıt sayıları, karayolu, havalimanları ve ulaşım altyapısı.',
+    afet: 'Depremler, zorunlu deprem sigortası (DASK), trafik kazaları ve orman yangınları; il ve ilçelerin risk görünümü.',
     kultur: 'Sinema, tiyatro, müze, kütüphane ve kültürel etkinliklere katılım.',
     konut: 'Konut satışları, yapı izinleri ve konut stokuna ilişkin göstergeler.',
     tarim: 'Tarım alanı, bitkisel üretim, hayvancılık ve tarımsal makine istatistikleri.',
@@ -89,6 +93,7 @@
     sivil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="16" r="2.2"/><circle cx="19" cy="16" r="2.2"/><path d="M12 7.2v4.3M10.2 12.8l-3.4 1.9M13.8 12.8l3.4 1.9"/><circle cx="12" cy="12.5" r="1.3"/></svg>',
     kalkinma: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20v-5h4v5M10 20v-9h4v9M15 20V6h4v14"/></svg>',
     kamu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
+    afet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
     enerji: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
     genel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
   };
@@ -903,7 +908,7 @@
     });
     var sel = $('map').querySelector('path.is-sel'); if (sel) sel.parentNode.appendChild(sel);
     $('map-title').textContent = g.ad;
-    $('map-meta').innerHTML = esc(curYear() + (g.birim ? ', ' + g.birim : '')) + '. ' + kaynakLink(g);
+    $('map-meta').innerHTML = esc(curYear() + (g.birim ? ', ' + g.birim : '')) + '. ' + kaynakLink(g) + eskiNot(g);
     document.querySelectorAll('[data-kaynak="tema"]').forEach(function (p) { p.innerHTML = kaynakLink(g); });
     var st = VK.stats(ST.arr), edges = st ? [st.min].concat(br, [st.max]) : [];
     $('legend').innerHTML = st && iy ? cols.map(function (c, k) {
@@ -1506,7 +1511,7 @@
       var tr = VK.turkiye(ST.ds, g, y), extra;
       if (g.toplanabilir && tr && tr.v && v != null) extra = 'Türkiye\'nin ' + VK.pctEk(v / tr.v * 100, 2);
       else if (tr && v != null && tr.v != null) extra = trKarsi(v, tr.v, g);
-      return '<article class="vk-k" data-tema="' + t.slug + '" data-g="' + g.kod + '" data-track="İl kartı: ' + esc(g.ad) + '" tabindex="0"><span class="vk-k__l">' + esc(g.ad) + ' <small>' + y + '</small></span><span class="vk-k__v">' + VK.fmt(v, g, true) + '<small>' + esc(g.birim || '') + '</small></span>' +
+      return '<article class="vk-k" data-tema="' + t.slug + '" data-g="' + g.kod + '" data-track="İl kartı: ' + esc(g.ad) + '" tabindex="0"><span class="vk-k__l">' + esc(g.ad) + ' <small>' + y + '</small>' + eskiRozet(g) + '</span><span class="vk-k__v">' + VK.fmt(v, g, true) + '<small>' + esc(g.birim || '') + '</small></span>' +
         '<div class="vk-k__sira"><span>Türkiye\'de ' + (r ? siraRozet(r, rk.n, tierOf(g, r, rk.n), rk.n + ' il içinde sıra (' + y + ')') : '—') + '</span>' + (extra ? '<span>' + esc(extra) + '</span>' : '') + '</div>' + spark(ilSeries(g, idx).vals, t.renk, 200, 34) + '<span class="vk-k__kay">' + kaynakLink(g) + '</span></article>';
     }, 'il', function (t) { return '<a href="#/tema/' + t.slug + '?il=' + il.slug + '" data-track="İl: temayı haritada aç">Haritada gör</a>'; });
     $('il-themes').onclick = function (e) { if (e.target.closest('a')) return; var k = e.target.closest('.vk-k'); if (k) setHash('tema/' + k.dataset.tema, { g: k.dataset.g, il: il.slug }); };
@@ -2267,7 +2272,7 @@
     svg.addEventListener('mouseleave', function () { ST.tipLock = false; hideTip(); });
     svg.addEventListener('click', function (e) { var p = e.target.closest('path[data-k]'); if (p) { hideTip(); popIlce(VK.ilceByKod[+p.dataset.k], e); } });
     $('ilce-map-title').textContent = has ? g.ad + ', ' + il.ad + ' ilçeleri' : il.ad + ' ilçeleri';
-    $('ilce-map-meta').innerHTML = has ? esc(y + (g.birim ? ', ' + g.birim : '')) + '. ' + kaynakLink(g) : 'Sınırlar: OCHA / HDX';
+    $('ilce-map-meta').innerHTML = has ? esc(y + (g.birim ? ', ' + g.birim : '')) + '. ' + kaynakLink(g) + eskiNot(g) : 'Sınırlar: OCHA / HDX';
     document.querySelectorAll('[data-kaynak="ilce"]').forEach(function (p) { p.innerHTML = has ? kaynakLink(g) : ''; });
     var st = has ? VK.stats(arr) : null, edges = st ? [st.min].concat(br, [st.max]) : [];
     $('ilce-legend').innerHTML = st ? cols.map(function (c, k) { return '<span><i style="background:' + c + '"></i>' + VK.fmt(edges[k], g, true) + '–' + VK.fmt(edges[k + 1], g, true) + '</span>'; }).join('') + (arr.some(function (x) { return x == null; }) ? '<span><i class="na"></i>Veri yok</span>' : '') : '';
@@ -2454,7 +2459,7 @@
       var ch = ys.length > 1 && yuzdeAnlamli(v, m0[x.kod]) ? (v - m0[x.kod]) / m0[x.kod] * 100 : null;
       var tone = ch == null || !g.yon || g.yon === 'notr' ? '' : ((g.yon === 'yuksek_iyi') === (ch > 0) ? ' up' : ' down');
       var tr = VK.ilceTrSira(det, g.kod, x.kod);
-      return '<article class="vk-k vk-k--d" data-g="' + g.kod + '" tabindex="0" style="--c:' + katRenk(g.kategori) + '" data-track="İlçe kartı: ' + esc(g.ad) + '"><span class="vk-k__l">' + esc(g.ad) + ' <small>' + y + '</small></span><span class="vk-k__v">' + VK.fmt(v, g, true) + '<small>' + esc(g.birim || '') + '</small></span>' +
+      return '<article class="vk-k vk-k--d" data-g="' + g.kod + '" tabindex="0" style="--c:' + katRenk(g.kategori) + '" data-track="İlçe kartı: ' + esc(g.ad) + '"><span class="vk-k__l">' + esc(g.ad) + ' <small>' + y + '</small>' + eskiRozet(g) + '</span><span class="vk-k__v">' + VK.fmt(v, g, true) + '<small>' + esc(g.birim || '') + '</small></span>' +
         '<div class="vk-k__sira"><span>' + esc(il.ad) + ' içinde ' + siraRozet(r, rk.n, tierOf(g, r, rk.n), trEk(il.ad, 'in') + ' ' + rk.n + ' ilçesi içinde sıra (' + y + ')') + '</span>' +
         (tr ? '<span>Türkiye\'de ' + siraRozet(tr.r, tr.n, tierOf(g, tr.r, tr.n), 'Türkiye\'deki ' + tr.n + ' ilçe içinde sıra (' + tr.y + ')') + (tr.y !== +y ? ' <small>' + tr.y + '</small>' : '') + '</span>' : '') + '</div>' +
         (ch != null ? '<div class="vk-k__row"><span class="vk-chg' + tone + '">' + pctf(ch) + ' ' + yilBeri(ys[0]) + '</span></div>' : '') +
