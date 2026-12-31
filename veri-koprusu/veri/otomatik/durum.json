@@ -835,7 +835,7 @@
    "kaynak_id": "trafik_kaza",
    "kaynak": "Trafik İstatistik Bültenleri (Emniyet ve Jandarma)",
    "url": "https://www.trafik.gov.tr/istatistikler37",
-   "alindi": "2026-12-31T03:19:23Z",
+   "alindi": "2026-12-31T03:22:46Z",
    "durum": "kismi",
    "il_gosterge": 3,
    "ilce_gosterge": 0,
@@ -845,14 +845,16 @@
    ],
    "mesajlar": [
     "EGM yılları: 2023, 2024, 2025",
-    "Jandarma 2023 Aralık bülteninde il tablosu okunamadı (https://jandarma.gov.tr/kurumlar/jandarma.gov.tr/Jandarma/Genel/istatistik/2023/aralik.pdf).",
+    "Jandarma 2023 Aralık bülteninde il tablosu bulunamadı (1 PDF denendi).",
     "Jandarma yılları: 2022, 2024, 2025"
    ],
    "dosya": "trafik_kaza.json",
-   "boyut": 5283,
-   "ekler": [],
-   "sure_sn": 79
+   "boyut": 5229,
+   "ekler": [
+    "trafik_kaza_ham.json"
+   ],
+   "sure_sn": 68
   }
  },
- "guncelleme": "2026-12-31T03:19:23Z"
+ "guncelleme": "2026-12-31T03:22:46Z"
 }
