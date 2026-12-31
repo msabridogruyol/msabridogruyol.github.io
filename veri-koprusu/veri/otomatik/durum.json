@@ -887,7 +887,7 @@
    "kaynak_id": "ysk",
    "kaynak": "YSK Açık Veri Portalı seçim sonuçları",
    "url": "https://acikveri.ysk.gov.tr",
-   "alindi": "2026-12-31T11:20:39Z",
+   "alindi": "2026-12-31T11:24:52Z",
    "durum": "kismi",
    "il_gosterge": 45,
    "ilce_gosterge": 0,
@@ -896,10 +896,10 @@
     "2024"
    ],
    "mesajlar": [
-    "12 Haziran 2011 Milletvekili Genel Seçimi: 78 il, 16 parti/aday.",
-    "1 Kasım 2015 Milletvekili Genel Seçimi: 78 il, 17 parti/aday.",
-    "24 Haziran 2018 Milletvekili Genel Seçimi: 77 il, 11 parti/aday.",
-    "14 Mayıs 2023 Milletvekili Genel Seçimi: 77 il, 30 parti/aday.",
+    "12 Haziran 2011 Milletvekili Genel Seçimi: 81 il, 16 parti/aday.",
+    "1 Kasım 2015 Milletvekili Genel Seçimi: 81 il, 17 parti/aday.",
+    "24 Haziran 2018 Milletvekili Genel Seçimi: 81 il, 11 parti/aday.",
+    "14 Mayıs 2023 Milletvekili Genel Seçimi: 81 il, 30 parti/aday.",
     "10 Ağustos 2014 Cumhurbaşkanı Seçimi: 81 il, 3 parti/aday.",
     "24 Haziran 2018 Cumhurbaşkanı Seçimi: 81 il, 6 parti/aday.",
     "14 Mayıs 2023 Cumhurbaşkanı Seçimi (birinci oylama): 81 il, 4 parti/aday.",
@@ -910,20 +910,20 @@
     "31 Mart 2024 Mahalli İdareler Genel Seçimi: 81 il, 34 parti/aday.",
     "12 Eylül 2010 Halkoylaması: 81 il, 2 parti/aday.",
     "16 Nisan 2017 Halkoylaması: 81 il, 2 parti/aday.",
-    "Kayıtlı seçmen sayısı: il toplamı Türkiye değerini tutmuyor: 2011 (0.69), 2015 (0.68) (yanlış sütun ya da eksik il olabilir)",
     "Milletvekili seçimi oy oranı: HDP: son verisi 2018 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
     "Milletvekili seçimi oy oranı: SAADET: son verisi 2018 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
     "Cumhurbaşkanı seçimi oy oranı: EKMELEDDİN MEHMET İHSANOĞLU: son verisi 2014 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
     "Cumhurbaşkanı seçimi oy oranı: MERAL AKŞENER: son verisi 2018 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
-    "Cumhurbaşkanı seçimi oy oranı: MUHARREM İNCE: 2018→2023 arasında değerler topluca 0.0204 katına değişiyor; birim ya da sütun kayması olabilir"
+    "Cumhurbaşkanı seçimi oy oranı: MUHARREM İNCE: 2018→2023 arasında değerler topluca 0.0204 katına değişiyor; birim ya da sütun kayması olabilir",
+    "Cumhurbaşkanı seçimi oy oranı: SELAHATTİN DEMİRTAŞ: son verisi 2018 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı."
    ],
    "dosya": "ysk.json",
-   "boyut": 80904,
+   "boyut": 80877,
    "ekler": [
     "ysk_secimler.json"
    ],
    "sure_sn": 10
   }
  },
- "guncelleme": "2026-12-31T11:20:39Z"
+ "guncelleme": "2026-12-31T11:24:52Z"
 }
