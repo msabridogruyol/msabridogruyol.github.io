@@ -16,7 +16,10 @@ import html as _h
 import re
 from urllib.parse import urljoin
 
-from ortak import Paket, getir, il_plaka, norm
+import json
+import os
+
+from ortak import CIKTI, Paket, getir, il_plaka, norm
 
 EGM = 'https://www.trafik.gov.tr'
 EGM_AYLIK = EGM + '/kurumlar/trafik.gov.tr/04-Istatistik/Aylik'
@@ -109,22 +112,31 @@ def pdf_getir(s, adaylar):
     return None, None
 
 
-def jgk_adresi(s, y):
+def jgk_adresleri(s, y):
+    """Yılın Aralık sayfalarındaki PDF'ler; adında 'trafik' geçenler önce, asayiş bültenleri sonda."""
     t = _h.unescape(getir(s, f'{JGK}/{y}-yili-verileri', timeout=60).text)
-    m = re.search(r'href="([^"]+)"[^>]*>\s*(?:<[^>]+>\s*)*' + str(y) + r'(?: Yılı)? Aralık Ayı', t)
-    if not m:
-        return None
-    sayfa = urljoin(f'{JGK}/', m.group(1))
-    t2 = _h.unescape(getir(s, sayfa, timeout=60).text)
-    pdf = re.findall(r'href="([^"]+\.pdf)"', t2, re.I)
-    pdf = [p for p in pdf if 'kurumlar/jandarma.gov.tr' in p] or pdf
-    pdf = [p for p in pdf if re.search(r'trafik', p, re.I)] or [p for p in pdf if not re.search(r'asayi', p, re.I)]
-    return urljoin(sayfa, pdf[0]) if pdf else None
+    sayfalar = [urljoin(f'{JGK}/', m.group(1)) for m in
+                re.finditer(r'href="([^"]+)"[^>]*>\s*(?:<[^>]+>\s*)*' + str(y) + r'(?: Yılı)? Aralık Ayı', t)]
+    pdf = []
+    for sayfa in dict.fromkeys(sayfalar):
+        t2 = _h.unescape(getir(s, sayfa, timeout=60).text)
+        pdf += [urljoin(sayfa, p) for p in re.findall(r'href="([^"]+\.pdf)"', t2, re.I) if 'kurumlar/jandarma.gov.tr' in p or p.startswith('/')]
+    pdf = list(dict.fromkeys(pdf))
+    return sorted(pdf, key=lambda p: (0 if re.search(r'trafik', p, re.I) else 2 if re.search(r'asayi', p, re.I) else 1))
 
 
 def topla(katalog, s, klasor=None):
     p = Paket('trafik_kaza', 'Trafik İstatistik Bültenleri (Emniyet ve Jandarma)', EGM + '/istatistikler37', 'trafik_')
+    # Daha önce okunmuş yıllar korunur: EGM sitesi yalnızca son 12 ayın bültenini listeler
     egm, jgk = {}, {}
+    try:
+        ham = json.load(open(os.path.join(CIKTI, 'trafik_kaza_ham.json'), encoding='utf-8'))
+        for hedef, k in ((egm, 'egm'), (jgk, 'jgk')):
+            for y, t in ham.get(k, {}).items():
+                hedef[int(y)] = {int(pl): tuple(v) for pl, v in t.items()}
+    except Exception:  # noqa: BLE001
+        pass
+    onceki = (set(egm), set(jgk))
     for y, adaylar in sorted(egm_adresleri(s).items()):
         u, icerik = pdf_getir(s, adaylar)
         if not icerik:
@@ -137,18 +149,24 @@ def topla(katalog, s, klasor=None):
     p.mesaj('EGM yılları: ' + (', '.join(map(str, sorted(egm))) or 'yok'))
     for y in range(ILK_YIL, dt.date.today().year):
         try:
-            u = jgk_adresi(s, y)
+            adaylar = jgk_adresleri(s, y)
         except Exception:  # noqa: BLE001
-            u = None
-        if not u:
-            continue
-        u, icerik = pdf_getir(s, [u])
-        t = yil_tablosu(icerik) if icerik else None
+            adaylar = []
+        t = None
+        for u in adaylar:
+            u, icerik = pdf_getir(s, [u])
+            t = yil_tablosu(icerik) if icerik else None
+            if t:
+                break
         if t:
             jgk[y] = t
-        elif icerik:
-            p.mesaj(f'Jandarma {y} Aralık bülteninde il tablosu okunamadı ({u}).', True)
+        elif adaylar and y not in jgk:
+            p.mesaj(f'Jandarma {y} Aralık bülteninde il tablosu bulunamadı ({len(adaylar)} PDF denendi).', True)
     p.mesaj('Jandarma yılları: ' + (', '.join(map(str, sorted(jgk))) or 'yok'))
+    if onceki != (set(), set()):
+        p.mesaj(f'Önceki çalışmalardan korunan yıllar: EGM {sorted(onceki[0])}, Jandarma {sorted(onceki[1])}')
+    p.ek('ham', {'egm': {y: {pl: list(v) for pl, v in t.items()} for y, t in egm.items()},
+                 'jgk': {y: {pl: list(v) for pl, v in t.items()} for y, t in jgk.items()}})
     yillar = sorted(set(egm) & set(jgk))
     if not yillar:
         raise RuntimeError('Emniyet ve Jandarma bültenlerinin ortak yılı bulunamadı.')
