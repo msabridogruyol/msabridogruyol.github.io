@@ -53,6 +53,23 @@
       b.addEventListener('click', function () { n.scrollBy({ left: +b.dataset.yon * Math.max(200, n.clientWidth * 0.7), behavior: 'smooth' }); });
     });
     temaKaydirDurum();
+    tumTemaKur();
+  }
+  /* Tüm temalar: şeridin sağındaki düğme bütün temaları tek bakışta gösteren bir liste açar */
+  function tumTemaKur() {
+    var b = $('themes-tum-ac'), p = $('themes-tum'); if (!b || !p || b._kur) return;
+    b._kur = true;
+    function kapat(odak) { if (p.hidden) return; p.hidden = true; b.setAttribute('aria-expanded', 'false'); if (odak) b.focus(); }
+    function ac() {
+      p.innerHTML = $('themes').innerHTML;
+      p.hidden = false; b.setAttribute('aria-expanded', 'true');
+      var s = p.querySelector('[aria-current="page"]') || p.querySelector('a'); if (s) s.focus();
+    }
+    b.addEventListener('click', function () { p.hidden ? ac() : kapat(true); });
+    p.addEventListener('click', function (e) { if (e.target.closest('a')) kapat(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') kapat(true); });
+    document.addEventListener('click', function (e) { if (!p.hidden && !p.contains(e.target) && !b.contains(e.target)) kapat(false); });
+    window.addEventListener('hashchange', function () { kapat(false); });
   }
   function temaGoster(tab) {
     var n = $('themes'); if (!n || !tab) return;
