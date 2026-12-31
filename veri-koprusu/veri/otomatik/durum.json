@@ -802,7 +802,42 @@
    "boyut": 51866,
    "ekler": [],
    "sure_sn": 5
+  },
+  "dask": {
+   "kaynak_id": "dask",
+   "kaynak": "DASK Zorunlu Deprem Sigortası İstatistikleri",
+   "url": "https://www.dask.gov.tr/tr/faaliyet-raporlari",
+   "alindi": "2026-12-31T03:16:16Z",
+   "durum": "tamam",
+   "il_gosterge": 4,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2010",
+    "2025"
+   ],
+   "mesajlar": [
+    "2008 raporunda il tablosu okunamadı (0 il).",
+    "2009 raporunda il tablosu okunamadı (0 il).",
+    "2013 raporunda il tablosu okunamadı (0 il).",
+    "2016 raporunda il tablosu okunamadı (0 il).",
+    "2017 raporunda il tablosu okunamadı (0 il).",
+    "2020 raporunda il tablosu okunamadı (0 il).",
+    "2021 raporunda il tablosu okunamadı (0 il).",
+    "2023 raporunda il tablosu okunamadı (0 il).",
+    "Okunan yıllar: 2010, 2011, 2012, 2014, 2015, 2018, 2019, 2022, 2024, 2025"
+   ],
+   "dosya": "dask.json",
+   "boyut": 21360,
+   "ekler": [],
+   "sure_sn": 90
+  },
+  "trafik_kaza": {
+   "kaynak_id": "trafik_kaza",
+   "kaynak": "Emniyet ve Jandarma Trafik İstatistik Bültenleri",
+   "durum": "hata",
+   "son_deneme": "2026-12-31T03:15:16Z",
+   "son_hata": "Emniyet ve Jandarma bültenlerinin ortak yılı bulunamadı."
   }
  },
- "guncelleme": "2026-12-30T19:00:17Z"
+ "guncelleme": "2026-12-31T03:16:16Z"
 }
