@@ -91,8 +91,10 @@ def egm_adresleri(s):
         yy = str(y)[2:]
         adlar = [f'Aralik-{y}', f'Aralik_{y}', 'ARALIK', f'ARALIK-{y}', f'ARALIK_{y}', f'Aralik{y}', f'Aralik{yy}', f'aralik{yy}',
                  f'Aralik-{yy}', f'aralik-{y}', f'aralik_{y}', 'Aralik', f'Aral%C4%B1k-{y}', f'Aral%C4%B1k_{y}', f'{y}-Aralik', f'Aralik-{y}(1)']
+        adlar += [f'Aralik{yy}(1)', f'ARALIK{yy}', f'Aralik-{y}-1']
         out.setdefault(y, [])
-        out[y] += [f'{EGM_AYLIK}/{y}12/{a}.pdf' for a in adlar if f'{EGM_AYLIK}/{y}12/{a}.pdf' not in out[y]]
+        for k in (f'{y}12', f'{y}12(1)'):
+            out[y] += [f'{EGM_AYLIK}/{k}/{a}.pdf' for a in adlar if f'{EGM_AYLIK}/{k}/{a}.pdf' not in out[y]]
     return out
 
 
@@ -116,6 +118,7 @@ def jgk_adresi(s, y):
     t2 = _h.unescape(getir(s, sayfa, timeout=60).text)
     pdf = re.findall(r'href="([^"]+\.pdf)"', t2, re.I)
     pdf = [p for p in pdf if 'kurumlar/jandarma.gov.tr' in p] or pdf
+    pdf = [p for p in pdf if re.search(r'trafik', p, re.I)] or [p for p in pdf if not re.search(r'asayi', p, re.I)]
     return urljoin(sayfa, pdf[0]) if pdf else None
 
 
