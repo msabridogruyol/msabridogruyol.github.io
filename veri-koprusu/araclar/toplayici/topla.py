@@ -56,6 +56,8 @@ import tuik_bulten  # noqa: E402
 import turkpatent  # noqa: E402
 import ticaret  # noqa: E402
 import hava  # noqa: E402
+import trafik_kaza  # noqa: E402
+import dask  # noqa: E402
 import saglik  # noqa: E402
 
 KAYNAKLAR = {
@@ -89,6 +91,8 @@ KAYNAKLAR = {
     'ticaret': ('Ticaret Bakanlığı Faaliyet İllerine Göre İhracat', ticaret.topla),
     'hava': ('Hava Kalitesi İzleme (SİM)', hava.topla),
     'saglik': ('Sağlık Bakanlığı Sağlık İstatistikleri Yıllığı', saglik.topla),
+    'trafik_kaza': ('Emniyet ve Jandarma Trafik İstatistik Bültenleri', trafik_kaza.topla),
+    'dask': ('DASK Zorunlu Deprem Sigortası İstatistikleri', dask.topla),
 }
 
 
