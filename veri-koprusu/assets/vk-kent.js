@@ -984,9 +984,10 @@
     if (l.indexOf(vars) < 0) vars = l[0];
     return { l: l, vars: vars };
   }
-  var TURLER = [['il', 'İl raporu'], ['ilce', 'İlçe raporu'], ['bolge', 'Bölge raporu'], ['turkiye', 'Türkiye raporu'], ['tema', 'Tema raporu']];
+  var TURLER = [['il', 'İl raporu'], ['ilce', 'İlçe raporu'], ['kars', 'Karşılaştırma raporu'], ['bolge', 'Bölge raporu'], ['turkiye', 'Türkiye raporu'], ['tema', 'Tema raporu']];
   function rota(o) {
     var y = o.yil ? '?yil=' + o.yil : '';
+    if (o.tur === 'kars') return '#/rapor/karsilastirma/' + (o.iller || []).map(function (i) { return VK.iller[i].slug; }).join(',');
     if (o.tur === 'tema') return '#/rapor/tema/' + (o.tema || I.ST.temalar[0].slug) + y;
     if (o.tur === 'turkiye') return '#/rapor/turkiye' + y;
     if (o.tur === 'bolge') return '#/rapor/bolge/' + o.bolge + y;
@@ -1016,6 +1017,7 @@
       if (t === 'il' || t === 'ilce') n.il = o.il != null ? o.il : (o.tur === 'bolge' ? bolgeler().filter(function (b) { return b.slug === o.bolge; })[0].uye[0] : (I.ST.il || 0));
       if (t === 'bolge') n.bolge = o.il != null ? slugTr(VK.iller[o.il].bolge) : bolgeler()[0].slug;
       if (t === 'tema') n.tema = I.ST.temalar[0].slug;
+      if (t === 'kars') { var b0 = o.il != null ? o.il : (I.ST.il || 0); n.iller = [b0].concat(I.benzerIller(b0).slice(0, 1)); }
       location.hash = rota(n);
     };
     if ($('kent-il')) $('kent-il').onchange = function () { git({ il: +this.value, ilce: null }); };
@@ -1031,6 +1033,7 @@
   function ciz(opt) {
     var kok = document.getElementById('kent'); if (!kok) return;
     var o = typeof opt === 'number' ? { tur: 'il', il: opt } : Object.assign({ tur: 'il' }, opt || {});
+    if (o.tur === 'kars') return karsCiz(kok, o);
     if (o.tur === 'ilce') {
       var il = VK.iller[o.il];
       return Promise.all([I.loadDetay(il.kod), I.ilceGeo(il.kod)]).then(function (r) {
@@ -1053,6 +1056,51 @@
     else { L = ilDuzey(); U = o.il; }
     ciz2(kok, o);
     return Promise.resolve();
+  }
+
+  /* ---------------------------------------------------------- karşılaştırma raporu
+     İki ile dört il: temel göstergeler, skor ve haritada karşılaştırma ekranda; PDF ayrıca bütün göstergeleri tema tablosuyla içerir. */
+  function karsCiz(kok, o) {
+    var ids = (o.iller || []).slice(0, I.KMAX);
+    if (!ids.length) ids = [I.ST.il || 0];
+    if (ids.length < 2) { var bz = I.benzerIller(ids[0]); if (bz[0] != null) ids.push(bz[0]); }
+    var pal = I.kPal(), git = function (l) { location.hash = rota({ tur: 'kars', iller: l }); };
+    var opt = function (v, t, s) { return '<option value="' + esc(String(v)) + '"' + (s ? ' selected' : '') + '>' + esc(t) + '</option>'; };
+    var h = '<div class="kent-arac"><a class="btn btn--sm" href="#/karsilastir?' + new URLSearchParams({ d: 'il', s: ids.map(function (i) { return VK.iller[i].slug; }).join(',') }) + '">← Karşılaştır sayfasında aç</a>';
+    h += '<label class="fld-inline"><span>Rapor</span><select id="kent-tur">' + TURLER.map(function (t) { return opt(t[0], t[1], t[0] === 'kars'); }).join('') + '</select></label>';
+    h += ids.map(function (id, k) {
+      return '<label class="fld-inline kars-il" style="--c:' + pal[k] + '"><span><i></i>' + (k + 1) + '. il</span><select data-k="' + k + '">' + VK.iller.map(function (x, i) { return opt(i, x.ad, i === id); }).join('') + '</select>' +
+        (ids.length > 2 ? '<button type="button" class="kars-cikar" data-cikar="' + k + '" aria-label="' + esc(VK.iller[id].ad) + ' çıkar">×</button>' : '') + '</label>';
+    }).join('');
+    if (ids.length < I.KMAX) h += '<button type="button" class="btn btn--sm" id="kars-ekle">İl ekle</button>';
+    h += '<button class="btn btn--sm btn--solid vk-pdfbtn" type="button" id="kars-pdf">PDF indir</button></div>';
+    var adlar = ids.map(function (i, k) { return '<span style="color:' + pal[k] + '">' + esc(VK.iller[i].ad) + '</span>'; });
+    var adStr = adlar.length > 1 ? adlar.slice(0, -1).join(', ') + ' ve ' + adlar[adlar.length - 1] : adlar[0];
+    var rows = I.temelTablo(ids), sk = I.temelSkor(rows, ids.length);
+    h += '<section class="kars-rapor"><p class="kars-rapor__ust">Karşılaştırma raporu</p><h1 class="kars-rapor__bas">' + adStr + '</h1>';
+    if (sk.yonlu) h += '<div class="kars-skor"><div class="kars-skor__s">' + sk.s.map(function (n, k) { return '<b style="color:' + pal[k] + '">' + n + '</b>'; }).join('<span>–</span>') + '</div><p>Temel göstergelerden yönü tanımlı ' + sk.yonlu + ' göstergede önde olma sayısı: ' +
+      ids.map(function (i, k) { return esc(VK.iller[i].ad) + ' ' + sk.s[k]; }).join(', ') + '. Nüfus, kütük nüfusu ve kentleşme puanlamaya katılmaz.</p></div>';
+    h += '<table class="kars-tablo"><thead><tr><th scope="col">Gösterge</th>' + ids.map(function (i, k) { return '<th scope="col" style="color:' + pal[k] + '">' + esc(VK.iller[i].ad) + '</th>'; }).join('') + '<th scope="col">Yıl</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        var b = r.g.birim === '%' ? function (v) { return '%' + VK.fmt(v, r.g, true); } : function (v) { return VK.fmt(v, r.g, true); };
+        return '<tr><th scope="row">' + esc(r.ad) + (r.g.birim && r.g.birim !== '%' ? '<small>' + esc(r.g.birim) + '</small>' : '') + '</th>' + r.vals.map(function (v, k) { var on = r.onde.indexOf(k) >= 0; return '<td' + (on ? ' class="is-on" style="--c:' + pal[k] + '"' : '') + '>' + esc(b(v)) + '</td>'; }).join('') + '<td class="y">' + r.y + '</td></tr>';
+      }).join('') + '</tbody></table>';
+    h += '<p class="vk-meta">Renkli hücre, yönü tanımlı göstergede önde olan ili gösterir. PDF raporda bunlara ek olarak bütün göstergeler tema tablosuyla yer alır.</p>';
+    h += '<article class="panel vk-card vk-kh" id="kars-harita"></article></section>';
+    kok.innerHTML = h;
+    var $ = function (id) { return document.getElementById(id); };
+    $('kent-tur').onchange = function () {
+      var t = this.value; if (t === 'kars') return;
+      var n = { tur: t, il: ids[0] };
+      if (t === 'bolge') n.bolge = slugTr(VK.iller[ids[0]].bolge);
+      if (t === 'tema') n.tema = I.ST.temalar[0].slug;
+      location.hash = rota(n);
+    };
+    kok.querySelectorAll('.kars-il select').forEach(function (sl) { sl.onchange = function () { var l = ids.slice(), v = +this.value, k = +this.dataset.k, e = l.indexOf(v); if (e >= 0 && e !== k) l[e] = l[k]; l[k] = v; git(l); }; });
+    kok.querySelectorAll('[data-cikar]').forEach(function (b) { b.onclick = function () { var l = ids.slice(); l.splice(+this.dataset.cikar, 1); git(l); }; });
+    if ($('kars-ekle')) $('kars-ekle').onclick = function () { var y = I.benzerIller(ids[0]).filter(function (i) { return ids.indexOf(i) < 0; })[0]; if (y != null) git(ids.concat([y])); };
+    $('kars-pdf').onclick = function () { I.karsPdf(ids, this); };
+    return I.khCiz($('kars-harita'), { plakalar: ids.map(function (i) { return i + 1; }), renkler: ids.map(function (_, k) { return pal[k]; }), kod: I.ST.khKod, onKod: function (k) { I.ST.khKod = k; } });
   }
 
   var icindekilerKur = I.icindekilerKur, sayfaNumarala = I.sayfaNumarala;

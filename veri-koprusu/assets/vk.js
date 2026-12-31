@@ -389,6 +389,10 @@
       if (r.p[1] === 'turkiye') { ro.tur = 'turkiye'; rad = 'Türkiye Raporu'; }
       else if (r.p[1] === 'tema') { ro.tur = 'tema'; ro.tema = r.p[2] || ''; var rt = ST.temalar.filter(function (t) { return t.slug === ro.tema; })[0]; rad = (rt ? rt.ad + ' ' : '') + 'Tema Raporu'; }
       else if (r.p[1] === 'bolge') { ro.tur = 'bolge'; ro.bolge = r.p[2] || ''; rad = 'Bölge Raporu'; }
+      else if (r.p[1] === 'karsilastirma') {
+        ro.tur = 'kars'; ro.iller = (r.p[2] || '').split(',').map(function (t) { return VK.bySlug[t] ? VK.bySlug[t].kod - 1 : null; }).filter(function (v, i, a) { return v != null && a.indexOf(v) === i; }).slice(0, KMAX);
+        rad = ro.iller.length ? ro.iller.map(function (i) { return VK.iller[i].ad; }).join(' ve ') + ' Karşılaştırma Raporu' : 'Karşılaştırma Raporu';
+      }
       else if (VK.bySlug[r.p[1]]) {
         ST.il = VK.bySlug[r.p[1]].kod - 1; ro.il = ST.il;
         var rilc = r.p[2] ? (VK.ilceByPlaka[ST.il + 1] || []).filter(function (x) { return x.slug === r.p[2]; })[0] : null;
@@ -1280,10 +1284,25 @@
       return [adlar[i], 'Grup', ''];
     });
     var tm = kTema();
-    return { tur: (lvl === 'il' ? 'İl' : 'İlçe') + ' karşılaştırma raporu', ad: adlar.join(' · '), alt: (tm ? tm.ad + ' göstergeleri' : 'Bütün göstergeler') + ', her biri son yılıyla', yatay: items.length > 2, ozet: ozet,
+    var M = { tur: (lvl === 'il' ? 'İl' : 'İlçe') + ' karşılaştırma raporu', ad: adlar.join(' · '), alt: (tm ? tm.ad + ' göstergeleri' : 'Bütün göstergeler') + ', her biri son yılıyla', yatay: items.length > 2, ozet: ozet,
       dosya: dosyaAd('karsilastirma-' + adlar.join('-')), kaynak: 'TÜİK ve ilgili kamu kurumları',
       notlar: ['Mavi ● işaretli değer, yönü tanımlı göstergelerde karşılaştırılanlar arasında sıralamanın ilk sırasındaki değerdir (düşük değerin olumlu kabul edildiği göstergelerde en düşük, diğerlerinde en yüksek değer). ' + (lvl === 'il' ? '"Sıra" 81 il içindeki sıradır.' : '"İl" kendi ilinin ilçeleri, "TR" Türkiye\'deki bütün ilçeler içindeki sıradır.')],
       tablolar: [{ baslik: 'Karşılaştırma tablosu', kolonlar: kol, satirlar: satirlar }] };
+    var ids = items.filter(function (x) { return !isGrp(x.id); }).map(function (x) { return x.id; });
+    if (lvl !== 'il' || ids.length < 2) return M;
+    // Temel göstergeler tablosu ve skor
+    var tem = temelTablo(ids), tadlar = ids.map(function (id) { return VK.iller[id].ad; });
+    if (tem.length) {
+      var sk = temelSkor(tem, ids.length);
+      M.tablolar.unshift({ baslik: 'Temel göstergeler', aciklama: 'Her gösterge, seçilen illerin hepsinde verisi olan son yılıyla. Yeşil değer, yönü tanımlı göstergede önde olan ildir.',
+        kolonlar: [{ b: 'Gösterge', hiza: 'sol', gen: ids.length > 3 ? 62 : 70 }].concat(tadlar.map(function (a) { return { b: a }; })).concat([{ b: 'Yıl', gen: 14 }]),
+        satirlar: tem.map(function (r) { return { h: [hucre(r.ad, r.g.birim || '')].concat(r.vals.map(function (v) { return VK.fmt(v, r.g, true); })).concat([String(r.y)]), iyi: r.onde.map(function (i) { return i + 1; }) }; }) });
+      if (sk.yonlu) M.notlar.unshift('Temel göstergelerden yönü tanımlı ' + sk.yonlu + ' göstergede önde olma sayısı: ' + tadlar.map(function (a, i) { return a + ' ' + sk.s[i]; }).join(', ') + '. Nüfus, kütük nüfusu ve kentleşme gibi yönsüz göstergeler sayılmaz.');
+    }
+    M.harita = { sec: ids };
+    var pal = kPal();
+    return khPng(ids.map(function (id) { return id + 1; }), items.filter(function (x) { return !isGrp(x.id); }).map(function (x) { return pal[x.slot]; }), ST.khKod)
+      .then(function (img) { if (img) M.gorseller = [img]; return M; }).catch(function () { return M; });
   }
   /* Tek bir tabloyu PDF'e çevirir (tema sıralaması, ilçe tablosu, köy listesi) */
   function raporTablo(tur, ad, alt, kolonlar, satirlar, dosya, not) {
@@ -2668,6 +2687,147 @@
   }
   function kLast(id, g) { var ys = kYears(g); for (var i = ys.length - 1; i >= 0; i--) { var v = kVal(id, g, ys[i]); if (v != null) return { v: v, y: ys[i] }; } return null; }
 
+  /* ------------------------------------------------------------------
+     Haritada karşılaştırma: seçilen illerin ilçe değerleri, ortak renk ölçeğinde yan yana
+     (Karşılaştır sayfası, Hazır raporlar > Karşılaştırma raporu ve PDF ortak kullanır)
+     ------------------------------------------------------------------ */
+  var KH_ACIK = ['#E3F1EE', '#A9D6CB', '#67B3A0', '#2E8C77', '#0E5A4A'], KH_KOYU = ['#20403a', '#25604f', '#2f8270', '#53ab94', '#9edccb'];
+  var KH_SANAL = { kod: 'v_merkez_oran', ad: 'İl ve ilçe merkezlerinde yaşayan nüfus oranı', birim: '%', ondalik: 1, toplanabilir: false, yon: 'notr', kaynak: 'TÜİK' };
+  var KH_TERCIH = ['oran_merkez_nufus', 'v_merkez_oran'];
+  function khRenk() { return isDark() ? KH_KOYU : KH_ACIK; }
+  function khYillar(det, g) { return g.kod === 'v_merkez_oran' ? VK.ilceYears(det, 'tuik_ilce_nufus_t22_toplam') : VK.ilceYears(det, g.kod); }
+  function khDeger(det, g, y) {
+    if (g.kod !== 'v_merkez_oran') return VK.ilceVals(det, g.kod, y);
+    var m = VK.ilceVals(det, 'tuik_ilce_nufus_t22_il_ve_ilce', y), t = VK.ilceVals(det, 'tuik_ilce_nufus_t22_toplam', y), o = {};
+    if (!m || !t) return null;
+    Object.keys(t).forEach(function (k) { if (t[k] && m[k] != null) o[k] = 100 * m[k] / t[k]; });
+    return o;
+  }
+  // Seçilen illerin hepsinde ilçe verisi olan göstergeler (merkez nüfus oranı yayımlanmamışsa hesaplanan hâli başa eklenir)
+  function khGostergeler(dets) {
+    var l = (ST.ds.ilce_gostergeler || []).filter(function (g) { return dets.every(function (d) { return VK.ilceYears(d, g.kod).length; }); });
+    if (!l.some(function (g) { return g.kod === 'oran_merkez_nufus'; }) && dets.every(function (d) { return khYillar(d, KH_SANAL).length && VK.ilceYears(d, 'tuik_ilce_nufus_t22_il_ve_ilce').length; })) l.unshift(KH_SANAL);
+    return l;
+  }
+  function khSec(gs, kod) {
+    var g = gs.filter(function (x) { return x.kod === kod; })[0];
+    for (var i = 0; !g && i < KH_TERCIH.length; i++) g = gs.filter(function (x) { return x.kod === KH_TERCIH[i]; })[0];
+    return g || ilceNufusG(gs) || gs[0] || null;
+  }
+  // Ortak ölçek: bütün ilçe değerlerinden beşte birlik dilimler (aynı değerler birleşir)
+  function khKirilim(vs) {
+    vs = vs.slice().sort(function (a, b) { return a - b; }); if (!vs.length) return [];
+    var k = []; [0.2, 0.4, 0.6, 0.8].forEach(function (q) { var v = vs[Math.min(vs.length - 1, Math.floor(q * vs.length))]; if (!k.length || v > k[k.length - 1]) k.push(v); });
+    return k.filter(function (v) { return v > vs[0]; });
+  }
+  function khSinif(v, k) { var i = 0; while (i < k.length && v >= k[i]) i++; return Math.round(i * 4 / Math.max(1, k.length)); }
+  /* Veriyi hazırlar: {g, gs, iller: [{plaka, ad, renk, geo, y, vals, max, min, ozet}], kirilim} */
+  function khHazirla(plakalar, renkler, kod) {
+    return Promise.all(plakalar.map(function (p) { return Promise.all([loadDetay(p), ilceGeo(p)]); })).then(function (rr) {
+      var ok = rr.map(function (r, i) { return { p: plakalar[i], det: r[0], geo: r[1], renk: renkler[i] }; }).filter(function (x) { return x.det && x.geo; });
+      if (!ok.length) return null;
+      var gs = khGostergeler(ok.map(function (x) { return x.det; })), g = khSec(gs, kod); if (!g) return null;
+      var tum = [];
+      var iller = ok.map(function (x) {
+        var ys = khYillar(x.det, g), y = ys[ys.length - 1], vals = y ? khDeger(x.det, g, y) || {} : {}, adlar = {};
+        (VK.ilceByPlaka[x.p] || []).forEach(function (z) { adlar[z.kod] = ilceAdi(z); });
+        var ks = Object.keys(vals).filter(function (k) { return vals[k] != null; }); ks.forEach(function (k) { tum.push(vals[k]); });
+        var srt = ks.slice().sort(function (a, b) { return vals[b] - vals[a]; });
+        var top = ks.reduce(function (a, k) { return a + vals[k]; }, 0), genel = null;
+        if (g.kod === 'v_merkez_oran' || g.kod === 'oran_merkez_nufus') {   // il geneli: ilçe nüfuslarıyla ağırlıklı
+          var mm = VK.ilceVals(x.det, 'tuik_ilce_nufus_t22_il_ve_ilce', y), tt = VK.ilceVals(x.det, 'tuik_ilce_nufus_t22_toplam', y), sm = 0, st = 0;
+          if (mm && tt) Object.keys(tt).forEach(function (k) { if (mm[k] != null && tt[k]) { sm += mm[k]; st += tt[k]; } });
+          if (st) genel = 100 * sm / st;
+        }
+        return { plaka: x.p, ad: VK.byKod[x.p].ad, renk: x.renk, geo: x.geo, y: y, vals: vals, adlar: adlar, n: ks.length,
+          max: srt.length ? { ad: adlar[srt[0]], v: vals[srt[0]] } : null, min: srt.length ? { ad: adlar[srt[srt.length - 1]], v: vals[srt[srt.length - 1]] } : null,
+          ozet: !ks.length ? null : genel != null ? { e: 'İl geneli', v: genel } : g.toplanabilir ? { e: 'İlçeler toplamı', v: top } : { e: 'İlçe ortalaması', v: top / ks.length } };
+      });
+      return { g: g, gs: gs, iller: iller, eksik: plakalar.filter(function (p) { return !ok.some(function (x) { return x.p === p; }); }), kirilim: khKirilim(tum) };
+    });
+  }
+  function khLejant(H, renk) {
+    var k = H.kirilim, g = H.g, f = function (v) { return VK.fmt(v, g, true); }, out = [];
+    for (var i = 0; i <= k.length; i++) out.push({ renk: renk[Math.round(i * 4 / Math.max(1, k.length))], t: i === 0 ? f(k[0]) + '\'den az' : i === k.length ? f(k[i - 1]) + ' ve üstü' : f(k[i - 1]) + ' – ' + f(k[i]) });
+    if (!k.length) out = [{ renk: renk[0], t: 'Tek değer' }];
+    return out;
+  }
+  /* Karşılaştırma haritası kartı: kok içine çizer. o: {plakalar, renkler, kod, onKod(kod)} */
+  function khCiz(kok, o) {
+    if (!kok) return Promise.resolve();
+    kok.hidden = false;
+    var tur = (kok._khTur = (kok._khTur || 0) + 1);
+    if (!kok.querySelector('.vk-kh__grid')) kok.innerHTML = '<p class="vk-meta">Harita hazırlanıyor…</p>';
+    return khHazirla(o.plakalar, o.renkler, o.kod).then(function (H) {
+      if (tur !== kok._khTur) return;
+      if (!H) { kok.innerHTML = '<h2 class="vk-h3">Haritada karşılaştır</h2><p class="vk-meta">Seçilen iller için ilçe verisi henüz yayımlanmadı.</p>'; return; }
+      var renk = khRenk(), g = H.g, f = function (v) { return VK.fmt(v, g, true) + (g.birim && g.birim !== '%' ? ' ' + g.birim : ''); }, fy = function (v) { return g.birim === '%' ? '%' + VK.fmt(v, g, true) : f(v); };
+      var sec = '<label class="vk-kh__sec"><span>Gösterge</span><select>' + H.gs.map(function (x) { return '<option value="' + esc(x.kod) + '"' + (x.kod === g.kod ? ' selected' : '') + '>' + esc(x.ad) + '</option>'; }).join('') + '</select></label>';
+      var h = '<div class="vk-kh__bas"><div><h2 class="vk-h3">Haritada karşılaştır</h2><p class="vk-meta">Seçilen göstergenin ilçe değerleri, bütün iller için aynı renk ölçeğinde. Bir ilçenin üzerine gelince değeri görünür.</p></div>' + sec + '</div>';
+      h += '<div class="vk-kh__grid" style="--n:' + H.iller.length + '">' + H.iller.map(function (il) {
+        var svg = '<svg viewBox="' + il.geo.viewBox + '" role="img" aria-label="' + esc(il.ad + ' ilçeleri: ' + g.ad) + '">' + il.geo.ilceler.map(function (z) {
+          var v = il.vals[z.kod]; return '<path d="' + z.d + '" style="fill:' + (v == null ? 'var(--soft)' : renk[khSinif(v, H.kirilim)]) + '"><title>' + esc((il.adlar[z.kod] || z.ad) + ': ' + (v == null ? 'veri yok' : fy(v))) + '</title></path>';
+        }).join('') + '</svg>';
+        return '<div class="vk-kh__il"><div class="vk-kh__ilbas"><b><i style="background:' + il.renk + '"></i>' + esc(il.ad) + '</b><span>' + il.n + ' ilçe' + (il.y ? ', ' + il.y : '') + '</span></div>' + svg +
+          '<dl class="vk-kh__oz">' + (il.ozet ? '<div><dt>' + il.ozet.e + '</dt><dd class="b">' + esc(fy(il.ozet.v)) + '</dd></div>' : '') +
+          (il.max ? '<div><dt>En yüksek</dt><dd>' + esc(il.max.ad + ' ' + fy(il.max.v)) + '</dd></div>' : '') + (il.min && il.n > 1 ? '<div><dt>En düşük</dt><dd>' + esc(il.min.ad + ' ' + fy(il.min.v)) + '</dd></div>' : '') + '</dl></div>';
+      }).join('') + '</div>';
+      h += '<div class="vk-kh__lej"><b>Ortak ölçek' + (g.birim ? ' (' + esc(g.birim) + ')' : '') + '</b>' + khLejant(H, renk).map(function (l) { return '<span><i style="background:' + l.renk + '"></i>' + esc(l.t) + '</span>'; }).join('') +
+        '<span class="vk-kh__kay">' + (g.kod === 'v_merkez_oran' ? 'Kaynak: TÜİK ADNKS (hesaplanmış)' : kaynakLink(g)) + '</span></div>';
+      if (H.eksik.length) h += '<p class="vk-meta">' + esc(H.eksik.map(function (p) { return VK.byKod[p].ad; }).join(', ')) + ' için ilçe verisi yok.</p>';
+      kok.innerHTML = h;
+      kok.querySelector('select').onchange = function () { if (o.onKod) o.onKod(this.value); khCiz(kok, Object.assign({}, o, { kod: this.value })); };
+    });
+  }
+  /* PDF için aynı haritanın PNG hâli: {src, w, h, baslik, aciklama} */
+  function khPng(plakalar, renkler, kod) {
+    return khHazirla(plakalar, renkler, kod).then(function (H) {
+      if (!H) return null;
+      var renk = KH_ACIK, g = H.g, n = H.iller.length, pw = 600, ph = 420, gap = 30, W = n * pw + (n - 1) * gap, Hh = ph + 120;
+      var fy = function (v) { return g.birim === '%' ? '%' + VK.fmt(v, g, true) : VK.fmt(v, g, true); };
+      var parca = H.iller.map(function (il, i) {
+        var vb = il.geo.viewBox.split(/[\s,]+/).map(Number), sc = Math.min(pw / vb[2], (ph - 40) / vb[3]), ox = i * (pw + gap) + (pw - vb[2] * sc) / 2, oy = 40 + (ph - 40 - vb[3] * sc) / 2;
+        return '<text x="' + (i * (pw + gap)) + '" y="26" font-family="Helvetica,Arial,sans-serif" font-size="24" font-weight="700" fill="' + il.renk + '">' + esc(il.ad) + '</text>' +
+          '<g transform="translate(' + ox + ',' + oy + ') scale(' + sc + ')">' + il.geo.ilceler.map(function (z) { var v = il.vals[z.kod]; return '<path d="' + z.d + '" fill="' + (v == null ? '#EEF0F4' : renk[khSinif(v, H.kirilim)]) + '" stroke="#ffffff" stroke-width="' + (1.4 / sc) + '"/>'; }).join('') + '</g>' +
+          (il.max ? '<text x="' + (i * (pw + gap)) + '" y="' + (ph + 30) + '" font-family="Helvetica,Arial,sans-serif" font-size="17" fill="#3b4352">En yüksek: ' + esc(il.max.ad + ' ' + fy(il.max.v)) + (il.min && il.n > 1 ? '   En düşük: ' + esc(il.min.ad + ' ' + fy(il.min.v)) : '') + '</text>' : '');
+      }).join('');
+      var lx = 0, lej = khLejant(H, renk).map(function (l) { var t = '<rect x="' + lx + '" y="' + (ph + 62) + '" width="26" height="14" rx="3" fill="' + l.renk + '"/><text x="' + (lx + 32) + '" y="' + (ph + 74) + '" font-family="Helvetica,Arial,sans-serif" font-size="16" fill="#3b4352">' + esc(l.t) + '</text>'; lx += 40 + l.t.length * 8.5; return t; }).join('');
+      var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + Hh + '" width="' + W + '" height="' + Hh + '">' + parca + lej + '</svg>';
+      var kat = 2;
+      return pngYap('data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg), W * kat, Hh * kat, '#ffffff').then(function (src) {
+        return src ? { src: src, w: W * kat, h: Hh * kat, baslik: 'Haritada karşılaştırma', aciklama: g.ad + ', ilçelere göre. Renkler bütün iller için ortak ölçektedir; yıllar: ' + H.iller.map(function (il) { return il.ad + ' ' + il.y; }).join(', ') + '.' } : null;
+      });
+    });
+  }
+  /* Temel göstergeler (karşılaştırma raporunun ilk tablosu): adla bulunur, bulunamayan atlanır */
+  var TEMEL = [{ k: 'oran_kutuk_nufus' }, { k: 'oran_kent_nufus' }, { k: 'sege_il_skor', rx: /^SEGE gelişmişlik skoru$/ }, { k: 'dhmi_yolcu', rx: /^Havalimanı yolcu trafiği$/ },
+    { k: 'tuik_o_uh_bh_kisi_basi_ibbs_3_8', ad: 'Kişi başı GSYH' }, { rx: /^İşsizlik oranı$/i }, { rx: /^İhracat$/ }, { rx: /^Net göç hızı$/i }, { k: 'oran_yuksekogretim_mezun' },
+    { k: 'ktb_gelis', rx: /^Konaklama tesislerine geliş$/ }, { rx: /^10 bin kişiye uzman hekim$/ }];
+  function temelGs() {
+    var gs = ST.ds.gostergeler.filter(function (g) { return VK.years(ST.ds, g.kod).length; }), out = [], ng = nufusG(ST.ds.gostergeler);
+    if (ng) out.push({ g: ng, ad: 'Nüfus' });
+    TEMEL.forEach(function (t) {
+      var g = (t.k && ST.ds.byKod[t.k] && VK.years(ST.ds, t.k).length ? ST.ds.byKod[t.k] : null) || (t.rx ? gs.filter(function (x) { return t.rx.test(x.ad); })[0] : null);
+      if (g && !out.some(function (o) { return o.g === g; })) out.push({ g: g, ad: t.ad || g.ad });
+    });
+    return out;
+  }
+  // Son yılı ortak olan değerler; yönlü göstergede öndeki sütun(lar)
+  function temelSatir(ids, tg) {
+    var g = tg.g;
+    var ys = VK.years(ST.ds, g.kod), y = null, vals = null;
+    for (var i = ys.length - 1; i >= 0; i--) { var a = VK.values(ST.ds, g.kod, ys[i]); if (a && ids.every(function (id) { return a[id] != null; })) { y = ys[i]; vals = ids.map(function (id) { return a[id]; }); break; } }
+    if (!vals) return null;
+    var dir = g.yon === 'dusuk_iyi' ? -1 : g.yon === 'yuksek_iyi' ? 1 : 0, best = dir ? (dir > 0 ? Math.max : Math.min).apply(null, vals) : null;
+    var onde = best == null || vals.every(function (v) { return v === best; }) ? [] : vals.map(function (v, i) { return v === best ? i : -1; }).filter(function (i) { return i >= 0; });
+    return { g: g, ad: tg.ad, y: y, vals: vals, onde: onde, yonlu: !!dir };
+  }
+  function temelTablo(ids) { return temelGs().map(function (t) { return temelSatir(ids, t); }).filter(Boolean); }
+  function karsGecici(ids, fn) { var eski = ST.K; ST.K = { lvl: 'il', items: ids.map(function (id, i) { return { id: id, slot: i }; }), tema: '', oto: false }; try { return fn(); } finally { ST.K = eski; } }
+  function karsPdf(ids, btn) { pdfIndir(btn, function () { return karsGecici(ids, raporKars); }); }
+  function benzerIller(id) { return karsGecici([id], function () { return kBenzer().map(function (b) { return b.id; }); }); }
+  function temelSkor(rows, n) { var s = []; for (var i = 0; i < n; i++) s.push(0); rows.forEach(function (r) { if (r.onde.length === 1) s[r.onde[0]]++; }); return { s: s, yonlu: rows.filter(function (r) { return r.yonlu; }).length }; }
+
   function renderKars() {
     var K = ST.K, lvl = K.lvl, dk = kDetIller();
     $('k-level').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.l === lvl)); b.disabled = b.dataset.l === 'ilce' && !dk.length; });
@@ -2730,6 +2890,10 @@
         return '<path d="' + il.d + '"' + (it ? ' style="fill:' + col(it) + '"' : '') + '/>';
       }).join('') + '</svg>';
     }
+    // Haritada karşılaştırma (il düzeyi): ilçe değerleri ortak ölçekte
+    var khIl = lvl === 'il' ? items.filter(function (x) { return !isGrp(x.id) && ST.ds.detay[x.id + 1]; }) : [];
+    if (khIl.length) khCiz($('k-harita'), { plakalar: khIl.map(function (x) { return x.id + 1; }), renkler: khIl.map(col), kod: ST.khKod, onKod: function (k) { ST.khKod = k; } });
+    else if ($('k-harita')) $('k-harita').hidden = true;
     // Benzerleri
     var t = items.filter(function (x) { return !isGrp(x.id); })[0], bz = t ? kBenzer().slice(0, 6) : [];
     $('k-benzer-title').textContent = t ? 'En çok benzeyenler: ' + kShort(lvl, t.id) : 'Benzerleri';
@@ -3664,7 +3828,7 @@
   });
   // Yapışkan üst çubuğun yüksekliği (mobilde Analizler sekmeleri bunun altında durur)
   (function () { var b = document.querySelector('.bar'); if (!b) return; var f = function () { document.documentElement.style.setProperty('--vk-bar-h', b.offsetHeight + 'px'); }; f(); addEventListener('resize', f, { passive: true }); })();
-  window.VKI = { icindekilerKur: icindekilerKur, sayfaNumarala: sayfaNumarala, kapak: kapak, arkaKapak: arkaKapak, tarihUzun: tarihUzun, kaynakBilgi: kaynakBilgi, kaynakLink: kaynakLink, kirilmaNotu: kirilmaNotu, IMZA: IMZA, analizHash: analizHash, analizSekme: function (t) { if (ST.atSec && ATABS.indexOf(t) >= 0) ST.atSec(t); }, yenidenCiz: function () { ST.atKey = {}; renderAnaliz(true); }, logTicks: logTicks, niceTicksF: niceTicks, ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
+  window.VKI = { khCiz: khCiz, karsPdf: karsPdf, benzerIller: benzerIller, temelTablo: temelTablo, temelSkor: temelSkor, kPal: kPal, KMAX: KMAX, icindekilerKur: icindekilerKur, sayfaNumarala: sayfaNumarala, kapak: kapak, arkaKapak: arkaKapak, tarihUzun: tarihUzun, kaynakBilgi: kaynakBilgi, kaynakLink: kaynakLink, kirilmaNotu: kirilmaNotu, IMZA: IMZA, analizHash: analizHash, analizSekme: function (t) { if (ST.atSec && ATABS.indexOf(t) >= 0) ST.atSec(t); }, yenidenCiz: function () { ST.atKey = {}; renderAnaliz(true); }, logTicks: logTicks, niceTicksF: niceTicks, ST: ST, esc: esc, nf: nf, pctf: pctf, cssv: cssv, ramp: ramp, isDark: isDark, mixHex: mixHex, unit: unit, lineChart: lineChart,
     niceTicks: niceTicks, download: download, csvCell: csvCell, ilNufusKod: ilNufusKod, bPal: bPal, setHash: setHash, shouldLog: shouldLog, olay: olay,
     hiyerarsi: hiyerarsi, ilSayilar: ilSayilar, loadDetay: loadDetay, loadTarimKat: loadTarimKat, loadTarim: loadTarim, ilceAdi: ilceAdi,
     ilceGeo: ilceGeo, loadPiramit: loadPiramit, piramitSvg: piramitSvg, piramitOzet: piramitOzet };

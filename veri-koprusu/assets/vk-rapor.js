@@ -6,6 +6,7 @@
 
    Model:
    { tur, ad, alt, yatay, renk, donem, kapakHarita: {src,w,h}, amblem (PNG data URL), ozet: [[etiket, değer, not]], notlar: [metin], dosya,
+     gorseller: [{ baslik, aciklama, src (PNG data URL), w, h }],
      tablolar: [{ baslik, aciklama, kolonlar: [{ b, hiza: 'sol'|'orta', gen, spark }],
                   satirlar: [ { grup: 'Başlık', renk, duzey: 1|2 } | { h: [hücre…], iyi: [sütun…], spark: [değerler] } ] }] }
    Hücre metninde "\n" ikinci satırı (gri, küçük) ayırır. */
@@ -114,6 +115,17 @@
       var s = doc.splitTextToSize(t, W - 2 * K); doc.text(s, K, y + 3); y += s.length * 4 + 2;
     });
 
+    // Görseller (ör. haritada karşılaştırma): sayfa genişliğinde, oran korunarak
+    (M.gorseller || []).forEach(function (G) {
+      var gw = W - 2 * K, gh = gw * G.h / G.w, ust0 = 6 + (G.aciklama ? 8 : 0);
+      if (gh > H - 60) { gh = H - 60; gw = gh * G.w / G.h; }
+      if (y + ust0 + gh > H - 18) { doc.addPage(); ust(); y = 22; }
+      y += 4; icEkle(G.baslik, 1);
+      doc.setFont('PJS', 'bold'); doc.setFontSize(12); doc.setTextColor.apply(doc, MUREKKEP); doc.text(G.baslik, K, y + 3); y += 6;
+      if (G.aciklama) { doc.setFont('PJS', 'normal'); doc.setFontSize(8); doc.setTextColor.apply(doc, GRI); var ga = doc.splitTextToSize(G.aciklama, W - 2 * K); doc.text(ga, K, y + 2.5); y += ga.length * 3.8 + 1; }
+      try { doc.addImage(G.src, 'PNG', K, y + 1, gw, gh); } catch (e) { /* görsel çizilemezse atlanır */ }
+      y += gh + 3;
+    });
     (M.tablolar || []).forEach(function (T, ti) {
       y += 4;
       if (y > H - 50) { doc.addPage(); ust(); y = 22; }

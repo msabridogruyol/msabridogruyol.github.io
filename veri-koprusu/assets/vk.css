@@ -1629,3 +1629,49 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
   color:#8a4b00;background:#fff1d6;border:1px solid #f0c987;vertical-align:middle;white-space:nowrap}
 .vk-eski--not{white-space:normal;margin-left:.25em;font-weight:500;border-radius:6px}
 [data-theme="dark"] .vk-eski{color:#ffd28a;background:#3a2a10;border-color:#6b4d1a}
+
+/* Haritada karşılaştırma */
+.vk-kh{display:flex;flex-direction:column;gap:1rem}
+.vk-kh__bas{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}
+.vk-kh__bas .vk-meta{margin:.25rem 0 0;max-width:36rem}
+.vk-kh__sec{display:flex;flex-direction:column;gap:.25rem;font-size:.75rem;font-weight:600;color:var(--ink-2);min-width:min(100%,22rem)}
+.vk-kh__sec select{font-size:.9rem;font-weight:600;padding:.55rem .7rem;border:1px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink);max-width:100%}
+.vk-kh__grid{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:1rem}
+@media (max-width:860px){.vk-kh__grid{grid-template-columns:minmax(0,1fr)}}
+.vk-kh__il{border:1px solid var(--soft);border-radius:12px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.6rem;min-width:0}
+.vk-kh__ilbas{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.vk-kh__ilbas b{display:inline-flex;align-items:center;gap:.45rem;font-size:1.05rem}
+.vk-kh__ilbas i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.vk-kh__ilbas span{font-size:.8rem;color:var(--ink-2)}
+.vk-kh__il svg{width:100%;height:auto;max-height:340px;display:block}
+.vk-kh__il path{stroke:var(--surface);stroke-width:1.2;stroke-linejoin:round}
+.vk-kh__il path:hover{stroke:var(--ink);stroke-width:2}
+.vk-kh__oz{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0;font-size:.8rem}
+.vk-kh__oz dt{color:var(--ink-2)}.vk-kh__oz dd{margin:.1rem 0 0;font-weight:700}.vk-kh__oz dd.b{font-size:1.15rem}
+.vk-kh__lej{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem 1rem;font-size:.8rem;color:var(--ink-2)}
+.vk-kh__lej b{color:var(--ink)}
+.vk-kh__lej span{display:inline-flex;align-items:center;gap:.35rem}
+.vk-kh__lej i{width:20px;height:11px;border-radius:3px;display:inline-block}
+.vk-kh__kay{margin-left:auto}
+@media print{.vk-kh__sec{display:none}}
+/* Hazır raporlar: karşılaştırma raporu */
+.kars-il span{display:inline-flex;align-items:center;gap:.35rem}
+.kars-il span i{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block}
+.kars-cikar{border:0;background:transparent;color:var(--ink-2);font-size:1.1rem;line-height:1;padding:.2rem .35rem;cursor:pointer;border-radius:6px;min-width:28px;min-height:28px}
+.kars-cikar:hover{background:var(--soft);color:var(--ink)}
+.kars-rapor{display:flex;flex-direction:column;gap:1rem;margin-top:1.25rem}
+.kars-rapor__ust{margin:0;font-size:.8rem;font-weight:700;color:var(--ink-2)}
+.kars-rapor__bas{margin:0;font-size:clamp(1.8rem,4vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.kars-skor{display:flex;align-items:center;gap:1rem;padding:.8rem 1rem;border:1px solid var(--rule);border-radius:12px;background:var(--surface);flex-wrap:wrap}
+.kars-skor__s{display:flex;align-items:center;gap:.5rem;font-size:2rem;font-weight:800}
+.kars-skor__s span{font-size:1.2rem;color:var(--ink-2);font-weight:700}
+.kars-skor p{margin:0;font-size:.9rem;color:var(--ink-2);flex:1 1 18rem}
+.kars-tablo{width:100%;border-collapse:separate;border-spacing:0;background:var(--surface);border:1px solid var(--rule);border-radius:12px;overflow:hidden;font-size:.92rem}
+.kars-tablo th,.kars-tablo td{padding:.55rem .8rem;border-bottom:1px solid var(--soft);text-align:right;font-variant-numeric:tabular-nums}
+.kars-tablo thead th{font-size:.78rem;font-weight:700;color:var(--ink-2)}
+.kars-tablo thead th:first-child,.kars-tablo tbody th{text-align:left;font-weight:500}
+.kars-tablo tbody th small{display:block;font-size:.75rem;color:var(--ink-2)}
+.kars-tablo tbody tr:last-child th,.kars-tablo tbody tr:last-child td{border-bottom:0}
+.kars-tablo td.is-on{font-weight:700;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.kars-tablo td.y{color:var(--ink-2);font-size:.8rem}
+@media (max-width:640px){.kars-tablo{font-size:.82rem}.kars-tablo th,.kars-tablo td{padding:.45rem .5rem}}
