@@ -58,6 +58,63 @@ ORANLAR = [
 ]
 
 
+# Aynı paketteki göstergelerin oranı: (paket, pay kodları, payda kodları (çıkarılacaklar '-' ile), yeni kod, ad, tema, alt tema, ilçe kodları|None, açıklama)
+PAYLAR = [
+    ('tuik_sdmx', ['tuik_nufus_t37_yogun_kent_nufus', 'tuik_nufus_t37_orta_kent_nufusu'],
+     ['tuik_nufus_t37_yogun_kent_nufus', 'tuik_nufus_t37_orta_kent_nufusu', 'tuik_nufus_t37_kir_nufusu'],
+     'oran_kent_nufus', 'Kentte yaşayan nüfus oranı', 'Nüfus', 'Kent ve kır', None,
+     'TÜİK kent-kır sınıflamasına göre yoğun kent ve orta yoğun kentte yaşayanların toplam nüfusa oranı.'),
+    ('tuik_sdmx', ['tuik_nufus_t22_il_ve_ilce_merke'], ['tuik_nufus_t22_toplam'],
+     'oran_merkez_nufus', 'İl ve ilçe merkezlerinde yaşayan nüfus oranı', 'Nüfus', 'Kent ve kır',
+     (['tuik_ilce_nufus_t22_il_ve_ilce'], ['tuik_ilce_nufus_t22_toplam']),
+     'İl ve ilçe merkezlerinde yaşayanların toplam nüfusa oranı (kalanı belde ve köylerdedir).'),
+    ('tuik_sdmx', ['tuik_ulusal_egitim_istati_yuk_2', 'tuik_ulusal_egitim_istati_yukse', 'tuik_ulusal_egitim_istati_dokto'],
+     ['tuik_ulusal_egitim_istati_topla', '-tuik_ulusal_egitim_istati_bilin'],
+     'oran_yuksekogretim_mezun', 'Yükseköğretim mezunu oranı (15 yaş ve üstü)', 'Eğitim', 'Eğitim düzeyi', None,
+     '15 yaş ve üstü nüfusta yüksekokul, fakülte, yüksek lisans veya doktora bitirenlerin oranı; eğitim durumu bilinmeyenler paydadan çıkarılır.'),
+]
+
+
+def pay_seri(pk, pay, payda, seri=None):
+    seri = seri or il_seri
+    sp = [seri(pk, k) for k in pay]
+    sd = [(-1 if k.startswith('-') else 1, seri(pk, k.lstrip('-'))) for k in payda]
+    out = {}
+    for y in set.intersection(*[set(x) for x in sp + [d for _, d in sd]]) if sp else set():
+        for pl in sp[0][y]:
+            try:
+                a = sum(x[y][pl] for x in sp)
+                b = sum(i * d[y][pl] for i, d in sd)
+            except KeyError:
+                continue
+            if b:
+                out.setdefault(y, {})[pl] = 100 * a / b
+    return out
+
+
+def kutuk(p):
+    """Hemşehri verisinden (nüfus kütüğüne kayıtlı olunan il × ikamet edilen il) türetilen göstergeler."""
+    try:
+        h = json.load(open(os.path.join(os.path.dirname(CIKTI), 'hemsehri.json'), encoding='utf-8'))
+        m, y = h['kutuk']['m'], int(h['kutuk']['yil'])
+    except Exception:  # noqa: BLE001
+        p.mesaj('Hemşehri verisi (veri/hemsehri.json) bulunamadı; kütük göstergeleri atlandı.')
+        return
+    ortak = {'kategori': 'Nüfus', 'alttema': 'Kütük ve hemşehri', 'kaynak': 'TÜİK ADNKS (nüfusa kayıtlı olunan il)',
+             'kaynak_url': 'https://veriportali.tuik.gov.tr', 'yon': 'notr'}
+    ktk = {pl: sum(m[pl - 1]) for pl in range(1, 82)}
+    ikamet = {pl: sum(m[i][pl - 1] for i in range(81)) for pl in range(1, 82)}
+    p.il_gosterge(dict(ortak, kod='oran_kutuk_nufus', ad='Kütük nüfusu (nüfusa kayıtlı olanlar)', birim='Kişi', ondalik=0, toplanabilir=True,
+                       aciklama='Nüfus kütüğü bu ile kayıtlı olup Türkiye\'nin herhangi bir yerinde yaşayan kişi sayısı. Aile kütüğüne göre belirlenir, doğum yeri değildir.'),
+                  {y: ktk}, {y: sum(ktk.values())})
+    p.il_gosterge(dict(ortak, kod='oran_kutuk_ikamet', ad='Kütük nüfusunun il nüfusuna oranı', birim='Kat', ondalik=2, toplanabilir=False,
+                       aciklama='Kütük nüfusunun ilde yaşayan nüfusa bölümü. 1\'in üstü ilin dışarıya göç verdiğini, altı dışarıdan nüfus çektiğini gösterir.'),
+                  {y: {pl: ktk[pl] / ikamet[pl] for pl in ktk if ikamet[pl]}})
+    p.il_gosterge(dict(ortak, kod='oran_kutuk_ilde', ad='Hemşehrilerin ilde yaşayan payı', birim='%', ondalik=1, toplanabilir=False, yon='yuksek',
+                       aciklama='Nüfus kütüğü bu ile kayıtlı olanların yüzde kaçının yine bu ilde yaşadığı.'),
+                  {y: {pl: 100 * m[pl - 1][pl - 1] / ktk[pl] for pl in ktk if ktk[pl]}})
+
+
 def paket(ad):
     p = os.path.join(CIKTI, ad + '.json')
     try:
@@ -116,6 +173,21 @@ def topla(katalog, s=None, klasor=None):
             di = {y: {k: v / nuf_ilce[y][k] * carp for k, v in m.items() if nuf_ilce.get(y, {}).get(k)} for y, m in si.items() if y in nuf_ilce}
             if di:
                 p.ilce_gosterge(dict(g), di)
+    for pad, pay, payda, kod, ad, tema, alt, ilce_k, ack in PAYLAR:
+        pk = onbellek.get(pad) or paket(pad)
+        if not pk:
+            eksik.append(pad)
+            continue
+        g = {'kod': kod, 'ad': ad, 'kategori': tema, 'alttema': alt, 'birim': '%', 'ondalik': 1, 'yon': 'notr', 'toplanabilir': False,
+             'kaynak': 'Türetilmiş (' + str(pk.get('kaynak', pad)) + ')', 'aciklama': ack}
+        if str(pk.get('url', '')).startswith('http'):
+            g['kaynak_url'] = pk['url']
+        p.il_gosterge(g, pay_seri(pk, pay, payda))
+        if ilce_k:
+            di = pay_seri(pk, ilce_k[0], ilce_k[1], ilce_seri)
+            if di:
+                p.ilce_gosterge(dict(g), di)
+    kutuk(p)
     if eksik:
         p.mesaj('Kaynak paketi henüz olmayan oranlar atlandı: ' + ', '.join(sorted(set(eksik))) + '.')
     return p.yaz(klasor) if klasor else p.yaz()
