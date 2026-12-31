@@ -98,6 +98,12 @@
         i: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>' },
       { t: 'Sigorta poliçe, hasar ve eksper kayıtları', d: 'Trafik ve kasko poliçe ve hasar bilgileri, kaza tespit tutanağı, eksper raporları ve eksper atama; konut, ferdi kaza ve diğer poliçeler.', k: 'Sigorta Bilgi ve Gözetim Merkezi', u: 'https://www.turkiye.gov.tr/sigorta-bilgi-ve-gozetim-merkezi', e: true,
         i: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>' }
+    ] },
+    { t: 'Yatırım ve emeklilik', d: 'İl bazında borsa yatırımcısı ve bireysel emeklilik istatistikleri, kurumların kendi veri ekranlarında.', L: [
+      { t: 'İllere göre borsa yatırımcıları', d: 'Her ilde pay senedi yatırımcı sayısı ve portföy değeri; yaş grubu ve uyruk kırılımları da aynı platformda.', k: 'Merkezi Kayıt Kuruluşu, Veri Analiz Platformu', u: 'https://www.vap.org.tr/illere-gore-yatirimci-sayilari', e: false,
+        i: '<path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16V4"/>' },
+      { t: 'Bireysel emeklilik istatistikleri', d: 'Bireysel emeklilik ve otomatik katılım göstergeleri; katılımcıların illere göre dağılımı.', k: 'Emeklilik Gözetim Merkezi', u: 'https://egm.org.tr/bilgi-merkezi/istatistikler/', e: false,
+        i: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' }
     ] }
   ];
   function sorguIkon(x) { return '<span class="vk-sorgu__ik"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x.i + '</svg></span>'; }
@@ -105,7 +111,7 @@
   function renderSorgular(q) {
     var kok = $('kaynak-sorgu'); if (!kok) return;
     var ilS = q && q.il ? VK.iller.filter(function (z) { return z.slug === q.il; })[0] : null, ilce = (q && q.ilce) || '';
-    kok.innerHTML = '<h2 class="vk-h2" id="sorgular">Resmî sorgu ekranları</h2><p class="vk-sub">Arsa, imar, deprem ve sigortayla ilgili resmî sorgu ekranları. Sorgular ilgili kurumun sitesinde, kendi bilgilerinizle yapılır; Veri Köprüsü bu ekranlardan veri almaz ve sizin girdiğiniz bilgileri görmez.</p>' +
+    kok.innerHTML = '<h2 class="vk-h2" id="sorgular">Resmî sorgu ekranları</h2><p class="vk-sub">Arsa, imar, deprem, sigorta, yatırım ve emeklilikle ilgili resmî sorgu ve veri ekranları. Sorgular ilgili kurumun sitesinde, kendi bilgilerinizle yapılır; Veri Köprüsü bu ekranlardan veri almaz ve sizin girdiğiniz bilgileri görmez.</p>' +
       SORGU_GRUP.map(function (gr) {
         return '<section class="vk-sorgu-grup"><h3 class="vk-h3">' + esc(gr.t) + '</h3><p class="vk-meta">' + esc(gr.d) + '</p><div class="vk-sorgu__grid">' + gr.L.map(function (x) {
           if (x.imar) return '<div class="vk-sorgu__k vk-sorgu__k--form">' + sorguIkon(x) + '<span class="vk-sorgu__m"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span>' +
@@ -541,7 +547,7 @@
       document.querySelectorAll('.vk-ksekme a').forEach(function (a) { if ((a.dataset.k === 'sorgu') === sorguS) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
       if (sorguS) {
         renderSorgular(r.q);
-        setMeta('Resmî sorgu ekranları | Veri Köprüsü', 'Arsa, imar durumu, parsel, deprem tehlikesi, diri fay, bina hasar tespiti, DASK ve sigorta kayıtları için resmî sorgu ekranları tek yerde.');
+        setMeta('Resmî sorgu ekranları | Veri Köprüsü', 'Arsa, imar durumu, parsel, deprem tehlikesi, diri fay, bina hasar tespiti, DASK, sigorta kayıtları, il bazında borsa yatırımcısı ve bireysel emeklilik için resmî ekranlar tek yerde.');
       } else {
         renderKaynak();
         setMeta('Veri ve kaynaklar | Veri Köprüsü', 'Veri Köprüsü göstergeleri, kaynakları, hesaplama yöntemleri ve indirilebilir veri.');
