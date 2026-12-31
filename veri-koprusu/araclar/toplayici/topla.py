@@ -59,6 +59,7 @@ import hava  # noqa: E402
 import trafik_kaza  # noqa: E402
 import dask  # noqa: E402
 import deprem2023  # noqa: E402
+import ysk  # noqa: E402
 import saglik  # noqa: E402
 
 KAYNAKLAR = {
@@ -95,6 +96,7 @@ KAYNAKLAR = {
     'trafik_kaza': ('Emniyet ve Jandarma Trafik İstatistik Bültenleri', trafik_kaza.topla),
     'dask': ('DASK Zorunlu Deprem Sigortası İstatistikleri', dask.topla),
     'deprem2023': ('6 Şubat 2023 depremleri hasar tespiti (SBB)', deprem2023.topla),
+    'ysk': ('YSK Açık Veri Portalı seçim sonuçları', ysk.topla),
 }
 
 

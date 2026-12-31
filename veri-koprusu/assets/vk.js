@@ -144,7 +144,7 @@
      ------------------------------------------------------------------ */
   // Tema renkleri: her tema kendi rengiyle tanınır (sekme, başlık bandı, kartlar, harita). Sıra önemli: ilk eşleşen kazanır.
   var COLORS = [
-    ['afet', '#A8432A'], ['guvenlik', '#0E7C86'], ['egitim', '#1F6FD1'], ['saglik', '#C2334D'], ['nufus', '#6A4FD3'], ['ekonomi', '#D9682F'],
+    ['secim', '#5C6B73'], ['afet', '#A8432A'], ['guvenlik', '#0E7C86'], ['egitim', '#1F6FD1'], ['saglik', '#C2334D'], ['nufus', '#6A4FD3'], ['ekonomi', '#D9682F'],
     ['kultur', '#9C4FB8'], ['cevre', '#2E8B57'], ['istihdam', '#A87B00'], ['sosyal', '#C2457A'], ['ulasim', '#4A5D78'],
     ['tarim', '#6B8E23'], ['turizm', '#0A9CC2'], ['finans', '#24508C'], ['konut', '#8A5A3C'], ['sanayi', '#7A5C3E'],
     ['adalet', '#5B5F75'], ['enerji', '#E07B00'], ['sivil', '#8E3B5E'], ['bilim', '#0B6E4F'], ['kalkinma', '#E0533D'], ['kamu', '#356D8C']
@@ -168,6 +168,7 @@
     enerji: 'Elektrik tüketimi ve üretimi, enerji lisansları ve kurulu güç.',
     finans: 'Banka kredileri, mevduat ve finansal hizmetlere erişim.',
     guvenlik: 'Asayiş, suç ve trafik güvenliğine ilişkin göstergeler.',
+    secim: 'Kayıtlı seçmen, sandığa katılım ve geçersiz oy; milletvekili, cumhurbaşkanı, yerel seçim ve halkoylamalarında parti ve adayların il il oy oranları (YSK).',
     adalet: 'Ceza infaz kurumlarına giren hükümlüler; suçun işlendiği ile ve suç türüne göre.',
     sivil: 'Dernek, vakıf ve sivil toplum kuruluşları.',
     kamu: 'Vergi tahsilatı, merkezi yönetim ve yerel yönetim bütçeleri; il başına ve kişi başına kamu geliri ve harcaması.',
@@ -194,6 +195,7 @@
     kalkinma: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20v-5h4v5M10 20v-9h4v9M15 20V6h4v14"/></svg>',
     kamu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
     afet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    secim: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16v8H4z"/><path d="M8 12V5h8v7"/><path d="M10 8.5l1.5 1.5L14 7.5"/></svg>',
     adalet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg>',
     enerji: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
     genel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
@@ -3697,6 +3699,7 @@
     { id: 'trafik_kaza', ad: 'Trafik İstatistik Bültenleri', kurum: 'Emniyet Genel Müdürlüğü ve Jandarma Genel Komutanlığı', url: 'https://www.trafik.gov.tr/istatistikler37', yontem: 'oto', es: /emniyet|jandarma/, kapsam: 'Polis ve jandarma bölgelerinde kayda geçen ölümlü-yaralanmalı ve maddi hasarlı trafik kazaları, il düzeyi.' },
     { id: 'dask', ad: 'DASK Zorunlu Deprem Sigortası', kurum: 'Doğal Afet Sigortaları Kurumu', url: 'https://www.dask.gov.tr/tr/faaliyet-raporlari', yontem: 'oto', es: /^dask$/, kapsam: 'İllere göre sigortalı konut sayısı, sigortalılık oranı ve ortalama prim.' },
     { id: 'deprem2023', ad: '6 Şubat 2023 depremleri hasar tespiti', kurum: 'Strateji ve Bütçe Başkanlığı (ÇŞİDB, AFAD)', url: 'https://www.sbb.gov.tr/kahramanmaras-ve-hatay-depremleri-yeniden-imar-ve-gelisme-raporu-06022024/', yontem: 'oto', es: /strateji ve bütçe/, kapsam: 'Depremden etkilenen 11 ilde yıkık, acil yıkılacak, ağır ve orta hasarlı bina; hasarlı konut, işyeri ve ahır sayıları.' },
+    { id: 'ysk', ad: 'YSK Açık Veri Portalı', kurum: 'Yüksek Seçim Kurulu', url: 'https://acikveri.ysk.gov.tr', yontem: 'oto', es: /se[cç]im kurulu/i, kapsam: 'Milletvekili, cumhurbaşkanı, yerel seçim (belediye meclisi) ve halkoylamalarında illere göre kayıtlı seçmen, katılım, geçersiz oy ve parti/aday oy oranları (2009–2024, yurt içi).' },
     { id: 'oranlar', ad: 'Nüfusa oranlanmış göstergeler', kurum: 'Veri Köprüsü hesaplaması (TÜİK nüfusu ile)', url: 'https://veriportali.tuik.gov.tr', yontem: 'oto', es: /^turetilmis/, kapsam: 'Kaynak göstergenin il nüfusuna bölünmesiyle elde edilen oranlar.' },
     { id: 'dunya', ad: 'Dünya Bankası Açık Veri', kurum: 'World Bank', url: 'https://data.worldbank.org', yontem: 'panel', lisans: 'CC BY 4.0', kapsam: 'Türkiye ile diğer ülkelerin karşılaştırması.' },
     { id: 'wiki', ad: 'Wikidata ve Wikipedia', kurum: 'Wikimedia Vakfı', url: 'https://www.wikidata.org', yontem: 'canli', lisans: 'CC0 / CC BY-SA', kapsam: 'İl ve ilçe tanıtım metinleri, kuruluş yılı, fotoğraflar.' },
