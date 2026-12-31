@@ -54,7 +54,8 @@ def il_tablosu(icerik):
     out = {}
     for i in range(len(belge)):
         metin = belge[i].get_textpage().get_text_range()
-        if not re.search(r'(İ|I)LLER BAZINDA S(İ|I)GORTALILIK', metin, re.I) and not (out and len(out) < 81):
+        if not re.search(r'(İ|I)L(LER)?(E)? (BAZINDA|GÖRE|BAZLI) (ZDS |ZORUNLU DEPREM S(İ|I)GORTASI )?S(İ|I)GORTALILIK|S(İ|I)GORTALILIK ORANLARI.{0,20}(İ|I)LLER',
+                         metin, re.I) and not (out and len(out) < 81):
             continue
         bulunan = 0
         for satir in metin.splitlines():
