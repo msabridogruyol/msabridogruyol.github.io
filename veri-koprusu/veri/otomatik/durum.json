@@ -4,9 +4,9 @@
    "kaynak_id": "sgk",
    "kaynak": "SGK Veri Uygulaması",
    "url": "https://veri.sgk.gov.tr",
-   "alindi": "2026-12-04T07:14:15Z",
+   "alindi": "2026-12-31T04:23:14Z",
    "durum": "kismi",
-   "il_gosterge": 74,
+   "il_gosterge": 75,
    "ilce_gosterge": 0,
    "yillar": [
     "2009",
@@ -16,40 +16,41 @@
     "3 kategori, yıllar 2009–2026",
     "Stajyer ve Kursiyerler (4a): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 36. il 2014: 143 → 25 → 189",
     "Diğer Sigortalılar (4a): 2009→2010 arasında değerler topluca 0.0571 katına değişiyor; birim ya da sütun kayması olabilir",
-    "Diğer Sigortalılar (4c): 2014 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "Diğer Sigortalılar (4c): 2015 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Diğer Sigortalılar (4c): 2009 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Diğer Sigortalılar (4c): 2010 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Diğer Sigortalılar (4c): 2011 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Diğer Sigortalılar (4c): 2012 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "Diğer Sigortalılar (4c): 2013 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2010 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2011 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2012 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2013 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
     "İsteğe Bağlı Sigortalı (4b) (Tarım): 2017 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
     "İsteğe Bağlı Sigortalı (4b) (Tarım): 2018 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2019 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2020 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2021 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2022 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2023 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "İsteğe Bağlı Sigortalı (4b) (Tarım): 2024 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
     "İsteğe Bağlı Sigortalı (4b) (Tarım): 2025 yılında bütün iller 0; yayımlanmayan yıl sayıldı, alınmadı.",
-    "İsteğe Bağlı Sigortalı (4b) (Tarım): son verisi 2016 yılına ait; güncelliğini yitirmiş seri alınmadı.",
+    "İsteğe Bağlı Sigortalı (4b) (Tarım): son verisi 2016 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
     "\"Toplam Aktif Sigortalı (4b) (Tarım)\" ile \"Zorunlu Sigortalı (4b) (Tarım)\" 2025 yılında il il aynı değerlere sahip; kaynakta sütunlar karışmış olabilir",
     "\"İsteğe Bağlı Sigortalı (4b)\" ile \"İsteğe Bağlı Sigortalı (4b) (Tarım Hariç)\" 2025 yılında il il aynı değerlere sahip; kaynakta sütunlar karışmış olabilir"
    ],
    "dosya": "sgk.json",
-   "boyut": 524794,
+   "boyut": 527029,
    "ekler": [],
-   "sure_sn": 1681
+   "sure_sn": 1726
   },
   "tuik_sdmx": {
    "kaynak_id": "tuik_sdmx",
    "kaynak": "TÜİK Veri Portalı",
    "url": "https://veriportali.tuik.gov.tr/tr/bulk-download",
-   "alindi": "2026-12-31T03:49:33Z",
-   "durum": "tamam",
-   "il_gosterge": 146,
-   "ilce_gosterge": 4,
+   "alindi": "2026-12-31T05:14:35Z",
+   "durum": "kismi",
+   "il_gosterge": 216,
+   "ilce_gosterge": 6,
    "yillar": [
     "2000",
     "2025"
    ],
    "mesajlar": [
-    "Portalda 562 veri seti var; 60 tanesi katalogda tanımlı, 45 tanesi otomatik taranıyor.",
+    "Portalda 688 veri seti var; 60 tanesi katalogda tanımlı, 349 tanesi otomatik taranıyor.",
     "Atık hizmeti verilen belediye sayısı: ad düzeltildi: Belediye atık hizmeti → Atık hizmeti verilen belediye sayısı",
     "Atık hizmeti verilen belediye sayısı: sayı (toplanabilir) olarak işaretlendi (elle)",
     "Belediye atık yönetimi – Atık Hizmeti Veren Belediye Sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
@@ -61,22 +62,22 @@
     "Belediye içme ve kullanma suyu arıtma tesisleri – Arıtılan Miktar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
     "Belediye içme ve kullanma suyu arıtma tesisleri – Kapasitesi: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
     "Belediye içme ve kullanma suyu arıtma tesisleri – Sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
-    "Girişim doğum ve ölüm göstergeleri – Doğan Girişimler (ilin Türkiye içindeki payı, %): değerler illerin Türkiye içindeki payı; ad ve tür düzeltildi",
-    "Girişim doğum ve ölüm göstergeleri – Doğan Girişimler (ilin Türkiye içindeki payı, %): Türkiye değeri kaldırıldı (pay dağılımında anlamsız)",
-    "Girişim doğum ve ölüm göstergeleri – Ölen Girişimler (ilin Türkiye içindeki payı, %): değerler illerin Türkiye içindeki payı; ad ve tür düzeltildi",
-    "Girişim doğum ve ölüm göstergeleri – Ölen Girişimler (ilin Türkiye içindeki payı, %): Türkiye değeri kaldırıldı (pay dağılımında anlamsız)",
+    "DF_BD_DOGUM_OLUM+V1.1: indirilemedi (HTTP 404, text/plain; charset=utf-8: 'Sayfa bulunamadı').",
     "Doğum yeri durumuna göre nüfus – Doğum yeri bilinmeyen (%): birim düzeltildi: Kişi → %",
     "Doğum yeri durumuna göre nüfus – Farklı bir ilde doğanlar (%): birim düzeltildi: Kişi → %",
     "Doğum yeri durumuna göre nüfus – Yurt dışında doğanlar (%): birim düzeltildi: Kişi → %",
-    "Doğum yeri durumuna göre nüfus – İkamet ettikleri ilde doğanlar (%): birim düzeltildi: Kişi → %"
+    "Doğum yeri durumuna göre nüfus – İkamet ettikleri ilde doğanlar (%): birim düzeltildi: Kişi → %",
+    "İl/ilçe merkezi ve belde/köy nüfusu – Belde ve köyler: son verisi 2012 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
+    "İl/ilçe merkezi ve belde/köy nüfusu – Belde ve köyler: il düzeyinde yeterli veri yok, alınmadı.",
+    "Yıllık nüfus artış hızı (‰), ilçe tablosundan: ad düzeltildi: Yıllık nüfus artış hızı (ilçe) → Yıllık nüfus artış hızı (‰), ilçe tablosundan"
    ],
    "dosya": "tuik_sdmx.json",
-   "boyut": 1224995,
+   "boyut": 1734064,
    "ekler": [
     "tuik_sdmx_piramit.json",
     "tuik_sdmx_tarama.json"
    ],
-   "sure_sn": 2560
+   "sure_sn": 4844
   },
   "tuik_cip": {
    "kaynak_id": "tuik_cip",
@@ -302,10 +303,10 @@
    "kaynak_id": "tuik_medas",
    "kaynak": "TÜİK Tarım İstatistikleri (MEDAS)",
    "url": "https://biruni.tuik.gov.tr/medas/",
-   "alindi": "2026-12-30T19:00:16Z",
+   "alindi": "2026-12-31T03:56:39Z",
    "durum": "tamam",
-   "il_gosterge": 334,
-   "ilce_gosterge": 307,
+   "il_gosterge": 339,
+   "ilce_gosterge": 319,
    "yillar": [
     "2010",
     "2026"
@@ -327,13 +328,13 @@
     "Patates üretimi: 1 hatalı değer çıkarıldı.",
     "Tütün üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 13. il 2016: 341 → 2400 → 265; 44. il 2019: 2681 → 72 → 2502; 49. il 2019: 160 → 7 → 165",
     "Kanola üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 17. il 2017: 11113 → 1655 → 8865; 11. il 2021: 539 → 42 → 498",
-    "Fiğ (yeşil ot) üretimi: son verisi 2013 yılına ait; güncelliğini yitirmiş seri alınmadı.",
-    "Fiğ (yeşil ot) üretimi: ilçe düzeyinde son veri 2013; yalnızca il düzeyinde alındı.",
+    "Fiğ (yeşil ot) üretimi: son verisi 2013 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
+    "Fiğ (yeşil ot) üretimi (ilçe): son verisi 2013 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
     "Limon üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 8. il 2021: 20 → 129 → 18",
     "Kiraz üretimi: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 5. il 2014: 28880 → 4261 → 34390; 50. il 2014: 718 → 75 → 624; 56. il 2021: 66 → 902 → 93"
    ],
    "dosya": "tuik_medas.json",
-   "boyut": 22200557,
+   "boyut": 22915913,
    "ekler": [
     "tuik_medas_katalog.json",
     "tuik_medas_tarim_01.json",
@@ -418,7 +419,7 @@
     "tuik_medas_tarim_80.json",
     "tuik_medas_tarim_81.json"
    ],
-   "sure_sn": 152
+   "sure_sn": 154
   },
   "derbis": {
    "kaynak_id": "derbis",
@@ -466,19 +467,16 @@
    "kaynak_id": "tuik_db",
    "kaynak": "TÜİK Dağıtım Yönetim Sistemi (Veri Portalı tabloları)",
    "url": "https://databrowser2.tuik.gov.tr",
-   "alindi": "2026-12-04T07:19:05Z",
+   "alindi": "2026-12-31T04:36:08Z",
    "durum": "tamam",
-   "il_gosterge": 89,
+   "il_gosterge": 85,
    "ilce_gosterge": 4,
    "yillar": [
     "2000",
     "2025"
    ],
    "mesajlar": [
-    "Veri Portalı'nda toplu indirmeye kapalı 200 tablo taranıyor.",
-    "Bölgesel gayrisafi yurt içi hasıla (cari fiyatlarla): sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
-    "Bölgesel gayrisafi yurt içi hasıla (zincirlenmiş hacim endeksine göre) – Zincirlenmiş hacim: sayı (toplanabilir) olarak işaretlendi (elle)",
-    "Büyüklük Grubuna Göre Girişim Sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "Veri Portalı'nda toplu indirmeye kapalı 339 tablo taranıyor.",
     "İkamet İli ve Cinsiyete Göre İntiharlar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
     "İl Düzeyinde Karşılıklı Yaş Grubuna Göre Evlenenler: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
     "İl ve Annenin Evlilik Süresine Göre Doğumlar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
@@ -488,20 +486,23 @@
     "İl ve Babanın Yaş Grubuna Göre Doğumlar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
     "İl ve Cinsiyete Göre Bebek Ölümleri: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
     "İl ve Cinsiyete Göre Günlük Bebek Ölümleri: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
-    "İl ve Cinsiyete Göre Günlük Bebek Ölümleri, 2001-2008: son verisi 2008 yılına ait; güncelliğini yitirmiş seri alınmadı.",
+    "İl ve Cinsiyete Göre Günlük Bebek Ölümleri, 2001-2008: son verisi 2008 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı.",
+    "İl ve Cinsiyete Göre Günlük Bebek Ölümleri, 2001-2008: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve Cinsiyete Göre Günlük Bebek Ölümleri, 2001-2008: tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 20. il 2005: 70 → 12 → 74",
     "İl ve Cinsiyete Göre İntiharlar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
     "İl ve Dava Süresine Göre Boşanmalar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
     "İl ve Eşlerin Karşılıklı Yaş Grubuna Göre Boşanmalar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
     "İl ve Eşlerin Yaş Farkına Göre Boşanmalar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
     "İl ve Eşlerin Yaş Farkına Göre Evlilikler: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
-    "İl ve Evlilik Süresine Göre Boşanmalar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)"
+    "İl ve Evlilik Süresine Göre Boşanmalar: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)",
+    "İl ve İlçe Boşanma Sayısı: sayı (toplanabilir) olarak işaretlendi (ad ve birimden)"
    ],
    "dosya": "tuik_db.json",
-   "boyut": 1350402,
+   "boyut": 1234009,
    "ekler": [
     "tuik_db_tarama.json"
    ],
-   "sure_sn": 2142
+   "sure_sn": 2536
   },
   "vgm": {
    "kaynak_id": "vgm",
@@ -856,5 +857,5 @@
    "sure_sn": 68
   }
  },
- "guncelleme": "2026-12-31T03:27:22Z"
+ "guncelleme": "2026-12-31T05:14:36Z"
 }
