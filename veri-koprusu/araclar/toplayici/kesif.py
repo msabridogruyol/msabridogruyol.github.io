@@ -33,6 +33,13 @@ KAYNAKLAR = {
     'afad': (['https://deprem.afad.gov.tr/event-catalog'], r'katalog|catalog|event'),
     'meb2': (['https://istatistik.meb.gov.tr/OgrenciSayisi/Index', 'https://istatistik.meb.gov.tr/OgrenciSayisi/Arsiv',
               'https://istatistik.meb.gov.tr/OgretmenSayisi/Index', 'https://istatistik.meb.gov.tr/KurumSayisi/Index'], r'^$'),
+    'egm': (['https://www.trafik.gov.tr/', 'https://www.trafik.gov.tr/istatistikler'], r'istatisti|bülten|bulten|aylık|yıllık'),
+    'jandarma': (['https://jandarma.gov.tr/', 'https://jandarma.gov.tr/istatistikler'], r'trafik|istatisti|veri'),
+    'dask': (['https://www.dask.gov.tr/tr/', 'https://www.dask.gov.tr/tr/istatistikler'], r'istatisti|rapor|sigortalılık|risk|dağılım'),
+    'afad_ist': (['https://www.afad.gov.tr/', 'https://www.afad.gov.tr/kurumsal-raporlar'], r'istatisti|rapor|kütüphane|olay'),
+    'tsb': (['https://www.tsb.org.tr/tr/istatistik', 'https://www.tsb.org.tr/'], r'istatisti|il|prim|hasar|motorlu'),
+    'sbm': (['https://www.sbm.org.tr/', 'https://www.sbm.org.tr/tr/istatistikler'], r'istatisti|rapor|kaza|sigortasızlık'),
+    'mgm_afet': (['https://mgm.gov.tr/', 'https://mgm.gov.tr/genel/raporlar.aspx'], r'afet|rapor|meteorolojik'),
 }
 DOSYA = re.compile(r'\.(xlsx?|csv|zip|rar|pdf|ods)(\?|$)', re.I)
 
