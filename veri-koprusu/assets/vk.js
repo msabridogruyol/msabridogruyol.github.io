@@ -76,32 +76,57 @@
     var a = tab.offsetLeft - n.offsetLeft, b = a + tab.offsetWidth;
     if (a < n.scrollLeft + 40 || b > n.scrollLeft + n.clientWidth - 40) n.scrollTo({ left: Math.max(0, a - n.clientWidth / 2 + tab.offsetWidth / 2), behavior: 'smooth' });
   }
-  /* Yerel sorgulamalar: arsa, imar, bina hasarı ve deprem tehlikesi için resmî sorgu ekranlarına bağlantı.
-     Veri alınmaz; kullanıcı kendi bilgileriyle ilgili kurumun sitesinde sorgular. */
-  function sorguKart(kok, yerAd, belediye, hid) {
-    if (!kok) return;
-    var ara = 'https://www.turkiye.gov.tr/arama?aranan=' + encodeURIComponent(belediye + ' imar');
-    var L = [
-      { t: 'İmar durumu ve imar planı', d: belediye + ' belediyesinin e-Devlet\'teki imar hizmetleri: imar durumu, askıdaki planlar, e-İmar. Hizmet sunmayan belediyelerde imar müdürlüğüne başvurulur.', k: 'e-Devlet (belediye hizmetleri)', u: ara, e: false,
+  /* Resmî sorgu ekranları: tek merkez (Kaynaklar → Resmî sorgu ekranları). Arsa, imar, deprem ve sigorta için
+     ilgili kurumun sorgu ekranına bağlantı. Veri alınmaz; kullanıcı kendi bilgileriyle kurumun sitesinde sorgular. */
+  var SORGU_GRUP = [
+    { t: 'Arsa ve imar', d: 'Bir arsanın yeri, niteliği ve imar durumu.', L: [
+      { imar: true, t: 'İmar durumu ve imar planı', d: 'Belediyenin e-Devlet\'teki imar hizmetleri: imar durumu, askıdaki planlar, e-İmar. Hizmet sunmayan belediyelerde imar müdürlüğüne başvurulur.', k: 'e-Devlet (belediye hizmetleri)', e: false,
         i: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>' },
       { t: 'Arsa ve parsel bilgisi', d: 'Ada ve parselin yeri, yüzölçümü ve niteliği. İmar bilgisi belediyeden öğrenilir.', k: 'Tapu ve Kadastro Genel Müdürlüğü', u: 'https://parselsorgu.tkgm.gov.tr/', e: true,
-        i: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>' },
+        i: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>' }
+    ] },
+    { t: 'Deprem ve afet', d: 'Yerin deprem tehlikesi, fay hatları ve afet sonrası bina hasarı.', L: [
       { t: 'Deprem tehlikesi', d: 'Adres ya da koordinata göre beklenen yer ivmesi (PGA). Bina tasarımında ve arsa seçiminde kullanılan resmî değerdir.', k: 'AFAD, Türkiye Deprem Tehlike Haritası', u: 'https://tdth.afad.gov.tr/', e: true,
         i: '<path d="M2 12h3l2-6 4 12 3-9 2 3h6"/>' },
       { t: 'Diri fay haritası', d: 'Aktif fay hatlarının yeri ve yer bilimleri haritaları.', k: 'Maden Tetkik ve Arama Genel Müdürlüğü', u: 'http://yerbilimleri.mta.gov.tr/anasayfa.aspx', e: false,
         i: '<path d="M4 20 9 9l3 5 3-8 5 14"/>' },
       { t: 'Bina hasar tespiti', d: 'Afet sonrası hasar tespiti yapılan binaların sonucu ve itiraz işlemleri. Adres ya da kimlik bilgisiyle sorgulanır.', k: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı', u: 'https://www.turkiye.gov.tr/cevre-ve-sehircilik-hasar-tespit-sorgulama', e: true,
-        i: '<path d="M4 21V10l8-6 8 6v11z"/><path d="m10 12 2 3-2 2 2 4"/>' },
+        i: '<path d="M4 21V10l8-6 8 6v11z"/><path d="m10 12 2 3-2 2 2 4"/>' }
+    ] },
+    { t: 'Sigorta', d: 'Konut deprem sigortası; araç, kaza ve eksper kayıtları.', L: [
       { t: 'Zorunlu deprem sigortası (DASK)', d: 'Konutun DASK poliçesi, adres kodu (UAVT) ve prim hesaplama. Poliçe kimlik, poliçe numarası ya da adres koduyla sorgulanır.', k: 'Doğal Afet Sigortaları Kurumu', u: 'https://www.dask.gov.tr/tr/', e: false,
         i: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>' },
       { t: 'Sigorta poliçe, hasar ve eksper kayıtları', d: 'Trafik ve kasko poliçe ve hasar bilgileri, kaza tespit tutanağı, eksper raporları ve eksper atama; konut, ferdi kaza ve diğer poliçeler.', k: 'Sigorta Bilgi ve Gözetim Merkezi', u: 'https://www.turkiye.gov.tr/sigorta-bilgi-ve-gozetim-merkezi', e: true,
         i: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>' }
-    ];
-    kok.innerHTML = '<h2 class="vk-h2" id="' + hid + '">Yerel sorgulamalar</h2><p class="vk-sub">' + esc(yerAd) + ' için arsa, imar, bina, deprem tehlikesi ve sigortayla ilgili resmî sorgu ekranları. Sorgular ilgili kurumun sitesinde, kendi bilgilerinizle yapılır; Veri Köprüsü bu ekranlardan veri almaz.</p>' +
-      '<div class="vk-sorgu__grid">' + L.map(function (x) {
-        return '<a class="vk-sorgu__k" href="' + x.u + '" target="_blank" rel="noopener" data-track="Yerel sorgu: ' + esc(x.t) + '"><span class="vk-sorgu__ik"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x.i + '</svg></span>' +
-          '<span class="vk-sorgu__m"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span><small>' + esc(x.k) + (x.e ? ' · e-Devlet girişi gerekir' : '') + '</small></span></a>';
-      }).join('') + '</div>';
+    ] }
+  ];
+  function sorguIkon(x) { return '<span class="vk-sorgu__ik"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x.i + '</svg></span>'; }
+  function sorguAlt(x) { return '<small>' + esc(x.k) + (x.e ? ' · e-Devlet girişi gerekir' : '') + '</small>'; }
+  function renderSorgular(q) {
+    var kok = $('kaynak-sorgu'); if (!kok) return;
+    var ilS = q && q.il ? VK.iller.filter(function (z) { return z.slug === q.il; })[0] : null, ilce = (q && q.ilce) || '';
+    kok.innerHTML = '<h2 class="vk-h2" id="sorgular">Resmî sorgu ekranları</h2><p class="vk-sub">Arsa, imar, deprem ve sigortayla ilgili resmî sorgu ekranları. Sorgular ilgili kurumun sitesinde, kendi bilgilerinizle yapılır; Veri Köprüsü bu ekranlardan veri almaz ve sizin girdiğiniz bilgileri görmez.</p>' +
+      SORGU_GRUP.map(function (gr) {
+        return '<section class="vk-sorgu-grup"><h3 class="vk-h3">' + esc(gr.t) + '</h3><p class="vk-meta">' + esc(gr.d) + '</p><div class="vk-sorgu__grid">' + gr.L.map(function (x) {
+          if (x.imar) return '<div class="vk-sorgu__k vk-sorgu__k--form">' + sorguIkon(x) + '<span class="vk-sorgu__m"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span>' +
+            '<form class="vk-sorgu__form" id="imar-form" action="https://www.turkiye.gov.tr/arama" method="get" target="_blank" rel="noopener">' +
+            '<label><span>İl</span><select id="imar-il" required><option value="">İl seçin</option>' + VK.iller.map(function (z) { return '<option value="' + esc(z.ad) + '"' + (z === ilS ? ' selected' : '') + '>' + esc(z.ad) + '</option>'; }).join('') + '</select></label>' +
+            '<label><span>İlçe (isteğe bağlı)</span><input id="imar-ilce" type="text" autocomplete="off" value="' + esc(ilce) + '" placeholder="Örn. Bolvadin"></label>' +
+            '<input type="hidden" name="aranan" id="imar-aranan"><button class="btn btn--sm" type="submit" data-track="Resmî sorgu: İmar araması">e-Devlet\'te ara</button></form>' +
+            sorguAlt(x) + '</span></div>';
+          return '<a class="vk-sorgu__k" href="' + x.u + '" target="_blank" rel="noopener" data-track="Resmî sorgu: ' + esc(x.t) + '">' + sorguIkon(x) + '<span class="vk-sorgu__m"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span>' + sorguAlt(x) + '</span></a>';
+        }).join('') + '</div></section>';
+      }).join('');
+    $('imar-form').addEventListener('submit', function () {
+      var c = $('imar-ilce').value.trim(); if (/^merkez$/i.test(c)) c = '';
+      $('imar-aranan').value = (c || $('imar-il').value) + ' imar';
+    });
+  }
+  // İl ve ilçe sayfalarında: merkeze giden tek satırlık bağlantı (il ve ilçe önceden seçili gelir)
+  function sorguBag(kok, yerAd, ilSlug, ilceAd) {
+    if (!kok) return;
+    var h = '#/kaynaklar/sorgular?il=' + encodeURIComponent(ilSlug) + (ilceAd ? '&ilce=' + encodeURIComponent(ilceAd) : '');
+    kok.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>' + esc(yerAd) + ' için arsa, imar, deprem ve sigorta sorgulamaları:</span> <a href="' + h + '" data-track="Resmî sorgu ekranlarına git">Resmî sorgu ekranları</a>';
     kok.hidden = false;
   }
   function yilBeri(y) { return VK.de(y) + 'n beri'; }   // 2010'dan beri, 2000'den beri
@@ -510,8 +535,17 @@
       show('dunya'); setAccent('#2a78d6'); renderDunya();
       setMeta('Türkiye ve dünya | Veri Köprüsü', 'Türkiye\'nin OECD, AB, G20 ve komşu ülkelerle karşılaştırması.');
     } else if (p0 === 'kaynaklar') {
-      show('kaynak'); setAccent('#2a78d6'); renderKaynak();
-      setMeta('Veri ve kaynaklar | Veri Köprüsü', 'Veri Köprüsü göstergeleri, kaynakları, hesaplama yöntemleri ve indirilebilir veri.');
+      var sorguS = r.p[1] === 'sorgular';
+      show('kaynak'); setAccent('#2a78d6');
+      $('kaynak-veri').hidden = sorguS; $('kaynak-sorgu').hidden = !sorguS;
+      document.querySelectorAll('.vk-ksekme a').forEach(function (a) { if ((a.dataset.k === 'sorgu') === sorguS) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      if (sorguS) {
+        renderSorgular(r.q);
+        setMeta('Resmî sorgu ekranları | Veri Köprüsü', 'Arsa, imar durumu, parsel, deprem tehlikesi, diri fay, bina hasar tespiti, DASK ve sigorta kayıtları için resmî sorgu ekranları tek yerde.');
+      } else {
+        renderKaynak();
+        setMeta('Veri ve kaynaklar | Veri Köprüsü', 'Veri Köprüsü göstergeleri, kaynakları, hesaplama yöntemleri ve indirilebilir veri.');
+      }
     } else {
       show('genel'); setAccent('#2a78d6'); renderGenel();
       setMeta('Veri Köprüsü | Türkiye\'nin 81 ili için açık veri paneli', null);
@@ -1556,7 +1590,7 @@
     $('h-il').textContent = il.ad;
     $('il-meta').textContent = il.bolge + ' Bölgesi, plaka ' + il.kod;
     tanitIl(idx); uniIl(idx); tarimIl(idx); egilimIl(idx); resmiIl(idx); piramitIl(idx);
-    sorguKart($('il-sorgu'), il.ad, il.ad, 'h-il-sorgu');
+    sorguBag($('il-sorgu'), il.ad, il.slug, '');
     guncelNot('il-guncel', ST.ds.gostergeler, function (g) { var ys = VK.years(ST.ds, g.kod); for (var i = ys.length - 1; i >= 0; i--) if ((VK.values(ST.ds, g.kod, ys[i]) || [])[idx] != null) return ys[i]; return null; });
     $('locator').innerHTML = '<svg viewBox="' + ST.map.viewBox + '">' + ST.map.iller.map(function (x, i) { return '<path d="' + x.d + '"' + (i === idx ? ' class="on"' : '') + '/>'; }).join('') + '</svg>';
 
@@ -2459,7 +2493,7 @@
     if ($('ilcep-rapor')) $('ilcep-rapor').href = '#/rapor/' + il.slug + '/' + x.slug;
     $('ilcep-meta').textContent = il.ad + ' ili, ' + il.bolge + ' Bölgesi';
     tanitIlce(x); uniIlce(x); tarimIlce(x); resmiIlce(x);
-    sorguKart($('ilce-sorgu'), ilceAdi(x), /^merkez$/i.test(x.ad) ? il.ad : x.ad, 'h-ilce-sorgu');
+    sorguBag($('ilce-sorgu'), ilceAdi(x), il.slug, /^merkez$/i.test(x.ad) ? '' : x.ad);
     $('ilcep-sel').innerHTML = (VK.ilceByPlaka[plaka] || []).map(function (z) { return '<option value="' + z.kod + '"' + (z === x ? ' selected' : '') + '>' + esc(z.ad) + '</option>'; }).join('');
     $('ilce-locator').innerHTML = ''; $('ilcep-durum').innerHTML = ''; $('ilcep-egilim').hidden = true;
     $('ilce-kars').hidden = !ST.ds.detay[plaka];

@@ -44,7 +44,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../assets/site.css?v=202612280945">
-<link rel="stylesheet" href="assets/vk.css?v=202612311310">
+<link rel="stylesheet" href="assets/vk.css?v=202612311330">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -429,7 +429,7 @@
         <div class="vk-egilim__grid" id="il-egilim-icerik"></div>
       </section>
 
-      <section class="vk-sorgu" id="il-sorgu" aria-labelledby="h-il-sorgu" hidden></section>
+      <p class="vk-sorgu-bag" id="il-sorgu" hidden></p>
       <div id="il-themes"></div>
     </div>
   </section>
@@ -502,7 +502,7 @@
         <div class="vk-unigrid" id="ilce-uni-list"></div>
       </section>
 
-      <section class="vk-sorgu" id="ilce-sorgu" aria-labelledby="h-ilce-sorgu" hidden></section>
+      <p class="vk-sorgu-bag" id="ilce-sorgu" hidden></p>
       <section id="koy-wrap" hidden aria-labelledby="h-koy">
         <h2 class="vk-h2" id="h-koy">Köyler</h2>
         <p class="vk-sub" id="koy-sub"></p>
@@ -889,6 +889,9 @@
   <section class="vk-view" id="vk-kaynak" data-view="kaynak" aria-labelledby="h-kaynak" hidden>
     <div class="wrap vk-prose">
       <h2 class="vk-h1 vk-h1--sm" id="h-kaynak">Veri ve kaynaklar</h2>
+      <nav class="vk-ksekme" aria-label="Kaynaklar bölümleri"><a href="#/kaynaklar" data-k="veri" data-track="Kaynaklar: Veri kaynakları">Veri kaynakları</a><a href="#/kaynaklar/sorgular" data-k="sorgu" data-track="Kaynaklar: Resmî sorgu ekranları">Resmî sorgu ekranları</a></nav>
+      <div id="kaynak-sorgu" hidden></div>
+      <div id="kaynak-veri">
       <p>Veri Köprüsü, Türkiye'nin 81 ili için kamuya açık istatistikleri tek bir yerde toplar. Göstergeler temalara ayrılır; her gösterge için birim, kaynak ve varsa hesaplama formülü aşağıdaki tabloda yer alır.</p>
       <h2 class="vk-h2" id="kaynaklar">Veri kaynakları</h2>
       <p>Veriler kaynak kurumların yayın takvimine göre düzenli olarak güncellenir. Kartlardaki sayılar yayındaki veriye göredir.</p>
@@ -911,6 +914,7 @@
       <h2 class="vk-h2">İller</h2>
       <p class="vk-illist" id="il-links"></p>
       <p class="vk-meta">İl sınırları: alpers/Turkey-Maps-GeoJSON (Apache 2.0). İlçe sınırları: OCHA / HDX, Türkiye idari sınırları (COD-AB); yüzölçümü resmî değer yüklenmemişse bu sınırlardan hesaplanan yaklaşık değerdir. Ülke verileri: Dünya Bankası Açık Veri (CC BY 4.0). Afyonkarahisar çalışması Bolvadinliler Dayanışma Vakfı (Bol-Dav) ile birlikte hazırlandı.</p>
+      </div>
     </div>
   </section>
 </main>
@@ -923,6 +927,7 @@
       <a href="../kullanim.html">Kullanım ve telif</a>
       <a href="../gizlilik.html">Gizlilik</a>
       <a href="#/kaynaklar">Veri ve kaynaklar</a>
+      <a href="#/kaynaklar/sorgular">Resmî sorgu ekranları</a>
     </span>
   </div>
 </footer>
@@ -935,7 +940,7 @@
 <script src="../assets/proje-durum.js?v=202612231650" data-proje="vk"></script>
 <script src="assets/vk-data.js?v=202612300745"></script>
 <script src="assets/vk-wiki.js?v=202612021300"></script>
-<script src="assets/vk.js?v=202612311310"></script>
+<script src="assets/vk.js?v=202612311330"></script>
 <script src="assets/vk-denge.js?v=202612041740"></script>
 <script src="assets/vk-asistan.js?v=202612300745"></script>
 <script src="../assets/tracker.js?v=202612032010"></script>

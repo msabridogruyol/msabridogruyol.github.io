@@ -1703,6 +1703,24 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 .vk-themes-tum .vk-tab[aria-current="page"]{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
 @media (max-width:560px){.vk-themes__tum span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.vk-themes__tum{padding:.45rem .6rem}.vk-themes-tum{grid-template-columns:1fr 1fr}}
 
+/* Kaynaklar sekmeleri ve resmî sorgu merkezi */
+.vk-ksekme{display:flex;gap:.25rem;border-bottom:1px solid var(--rule);margin:.6rem 0 1.2rem;overflow-x:auto;scrollbar-width:none}
+.vk-ksekme a{padding:.7rem .9rem;font:700 .92rem/1 var(--sans);color:var(--ink-2);text-decoration:none;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.vk-ksekme a:hover{color:var(--ink)}
+.vk-ksekme a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--ink)}
+.vk-ksekme a:focus-visible{outline:2px solid var(--acc,#2a78d6);outline-offset:2px}
+.vk-sorgu-grup{margin:1.4rem 0 1.8rem}
+.vk-sorgu-grup .vk-h3{margin:0 0 .2rem}
+.vk-sorgu-grup>.vk-meta{margin:0}
+.vk-sorgu__k--form{flex-basis:100%!important}
+.vk-sorgu__form{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-end;margin:.5rem 0 .3rem}
+.vk-sorgu__form label{display:flex;flex-direction:column;gap:.25rem;font-size:.78rem;color:var(--ink-2);flex:1 1 12rem}
+.vk-sorgu__form select,.vk-sorgu__form input[type=text]{min-height:40px;padding:.4rem .6rem;border:1px solid var(--rule);border-radius:8px;background:var(--surface);color:var(--ink);font:500 .9rem/1.2 var(--sans)}
+.vk-sorgu__form .btn{min-height:40px}
+.vk-sorgu-bag{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;margin:var(--gap,1.5rem) 0;padding:.75rem 1rem;border:1px solid var(--rule);border-radius:10px;background:var(--surface);color:var(--ink-2);font-size:.9rem}
+.vk-sorgu-bag[hidden]{display:none}
+.vk-sorgu-bag a{font-weight:700;color:var(--ink)}
+
 /* Yerel sorgulamalar */
 .vk-sorgu{margin:var(--gap,1.5rem) 0}
 .vk-sorgu__grid{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.75rem}
