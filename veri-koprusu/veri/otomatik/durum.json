@@ -591,10 +591,10 @@
    "kaynak_id": "oranlar",
    "kaynak": "Nüfusa oranlanmış göstergeler (türetilmiş)",
    "url": "https://data.tuik.gov.tr",
-   "alindi": "2026-12-04T06:43:27Z",
+   "alindi": "2026-12-31T05:15:46Z",
    "durum": "tamam",
-   "il_gosterge": 36,
-   "ilce_gosterge": 1,
+   "il_gosterge": 42,
+   "ilce_gosterge": 2,
    "yillar": [
     "2007",
     "2025"
@@ -603,7 +603,7 @@
     "100 bin kişiye ceza infaz kurumuna giren hükümlü: il düzeyinde yeterli veri yok, alınmadı."
    ],
    "dosya": "oranlar.json",
-   "boyut": 327480,
+   "boyut": 376256,
    "ekler": [],
    "sure_sn": 0
   },
@@ -857,5 +857,5 @@
    "sure_sn": 68
   }
  },
- "guncelleme": "2026-12-31T05:14:36Z"
+ "guncelleme": "2026-12-31T05:15:46Z"
 }
