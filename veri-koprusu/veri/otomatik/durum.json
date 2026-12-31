@@ -755,12 +755,12 @@
    "kaynak_id": "tuik_bulten",
    "kaynak": "TÜİK Haber Bültenleri İl Tabloları",
    "url": "https://veriportali.tuik.gov.tr",
-   "alindi": "2026-12-04T06:49:12Z",
-   "durum": "kismi",
-   "il_gosterge": 18,
+   "alindi": "2026-12-31T10:50:47Z",
+   "durum": "tamam",
+   "il_gosterge": 25,
    "ilce_gosterge": 0,
    "yillar": [
-    "2018",
+    "2011",
     "2025"
    ],
    "mesajlar": [
@@ -774,13 +774,14 @@
     "Kütüphane İstatistikleri: 5 dönem okundu.",
     "Kültürel Miras İstatistikleri: 5 dönem okundu.",
     "Ölüm ve Ölüm Nedeni İstatistikleri: 7 dönem okundu.",
-    "Ceza İnfaz Kurumu İstatistikleri: 0 dönem okundu.",
-    "Ceza infaz kurumuna giren hükümlü (ikamet iline göre): tabloda bulunamadı."
+    "Cezaevine giren hükümlü: dolandırıcılık (suçun işlendiği il): tek yıllık sıçrama şüphesi (deprem gibi gerçek bir olay değilse kaynak hatası olabilir): 9. il 2012: 64 → 4 → 50; 45. il 2012: 65 → 6 → 74",
+    "Ceza İnfaz Kurumu İstatistikleri: \"İBBS, 3. Düzeyde, Suç Türü ve Suçun İşlendiği ile Göre Ceza İnfaz Kuru\" okundu (60 gösterge-yıl).",
+    "Ceza İnfaz Kurumu İstatistikleri: \"İBBS 3. Düzeyde, Daimi İkametgah ve Suç Türüne Göre Ceza İnfaz Kurumun\" okundu (10 gösterge-yıl)."
    ],
    "dosya": "tuik_bulten.json",
-   "boyut": 45500,
+   "boyut": 71345,
    "ekler": [],
-   "sure_sn": 309
+   "sure_sn": 59
   },
   "turkpatent": {
    "kaynak_id": "turkpatent",
@@ -875,5 +876,5 @@
    "sure_sn": 69
   }
  },
- "guncelleme": "2026-12-31T09:39:24Z"
+ "guncelleme": "2026-12-31T10:50:47Z"
 }
