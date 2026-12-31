@@ -36,6 +36,29 @@
   // Kaynağın artık yayımlamadığı seri: kartta ve gösterge başlığında uyarı
   function eskiRozet(g) { return g && g.guncel_degil ? ' <span class="vk-eski" title="Bu veri kaynakta artık güncellenmiyor; son yayımlanan yıl ' + g.guncel_degil + '.">Güncellenmiyor</span>' : ''; }
   function eskiNot(g) { return g && g.guncel_degil ? ' <span class="vk-eski vk-eski--not">Bu veri kaynakta artık güncellenmiyor; son yayımlanan yıl ' + g.guncel_degil + '.</span>' : ''; }
+  /* Tema sekmeleri yatay kayar: taşınca kenarlarda ok düğmeleri ve solma görünür, seçili sekme görünür alana getirilir */
+  function temaKaydirDurum() {
+    var n = $('themes'); if (!n) return;
+    var k = n.parentNode, sol = n.scrollLeft > 4, sag = n.scrollLeft + n.clientWidth < n.scrollWidth - 4;
+    k.classList.toggle('is-sol', sol); k.classList.toggle('is-sag', sag);
+    k.querySelector('.vk-themes__ok--sol').hidden = !sol; k.querySelector('.vk-themes__ok--sag').hidden = !sag;
+  }
+  function temaKaydirKur() {
+    var n = $('themes'); if (!n || n._kaydir) { temaKaydirDurum(); return; }
+    n._kaydir = true;
+    n.addEventListener('scroll', temaKaydirDurum, { passive: true });
+    window.addEventListener('resize', temaKaydirDurum);
+    if (window.ResizeObserver) new ResizeObserver(temaKaydirDurum).observe(n);   // yükleme bitip sekmeler görünür olunca da
+    n.parentNode.querySelectorAll('.vk-themes__ok').forEach(function (b) {
+      b.addEventListener('click', function () { n.scrollBy({ left: +b.dataset.yon * Math.max(200, n.clientWidth * 0.7), behavior: 'smooth' }); });
+    });
+    temaKaydirDurum();
+  }
+  function temaGoster(tab) {
+    var n = $('themes'); if (!n || !tab) return;
+    var a = tab.offsetLeft - n.offsetLeft, b = a + tab.offsetWidth;
+    if (a < n.scrollLeft + 40 || b > n.scrollLeft + n.clientWidth - 40) n.scrollTo({ left: Math.max(0, a - n.clientWidth / 2 + tab.offsetWidth / 2), behavior: 'smooth' });
+  }
   function yilBeri(y) { return VK.de(y) + 'n beri'; }   // 2010'dan beri, 2000'den beri
 
   var ST = { ds: null, map: null, temalar: [], tema: null, g: null, yi: null, il: 2, cmp: '', mode: '2d', dir: 'top', sort: { k: 'sira', asc: true } };
@@ -322,7 +345,7 @@
     document.querySelectorAll('.vk-view').forEach(function (s) { s.hidden = s.dataset.view !== view; });
     document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('is-active', a.dataset.route === view); });
     // il ve ilçe profillerinde konular sayfadaki sekmelerden seçilir; üstteki tema şeridi iki ayrı sınıflandırma görünmesin diye gizlenir
-    var ts = $('themes'); if (ts) ts.parentNode.classList.toggle('is-gizli', view === 'il' || view === 'ilce');
+    var ts = $('themes'); if (ts) ts.closest('.vk-themes-wrap').classList.toggle('is-gizli', view === 'il' || view === 'ilce');
     ST.view = view;
   }
   function setAccent(col) {
@@ -352,10 +375,10 @@
     bulunamadiGoster();
     if (r.q.il) { var il = VK.bySlug[r.q.il]; if (il) ST.il = il.kod - 1; }
     document.querySelectorAll('.vk-tab').forEach(function (a) { a.removeAttribute('aria-current'); });
-    if (!p0) { var gt = document.querySelector('.vk-tab--genel'); if (gt) gt.setAttribute('aria-current', 'page'); }
+    if (!p0) { var gt = document.querySelector('.vk-tab--genel'); if (gt) { gt.setAttribute('aria-current', 'page'); temaGoster(gt); } }
     if (p0 === 'tema' && ST.has) {
       var t = ST.temalar.filter(function (x) { return x.slug === r.p[1]; })[0] || ST.temalar[0];
-      var tab = document.querySelector('.vk-tab[data-slug="' + t.slug + '"]'); if (tab) tab.setAttribute('aria-current', 'page');
+      var tab = document.querySelector('.vk-tab[data-slug="' + t.slug + '"]'); if (tab) { tab.setAttribute('aria-current', 'page'); temaGoster(tab); }
       if (ST.tema !== t) { ST.tema = t; ST.g = null; ST.yi = null; }
       if (r.q.g && ST.ds.byKod[r.q.g] && ST.temaOf[r.q.g] === t) ST.g = ST.ds.byKod[r.q.g];
       if (r.q.grp != null) ST.grp = r.q.grp || null;
@@ -477,7 +500,8 @@
     $('themes').innerHTML = '<a class="vk-tab vk-tab--genel" href="#/" style="--c:#7D1D33" data-track="Tema: Genel"><span class="vk-tab__ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Genel</a>' + ST.temalar.map(function (t) {
       return '<a class="vk-tab" href="#/tema/' + t.slug + '" data-slug="' + t.slug + '" style="--c:' + t.renk + '" data-track="Tema: ' + esc(t.ad) + '"><span class="vk-tab__ico">' + t.ikon + '</span>' + esc(t.ad) + '</a>';
     }).join('');
-    $('themes').parentNode.hidden = !ST.temalar.length;
+    $('themes').closest('.vk-themes-wrap').hidden = !ST.temalar.length;
+    temaKaydirKur();
     /* Ana sayfa araması: il, ilçe ve gösterge ("arpa", "işsizlik", "hemşire"…) aynı kutuda.
        Öneriler kutunun altında gruplu listelenir; ok tuşları ve Enter ile seçilir. */
     var ARA = { el: null, l: [], i: -1 };
