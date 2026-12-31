@@ -62,10 +62,34 @@ def oran(a, b):
     return round(a / b * 100, 2) if a is not None and b else None
 
 
+def il_bul(ad):
+    """'İSTANBUL', 'İSTANBUL 1. BÖLGE', 'ANKARA-2' → plaka (milletvekili seçiminde büyük iller bölgelere ayrılır)."""
+    pl = il_plaka(ad)
+    if pl:
+        return pl
+    w = re.sub(r'[-–/]', ' ', ad).split()
+    for n in range(len(w) - 1, 0, -1):
+        pl = il_plaka(' '.join(w[:n]))
+        if pl:
+            return pl
+    return None
+
+
+def ad_duz(ad):
+    """YSK adı → gösterge adı: seçenekler Türkçe büyük/küçük harfle, bağımsız toplamı açık adla."""
+    a = ' '.join(str(ad).split())
+    if norm(a) in ('bagimsiz toplam oy', 'bagimsiz toplam'):
+        return 'Bağımsız adaylar (toplam)'
+    if norm(a) in ('evet', 'hayir'):
+        return {'evet': 'Evet', 'hayir': 'Hayır'}[norm(a)]
+    return a
+
+
 def isle(satirlar, baslik):
-    """→ {'il': {plaka: kayıt}, 'tr': kayıt}; kayıt: secmen, oy, gecerli, gecersiz, adlar {ad: oy}."""
-    sutun = [(b['column_NAME'], ' '.join(str(b['ad']).split())) for b in baslik if (b.get('sira_NO') or 0) > 0 and b.get('column_NAME')]
-    out = {'il': {}, 'tr': None}
+    """→ {'il': {plaka: kayıt}, 'tr': kayıt, 'bilinmeyen': [ad]}; kayıt: secmen, oy, gecerli, gecersiz, adlar {ad: oy}.
+    Aynı ile düşen satırlar (seçim bölgeleri) toplanır."""
+    sutun = [(b['column_NAME'], ad_duz(b['ad'])) for b in baslik if (b.get('sira_NO') or 0) > 0 and b.get('column_NAME')]
+    out = {'il': {}, 'tr': None, 'bilinmeyen': []}
     for r in satirlar:
         k = {'secmen': r.get('secmen_SAYISI'), 'oy': r.get('oy_KULLANAN_SECMEN_SAYISI'),
              'gecerli': r.get('gecerli_OY_TOPLAMI'), 'gecersiz': r.get('gecersiz_OY_TOPLAMI'),
@@ -74,9 +98,18 @@ def isle(satirlar, baslik):
         if 'TOPLAM' in ad.upper():
             out['tr'] = k
             continue
-        pl = il_plaka(ad)
-        if pl:
+        pl = il_bul(ad)
+        if not pl:
+            out['bilinmeyen'].append(ad)
+            continue
+        m = out['il'].get(pl)
+        if m is None:
             out['il'][pl] = k
+            continue
+        for f in ('secmen', 'oy', 'gecerli', 'gecersiz'):
+            m[f] = (m[f] or 0) + (k[f] or 0)
+        for a, v in k['adlar'].items():
+            m['adlar'][a] = m['adlar'].get(a, 0) + v
     return out
 
 
@@ -96,6 +129,8 @@ def topla(katalog, s, klasor=None):
         if len(o['il']) < 75:
             p.mesaj(f'{ad}: yalnızca {len(o["il"])} il bulundu, alınmadı.', True)
             continue
+        if o['bilinmeyen']:
+            p.mesaj(f'{ad}: ile eşlenemeyen satırlar: {", ".join(o["bilinmeyen"][:8])}', True)
         o['ad'] = ad
         veri.setdefault(seri, {})[yil] = o
         p.mesaj(f'{ad}: {len(o["il"])} il, {len(o["tr"]["adlar"]) if o["tr"] else 0} parti/aday.')
@@ -142,7 +177,7 @@ def topla(katalog, s, klasor=None):
                     adlar.setdefault(x, set()).add(yil)
         kim = 'Aday' if seri in ('cb', 'cb2') else ('Seçenek' if seri == 'ho' else 'Parti')
         for x in sorted(adlar, key=lambda a: norm(a)):
-            g_ad = f'{ad} oy oranı: {x}' if seri != 'ho' else f'Halkoylaması: "{x.capitalize()}" oyu oranı'
+            g_ad = f'{ad} oy oranı: {x}' if seri != 'ho' else f'Halkoylaması: "{x}" oyu oranı'
             yaz(f'{seri}_{kod_ad(x)}', g_ad, alt, '%', 1, False,
                 f'{kim} "{x}" için kullanılan oyların geçerli oylara oranı. {notu}'.strip(),
                 lambda k, x=x: oran(k['adlar'].get(x), k['gecerli']) if x in k['adlar'] else None, ys)
