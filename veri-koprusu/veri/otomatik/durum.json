@@ -855,7 +855,25 @@
     "trafik_kaza_ham.json"
    ],
    "sure_sn": 68
+  },
+  "deprem2023": {
+   "kaynak_id": "deprem2023",
+   "kaynak": "6 Şubat 2023 depremleri hasar tespiti (SBB)",
+   "url": "https://www.sbb.gov.tr/kahramanmaras-ve-hatay-depremleri-yeniden-imar-ve-gelisme-raporu-06022024/",
+   "alindi": "2026-12-31T09:39:24Z",
+   "durum": "tamam",
+   "il_gosterge": 10,
+   "ilce_gosterge": 0,
+   "yillar": [
+    "2023",
+    "2023"
+   ],
+   "mesajlar": [],
+   "dosya": "deprem2023.json",
+   "boyut": 12246,
+   "ekler": [],
+   "sure_sn": 69
   }
  },
- "guncelleme": "2026-12-31T05:15:46Z"
+ "guncelleme": "2026-12-31T09:39:24Z"
 }
