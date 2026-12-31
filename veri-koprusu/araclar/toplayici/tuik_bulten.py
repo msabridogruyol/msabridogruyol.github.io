@@ -280,5 +280,9 @@ def ceza(p, s, liste):
                  'toplanabilir': True, 'tur_kesin': True, 'yon': 'notr', 'kaynak': 'TÜİK',
                  'aciklama': f'Yıl içinde ceza infaz kurumuna giren hükümlüler; il: {yer}. Erkek ve kadın hükümlüler toplanmıştır. '
                              f'Kaynak: TÜİK {b[1]} bülteninin İBBS 3. düzey tablosu.'}
+            # bülten 2020 döneminden sonra yayımlanmadı: son yıl 3 yıldan eskiyse seri güncellenmiyor olarak işaretlenir
+            son = max(int(y) for y in o[kod])
+            if son < __import__('datetime').date.today().year - 3:
+                g['guncel_degil'] = son
             p.il_gosterge(g, o[kod], en_az_il=60)
         p.mesaj(f'{b[1]}: "{t.get("title", "")[:70]}" okundu ({sum(len(v) for v in o.values())} gösterge-yıl).')
