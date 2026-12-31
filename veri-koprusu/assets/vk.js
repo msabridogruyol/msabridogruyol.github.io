@@ -168,6 +168,7 @@
     enerji: 'Elektrik tüketimi ve üretimi, enerji lisansları ve kurulu güç.',
     finans: 'Banka kredileri, mevduat ve finansal hizmetlere erişim.',
     guvenlik: 'Asayiş, suç ve trafik güvenliğine ilişkin göstergeler.',
+    adalet: 'Ceza infaz kurumlarına giren hükümlüler; suçun işlendiği ile ve suç türüne göre.',
     sivil: 'Dernek, vakıf ve sivil toplum kuruluşları.',
     kamu: 'Vergi tahsilatı, merkezi yönetim ve yerel yönetim bütçeleri; il başına ve kişi başına kamu geliri ve harcaması.',
     kalkinma: 'Bileşik gelişmişlik ölçüleri: SEGE gelişmişlik endeksi ve alt boyutları, beşeri kalkınma endeksi.'
@@ -193,6 +194,7 @@
     kalkinma: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20v-5h4v5M10 20v-9h4v9M15 20V6h4v14"/></svg>',
     kamu: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>',
     afet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9L2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>',
+    adalet: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/></svg>',
     enerji: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
     genel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>'
   };

@@ -37,6 +37,8 @@ ORANLAR = [
     ('tuik_sdmx', 'tuik_motorlu_kara_tasit_i_motos', 'oran_motosiklet_1000', '1000 kişiye motosiklet', 1000, 'Taşıt', 1, 'notr', 'Ulaşım', 'Taşıtlar', False),
     ('tuik_sdmx', 'tuik_motorlu_kara_tasit_i_kam_2', 'oran_kamyonet_1000', '1000 kişiye kamyonet', 1000, 'Taşıt', 1, 'notr', 'Ulaşım', 'Taşıtlar', False),
     ('tuik_sdmx', 'tuik_su_atiksu_belediye_c_dagit', 'oran_su_dagitilan_gun', 'Kişi başı günlük dağıtılan su (belediyeler, il nüfusuna göre)', 1e6 / 365, 'Litre', 0, 'notr', 'Çevre', 'Su ve atıksu', False),
+    ('tuik_bulten', 'tbl_hukumlu_islendigi', 'oran_hukumlu_100bin', '100 bin kişiye cezaevine giren hükümlü (suçun işlendiği il)', 1e5, 'Kişi', 1, 'notr', 'Adalet', 'Ceza infaz', False),
+    ('tuik_bulten', 'tbl_hukumlu_giren', 'oran_hukumlu_ikamet_100bin', '100 bin kişiye cezaevine giren hükümlü (ikamet ili)', 1e5, 'Kişi', 1, 'notr', 'Adalet', 'Ceza infaz', False),
     ('turkpatent', 'tpe_patent_basvuru', 'oran_patent_100bin', '100 bin kişiye patent başvurusu', 100000, 'Başvuru', 1, 'yuksek', 'Bilim ve teknoloji', 'Fikri mülkiyet', False),
     ('turkpatent', 'tpe_marka_basvuru', 'oran_marka_100bin', '100 bin kişiye marka başvurusu', 100000, 'Başvuru', 0, 'yuksek', 'Bilim ve teknoloji', 'Fikri mülkiyet', False),
     ('turkpatent', 'tpe_tasarim_basvuru', 'oran_tasarim_100bin', '100 bin kişiye tasarım başvurusu', 100000, 'Başvuru', 1, 'yuksek', 'Bilim ve teknoloji', 'Fikri mülkiyet', False),
