@@ -290,8 +290,8 @@
     if (q.oran != null) k = +q.oran; else { try { k = +(localStorage.getItem('vk-oran') || 0); } catch (e) { k = 0; } }
     var sel = $('oran');
     if (sel) {
-      sel.innerHTML = VK.ORAN_SECENEK.map(function (o) { return '<option value="' + o[0] + '">' + esc(o[0] ? o[1] : 'Hayır, ham değer') + '</option>'; }).join('');
-      sel.addEventListener('change', function () { oranSec(+sel.value); olay('oran', sel.options[sel.selectedIndex].text); });
+      sel.innerHTML = VK.ORAN_SECENEK.map(function (o) { return '<button type="button" data-k="' + o[0] + '" aria-pressed="false">' + esc(o[0] ? o[1] : 'Hayır') + '</button>'; }).join('');
+      sel.addEventListener('click', function (e) { var b = e.target.closest('button[data-k]'); if (!b || b.getAttribute('aria-pressed') === 'true') return; oranSec(+b.dataset.k); olay('oran', b.textContent); });
     }
     document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('[data-oran-kapat]')) oranSec(0); });
     oranSec(k, true);
@@ -299,7 +299,7 @@
   function oranSec(k, ilk) {
     k = VK.oranAyarla(k);
     try { localStorage.setItem('vk-oran', String(k)); } catch (e) { /* gizli mod */ }
-    var sel = $('oran'); if (sel) { sel.value = String(k); var ks = sel.closest('.vk-oransec'); if (ks) ks.classList.toggle('is-on', !!k); }
+    var sel = $('oran'); if (sel) { sel.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(+b.dataset.k === k)); }); var ks = sel.closest('.vk-oransec'); if (ks) ks.classList.toggle('is-on', !!k); }
     var n = $('oran-not');
     if (n) {
       n.hidden = !k;
