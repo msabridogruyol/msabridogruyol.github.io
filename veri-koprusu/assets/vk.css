@@ -1688,3 +1688,17 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 .vk-themes__ok:focus-visible{outline:2px solid var(--acc,#2a78d6);outline-offset:2px}
 .vk-themes__ok--sol{left:-4px}.vk-themes__ok--sag{right:-4px}
 @media (hover:none) and (max-width:700px){.vk-themes__ok{display:none}}
+
+/* Yerel sorgulamalar */
+.vk-sorgu{margin:var(--gap,1.5rem) 0}
+.vk-sorgu__grid{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:.75rem}
+.vk-sorgu__grid>.vk-sorgu__k{flex:1 1 15rem}
+.vk-sorgu__k{display:flex;gap:.8rem;align-items:flex-start;padding:1rem;border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);text-decoration:none;min-height:44px;transition:border-color .15s}
+.vk-sorgu__k:hover{border-color:var(--ink-2)}
+.vk-sorgu__k:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.vk-sorgu__ik{flex:none;width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+.vk-sorgu__m{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.vk-sorgu__m b{font-size:.95rem}
+.vk-sorgu__m span{font-size:.85rem;color:var(--ink-2);line-height:1.45}
+.vk-sorgu__m small{font-size:.75rem;color:var(--ink-2);opacity:.85}
+@media print{.vk-sorgu{display:none}}

@@ -59,6 +59,30 @@
     var a = tab.offsetLeft - n.offsetLeft, b = a + tab.offsetWidth;
     if (a < n.scrollLeft + 40 || b > n.scrollLeft + n.clientWidth - 40) n.scrollTo({ left: Math.max(0, a - n.clientWidth / 2 + tab.offsetWidth / 2), behavior: 'smooth' });
   }
+  /* Yerel sorgulamalar: arsa, imar, bina hasarı ve deprem tehlikesi için resmî sorgu ekranlarına bağlantı.
+     Veri alınmaz; kullanıcı kendi bilgileriyle ilgili kurumun sitesinde sorgular. */
+  function sorguKart(kok, yerAd, belediye, hid) {
+    if (!kok) return;
+    var ara = 'https://www.turkiye.gov.tr/arama?aranan=' + encodeURIComponent(belediye + ' imar');
+    var L = [
+      { t: 'İmar durumu ve imar planı', d: belediye + ' belediyesinin e-Devlet\'teki imar hizmetleri: imar durumu, askıdaki planlar, e-İmar. Hizmet sunmayan belediyelerde imar müdürlüğüne başvurulur.', k: 'e-Devlet (belediye hizmetleri)', u: ara, e: false,
+        i: '<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>' },
+      { t: 'Arsa ve parsel bilgisi', d: 'Ada ve parselin yeri, yüzölçümü ve niteliği. İmar bilgisi belediyeden öğrenilir.', k: 'Tapu ve Kadastro Genel Müdürlüğü', u: 'https://parselsorgu.tkgm.gov.tr/', e: true,
+        i: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>' },
+      { t: 'Deprem tehlikesi', d: 'Adres ya da koordinata göre beklenen yer ivmesi (PGA). Bina tasarımında ve arsa seçiminde kullanılan resmî değerdir.', k: 'AFAD, Türkiye Deprem Tehlike Haritası', u: 'https://tdth.afad.gov.tr/', e: true,
+        i: '<path d="M2 12h3l2-6 4 12 3-9 2 3h6"/>' },
+      { t: 'Diri fay haritası', d: 'Aktif fay hatlarının yeri ve yer bilimleri haritaları.', k: 'Maden Tetkik ve Arama Genel Müdürlüğü', u: 'http://yerbilimleri.mta.gov.tr/anasayfa.aspx', e: false,
+        i: '<path d="M4 20 9 9l3 5 3-8 5 14"/>' },
+      { t: 'Bina hasar tespiti', d: 'Afet sonrası hasar tespiti yapılan binaların sonucu ve itiraz işlemleri. Adres ya da kimlik bilgisiyle sorgulanır.', k: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı', u: 'https://www.turkiye.gov.tr/cevre-ve-sehircilik-hasar-tespit-sorgulama', e: true,
+        i: '<path d="M4 21V10l8-6 8 6v11z"/><path d="m10 12 2 3-2 2 2 4"/>' }
+    ];
+    kok.innerHTML = '<h2 class="vk-h2" id="' + hid + '">Yerel sorgulamalar</h2><p class="vk-sub">' + esc(yerAd) + ' için arsa, imar, bina ve deprem tehlikesiyle ilgili resmî sorgu ekranları. Sorgular ilgili kurumun sitesinde, kendi bilgilerinizle yapılır; Veri Köprüsü bu ekranlardan veri almaz.</p>' +
+      '<div class="vk-sorgu__grid">' + L.map(function (x) {
+        return '<a class="vk-sorgu__k" href="' + x.u + '" target="_blank" rel="noopener" data-track="Yerel sorgu: ' + esc(x.t) + '"><span class="vk-sorgu__ik"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x.i + '</svg></span>' +
+          '<span class="vk-sorgu__m"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span><small>' + esc(x.k) + (x.e ? ' · e-Devlet girişi gerekir' : '') + '</small></span></a>';
+      }).join('') + '</div>';
+    kok.hidden = false;
+  }
   function yilBeri(y) { return VK.de(y) + 'n beri'; }   // 2010'dan beri, 2000'den beri
 
   var ST = { ds: null, map: null, temalar: [], tema: null, g: null, yi: null, il: 2, cmp: '', mode: '2d', dir: 'top', sort: { k: 'sira', asc: true } };
@@ -1511,6 +1535,7 @@
     $('h-il').textContent = il.ad;
     $('il-meta').textContent = il.bolge + ' Bölgesi, plaka ' + il.kod;
     tanitIl(idx); uniIl(idx); tarimIl(idx); egilimIl(idx); resmiIl(idx); piramitIl(idx);
+    sorguKart($('il-sorgu'), il.ad, il.ad, 'h-il-sorgu');
     guncelNot('il-guncel', ST.ds.gostergeler, function (g) { var ys = VK.years(ST.ds, g.kod); for (var i = ys.length - 1; i >= 0; i--) if ((VK.values(ST.ds, g.kod, ys[i]) || [])[idx] != null) return ys[i]; return null; });
     $('locator').innerHTML = '<svg viewBox="' + ST.map.viewBox + '">' + ST.map.iller.map(function (x, i) { return '<path d="' + x.d + '"' + (i === idx ? ' class="on"' : '') + '/>'; }).join('') + '</svg>';
 
@@ -2413,6 +2438,7 @@
     if ($('ilcep-rapor')) $('ilcep-rapor').href = '#/rapor/' + il.slug + '/' + x.slug;
     $('ilcep-meta').textContent = il.ad + ' ili, ' + il.bolge + ' Bölgesi';
     tanitIlce(x); uniIlce(x); tarimIlce(x); resmiIlce(x);
+    sorguKart($('ilce-sorgu'), ilceAdi(x), /^merkez$/i.test(x.ad) ? il.ad : x.ad, 'h-ilce-sorgu');
     $('ilcep-sel').innerHTML = (VK.ilceByPlaka[plaka] || []).map(function (z) { return '<option value="' + z.kod + '"' + (z === x ? ' selected' : '') + '>' + esc(z.ad) + '</option>'; }).join('');
     $('ilce-locator').innerHTML = ''; $('ilcep-durum').innerHTML = ''; $('ilcep-egilim').hidden = true;
     $('ilce-kars').hidden = !ST.ds.detay[plaka];
@@ -3607,6 +3633,7 @@
     { id: 'saglik', ad: 'Sağlık İstatistikleri Yıllığı', kurum: 'Sağlık Bakanlığı', url: 'https://sbsgm.saglik.gov.tr/TR-93566/saglik-istatistikleri-yilligi.html', yontem: 'oto', es: /saglik istatistikleri yilligi|^saglik bakanligi$/, kapsam: 'Yıllık PDF\'teki il tabloları: nitelikli ve yoğun bakım yatağı, aile hekimliği birimi, müracaat, yatış ve ameliyat, uzman/pratisyen hekim, hemşire, ebe, eczacı, diş hekimi, 112 istasyon ve ambulans (2017–).' },
     { id: 'trafik_kaza', ad: 'Trafik İstatistik Bültenleri', kurum: 'Emniyet Genel Müdürlüğü ve Jandarma Genel Komutanlığı', url: 'https://www.trafik.gov.tr/istatistikler37', yontem: 'oto', es: /emniyet|jandarma/, kapsam: 'Polis ve jandarma bölgelerinde kayda geçen ölümlü-yaralanmalı ve maddi hasarlı trafik kazaları, il düzeyi.' },
     { id: 'dask', ad: 'DASK Zorunlu Deprem Sigortası', kurum: 'Doğal Afet Sigortaları Kurumu', url: 'https://www.dask.gov.tr/tr/faaliyet-raporlari', yontem: 'oto', es: /^dask$/, kapsam: 'İllere göre sigortalı konut sayısı, sigortalılık oranı ve ortalama prim.' },
+    { id: 'deprem2023', ad: '6 Şubat 2023 depremleri hasar tespiti', kurum: 'Strateji ve Bütçe Başkanlığı (ÇŞİDB, AFAD)', url: 'https://www.sbb.gov.tr/kahramanmaras-ve-hatay-depremleri-yeniden-imar-ve-gelisme-raporu-06022024/', yontem: 'oto', es: /strateji ve bütçe/, kapsam: 'Depremden etkilenen 11 ilde yıkık, acil yıkılacak, ağır ve orta hasarlı bina; hasarlı konut, işyeri ve ahır sayıları.' },
     { id: 'oranlar', ad: 'Nüfusa oranlanmış göstergeler', kurum: 'Veri Köprüsü hesaplaması (TÜİK nüfusu ile)', url: 'https://veriportali.tuik.gov.tr', yontem: 'oto', es: /^turetilmis/, kapsam: 'Kaynak göstergenin il nüfusuna bölünmesiyle elde edilen oranlar.' },
     { id: 'dunya', ad: 'Dünya Bankası Açık Veri', kurum: 'World Bank', url: 'https://data.worldbank.org', yontem: 'panel', lisans: 'CC BY 4.0', kapsam: 'Türkiye ile diğer ülkelerin karşılaştırması.' },
     { id: 'wiki', ad: 'Wikidata ve Wikipedia', kurum: 'Wikimedia Vakfı', url: 'https://www.wikidata.org', yontem: 'canli', lisans: 'CC0 / CC BY-SA', kapsam: 'İl ve ilçe tanıtım metinleri, kuruluş yılı, fotoğraflar.' },
