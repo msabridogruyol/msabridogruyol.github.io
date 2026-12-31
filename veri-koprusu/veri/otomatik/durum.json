@@ -887,10 +887,10 @@
    "kaynak_id": "ysk",
    "kaynak": "YSK Açık Veri Portalı seçim sonuçları",
    "url": "https://acikveri.ysk.gov.tr",
-   "alindi": "2026-12-31T11:24:52Z",
+   "alindi": "2026-12-31T11:48:38Z",
    "durum": "kismi",
    "il_gosterge": 45,
-   "ilce_gosterge": 0,
+   "ilce_gosterge": 45,
    "yillar": [
     "2009",
     "2024"
@@ -918,12 +918,13 @@
     "Cumhurbaşkanı seçimi oy oranı: SELAHATTİN DEMİRTAŞ: son verisi 2018 yılına ait; artık güncellenmeyen seri olarak işaretlenip alındı."
    ],
    "dosya": "ysk.json",
-   "boyut": 80877,
+   "boyut": 1484512,
    "ekler": [
+    "ysk_ilce_ham.json",
     "ysk_secimler.json"
    ],
-   "sure_sn": 10
+   "sure_sn": 239
   }
  },
- "guncelleme": "2026-12-31T11:24:52Z"
+ "guncelleme": "2026-12-31T11:48:38Z"
 }
