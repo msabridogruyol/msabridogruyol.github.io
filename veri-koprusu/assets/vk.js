@@ -99,6 +99,14 @@
       { t: 'Sigorta poliçe, hasar ve eksper kayıtları', d: 'Trafik ve kasko poliçe ve hasar bilgileri, kaza tespit tutanağı, eksper raporları ve eksper atama; konut, ferdi kaza ve diğer poliçeler.', k: 'Sigorta Bilgi ve Gözetim Merkezi', u: 'https://www.turkiye.gov.tr/sigorta-bilgi-ve-gozetim-merkezi', e: true,
         i: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>' }
     ] },
+    { t: 'Seçim ve adalet', d: 'Seçim sonuçlarının sandık ve tutanak ayrıntısı ile resmî adalet istatistikleri, kurumların kendi ekranlarında.', L: [
+      { t: 'Sandık sonuçları ve tutanaklar', d: 'Sandık bazında seçim sonuçları, ıslak imzalı sandık sonuç tutanakları ve il, ilçe birleştirme tutanakları.', k: 'Yüksek Seçim Kurulu', u: 'https://sonuc.ysk.gov.tr', e: false,
+        i: '<path d="M4 12h16v8H4z"/><path d="M8 12V5h8v7"/><path d="M10 8.5l1.5 1.5L14 7.5"/>' },
+      { t: 'YSK Açık Veri Portalı', d: 'Seçmen, aday, siyasi parti ve seçim sonucu verileri; il, ilçe ve muhtarlık kırılımında sorgu ve indirme.', k: 'Yüksek Seçim Kurulu', u: 'https://acikveri.ysk.gov.tr', e: false,
+        i: '<path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16V4"/>' },
+      { t: 'Adalet istatistikleri', d: 'Yargı birimlerine gelen dosya, suç ve kişi sayıları; adli ve idari yargı faaliyetleri (yıllık yayın).', k: 'Adalet Bakanlığı, Adli Sicil ve İstatistik Genel Müdürlüğü', u: 'https://adlisicil.adalet.gov.tr', e: false,
+        i: '<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 6a3 3 0 0 0 6 0zM19 7l-3 6a3 3 0 0 0 6 0z"/>' }
+    ] },
     { t: 'Yatırım ve emeklilik', d: 'İl bazında borsa yatırımcısı ve bireysel emeklilik istatistikleri, kurumların kendi veri ekranlarında.', L: [
       { t: 'İllere göre borsa yatırımcıları', d: 'Her ilde pay senedi yatırımcı sayısı ve portföy değeri; yaş grubu ve uyruk kırılımları da aynı platformda.', k: 'Merkezi Kayıt Kuruluşu, Veri Analiz Platformu', u: 'https://www.vap.org.tr/illere-gore-yatirimci-sayilari', e: false,
         i: '<path d="M3 20h18"/><path d="M6 16v-5M11 16V7M16 16v-8M21 16V4"/>' },
@@ -111,7 +119,7 @@
   function renderSorgular(q) {
     var kok = $('kaynak-sorgu'); if (!kok) return;
     var ilS = q && q.il ? VK.iller.filter(function (z) { return z.slug === q.il; })[0] : null, ilce = (q && q.ilce) || '';
-    kok.innerHTML = '<h2 class="vk-h2" id="sorgular">Resmî sorgu ekranları</h2><p class="vk-sub">Arsa, imar, deprem, sigorta, yatırım ve emeklilikle ilgili resmî sorgu ve veri ekranları. Sorgular ilgili kurumun sitesinde, kendi bilgilerinizle yapılır; Veri Köprüsü bu ekranlardan veri almaz ve sizin girdiğiniz bilgileri görmez.</p>' +
+    kok.innerHTML = '<h2 class="vk-h2" id="sorgular">Resmî sorgu ekranları</h2><p class="vk-sub">Arsa, imar, deprem, sigorta, seçim, adalet, yatırım ve emeklilikle ilgili resmî sorgu ve veri ekranları. Sorgular ilgili kurumun sitesinde, kendi bilgilerinizle yapılır; Veri Köprüsü bu ekranlardan veri almaz ve sizin girdiğiniz bilgileri görmez.</p>' +
       SORGU_GRUP.map(function (gr) {
         return '<section class="vk-sorgu-grup"><h3 class="vk-h3">' + esc(gr.t) + '</h3><p class="vk-meta">' + esc(gr.d) + '</p><div class="vk-sorgu__grid">' + gr.L.map(function (x) {
           if (x.imar) return '<div class="vk-sorgu__k vk-sorgu__k--form">' + sorguIkon(x) + '<span class="vk-sorgu__m"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span>' +
