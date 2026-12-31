@@ -74,9 +74,13 @@
       { t: 'Diri fay haritası', d: 'Aktif fay hatlarının yeri ve yer bilimleri haritaları.', k: 'Maden Tetkik ve Arama Genel Müdürlüğü', u: 'http://yerbilimleri.mta.gov.tr/anasayfa.aspx', e: false,
         i: '<path d="M4 20 9 9l3 5 3-8 5 14"/>' },
       { t: 'Bina hasar tespiti', d: 'Afet sonrası hasar tespiti yapılan binaların sonucu ve itiraz işlemleri. Adres ya da kimlik bilgisiyle sorgulanır.', k: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı', u: 'https://www.turkiye.gov.tr/cevre-ve-sehircilik-hasar-tespit-sorgulama', e: true,
-        i: '<path d="M4 21V10l8-6 8 6v11z"/><path d="m10 12 2 3-2 2 2 4"/>' }
+        i: '<path d="M4 21V10l8-6 8 6v11z"/><path d="m10 12 2 3-2 2 2 4"/>' },
+      { t: 'Zorunlu deprem sigortası (DASK)', d: 'Konutun DASK poliçesi, adres kodu (UAVT) ve prim hesaplama. Poliçe kimlik, poliçe numarası ya da adres koduyla sorgulanır.', k: 'Doğal Afet Sigortaları Kurumu', u: 'https://www.dask.gov.tr/tr/', e: false,
+        i: '<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>' },
+      { t: 'Sigorta poliçe, hasar ve eksper kayıtları', d: 'Trafik ve kasko poliçe ve hasar bilgileri, kaza tespit tutanağı, eksper raporları ve eksper atama; konut, ferdi kaza ve diğer poliçeler.', k: 'Sigorta Bilgi ve Gözetim Merkezi', u: 'https://www.turkiye.gov.tr/sigorta-bilgi-ve-gozetim-merkezi', e: true,
+        i: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>' }
     ];
-    kok.innerHTML = '<h2 class="vk-h2" id="' + hid + '">Yerel sorgulamalar</h2><p class="vk-sub">' + esc(yerAd) + ' için arsa, imar, bina ve deprem tehlikesiyle ilgili resmî sorgu ekranları. Sorgular ilgili kurumun sitesinde, kendi bilgilerinizle yapılır; Veri Köprüsü bu ekranlardan veri almaz.</p>' +
+    kok.innerHTML = '<h2 class="vk-h2" id="' + hid + '">Yerel sorgulamalar</h2><p class="vk-sub">' + esc(yerAd) + ' için arsa, imar, bina, deprem tehlikesi ve sigortayla ilgili resmî sorgu ekranları. Sorgular ilgili kurumun sitesinde, kendi bilgilerinizle yapılır; Veri Köprüsü bu ekranlardan veri almaz.</p>' +
       '<div class="vk-sorgu__grid">' + L.map(function (x) {
         return '<a class="vk-sorgu__k" href="' + x.u + '" target="_blank" rel="noopener" data-track="Yerel sorgu: ' + esc(x.t) + '"><span class="vk-sorgu__ik"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + x.i + '</svg></span>' +
           '<span class="vk-sorgu__m"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span><small>' + esc(x.k) + (x.e ? ' · e-Devlet girişi gerekir' : '') + '</small></span></a>';
