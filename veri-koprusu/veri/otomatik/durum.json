@@ -966,10 +966,23 @@
   "verikaynagi": {
    "kaynak_id": "verikaynagi",
    "kaynak": "Veri Kaynağı (İzlemedeyiz) grafik verileri",
-   "durum": "hata",
-   "son_deneme": "2027-01-01T06:35:22Z",
-   "son_hata": "Veri Kaynağı grafiklerinden hiçbiri okunamadı."
+   "url": "https://www.verikaynagi.com",
+   "alindi": "2027-01-01T06:50:57Z",
+   "durum": "tamam",
+   "il_gosterge": 0,
+   "ilce_gosterge": 0,
+   "yillar": null,
+   "mesajlar": [
+    "2227 grafik listelendi.",
+    "334 tablo, 30 konu alındı. Atlanan: ozel 821, siyasi 63, bizde 93, okunamadi 898, kaynaksiz 10."
+   ],
+   "dosya": "verikaynagi.json",
+   "boyut": 422,
+   "ekler": [
+    "verikaynagi_grafikler.json"
+   ],
+   "sure_sn": 546
   }
  },
- "guncelleme": "2027-01-01T06:35:22Z"
+ "guncelleme": "2027-01-01T06:50:57Z"
 }
