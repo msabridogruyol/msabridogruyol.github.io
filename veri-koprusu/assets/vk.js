@@ -80,9 +80,10 @@
      ARAŞTIRMALAR: Türkiye geneli anket sonuçları (TÜİK bülten tabloları, veri/otomatik/arastirma_tablolar.json) ve
      kullanım koşulları nedeniyle yalnızca bağlantıyla verilen araştırmalar. Her sonucun kaynağı gösterilir.
      ------------------------------------------------------------------ */
-  var ARA_SIRA = ['Yaşam ve toplum', 'Çocuk, genç ve yaşlı', 'Sağlık ve spor', 'Bilişim', 'Eğitim', 'Ekonomi ve tüketim', 'Uluslararası araştırmalar', 'Akademik veri arşivleri', 'Siyasi anketler'];
+  var ARA_SIRA = ['Yaşam ve toplum', 'Çocuk, genç ve yaşlı', 'Sağlık ve spor', 'Bilişim', 'Eğitim', 'Ekonomi ve tüketim', 'Uluslararası araştırmalar', 'Veri Kaynağı derlemeleri', 'Akademik veri arşivleri', 'Siyasi anketler'];
   var ARA_NOT = {
     'Siyasi anketler': 'Seçim ve oy eğilimi anketleri şirketlerin kendi yöntemine dayanır; tarih, örneklem büyüklüğü, görüşme yöntemi ve hata payı anketten ankete değişir. Veri Köprüsü anket sonucu yayımlamaz; anketleri kaynaklarıyla derleyen sayfalara yönlendirir. Şirketlerin raporlarının çoğu abonelikle ya da kullanım kısıtıyla yayımlanır.',
+    'Veri Kaynağı derlemeleri': 'Veri Kaynağı (verikaynagi.com, İzlemedeyiz Derneği) resmî kurumların yayımladığı verileri grafiklerle derler. Buradaki tablolar Veri Kaynağı\'nın CC BY-NC lisanslı grafiklerinden, yalnızca asıl kaynağı kamu kurumu olanlar seçilerek alınmıştır; her tablonun asıl kaynağı altında yazılıdır.',
     'Akademik veri arşivleri': 'Makalelerde kullanılan anket veri setleri bu arşivlerde yayımlanır. Her veri setinin lisansı ayrıdır; kullanmadan önce veri setinin sayfasındaki lisansı ve atıf biçimini kontrol edin.'
   };
   var ARA_BAG = [
@@ -117,8 +118,9 @@
   var ARA = { veri: null, yuk: null };
   function araYukle() {
     if (ARA.yuk) return ARA.yuk;
-    ARA.yuk = fetch('veri/otomatik/arastirma_tablolar.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; })
-      .catch(function () { return []; }).then(function (d) { ARA.veri = Array.isArray(d) ? d : []; ARA.veri.forEach(function (a) { a.slug = slugify(a.ad); }); return ARA.veri; });
+    function al(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }); }
+    ARA.yuk = Promise.all([al('veri/otomatik/arastirma_tablolar.json'), al('veri/otomatik/verikaynagi_grafikler.json')]).then(function (L) {
+      ARA.veri = [].concat(Array.isArray(L[0]) ? L[0] : [], Array.isArray(L[1]) ? L[1] : []); ARA.veri.forEach(function (a) { a.slug = slugify(a.ad); }); return ARA.veri; });
     return ARA.yuk;
   }
   function slugify(t) { return VK.norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
@@ -129,7 +131,7 @@
       var a = slug ? veri.filter(function (x) { return x.slug === slug; })[0] : null;
       liste.hidden = !!a; detay.hidden = !a; $('ara-sub').hidden = !!a;
       if (a) return araDetay(a, q);
-      var kartlar = veri.map(function (x) { return { k: x.kategori, ad: x.ad, kurum: x.kurum, duzey: x.duzey || 'Türkiye geneli', d: x.tablolar.length + ' sonuç tablosu; son dönem ' + (x.donem || (x.tarih || '').slice(0, 4)) + '.', href: '#/arastirmalar/' + x.slug, veri: true, tarih: x.tarih }; })
+      var kartlar = veri.map(function (x) { return { k: x.kategori, ad: x.ad, kurum: x.kurum, duzey: x.duzey || 'Türkiye geneli', d: x.tablolar.length + ' sonuç tablosu' + ((x.donem || x.tarih) ? '; son dönem ' + (x.donem || (x.tarih || '').slice(0, 4)) : '') + '.', href: '#/arastirmalar/' + x.slug, veri: true, tarih: x.tarih }; })
         .concat(ARA_BAG.map(function (x) { return { k: x.k, ad: x.ad, kurum: x.kurum, duzey: x.duzey, d: x.d, u: x.u }; }));
       liste.innerHTML = '<nav class="vk-ksekme vk-ara-filtre" aria-label="Araştırma kategorileri"><a href="#/arastirmalar" data-k="" aria-current="page">Tümü</a>' +
         ARA_SIRA.filter(function (k) { return kartlar.some(function (x) { return x.k === k; }); }).map(function (k) { return '<a href="#/arastirmalar" data-k="' + esc(k) + '">' + esc(k) + '</a>'; }).join('') + '</nav>' +
@@ -191,7 +193,9 @@
         }).join('') + '</ul>' : '<p class="vk-none">Bu seçim için değer yok.</p>';
         $('ara-keys').innerHTML = '';
       }
-      $('ara-g-kay').innerHTML = 'Kaynak: ' + esc(a.kurum) + ', ' + esc(a.ad) + '. <a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + (a.kurum === 'TÜİK' ? 'Tabloyu TÜİK\'ten indir' : 'Kaynak dosyayı indir') + '</a>';
+      $('ara-g-kay').innerHTML = t.kaynak_ad
+        ? 'Asıl kaynak: ' + (t.kaynak_url ? '<a href="' + esc(t.kaynak_url) + '" target="_blank" rel="noopener">' + esc(t.kaynak_ad) + '</a>' : esc(t.kaynak_ad)) + '. Derleyen: ' + esc(a.kurum) + ', <a href="' + esc(t.url) + '" target="_blank" rel="noopener">grafiğin sayfası</a> (' + esc(a.lisans || '') + ').'
+        : 'Kaynak: ' + esc(a.kurum) + ', ' + esc(a.ad) + '. <a href="' + esc(t.url) + '" target="_blank" rel="noopener">' + (a.kurum === 'TÜİK' ? 'Tabloyu TÜİK\'ten indir' : 'Kaynak dosyayı indir') + '</a>';
       var son = t.yillar.slice(-6), kols = [];
       t.gruplar.forEach(function (gr) { son.forEach(function (y) { kols.push([gr, y]); }); });
       $('ara-tbl').innerHTML = '<table class="vk-table"><thead><tr><th scope="col">Satır</th>' + kols.map(function (c) { return '<th scope="col">' + (t.gruplar.length > 1 ? esc(c[0]) + ' ' : '') + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +

@@ -28,6 +28,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ortak import BURADA, CIKTI, oturum  # noqa: E402
 
 import bddk  # noqa: E402
+import verikaynagi  # noqa: E402
 import sgk  # noqa: E402
 import yok  # noqa: E402
 import afad  # noqa: E402
@@ -99,6 +100,7 @@ KAYNAKLAR = {
     'deprem2023': ('6 Şubat 2023 depremleri hasar tespiti (SBB)', deprem2023.topla),
     'ysk': ('YSK Açık Veri Portalı seçim sonuçları', ysk.topla),
     'arastirma': ('TÜİK anket araştırmaları (Türkiye geneli)', arastirma.topla),
+    'verikaynagi': ('Veri Kaynağı (İzlemedeyiz) grafik verileri', verikaynagi.topla),
 }
 
 
