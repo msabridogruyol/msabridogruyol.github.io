@@ -967,22 +967,22 @@
    "kaynak_id": "verikaynagi",
    "kaynak": "Veri Kaynağı (İzlemedeyiz) grafik verileri",
    "url": "https://www.verikaynagi.com",
-   "alindi": "2027-01-01T06:50:57Z",
+   "alindi": "2027-01-01T06:59:53Z",
    "durum": "tamam",
    "il_gosterge": 0,
    "ilce_gosterge": 0,
    "yillar": null,
    "mesajlar": [
     "2227 grafik listelendi.",
-    "334 tablo, 30 konu alındı. Atlanan: ozel 821, siyasi 63, bizde 93, okunamadi 898, kaynaksiz 10."
+    "322 tablo, 28 konu alındı. Atlanan: ozel 865, siyasi 85, bizde 93, okunamadi 850, kaynaksiz 10. Okunamayan grafik dosyaları: json_degil 112, http 0, bicim 740."
    ],
    "dosya": "verikaynagi.json",
-   "boyut": 422,
+   "boyut": 487,
    "ekler": [
     "verikaynagi_grafikler.json"
    ],
-   "sure_sn": 546
+   "sure_sn": 401
   }
  },
- "guncelleme": "2027-01-01T06:50:57Z"
+ "guncelleme": "2027-01-01T06:59:53Z"
 }
