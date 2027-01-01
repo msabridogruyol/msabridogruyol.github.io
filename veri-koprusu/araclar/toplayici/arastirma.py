@@ -257,7 +257,8 @@ def topla(katalog, s, klasor=None):
             p.mesaj(f'{ad_id[0]}: bülten okunamadı ({str(e)[:80]})', True)
             continue
         tablolar, hata, gorulen = [], 0, set()
-        y0 = int(str(d.get('period') or '0')[:4] or 0) or None
+        my = re.search(r'(?:19|20)\d\d', str(d.get('period') or ''))
+        y0 = int(my.group(0)) if my else None
         adaylar = (d.get('statisticalTables') or []) + (d.get('tables') or [])
         for t in adaylar:
             if len(tablolar) >= EN_TABLO:
