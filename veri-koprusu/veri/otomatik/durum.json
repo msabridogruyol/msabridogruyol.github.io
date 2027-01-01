@@ -962,7 +962,14 @@
     "arastirma_tablolar.json"
    ],
    "sure_sn": 139
+  },
+  "verikaynagi": {
+   "kaynak_id": "verikaynagi",
+   "kaynak": "Veri Kaynağı (İzlemedeyiz) grafik verileri",
+   "durum": "hata",
+   "son_deneme": "2027-01-01T06:35:22Z",
+   "son_hata": "Veri Kaynağı grafiklerinden hiçbiri okunamadı."
   }
  },
- "guncelleme": "2027-01-01T05:55:46Z"
+ "guncelleme": "2027-01-01T06:35:22Z"
 }
