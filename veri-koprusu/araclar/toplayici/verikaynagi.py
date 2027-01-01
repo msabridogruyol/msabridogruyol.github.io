@@ -25,11 +25,13 @@ RESMI = re.compile(
     r'T[ÜU][İI]K|TCMB|Merkez Bankas|SGK|Sosyal G[üu]venlik|[İI][ŞS]KUR|Bakanl[ıi][ğg]|Genel M[üu]d[üu]rl[üu][ğg]|Ba[şs]kanl[ıi][ğg]|'
     r'AFAD|T[ÜU]B[İI]TAK|Y[ÖO]K\b|Y[üu]ksek[öo][ğg]retim|BDDK|SPK|EPDK|BTK|Hazine|Emniyet|Jandarma|Adalet|Say[ıi][şs]tay|'
     r'Karayollar|DHM[İI]|TEİA[ŞS]|Borsa [İI]stanbul|Belediye|[İI]BB|Eurostat|OECD|D[üu]nya Bankas|World Bank|IMF|'
-    r'Birle[şs]mi[şs] Milletler|United Nations|UN\b|UNICEF|UNHCR|WHO|D[üu]nya Sa[ğg]l[ıi]k|ILO|FAO|Avrupa Komisyonu|European|'
-    r'Resm[iî] Gazete|Cumhurba[şs]kanl[ıi][ğg]|Strateji ve B[üu]t[çc]e|TBMM|Meclis', re.I)
+    r'Birle[şs]mi[şs] Milletler|United Nations|UNICEF|UNHCR|D[üu]nya Sa[ğg]l[ıi]k|World Health|Avrupa Komisyonu|European Commission|European Court|'
+    r'Resm[iî] Gazete|Cumhurba[şs]kanl[ıi][ğg]|Strateji ve B[üu]t[çc]e|TBMM', re.I)
 OZEL = re.compile(r'ENAG|Ipsos|IPSOS|Forbes|Trading Economics|Gemius|Euronews|H[üu]rriyet|Anadolu Ajans|Gazeteci|Konda|KONDA|'
-                  r'MetroPOLL|ORC|Areda|Optimar|Sonar|Ticaret Odas|Sanayi Odas|T[ÜU]S[İI]AD|T[ÜU]RK-[İI][ŞS]|D[İI]SK|Wikipedia', re.I)
-SIYASI = re.compile(r'se[çc]im|se[çc]men|milletvekil|parti|oy oran|cumhurba[şs]kan[ıi] aday|referandum|halkoylamas|anket', re.I)
+                  r'MetroPOLL|ORC|Areda|Optimar|Sonar|Ticaret Odas|Sanayi Odas|T[ÜU]S[İI]AD|T[ÜU]RK-[İI][ŞS]|D[İI]SK|Wikipedia|'
+                  r'Do[ğg]ruluk Pay|Dr Data|FEDIAF|Fortune|Gallup|Statista|McDonald|Economist|Reuters|Bloomberg|Politik Yol|[İI]S[İI]G|'
+                  r'[İI][şs] Cinayet|Politico|BBC|CNN|Kadir Has|Aydin, M|[A-ZÇĞİÖŞÜ]\. [A-ZÇĞİÖŞÜ][a-zçğıöşü]+, [A-ZÇĞİÖŞÜ]\.', re.I)
+SIYASI = re.compile(r'se[çc]im|se[çc]men|milletvekil|parti|oy oran|cumhurba[şs]kan|referandum|halkoylamas|anket|genel ba[şs]kan|lider|hakaret', re.I)
 # Veri Köprüsü'nün zaten aldığı kaynaklar (araştırma bültenleri ve YSK)
 BIZDE = re.compile(r'\bYSK\b|Y[üu]ksek Se[çc]im|Ya[şs]am Memnuniyeti|[ÇC]ocuk Ara[şs]t[ıi]rmas|Sa[ğg]l[ıi]k Ara[şs]t[ıi]rmas|'
                    r'Aile Yap[ıi]s[ıi]|Zaman Kullan[ıi]m|Gen[çc]lik|Su[çc] Ma[ğg]duriyeti|Kad[ıi]na Y[öo]nelik|Bili[şs]im Teknolojileri Kullan[ıi]m|'
@@ -56,8 +58,39 @@ def sayi(v):
         return None
 
 
+def csv_seri(cfg):
+    """Highcharts Editor 'settings.dataProvider.csv' alanından seri yapısı kurar."""
+    st = cfg.get('settings') if isinstance(cfg, dict) else None
+    if isinstance(st, str):
+        try:
+            st = ast.literal_eval(st)
+        except (ValueError, SyntaxError):
+            try:
+                st = json.loads(st)
+            except ValueError:
+                return None
+    csv_ = ((st or {}).get('dataProvider') or {}).get('csv') if isinstance(st, dict) else None
+    if not csv_:
+        return None
+    import csv as _csv
+    import io
+    satir = list(_csv.reader(io.StringIO(csv_), delimiter=';' if csv_.count(';') >= csv_.count(',') else ','))
+    if len(satir) < 2 or len(satir[0]) < 2:
+        return None
+    bas = [temiz(x) for x in satir[0]]
+    seriler = [{'name': bas[j], 'data': []} for j in range(1, len(bas))]
+    for r in satir[1:]:
+        if not r:
+            continue
+        for j in range(1, min(len(r), len(bas))):
+            seriler[j - 1]['data'].append({'name': temiz(r[0]), 'y': sayi(r[j])})
+    return {'series': seriler}
+
+
 def grafik_tablo(cfg, baslik):
     """Highcharts yapılandırmasından Araştırmalar tablo biçimini üretir."""
+    if isinstance(cfg, dict) and not any(isinstance(sr, dict) and sr.get('data') for sr in ((cfg.get('options') or cfg).get('series') or [])):
+        cfg = csv_seri(cfg) or cfg
     if isinstance(cfg, list):
         cfg = cfg[0] if cfg and isinstance(cfg[0], dict) else {}
     if isinstance(cfg.get('options'), dict):   # Highcharts Editor dışa aktarımı
@@ -137,6 +170,7 @@ def topla(katalog, s, klasor=None):
         time.sleep(0.5)
     p.mesaj(f'{len(liste)} grafik listelendi.')
     konular, atla = {}, {'ozel': 0, 'siyasi': 0, 'bizde': 0, 'okunamadi': 0, 'kaynaksiz': 0}
+    tani = {'json_degil': 0, 'http': 0, 'bicim': 0}
     for g in liste:
         baslik = temiz((g.get('title') or {}).get('rendered'))
         refs = [r for r in (g.get('references') or []) if isinstance(r, dict)]
@@ -163,6 +197,7 @@ def topla(katalog, s, klasor=None):
         for x in gr or []:
             u = (x or {}).get('graph') if isinstance(x, dict) else None
             if not u or not str(u).lower().endswith('.json'):
+                tani['json_degil'] += 1
                 continue
             try:
                 import unicodedata
@@ -170,9 +205,15 @@ def topla(katalog, s, klasor=None):
                 r = getir(s, quote(unicodedata.normalize('NFD', u), safe=':/%'), timeout=60, deneme=2)
                 if r.status_code == 404:   # bazı dosyalar NFC adla yüklenmiş
                     r = getir(s, quote(unicodedata.normalize('NFC', u), safe=':/%'), timeout=60, deneme=2)
+                if r.status_code != 200:
+                    tani['http'] += 1
+                    continue
                 cfg = r.json()
                 t = grafik_tablo(cfg, baslik)
+                if not t:
+                    tani['bicim'] += 1
             except Exception:  # noqa: BLE001
+                tani['bicim'] += 1
                 t = None
             if t:
                 t['url'] = f'{KOK}/grafik/{g.get("slug")}/'
@@ -196,7 +237,7 @@ def topla(katalog, s, klasor=None):
                       'not': 'Grafikler Veri Kaynağı\'nın resmî kurumlardan derlediği verilerdir; her tablonun asıl kaynağı altında yazılıdır.',
                       'tablolar': tl[:40]})
     p.mesaj(f'{sum(len(x["tablolar"]) for x in sonuc)} tablo, {len(sonuc)} konu alındı. Atlanan: ' +
-            ', '.join(f'{k} {v}' for k, v in atla.items()) + '.')
+            ', '.join(f'{k} {v}' for k, v in atla.items()) + '. Okunamayan grafik dosyaları: ' + ', '.join(f'{k} {v}' for k, v in tani.items()) + '.')
     if not sonuc:
         raise RuntimeError('Veri Kaynağı grafiklerinden hiçbiri okunamadı.')
     p.ek('grafikler', sonuc)
