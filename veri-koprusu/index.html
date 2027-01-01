@@ -44,7 +44,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="../assets/site.css?v=202612280945">
-<link rel="stylesheet" href="assets/vk.css?v=202612311330">
+<link rel="stylesheet" href="assets/vk.css?v=202701010900">
 <script>(function(){try{var t=localStorage.getItem('theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}})();</script>
 <script type="application/ld+json">
 {
@@ -181,6 +181,7 @@
       <a href="#/hemsehri" data-route="hemsehri">Hemşehri</a>
       <a href="#/iliskiler" data-route="iliski">İlişkiler</a>
       <a href="#/dunya" data-route="dunya">Dünya</a>
+      <a href="#/arastirmalar" data-route="arastirma">Araştırmalar</a>
       <a href="#/kaynaklar" data-route="kaynak">Kaynaklar</a>
     </nav>
     <div class="bar__tools">
@@ -868,6 +869,15 @@
   </section>
 
   <!-- DÜNYA -->
+  <section class="vk-view" id="vk-arastirma" data-view="arastirma" aria-labelledby="h-arastirma" hidden>
+    <div class="vk-wrap">
+      <h2 class="vk-h1 vk-h1--sm" id="h-arastirma">Araştırmalar</h2>
+      <p class="vk-sub" id="ara-sub">Türkiye geneli ve bölge düzeyinde anket ve araştırma sonuçları. Veri Köprüsü'ne alınabilen sonuçlar grafik ve tabloyla gösterilir; kullanım koşulları izin vermeyenler kaynağına bağlantıyla verilir. Her sonucun kaynağı yanında yazılıdır.</p>
+      <div id="ara-liste"></div>
+      <div id="ara-detay" hidden></div>
+    </div>
+  </section>
+
   <section class="vk-view" id="vk-dunya" data-view="dunya" aria-labelledby="h-dunya" hidden>
     <div class="wrap">
       <h2 class="vk-h1 vk-h1--sm" id="h-dunya">Türkiye ve dünya</h2>
@@ -940,7 +950,7 @@
 <script src="../assets/proje-durum.js?v=202612231650" data-proje="vk"></script>
 <script src="assets/vk-data.js?v=202612300745"></script>
 <script src="assets/vk-wiki.js?v=202612021300"></script>
-<script src="assets/vk.js?v=202612311500"></script>
+<script src="assets/vk.js?v=202701010900"></script>
 <script src="assets/vk-denge.js?v=202612041740"></script>
 <script src="assets/vk-asistan.js?v=202612300745"></script>
 <script src="../assets/tracker.js?v=202612032010"></script>

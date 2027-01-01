@@ -574,7 +574,8 @@ class Paket:
             self.mesaj(n)
         os.makedirs(klasor, exist_ok=True)
         self.d['alindi'] = _dt.datetime.now(_dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')
-        if not self.d['gostergeler'] and not self.d['ilce_gostergeler']:
+        # yalnız ek dosya üreten paketler (ör. Araştırmalar sayfasının tabloları) gösterge olmadan da başarılıdır
+        if not self.d['gostergeler'] and not self.d['ilce_gostergeler'] and not (getattr(self, 'yalniz_ek', False) and self.ekler):
             self.d['durum'] = 'hata'
         self.d['ekler'] = []
         for ad, veri in self.ekler.items():

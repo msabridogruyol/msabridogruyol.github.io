@@ -76,6 +76,112 @@
     var a = tab.offsetLeft - n.offsetLeft, b = a + tab.offsetWidth;
     if (a < n.scrollLeft + 40 || b > n.scrollLeft + n.clientWidth - 40) n.scrollTo({ left: Math.max(0, a - n.clientWidth / 2 + tab.offsetWidth / 2), behavior: 'smooth' });
   }
+  /* ------------------------------------------------------------------
+     ARAŞTIRMALAR: Türkiye geneli anket sonuçları (TÜİK bülten tabloları, veri/otomatik/arastirma_tablolar.json) ve
+     kullanım koşulları nedeniyle yalnızca bağlantıyla verilen araştırmalar. Her sonucun kaynağı gösterilir.
+     ------------------------------------------------------------------ */
+  var ARA_SIRA = ['Yaşam ve toplum', 'Çocuk, genç ve yaşlı', 'Sağlık ve spor', 'Bilişim', 'Eğitim', 'Ekonomi ve tüketim', 'Uluslararası araştırmalar', 'Akademik veri arşivleri', 'Siyasi anketler'];
+  var ARA_NOT = {
+    'Siyasi anketler': 'Seçim ve oy eğilimi anketleri şirketlerin kendi yöntemine dayanır; tarih, örneklem büyüklüğü, görüşme yöntemi ve hata payı anketten ankete değişir. Veri Köprüsü anket sonucu yayımlamaz; anketleri kaynaklarıyla derleyen sayfalara yönlendirir. Şirketlerin raporlarının çoğu abonelikle ya da kullanım kısıtıyla yayımlanır.',
+    'Akademik veri arşivleri': 'Makalelerde kullanılan anket veri setleri bu arşivlerde yayımlanır. Her veri setinin lisansı ayrıdır; kullanmadan önce veri setinin sayfasındaki lisansı ve atıf biçimini kontrol edin.'
+  };
+  var ARA_BAG = [
+    { k: 'Uluslararası araştırmalar', ad: 'OECD Bölgesel İyi Oluş', kurum: 'OECD', duzey: '26 alt bölge (İBBS-2)', d: 'Gelir, iş, konut, eğitim, sağlık, çevre, güvenlik, katılım, hizmetlere erişim, sosyal destek ve yaşam memnuniyeti boyutlarında bölgeler arası karşılaştırma.', u: 'https://www.oecdregionalwellbeing.org' },
+    { k: 'Uluslararası araştırmalar', ad: 'Dünya Değerler Araştırması (WVS)', kurum: 'World Values Survey Association', duzey: 'Türkiye geneli, 1990–2018 dalgaları', d: 'İnançlar, değerler, güven, aile, din, siyasete ilgi ve öznel iyi oluş üzerine uluslararası karşılaştırmalı araştırma; Türkiye bütün dalgalarda yer alır.', u: 'https://www.worldvaluessurvey.org' },
+    { k: 'Sağlık ve spor', ad: 'Türkiye Nüfus ve Sağlık Araştırması', kurum: 'Hacettepe Üniversitesi Nüfus Etütleri Enstitüsü', duzey: 'Türkiye, 5 ve 12 bölge', d: 'Doğurganlık, aile planlaması, anne ve çocuk sağlığı, bebek ve çocuk ölümlülüğü; 1968\'den bu yana yaklaşık beş yılda bir.', u: 'https://hips.hacettepe.edu.tr/en/2018_turkey_demographic_and_health_survey-198' },
+    { k: 'Akademik veri arşivleri', ad: 'Harvard Dataverse', kurum: 'Harvard Üniversitesi', duzey: 'Veri seti başına değişir', d: 'Türkiye üzerine yapılmış anket ve deney çalışmalarının çoğaltma (replikasyon) veri setleri.', u: 'https://dataverse.harvard.edu' },
+    { k: 'Akademik veri arşivleri', ad: 'Aperta', kurum: 'TÜBİTAK ULAKBİM', duzey: 'Veri seti başına değişir', d: 'Türkiye\'nin açık arşivi: proje çıktıları, raporlar ve araştırma veri setleri, DOI ile.', u: 'https://aperta.ulakbim.gov.tr' },
+    { k: 'Akademik veri arşivleri', ad: 'Mendeley Data', kurum: 'Elsevier', duzey: 'Veri seti başına değişir', d: 'Makalelere eşlik eden veri setleri; Türkiye\'nin 81 ili için derlenmiş göstergeler de yer alır.', u: 'https://data.mendeley.com' },
+    { k: 'Akademik veri arşivleri', ad: 'IHSN Mikroveri Kataloğu', kurum: 'International Household Survey Network', duzey: 'Türkiye geneli', d: 'Türkiye\'de yapılmış hanehalkı ve birey anketlerinin üst verisi, anket formları ve mikroveri erişim bilgisi.', u: 'https://catalog.ihsn.org' },
+    { k: 'Akademik veri arşivleri', ad: 'DergiPark', kurum: 'TÜBİTAK ULAKBİM', duzey: 'Makale', d: 'Türkiye\'deki akademik dergilerde yayımlanmış, anket verisine dayanan makaleler.', u: 'https://dergipark.org.tr' },
+    { k: 'Siyasi anketler', ad: 'Türkiye\'de kamuoyu yoklamaları', kurum: 'Vikipedi (derleme)', duzey: 'Türkiye geneli', d: 'Türkiye\'de anket yapan şirketler ve yoklamalar hakkında genel bilgi; kaynak bağlantılarıyla.', u: 'https://en.wikipedia.org/wiki/Opinion_polls_in_Turkey' },
+    { k: 'Siyasi anketler', ad: '2023 milletvekili seçimi anket derlemesi', kurum: 'Vikipedi (derleme)', duzey: 'Türkiye geneli', d: 'Seçim öncesi bütün şirketlerin yayımlanan anketleri: tarih, şirket, örneklem ve sonuç; her satır kaynağıyla.', u: 'https://en.wikipedia.org/wiki/Opinion_polling_for_the_2023_Turkish_parliamentary_election' }
+  ];
+  var ARA_PAL = ['#2a78d6', '#d9822b', '#2e9e6b', '#8e5cc4', '#c4463a', '#6b7b8c', '#b3841f', '#1f8a99'];
+  var ARA = { veri: null, yuk: null };
+  function araYukle() {
+    if (ARA.yuk) return ARA.yuk;
+    ARA.yuk = fetch('veri/otomatik/arastirma_tablolar.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; })
+      .catch(function () { return []; }).then(function (d) { ARA.veri = Array.isArray(d) ? d : []; ARA.veri.forEach(function (a) { a.slug = slugify(a.ad); }); return ARA.veri; });
+    return ARA.yuk;
+  }
+  function slugify(t) { return VK.norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function renderArastirma(slug, q) {
+    var liste = $('ara-liste'), detay = $('ara-detay');
+    liste.innerHTML = '<p class="vk-meta">Araştırmalar yükleniyor…</p>';
+    araYukle().then(function (veri) {
+      var a = slug ? veri.filter(function (x) { return x.slug === slug; })[0] : null;
+      liste.hidden = !!a; detay.hidden = !a; $('ara-sub').hidden = !!a;
+      if (a) return araDetay(a, q);
+      var kartlar = veri.map(function (x) { return { k: x.kategori, ad: x.ad, kurum: x.kurum, duzey: 'Türkiye geneli', d: x.tablolar.length + ' sonuç tablosu; son dönem ' + (x.donem || (x.tarih || '').slice(0, 4)) + '.', href: '#/arastirmalar/' + x.slug, veri: true, tarih: x.tarih }; })
+        .concat(ARA_BAG.map(function (x) { return { k: x.k, ad: x.ad, kurum: x.kurum, duzey: x.duzey, d: x.d, u: x.u }; }));
+      liste.innerHTML = '<nav class="vk-ksekme vk-ara-filtre" aria-label="Araştırma kategorileri"><a href="#/arastirmalar" data-k="" aria-current="page">Tümü</a>' +
+        ARA_SIRA.filter(function (k) { return kartlar.some(function (x) { return x.k === k; }); }).map(function (k) { return '<a href="#/arastirmalar" data-k="' + esc(k) + '">' + esc(k) + '</a>'; }).join('') + '</nav>' +
+        ARA_SIRA.map(function (k) {
+          var L = kartlar.filter(function (x) { return x.k === k; }); if (!L.length) return '';
+          return '<section class="vk-ara-grup" data-k="' + esc(k) + '"><h3 class="vk-h3">' + esc(k) + '</h3>' + (ARA_NOT[k] ? '<p class="vk-ara-not">' + esc(ARA_NOT[k]) + '</p>' : '') +
+            '<div class="vk-ara-grid">' + L.map(function (x) {
+              var ic = '<span class="vk-ara-rozet' + (x.veri ? ' is-veri' : '') + '">' + (x.veri ? 'Grafik ve tablo' : 'Kaynağa bağlantı') + '</span><b>' + esc(x.ad) + '</b><span>' + esc(x.d) + '</span><small>' + esc(x.kurum) + ' · ' + esc(x.duzey) + '</small>';
+              return x.veri ? '<a class="vk-ara-kart" href="' + x.href + '" data-track="Araştırma: ' + esc(x.ad) + '">' + ic + '</a>'
+                : '<a class="vk-ara-kart" href="' + x.u + '" target="_blank" rel="noopener" data-track="Araştırma bağlantısı: ' + esc(x.ad) + '">' + ic + '</a>';
+            }).join('') + '</div></section>';
+        }).join('') + (veri.length ? '' : '<p class="vk-meta">Türkiye geneli anket tabloları şu anda yüklenemedi; bağlantılar aşağıda.</p>');
+      liste.querySelectorAll('.vk-ara-filtre a').forEach(function (b) {
+        b.addEventListener('click', function (e) {
+          e.preventDefault(); var k = b.dataset.k;
+          liste.querySelectorAll('.vk-ara-filtre a').forEach(function (x) { if (x === b) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current'); });
+          liste.querySelectorAll('.vk-ara-grup').forEach(function (s) { s.hidden = !!k && s.dataset.k !== k; });
+        });
+      });
+    });
+  }
+  function araDetay(a, q) {
+    var el = $('ara-detay'), ti = Math.max(0, Math.min(a.tablolar.length - 1, +(q.t || 0) || 0));
+    var tarihS = a.tarih ? new Date(a.tarih).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+    el.innerHTML = '<p class="vk-meta"><a href="#/arastirmalar">Araştırmalar</a> / ' + esc(a.kategori) + '</p>' +
+      '<h2 class="vk-h2">' + esc(a.ad) + '</h2>' +
+      '<p class="vk-sub">Kaynak: ' + esc(a.kurum) + ', ' + esc(a.baslik) + (tarihS ? ' (yayım: ' + esc(tarihS) + ')' : '') + '. <a href="' + esc(a.bulten) + '" target="_blank" rel="noopener">Haber bülteni</a></p>' +
+      (a.tablolar.length ? '<div class="vk-controls panel"><label class="vk-ara-sec"><span>Tablo</span><select id="ara-tablo">' + a.tablolar.map(function (t, i) { return '<option value="' + i + '"' + (i === ti ? ' selected' : '') + '>' + esc(t.baslik) + '</option>'; }).join('') + '</select></label>' +
+        '<label class="vk-ara-sec" id="ara-grup-l"><span>Kırılım</span><select id="ara-grup"></select></label><label class="vk-ara-sec" id="ara-sutun-l"><span>Sütun</span><select id="ara-sutun"></select></label></div>' +
+        '<article class="panel vk-card"><h3 class="vk-h3" id="ara-g-bas"></h3><div class="vk-line" id="ara-line"></div><div class="vk-keys" id="ara-keys"></div><p class="vk-meta" id="ara-g-kay"></p></article>' +
+        '<article class="panel vk-card"><h3 class="vk-h3">Tablo</h3><div class="vk-ara-tablo" id="ara-tbl"></div></article>'
+        : '<p class="vk-none">Bu araştırmanın bülteninde okunabilen bir sonuç tablosu yok.</p>');
+    if (!a.tablolar.length) return;
+    function ciz() {
+      var t = a.tablolar[+$('ara-tablo').value], gs = Array.from(new Set(t.satirlar.map(function (r) { return r.grup; })));
+      var gsel = $('ara-grup'), ssel = $('ara-sutun');
+      if (gsel.dataset.t !== $('ara-tablo').value) {
+        gsel.dataset.t = $('ara-tablo').value;
+        gsel.innerHTML = gs.map(function (g) { return '<option value="' + esc(g) + '">' + esc(g || 'Tümü') + '</option>'; }).join('');
+        ssel.innerHTML = t.gruplar.map(function (g) { return '<option value="' + esc(g) + '">' + esc(g || 'Değer') + '</option>'; }).join('');
+      }
+      $('ara-grup-l').hidden = gs.length < 2; $('ara-sutun-l').hidden = t.gruplar.length < 2;
+      var G = gsel.value, S = ssel.value, tumu = t.satirlar.filter(function (r) { return r.grup === G; });
+      var g = { ad: t.baslik, birim: '', ondalik: 1 };
+      $('ara-g-bas').textContent = t.baslik + (G ? ': ' + G : '') + (S ? ' (' + S + ')' : '') + (t.yillar.length === 1 && t.yillar[0] ? ', ' + t.yillar[0] : '');
+      if (t.yillar.length >= 2) {
+        var rows = tumu.slice(0, 8), ys = t.yillar.filter(function (y) { return rows.some(function (r) { return r.v[S + '|' + y] != null; }); });
+        lineChart($('ara-line'), $('ara-keys'), ys, rows.map(function (r, i) { return { ad: r.ad, renk: ARA_PAL[i % ARA_PAL.length], vals: ys.map(function (y) { var v = r.v[S + '|' + y]; return v == null ? null : v; }) }; }), g);
+      } else {
+        // tek yıllık kesit: seçili sütunda satırların yatay çubukları
+        var Y = t.yillar[0], dz = tumu.map(function (r) { return [r.ad, r.v[S + '|' + Y]]; }).filter(function (x) { return x[1] != null; });
+        var mx = Math.max.apply(null, dz.map(function (x) { return Math.abs(x[1]); }).concat([0])) || 1;
+        $('ara-line').innerHTML = dz.length ? '<ul class="vk-ara-bar">' + dz.map(function (x) {
+          return '<li><span class="vk-ara-bar__ad">' + esc(x[0]) + '</span><span class="vk-ara-bar__iz"><i style="width:' + (Math.abs(x[1]) / mx * 100).toFixed(1) + '%"></i></span><b>' + nf(x[1], 1) + '</b></li>';
+        }).join('') + '</ul>' : '<p class="vk-none">Bu seçim için değer yok.</p>';
+        $('ara-keys').innerHTML = '';
+      }
+      $('ara-g-kay').innerHTML = 'Kaynak: ' + esc(a.kurum) + ', ' + esc(a.ad) + '. <a href="' + esc(t.url) + '" target="_blank" rel="noopener">Tabloyu TÜİK\'ten indir</a>';
+      var son = t.yillar.slice(-6), kols = [];
+      t.gruplar.forEach(function (gr) { son.forEach(function (y) { kols.push([gr, y]); }); });
+      $('ara-tbl').innerHTML = '<table class="vk-table"><thead><tr><th scope="col">Satır</th>' + kols.map(function (c) { return '<th scope="col">' + (t.gruplar.length > 1 ? esc(c[0]) + ' ' : '') + c[1] + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        t.satirlar.map(function (r) { return '<tr><th scope="row">' + (r.grup && r.grup !== r.ad ? '<small>' + esc(r.grup) + '</small> ' : '') + esc(r.ad) + '</th>' + kols.map(function (c) { var v = r.v[c[0] + '|' + c[1]]; return '<td>' + (v == null ? '–' : nf(v, 1)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>' +
+        '<p class="vk-meta">Değerler tablodaki birimdedir (çoğunlukla yüzde). Son ' + son.length + ' yıl gösterilir; tamamı için tabloyu indirin.</p>';
+    }
+    ['ara-tablo', 'ara-grup', 'ara-sutun'].forEach(function (id) { $(id).addEventListener('change', ciz); });
+    ciz();
+  }
+
   /* Resmî sorgu ekranları: tek merkez (Kaynaklar → Resmî sorgu ekranları). Arsa, imar, deprem ve sigorta için
      ilgili kurumun sorgu ekranına bağlantı. Veri alınmaz; kullanıcı kendi bilgileriyle kurumun sitesinde sorgular. */
   var SORGU_GRUP = [
@@ -549,6 +655,9 @@
         var hsT = { kutuk: 'nüfusa kayıtlı olanlar', dogum: 'doğanlar', fark: 'kayıt ve doğum yeri farkı' }[o.tur];
         setMeta(o.ad + ' hemşehri haritası: ' + hsT + ' | Veri Köprüsü', o.ad + ' ile nüfusa kayıtlı olanların ve orada doğanların Türkiye\'nin hangi illerinde yaşadığı; il il harita, en çok 10 il ve iki ölçütün farkı (TÜİK ADNKS).');
       }).catch(function () { hk.innerHTML = '<p class="vk-none">Hemşehri haritası yüklenemedi. Sayfayı yenileyip tekrar deneyin.</p>'; });
+    } else if (p0 === 'arastirmalar') {
+      show('arastirma'); setAccent('#2a78d6'); renderArastirma(r.p[1] || '', r.q || {});
+      setMeta('Araştırmalar | Veri Köprüsü', 'Türkiye geneli anket ve araştırma sonuçları: yaşam memnuniyeti, bilişim kullanımı, aile, gençlik, sağlık ve daha fazlası; uluslararası araştırmalar, akademik veri arşivleri ve seçim anketi derlemeleri. Her sonuç kaynağıyla.');
     } else if (p0 === 'dunya') {
       show('dunya'); setAccent('#2a78d6'); renderDunya();
       setMeta('Türkiye ve dünya | Veri Köprüsü', 'Türkiye\'nin OECD, AB, G20 ve komşu ülkelerle karşılaştırması.');
