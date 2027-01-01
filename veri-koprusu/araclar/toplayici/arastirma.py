@@ -129,7 +129,7 @@ def tablo_oku(icerik):
 def topla(katalog, s, klasor=None):
     p = Paket('arastirma', 'TÜİK anket araştırmaları (Türkiye geneli)', PORTAL, 'ara_')
     h = {'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json'}
-    liste = getir(s, PORTAL + '/api/tr/press?text=', headers=h, timeout=60).json().get('data') or []
+    liste = getir(s, PORTAL + '/api/tr/press?text=', headers=h, timeout=180, deneme=3).json().get('data') or []
     bultenler = {}
     for b in liste:
         t = norm(' '.join(str(b.get('title') or '').split()))
@@ -142,7 +142,7 @@ def topla(katalog, s, klasor=None):
             p.mesaj(f'Bülten bulunamadı: {desen}', True)
             continue
         try:
-            d = getir(s, f'{PORTAL}/api/tr/press/{ad_id[1]}', headers=h, timeout=60).json().get('data') or {}
+            d = getir(s, f'{PORTAL}/api/tr/press/{ad_id[1]}', headers=h, timeout=120, deneme=3).json().get('data') or {}
         except Exception as e:  # noqa: BLE001
             p.mesaj(f'{ad_id[0]}: bülten okunamadı ({str(e)[:80]})', True)
             continue
@@ -151,7 +151,7 @@ def topla(katalog, s, klasor=None):
             if t.get('type') not in ('xls', 'xlsx') or not t.get('url'):
                 continue
             try:
-                f = getir(s, PORTAL + t['url'], timeout=90)
+                f = getir(s, PORTAL + t['url'], timeout=120, deneme=3)
                 o = tablo_oku(f.content)
             except Exception:  # noqa: BLE001
                 hata += 1
