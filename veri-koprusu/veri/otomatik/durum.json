@@ -929,7 +929,7 @@
    "kaynak_id": "arastirma",
    "kaynak": "TÜİK anket araştırmaları (Türkiye geneli)",
    "url": "https://veriportali.tuik.gov.tr",
-   "alindi": "2027-01-01T05:11:30Z",
+   "alindi": "2027-01-01T05:19:52Z",
    "durum": "tamam",
    "il_gosterge": 0,
    "ilce_gosterge": 0,
@@ -961,8 +961,8 @@
    "ekler": [
     "arastirma_tablolar.json"
    ],
-   "sure_sn": 154
+   "sure_sn": 155
   }
  },
- "guncelleme": "2027-01-01T05:11:30Z"
+ "guncelleme": "2027-01-01T05:19:52Z"
 }
