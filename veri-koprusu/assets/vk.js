@@ -210,13 +210,15 @@
       { t: 'Arsa ve parsel bilgisi', d: 'Ada ve parselin yeri, yüzölçümü ve niteliği. İmar bilgisi belediyeden öğrenilir.', k: 'Tapu ve Kadastro Genel Müdürlüğü', u: 'https://parselsorgu.tkgm.gov.tr/', e: true,
         i: '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>' }
     ] },
-    { t: 'Deprem ve afet', d: 'Yerin deprem tehlikesi, fay hatları ve afet sonrası bina hasarı.', L: [
+    { t: 'Deprem ve afet', d: 'Yerin deprem tehlikesi, fay hatları, afet sonrası bina hasarı ve orman yangınları.', L: [
       { t: 'Deprem tehlikesi', d: 'Adres ya da koordinata göre beklenen yer ivmesi (PGA). Bina tasarımında ve arsa seçiminde kullanılan resmî değerdir.', k: 'AFAD, Türkiye Deprem Tehlike Haritası', u: 'https://tdth.afad.gov.tr/', e: true,
         i: '<path d="M2 12h3l2-6 4 12 3-9 2 3h6"/>' },
       { t: 'Diri fay haritası', d: 'Aktif fay hatlarının yeri ve yer bilimleri haritaları.', k: 'Maden Tetkik ve Arama Genel Müdürlüğü', u: 'http://yerbilimleri.mta.gov.tr/anasayfa.aspx', e: false,
         i: '<path d="M4 20 9 9l3 5 3-8 5 14"/>' },
       { t: 'Bina hasar tespiti', d: 'Afet sonrası hasar tespiti yapılan binaların sonucu ve itiraz işlemleri. Adres ya da kimlik bilgisiyle sorgulanır.', k: 'Çevre, Şehircilik ve İklim Değişikliği Bakanlığı', u: 'https://www.turkiye.gov.tr/cevre-ve-sehircilik-hasar-tespit-sorgulama', e: true,
-        i: '<path d="M4 21V10l8-6 8 6v11z"/><path d="m10 12 2 3-2 2 2 4"/>' }
+        i: '<path d="M4 21V10l8-6 8 6v11z"/><path d="m10 12 2 3-2 2 2 4"/>' },
+      { t: 'Orman yangını istatistikleri', d: 'Yıllara ve orman bölge müdürlüklerine göre yangın sayısı, yanan alan ve yangın nedenleri; Ormancılık İstatistikleri yayınında.', k: 'Orman Genel Müdürlüğü', u: 'https://www.ogm.gov.tr/tr/e-kutuphane/resmi-istatistikler', e: false,
+        i: '<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-3 2-4 2-7 2 1 3 3 3 5"/>' }
     ] },
     { t: 'Sigorta', d: 'Konut deprem sigortası; araç, kaza ve eksper kayıtları.', L: [
       { t: 'Zorunlu deprem sigortası (DASK)', d: 'Konutun DASK poliçesi, adres kodu (UAVT) ve prim hesaplama. Poliçe kimlik, poliçe numarası ya da adres koduyla sorgulanır.', k: 'Doğal Afet Sigortaları Kurumu', u: 'https://www.dask.gov.tr/tr/', e: false,
