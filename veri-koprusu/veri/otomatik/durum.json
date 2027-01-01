@@ -929,9 +929,9 @@
    "kaynak_id": "arastirma",
    "kaynak": "TÜİK anket araştırmaları (Türkiye geneli)",
    "durum": "hata",
-   "son_deneme": "2027-01-01T04:51:48Z",
-   "son_hata": "HTTPSConnectionPool(host='veriportali.tuik.gov.tr', port=443): Read timed out. (read timeout=60)"
+   "son_deneme": "2027-01-01T04:56:02Z",
+   "son_hata": "Yetişkin Eğitimi Araştırması: 1 tablo.; Tüketici Güven Endeksi: 0 tablo.; Hanehalkı Tüketim Harcaması: 0 tablo."
   }
  },
- "guncelleme": "2027-01-01T04:51:48Z"
+ "guncelleme": "2027-01-01T04:56:02Z"
 }
