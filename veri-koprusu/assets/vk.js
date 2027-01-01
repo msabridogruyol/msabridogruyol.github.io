@@ -101,6 +101,7 @@
     { k: 'Eğitim', ad: 'PISA', kurum: 'OECD', duzey: 'Türkiye geneli, 2003–2022', d: '15 yaş öğrencilerinin okuma, matematik ve fen becerileri; öğrenci ve okul anketleriyle birlikte.', u: 'https://www.oecd.org/pisa/' },
     { k: 'Eğitim', ad: 'TIMSS ve PIRLS', kurum: 'IEA', duzey: 'Türkiye geneli', d: '4. ve 8. sınıf matematik ve fen başarısı (TIMSS), 4. sınıf okuma becerisi (PIRLS); uluslararası karşılaştırma.', u: 'https://timssandpirls.bc.edu' },
     { k: 'Ekonomi ve tüketim', ad: 'TCMB beklenti ve eğilim anketleri', kurum: 'Türkiye Cumhuriyet Merkez Bankası', duzey: 'Türkiye geneli, aylık', d: 'Hanehalkı Beklenti Anketi, Piyasa Katılımcıları Anketi, Sektörel Enflasyon Beklentileri, Tüketici Eğilim Anketi; seriler EVDS\'de.', u: 'https://www.tcmb.gov.tr/wps/wcm/connect/TR/TCMB+TR/Main+Menu/Istatistikler' },
+    { k: 'Yaşam ve toplum', ad: 'İBB Açık Veri Portalı', kurum: 'İstanbul Büyükşehir Belediyesi', duzey: 'İstanbul, ilçe ve mahalle', d: 'Ulaşım, çevre, sosyal hizmetler ve kent yaşamına ilişkin 580\'i aşkın veri seti; İBB Açık Veri Lisansı ile açık.', u: 'https://data.ibb.gov.tr' },
     { k: 'Yaşam ve toplum', ad: 'İstanbul Barometresi', kurum: 'İstanbul Planlama Ajansı', duzey: 'İstanbul', d: 'İstanbullu hanelerin gündemi, ekonomik durumu, duygu durumu ve kent yaşamına ilişkin aylık araştırma raporları.', u: 'https://ipa.istanbul' },
     { k: 'Akademik veri arşivleri', ad: 'Veri Kaynağı', kurum: 'verikaynagi.com', duzey: 'Türkiye geneli ve il', d: 'Türkiye\'ye ilişkin ekonomi, eğitim, nüfus, madencilik ve toplum verilerini kategorilere ayırarak grafiklerle sunan derleme platformu; her verinin asıl kaynağı sitede belirtilir.', u: 'https://www.verikaynagi.com/' },
     { k: 'Akademik veri arşivleri', ad: 'ICPSR', kurum: 'Michigan Üniversitesi', duzey: 'Veri seti başına değişir', d: 'Sosyal bilimlerde dünyanın en büyük veri arşivlerinden biri; Türkiye\'yi kapsayan anket veri setleri ve kod kitapları.', u: 'https://www.icpsr.umich.edu' },
@@ -119,8 +120,8 @@
   function araYukle() {
     if (ARA.yuk) return ARA.yuk;
     function al(u) { return fetch(u, { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; }); }
-    ARA.yuk = Promise.all([al('veri/otomatik/arastirma_tablolar.json'), al('veri/otomatik/verikaynagi_grafikler.json')]).then(function (L) {
-      ARA.veri = [].concat(Array.isArray(L[0]) ? L[0] : [], Array.isArray(L[1]) ? L[1] : []); ARA.veri.forEach(function (a) { a.slug = slugify(a.ad); }); return ARA.veri; });
+    ARA.yuk = Promise.all([al('veri/otomatik/arastirma_tablolar.json'), al('veri/otomatik/ibb_vdym_tablolar.json'), al('veri/otomatik/verikaynagi_grafikler.json')]).then(function (L) {
+      ARA.veri = [].concat.apply([], L.map(function (x) { return Array.isArray(x) ? x : []; })); ARA.veri.forEach(function (a) { a.slug = slugify(a.ad); }); return ARA.veri; });
     return ARA.yuk;
   }
   function slugify(t) { return VK.norm(t).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
