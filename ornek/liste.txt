@@ -1,0 +1,2 @@
+200 application/json 3506 https://www.verikaynagi.com/wp-content/uploads/2024/05/Yillara_Go%CC%88re_Bin_Tas%CC%A7it_Bas%CC%A7ina_Du%CC%88s%CC%A7en_O%CC%88lu%CC%88mlu%CC%88_Yaralanmali_Trafik_Kazasi_Sayisi.json
+200 text/html; charset=utf-8 261670 https://www.verikaynagi.com/grafik/yillara-gore-bin-tasit-basina-dusen-olumlu-yaralanmali-trafik-kazasi-sayisi/
