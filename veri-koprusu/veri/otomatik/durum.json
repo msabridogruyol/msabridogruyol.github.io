@@ -929,9 +929,9 @@
    "kaynak_id": "arastirma",
    "kaynak": "TÜİK anket araştırmaları (Türkiye geneli)",
    "durum": "hata",
-   "son_deneme": "2027-01-01T04:56:02Z",
-   "son_hata": "Yetişkin Eğitimi Araştırması: 1 tablo.; Tüketici Güven Endeksi: 0 tablo.; Hanehalkı Tüketim Harcaması: 0 tablo."
+   "son_deneme": "2027-01-01T05:07:07Z",
+   "son_hata": "invalid literal for int() with base 10: 'Aral'"
   }
  },
- "guncelleme": "2027-01-01T04:56:02Z"
+ "guncelleme": "2027-01-01T05:07:07Z"
 }
