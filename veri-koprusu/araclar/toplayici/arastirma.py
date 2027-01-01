@@ -242,6 +242,103 @@ def tablo_oku(icerik, yil_varsayilan=None):
     return None
 
 
+# ---------------------------------------------------------------------------
+# Dünya Mutluluk Raporu (Oxford Wellbeing Research Centre). Şekil 2.1 verisi
+# CC BY 4.0 lisansıyla yayımlanır; kaynak gösterilerek kullanılabilir.
+# ---------------------------------------------------------------------------
+WHR_DOSYA = 'https://files.worldhappiness.report/WHR{yy}_Data_Figure_2.1.xlsx'
+WHR_ULKE = [('Türkiye', ('Türkiye', 'Turkiye', 'Turkey')), ('Almanya', ('Germany',)), ('Yunanistan', ('Greece',)),
+            ('Bulgaristan', ('Bulgaria',)), ('Finlandiya (sıralamada ilk)', ('Finland',))]
+WHR_BILESEN = [('Log GDP per capita', 'Kişi başı gelir'), ('Social support', 'Sosyal destek'),
+               ('Healthy life expectancy', 'Sağlıklı yaşam beklentisi'), ('Freedom to make life choices', 'Seçim özgürlüğü'),
+               ('Generosity', 'Cömertlik'), ('Perceptions of corruption', 'Yolsuzluk algısı'), ('Dystopia + residual', 'Distopya ve açıklanamayan kısım')]
+
+
+def whr_oku(icerik):
+    """Şekil 2.1 dosyasından (Year, Rank, Country name, ...) satırlarını sözlük listesi olarak döndürür."""
+    for _ad, satirlar in excel_sayfalar(icerik, 'whr.xlsx'):
+        for i, r in enumerate(satirlar[:10]):
+            bas = [str(c or '').strip() for c in r]
+            if 'Year' in bas and 'Country name' in bas:
+                return [dict(zip(bas, x)) for x in satirlar[i + 1:] if x and x[bas.index('Year')] is not None]
+    return []
+
+
+def whr(s):
+    from datetime import date
+    icerik, url, yy = None, None, None
+    for y in range(date.today().year + 1, 2025, -1):
+        u = WHR_DOSYA.format(yy=str(y)[2:])
+        try:
+            r = getir(s, u, timeout=120, deneme=2)
+            if r.content[:2] == b'PK':
+                icerik, url, yy = r.content, u, y
+                break
+        except Exception:  # noqa: BLE001
+            continue
+    if not icerik:
+        raise RuntimeError('Dünya Mutluluk Raporu veri dosyası indirilemedi.')
+    rows = whr_oku(icerik)
+    if not rows:
+        raise RuntimeError('Dünya Mutluluk Raporu dosyasında beklenen sütunlar yok.')
+    puan_s = next(k for k in rows[0] if k.startswith('Life evaluation') or k == 'Ladder score')
+    yillar = sorted({int(r['Year']) for r in rows})
+
+    def ulke(adlar):
+        return [r for r in rows if str(r.get('Country name') or '').strip() in adlar]
+
+    tr = ulke(WHR_ULKE[0][1])
+    if not tr:
+        raise RuntimeError('Dünya Mutluluk Raporu dosyasında Türkiye satırı yok.')
+    tablolar = []
+    sat = []
+    for ad, adlar in WHR_ULKE:
+        v = {f'|{int(r["Year"])}': round(float(r[puan_s]), 3) for r in ulke(adlar) if sayi(r.get(puan_s)) is not None}
+        if v:
+            sat.append({'grup': '', 'ad': ad, 'v': v})
+    ort = {}
+    for y in yillar:
+        L = [float(r[puan_s]) for r in rows if int(r['Year']) == y and sayi(r.get(puan_s)) is not None]
+        if L:
+            ort[f'|{y}'] = round(sum(L) / len(L), 3)
+    sat.append({'grup': '', 'ad': 'Bütün ülkelerin ortalaması', 'v': ort})
+    tablolar.append({'baslik': 'Yaşam değerlendirmesi (0–10 merdiven ölçeği, üç yıllık ortalama): Türkiye ve seçili ülkeler',
+                     'gruplar': [''], 'yillar': yillar, 'satirlar': sat, 'url': url})
+    sira = {f'|{int(r["Year"])}': int(r['Rank']) for r in tr if sayi(r.get('Rank')) is not None}
+    say = {f'|{y}': sum(1 for r in rows if int(r['Year']) == y) for y in yillar}
+    tablolar.append({'baslik': 'Türkiye\'nin sıralamadaki yeri (1 = en yüksek yaşam değerlendirmesi)', 'gruplar': [''], 'yillar': yillar,
+                     'satirlar': [{'grup': '', 'ad': 'Türkiye\'nin sırası', 'v': sira}, {'grup': '', 'ad': 'Sıralamadaki ülke sayısı', 'v': say}], 'url': url})
+    ga = []
+    for k, ad in (('Lower whisker', 'Alt sınır (%95)'), (puan_s, 'Puan'), ('Upper whisker', 'Üst sınır (%95)')):
+        v = {f'|{int(r["Year"])}': round(float(r[k]), 3) for r in tr if sayi(r.get(k)) is not None}
+        if v:
+            ga.append({'grup': '', 'ad': ad, 'v': v})
+    if len(ga) == 3:
+        gy = sorted({int(k[1:]) for k in ga[0]['v']})
+        ga[1]['v'] = {k: x for k, x in ga[1]['v'].items() if int(k[1:]) in gy}
+        tablolar.append({'baslik': 'Türkiye puanı ve %95 güven aralığı', 'gruplar': [''], 'yillar': gy, 'satirlar': ga, 'url': url})
+    bl = []
+    for en, ad in WHR_BILESEN:
+        k = next((c for c in rows[0] if en in c), None)
+        if not k:
+            continue
+        v = {f'|{int(r["Year"])}': round(float(r[k]), 3) for r in tr if sayi(r.get(k)) is not None}
+        if v:
+            bl.append({'grup': '', 'ad': ad, 'v': v})
+    if bl:
+        by = sorted({int(k[1:]) for x in bl for k in x['v']})
+        tablolar.append({'baslik': 'Türkiye puanının açıklanan bileşenleri (puan katkısı)', 'gruplar': [''], 'yillar': by, 'satirlar': bl, 'url': url})
+    for t in tablolar:
+        for r in t['satirlar']:
+            r['v'] = dict(sorted(r['v'].items(), key=lambda kv: int(kv[0][1:])))
+    son = max(yillar)
+    return {'id': f'whr{yy}', 'ad': 'Dünya Mutluluk Raporu', 'baslik': f'World Happiness Report {yy}', 'kategori': 'Uluslararası araştırmalar',
+            'donem': f'{min(yillar)}–{son}', 'tarih': f'{yy}-03-01', 'kurum': 'Wellbeing Research Centre, Oxford Üniversitesi (Gallup Dünya Anketi verisi)',
+            'duzey': 'Türkiye ve ülke karşılaştırması', 'bulten': 'https://worldhappiness.report/data-sharing/', 'bag_ad': 'Veri sayfası',
+            'lisans': 'CC BY 4.0', 'not': 'Puanlar Gallup Dünya Anketi\'nde 0–10 merdiven sorusunun üç yıllık ortalamasıdır; ülke adları Türkçeleştirilmiştir.',
+            'tablolar': tablolar}
+
+
 def topla(katalog, s, klasor=None):
     p = Paket('arastirma', 'TÜİK anket araştırmaları (Türkiye geneli)', PORTAL, 'ara_')
     p.yalniz_ek = True   # il göstergesi yok; Araştırmalar sayfası ek dosyayı okur
@@ -293,6 +390,12 @@ def topla(katalog, s, klasor=None):
                       'tarih': (d.get('date') or '')[:10], 'kurum': 'TÜİK', 'bulten': f'{PORTAL}/tr/press/{d.get("id")}',
                       'tablolar': tablolar})
         p.mesaj(f'{baslik}: {len(tablolar)} tablo' + (f' ({hata} okunamadı)' if hata else '') + '.')
+    try:
+        w = whr(s)
+        sonuc.append(w)
+        p.mesaj(f'{w["baslik"]}: {len(w["tablolar"])} tablo.')
+    except Exception as e:  # noqa: BLE001
+        p.mesaj(f'Dünya Mutluluk Raporu okunamadı ({str(e)[:80]})', True)
     if not sonuc:
         raise RuntimeError('Hiçbir araştırma bülteni okunamadı.')
     p.ek('tablolar', sonuc)
