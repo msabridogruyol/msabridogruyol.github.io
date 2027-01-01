@@ -50,6 +50,7 @@ INGILIZCE = re.compile(r'\s+(?:Neither|Within|Between|More than|Never|Services?|
 
 
 TR_HARF = re.compile(r'[çğıöşüÇĞİÖŞÜ]')
+TR_EK = re.compile(r'(?:leri|ları|ler|lar|den|dan|ten|tan|biri|nin|nın|nun|nün|sı|si|su|sü|ndan|nden|daki|deki|ması|mesi|lik|lık|luk|lük|cı|ci|cu|cü)$', re.I)
 ENG = set('the of by and to a an in on for with from at as or is are was i my me have has had such time dont do does can could you your his her our their it its this that not no yes '
           'total male female boys girls men women usage use used users user going trip abroad hometown village holiday hotel house '
           'west east north south central northeast southeast aegean mediterranean anatolia black sea marmara region regions '
@@ -88,6 +89,12 @@ def tr_etiket(x):
         kelimeler = [k for k in (re.sub(r'[^a-z]', '', t.lower()) for t in sag) if k]
         if kelimeler and sum(k in ENG for k in kelimeler) / len(kelimeler) >= 0.6:
             return ' '.join(w[:i]).strip(' -/')
+        # dil geçişi: sol kısım Türkçe (Türkçe harf ya da küçük harfle biten kelime), sağ kısım Türkçe harf içermeyen ve
+        # Türkçe ek taşımayan kelimelerden oluşuyor ("Hayat pahalılığı Cost of living", "Fiziksel şiddet Physical violence")
+        sol = ' '.join(w[:i])
+        if (TR_HARF.search(sol) or re.search(r'[a-zçğıöşü\)]$', sol)) and len(kelimeler) >= 2 \
+                and not any(TR_EK.search(t) for t in sag[:3]) and re.match(r'^[A-Z][a-z]', w[i]):
+            return sol.strip(' -/')
     return s
 
 

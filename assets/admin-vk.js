@@ -836,6 +836,7 @@
     return Object.keys(ks).filter(function (id) {
       var k = ks[id], y = oto[id];
       if (k.durum === 'hata' && !k.il_gosterge) return false;
+      if (!k.il_gosterge && !k.ilce_gosterge) return false;   // yalnız ek dosya üreten kaynaklar (ör. Araştırmalar) yayımlanmaz; site dosyayı doğrudan okur
       if (AUTO.sec[id] && AUTO.sec[id].on) return false;
       return !y || (k.alindi && y.alindi && k.alindi > y.alindi) || k.yerel;
     });

@@ -1590,7 +1590,8 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
   .vk-sr-ara{max-width:none}
 }
 
-@media (min-width:1141px) and (max-width:1220px){.nav a{padding:.6rem .4rem;font-size:.84rem}}
+@media (min-width:1141px) and (max-width:1220px){.nav{gap:.05rem}.nav a{padding:.55rem .3rem;font-size:.8rem}}
+@media (min-width:1221px) and (max-width:1320px){.nav{gap:.08rem}.nav a{padding:.6rem .42rem;font-size:.86rem}}
 
 /* asistan: güçlü/zayıf yönler */
 .vka-alt{margin:.9rem 0 .35rem;font:700 .82rem var(--sans);color:var(--ink)}
@@ -1738,6 +1739,8 @@ body.vk-yukl .vk-yukleyici{display:flex;align-items:center;justify-content:cente
 .vk-ara-sec select{min-height:40px;max-width:100%}
 .vk-ara-sec[hidden]{display:none}
 .vk-ara-tablo{overflow-x:auto}
+#ara-detay .vk-line{max-width:760px}
+#ara-detay .vk-card{margin-top:1rem}
 .vk-ara-bar{list-style:none;margin:.2rem 0;padding:0;display:grid;gap:.45rem}
 .vk-ara-bar li{display:grid;grid-template-columns:minmax(8rem,16rem) 1fr 3.5rem;align-items:center;gap:.6rem;font-size:.86rem}
 .vk-ara-bar__ad{color:var(--ink);line-height:1.3}

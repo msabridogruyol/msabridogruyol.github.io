@@ -153,7 +153,11 @@
       if (gsel.dataset.t !== $('ara-tablo').value) {
         gsel.dataset.t = $('ara-tablo').value;
         gsel.innerHTML = gs.map(function (g) { return '<option value="' + esc(g) + '">' + esc(g || 'Tümü') + '</option>'; }).join('');
+        var coklu = gs.filter(function (g) { return t.satirlar.filter(function (r) { return r.grup === g; }).length >= 2; })[0]; if (coklu != null) gsel.value = coklu;
         ssel.innerHTML = t.gruplar.map(function (g) { return '<option value="' + esc(g) + '">' + esc(g || 'Değer') + '</option>'; }).join('');
+        // varsayılan sütun: satırlar arasında değeri değişen ilk sütun ("Toplam = 100" gibi sabit sütunlar atlanır)
+        var Y0 = t.yillar[t.yillar.length - 1], fark = t.gruplar.filter(function (g) { var vs = t.satirlar.map(function (r) { return r.v[g + '|' + Y0]; }).filter(function (v) { return v != null; }); return vs.length > 1 && Math.max.apply(null, vs) !== Math.min.apply(null, vs); })[0];
+        if (fark != null) ssel.value = fark;
       }
       $('ara-grup-l').hidden = gs.length < 2; $('ara-sutun-l').hidden = t.gruplar.length < 2;
       var G = gsel.value, S = ssel.value, tumu = t.satirlar.filter(function (r) { return r.grup === G; });
@@ -539,7 +543,8 @@
     document.querySelectorAll('.vk-view').forEach(function (s) { s.hidden = s.dataset.view !== view; });
     document.querySelectorAll('#nav a').forEach(function (a) { a.classList.toggle('is-active', a.dataset.route === view); });
     // il ve ilçe profillerinde konular sayfadaki sekmelerden seçilir; üstteki tema şeridi iki ayrı sınıflandırma görünmesin diye gizlenir
-    var ts = $('themes'); if (ts) ts.closest('.vk-themes-wrap').classList.toggle('is-gizli', view === 'il' || view === 'ilce');
+    var ts = $('themes'); if (ts) ts.closest('.vk-themes-wrap').classList.toggle('is-gizli', view === 'il' || view === 'ilce' || view === 'arastirma');
+    var oa = document.querySelector('.vk-arac'); if (oa) oa.hidden = view === 'arastirma';   // nüfusa oranlama il göstergeleri içindir
     ST.view = view;
   }
   function setAccent(col) {
@@ -565,7 +570,7 @@
     var yok = function (m) { ST.bulunamadi = m; setHash('', null, true); return route(); };
     if ((p0 === 'il' || p0 === 'siralama') && r.p[1] && !VK.bySlug[r.p[1]]) return yok('"' + r.p[1] + '" adında bir il bulunamadı. Haritadan ya da aramadan il seçebilirsiniz.');
     if (p0 === 'tema' && r.p[1] && ST.temalar && !ST.temalar.some(function (x) { return x.slug === r.p[1]; })) return yok('"' + r.p[1] + '" adında bir tema bulunamadı.');
-    if (p0 && !/^(tema|il|karsilastir|urun|urunler|rapor|analiz|analizler|iliskiler|dunya|kaynaklar|kaynak|hemsehri|siralama)$/.test(p0)) return yok('Aradığınız sayfa bulunamadı.');
+    if (p0 && !/^(tema|il|karsilastir|urun|urunler|rapor|analiz|analizler|iliskiler|dunya|arastirmalar|kaynaklar|kaynak|hemsehri|siralama)$/.test(p0)) return yok('Aradığınız sayfa bulunamadı.');
     bulunamadiGoster();
     if (r.q.il) { var il = VK.bySlug[r.q.il]; if (il) ST.il = il.kod - 1; }
     document.querySelectorAll('.vk-tab').forEach(function (a) { a.removeAttribute('aria-current'); });
