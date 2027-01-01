@@ -60,6 +60,8 @@ def grafik_tablo(cfg, baslik):
     """Highcharts yapılandırmasından Araştırmalar tablo biçimini üretir."""
     if isinstance(cfg, list):
         cfg = cfg[0] if cfg and isinstance(cfg[0], dict) else {}
+    if isinstance(cfg.get('options'), dict):   # Highcharts Editor dışa aktarımı
+        cfg = cfg['options']
     seriler = cfg.get('series') or []
     xa = cfg.get('xAxis') or {}
     if isinstance(xa, list):
@@ -75,7 +77,12 @@ def grafik_tablo(cfg, baslik):
             if isinstance(d, dict):
                 x = temiz(d.get('name')) or (kat[i] if i < len(kat) else str(d.get('x', i)))
             elif isinstance(d, (list, tuple)) and len(d) >= 2:
-                x = temiz(d[0]) if not isinstance(d[0], (int, float)) or d[0] < 3000 else str(d[0])
+                if isinstance(d[0], (int, float)) and kat and 0 <= d[0] < len(kat) and float(d[0]).is_integer():
+                    x = kat[int(d[0])]
+                elif isinstance(d[0], float) and d[0].is_integer():
+                    x = str(int(d[0]))
+                else:
+                    x = temiz(d[0])
             else:
                 x = kat[i] if i < len(kat) else str(i)
             y = sayi(d)
@@ -158,7 +165,12 @@ def topla(katalog, s, klasor=None):
             if not u or not str(u).lower().endswith('.json'):
                 continue
             try:
-                cfg = getir(s, u, timeout=60, deneme=2).json()
+                import unicodedata
+                from urllib.parse import quote
+                r = getir(s, quote(unicodedata.normalize('NFD', u), safe=':/%'), timeout=60, deneme=2)
+                if r.status_code == 404:   # bazı dosyalar NFC adla yüklenmiş
+                    r = getir(s, quote(unicodedata.normalize('NFC', u), safe=':/%'), timeout=60, deneme=2)
+                cfg = r.json()
                 t = grafik_tablo(cfg, baslik)
             except Exception:  # noqa: BLE001
                 t = None
