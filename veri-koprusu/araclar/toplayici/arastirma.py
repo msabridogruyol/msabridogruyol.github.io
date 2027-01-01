@@ -339,6 +339,70 @@ def whr(s):
             'tablolar': tablolar}
 
 
+# İki dilli etiketlerde kalan İngilizce parçaları ayıklar ("Erkek Male" -> "Erkek").
+EN_SOZ = set("""and or the of with to than less more above below over under total male female year years age group groups
+person persons times once a day days hours hour min minutes month months ago longer portions portion overnights number
+thousand household households median income regular casual employee employees purpose weapon similar object other none
+per rate share trainings tranings yes no all never always sometimes often at least most some any every week weekly daily
+monthly annually in on for by from not know answer refused don't want single married divorced widowed child children
+boy girl boys girls student students individuals individual who use used using internet people population average mean
+urban rural level education primary secondary school university graduate employed unemployed retired housewife
+happiness bathing toothbrushing fruit fruits vegetable vegetables hand washing handwashing""".split())
+
+
+def _en_mi(t):
+    return t.strip('.,;:()*/"').lower() in EN_SOZ
+
+
+def _notr_mu(t):
+    return bool(re.fullmatch(r'[-–/%()*.,\d ]+|\d[\d%.,\-–]*|TRY|TL', t.strip()))
+
+
+def ing_ayikla(x):
+    if not x or not isinstance(x, str):
+        return x
+    x = re.sub(r'\byaş\s*-\s*age\b', 'yaş', x).replace('Once or more a day', 'Günde bir veya daha fazla')
+    tk = x.split()
+    sil = [False] * len(tk)
+    i = 0
+    while i < len(tk):
+        if _en_mi(tk[i]) or _notr_mu(tk[i]):
+            j = i
+            while j < len(tk) and (_en_mi(tk[j]) or _notr_mu(tk[j])):
+                j += 1
+            if any(_en_mi(t) for t in tk[i:j]) and i > 0:
+                # baştaki sayıları, İngilizce kısım Türkçe kısmın tekrarıysa sil
+                for k in range(i, j):
+                    sil[k] = True
+            i = j
+        else:
+            i += 1
+    kalan = [t for t, d in zip(tk, sil) if not d]
+    n = lambda t: t.strip('.,;:()*/"').lower()  # noqa: E731
+    for b in range(1, len(kalan) - 1):   # sondaki tekrar: "Tv, video ve DVD Tv, video DVD"
+        B, A_ = kalan[b:], {n(t) for t in kalan[:b]}
+        if len(B) >= 2 and all(n(t) in A_ for t in B):
+            kalan = kalan[:b]
+            break
+    y = ' '.join(kalan).strip(' -–')
+    return y if len(y) >= 2 else x
+
+
+def etiket_temizle(sonuc):
+    for a in sonuc:
+        for t in a.get('tablolar', []):
+            t['baslik'] = ing_ayikla(t['baslik'])
+            es = {g: ing_ayikla(g) for g in t.get('gruplar', [])}
+            if len(set(es.values())) == len(es):
+                t['gruplar'] = [es[g] for g in t['gruplar']]
+                for r in t['satirlar']:
+                    r['v'] = {es.get(k.split('|')[0], k.split('|')[0]) + '|' + k.split('|')[1]: v for k, v in r['v'].items()}
+            for r in t['satirlar']:
+                r['ad'] = ing_ayikla(r['ad'])
+                r['grup'] = ing_ayikla(r['grup'])
+    return sonuc
+
+
 def topla(katalog, s, klasor=None):
     p = Paket('arastirma', 'TÜİK anket araştırmaları (Türkiye geneli)', PORTAL, 'ara_')
     p.yalniz_ek = True   # il göstergesi yok; Araştırmalar sayfası ek dosyayı okur
@@ -398,5 +462,5 @@ def topla(katalog, s, klasor=None):
         p.mesaj(f'Dünya Mutluluk Raporu okunamadı ({str(e)[:80]})', True)
     if not sonuc:
         raise RuntimeError('Hiçbir araştırma bülteni okunamadı.')
-    p.ek('tablolar', sonuc)
+    p.ek('tablolar', etiket_temizle(sonuc))
     return p.yaz(klasor) if klasor else p.yaz()
