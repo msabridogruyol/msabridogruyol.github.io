@@ -132,3 +132,11 @@ h3{font-size:1rem;margin:1.6rem 0 .5rem}
 .d-kutu .a-gizlilik{margin-top:.6rem}
 @media (max-width:640px){.d-kisayollar{grid-template-columns:repeat(2,1fr);padding:1rem 1rem 0}.d-alan{padding:1.2rem 1rem .3rem}.d-birak{padding:1.4rem .75rem}}
 @media (prefers-reduced-motion:reduce){.d-kisayollar a,.d-birak,.d-cubuk i,.d-kucuk,.d-izgara figure{transition:none}}
+
+/* Yükleme perdesi: araç açılırken sahnenin üstünde Türkçe ilerleme */
+.a-perde{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.55rem;background:rgba(14,21,38,.82);color:#F3F3F4;text-align:center;padding:1.5rem;font-size:.95rem}
+.a-perde strong{font-weight:600;font-size:1.05rem}
+.a-perde span:last-child{color:#B9BCC6;font-size:.88rem}
+.a-perde__donen{width:34px;height:34px;border-radius:50%;border:3px solid rgba(176,141,87,.25);border-top-color:#B08D57;animation:a-don 1s linear infinite}
+@keyframes a-don{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.a-perde__donen{animation:none}}

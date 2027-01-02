@@ -350,7 +350,9 @@ function araclar() {
       author: { '@type': 'Person', name: 'Mustafa Sabri Doğruyol', url: SITE + '/' },
       sameAs: a.kaynak, softwareRequirements: 'Python (Pyodide), Streamlit (stlite), statsmodels, SciPy'
     };
-    const cfg = { giris: a.girisDosyasi, dosyalar: a.dosyalar, gereksinim: a.gereksinim };
+    // Uygulama dosyaları içerik özetiyle sürümlenir; böylece tarayıcı önbelleği eski kodu çalıştırmaz
+    const dosyalar = Object.fromEntries(Object.entries(a.dosyalar).map(([ad, yol]) => [ad, `${yol}?v=${surum(`araclar/${a.slug}/${yol}`)}`]));
+    const cfg = { giris: a.girisDosyasi, dosyalar, gereksinim: a.gereksinim };
     const tablo = `<table class="a-tablo"><thead><tr>${a.ornekTablo[0].map(h => `<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${a.ornekTablo.slice(1).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
     const govde = `<main class="a-wrap" id="main">
 <p class="a-ust"><a href="../">Araçlar</a> · Ücretsiz · Tarayıcıda çalışır</p>

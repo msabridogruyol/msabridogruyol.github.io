@@ -23,11 +23,18 @@
     kutu.classList.add('is-yukleniyor');
     var t0 = Date.now(), asama = 'Python ortamı tarayıcınıza yükleniyor';
     function sure() { return Math.round((Date.now() - t0) / 1000); }
-    function yaz() { durum.textContent = asama + '… ' + sure() + ' sn. İlk açılış 30–60 saniye sürebilir; sonraki açılışlar daha hızlıdır.'; }
+    var perde = document.createElement('div');
+    perde.className = 'a-perde'; perde.setAttribute('role', 'status'); perde.setAttribute('aria-live', 'polite');
+    sahne.appendChild(perde);
+    function yaz() {
+      durum.textContent = asama + '… ' + sure() + ' sn. İlk açılış 30–60 saniye sürebilir; sonraki açılışlar daha hızlıdır.';
+      perde.innerHTML = '<span class="a-perde__donen" aria-hidden="true"></span><strong>' + asama + '…</strong><span>' + sure() + ' sn · İlk açılış 30–60 saniye sürebilir.</span>';
+    }
     yaz();
     var sayac = setInterval(yaz, 1000);
     function hazir() {
       clearInterval(sayac);
+      if (perde.parentNode) perde.parentNode.removeChild(perde);
       kutu.classList.remove('is-yukleniyor');
       durum.textContent = 'Araç hazır (' + sure() + ' sn). Veri bölümünden dosyanızı yükleyebilir ya da örnek veriyle deneyebilirsiniz.';
       setTimeout(function () { durum.textContent = ''; }, 15000);
@@ -54,6 +61,7 @@
         disableProgressToasts: true
       }, sahne);
       asama = 'Python paketleri kuruluyor';
+      sahne.appendChild(perde); yaz();
       // Uygulamanın ilk içeriği çizildiğinde hazır say
       var gozcu = new MutationObserver(function () {
         if (sahne.querySelector('[data-testid="stSidebar"], [data-testid="stMarkdownContainer"]')) { gozcu.disconnect(); hazir(); }
@@ -63,6 +71,7 @@
       sahne.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }).catch(function () {
       clearInterval(sayac);
+      if (perde.parentNode) perde.parentNode.removeChild(perde);
       kutu.classList.remove('is-yukleniyor');
       dugme.disabled = false;
       durum.textContent = 'Araç yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin; kurumsal ağlarda cdn.jsdelivr.net erişimi kapalı olabilir.';
