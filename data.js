@@ -86,8 +86,8 @@ window.SITE = {
       title: { tr: "Organizasyonel Gelişim ve Veri Analitiği Uzmanı", en: "Organisational Development & Data Analytics Specialist" },
       org: { tr: "Kiğılı, İnsan Kaynakları, İstanbul", en: "Kiğılı, Human Resources, Istanbul" },
       desc: {
-        tr: "İnsan kaynaklarında 5'ten fazla kurumsal sistemi uçtan uca tasarlayıp kurdum. Bunlar arasında nine-box, performans değerlendirme ve mağaza karnesi sistemleri; değerlendirme ve mülakat puanlama ölçekleri var. İşe alım, eğitim, İSG, kalite, bordro ve personel süreçlerinin veri girişini, onayını ve raporlamasını tek bir yazılımda topladım; birçok kurumsal kaynaktan veriyi otomatik çeken raporlama akışları kurdum.",
-        en: "I designed and built more than five enterprise systems in HR end to end, including the nine-box, performance appraisal and store scorecard systems, and evaluation and interview scoring scales. I brought data entry, approval and reporting for recruitment, training, OHS, quality, payroll and personnel into a single application, with reporting flows that pull data automatically from many enterprise sources."
+        tr: "İK ekibinin ihtiyaçlarına göre 5'ten fazla kurumsal sistemi tasarlayıp geliştirdim. Bunlar arasında nine-box, performans değerlendirme ve mağaza karnesi sistemleri; değerlendirme ve mülakat puanlama ölçekleri var. İşe alım, eğitim, İSG, kalite, bordro ve personel süreçlerinin veri girişini, onayını ve raporlamasını tek bir yazılımda topladım; birçok kurumsal kaynaktan veriyi otomatik çeken raporlama akışları geliştirdim.",
+        en: "Based on the HR team's needs, I designed and developed more than five enterprise systems, including the nine-box, performance appraisal and store scorecard systems, and evaluation and interview scoring scales. I brought data entry, approval and reporting for recruitment, training, OHS, quality, payroll and personnel into a single application, with reporting flows that pull data automatically from many enterprise sources."
       }
     },
     {
