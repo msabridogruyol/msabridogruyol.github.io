@@ -35,6 +35,11 @@ def _next_key():
 # ─────────────────────────────────────────
 st.markdown("""
 <style>
+/* Dosya yükleme alanı: Streamlit'in İngilizce metinleri yerine Türkçe */
+[data-testid="stFileUploaderDropzone"] button [data-testid="stMarkdownContainer"] p { font-size: 0 !important; }
+[data-testid="stFileUploaderDropzone"] button [data-testid="stMarkdownContainer"] p::after { content: "Dosya seç"; font-size: 14px; }
+[data-testid="stFileUploaderDropzoneInstructions"] span { font-size: 0 !important; }
+[data-testid="stFileUploaderDropzoneInstructions"] span::after { content: "Dosya başına en fazla 200 MB · XLSX, XLS, CSV, TXT"; font-size: 13px; }
 [data-testid="stToolbar"]   { display: none !important; }
 [data-testid="stDecoration"]{ display: none !important; }
 #MainMenu { display: none !important; }
@@ -372,7 +377,7 @@ with tab1:
                 st.plotly_chart(fig_h, width="stretch", key=_next_key())
 
         excel_bytes = df_to_excel(results_export)
-        st.download_button("⬇️ Excel'e Aktar", data=excel_bytes,
+        st.download_button("⬇️ Excel'e Aktar", on_click="ignore", data=excel_bytes,
                            file_name="tanimlayici_istatistik.xlsx",
                            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
@@ -529,7 +534,7 @@ with tab2:
             lev_p = stats.levene(*g).pvalue
             df_res = pd.DataFrame([
                 {"Test": "Klasik ANOVA (eşit varyans)", "F": round(f_stat, 4), "p-value": round(p_val, 4), "η²": round(eta2, 3), "Karar": karar(p_val)},
-                {"Test": "Welch ANOVA (eşit olmayan varyans)", "F": round(float(w.statistic), 4), "p-value": round(float(w.pvalue), 4), "η²": "", "Karar": karar(float(w.pvalue))},
+                {"Test": "Welch ANOVA (eşit olmayan varyans)", "F": round(float(w.statistic), 4), "p-value": round(float(w.pvalue), 4), "η²": None, "Karar": karar(float(w.pvalue))},
             ])
             esas = float(w.pvalue) if lev_p <= alpha else p_val
             ret = esas <= alpha
@@ -621,7 +626,7 @@ with tab2:
         st.dataframe(df_res, width="stretch", hide_index=True)
         results_export["Sonuc"] = df_res
         excel_bytes = df_to_excel(results_export)
-        st.download_button("⬇️ Excel'e Aktar", data=excel_bytes, file_name="hipotez_testi.xlsx",
+        st.download_button("⬇️ Excel'e Aktar", on_click="ignore", data=excel_bytes, file_name="hipotez_testi.xlsx",
                            mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 # ═══════════════════════════════════════════════════════
@@ -820,7 +825,7 @@ with tab3:
             results_export[model_type] = coef_df
 
         if results_export:
-            st.download_button("⬇️ Excel'e Aktar", data=df_to_excel(results_export), file_name="regresyon.xlsx",
+            st.download_button("⬇️ Excel'e Aktar", on_click="ignore", data=df_to_excel(results_export), file_name="regresyon.xlsx",
                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 # ═══════════════════════════════════════════════════════
@@ -915,7 +920,7 @@ with tab4:
             else:
                 dw = durbin_watson(fit.resid)
                 bg = acorr_breusch_godfrey(fit, nlags=min(4, max(1, len(idx) // 10)))
-                df_res = pd.DataFrame([{"Test": "Durbin-Watson", "İstatistik": round(dw, 4), "p-value": "", "Karar": "🟢 ≈ 2: otokorelasyon yok" if 1.5 <= dw <= 2.5 else ("🔴 Pozitif otokorelasyon" if dw < 1.5 else "🔴 Negatif otokorelasyon")},
+                df_res = pd.DataFrame([{"Test": "Durbin-Watson", "İstatistik": round(dw, 4), "p-value": None, "Karar": "🟢 ≈ 2: otokorelasyon yok" if 1.5 <= dw <= 2.5 else ("🔴 Pozitif otokorelasyon" if dw < 1.5 else "🔴 Negatif otokorelasyon")},
                                        {"Test": f"Breusch-Godfrey ({min(4, max(1, len(idx) // 10))} gecikme)", "İstatistik": round(bg[0], 4), "p-value": round(bg[1], 4), "Karar": "🔴 Otokorelasyon var" if bg[1] <= alpha else "🟢 Otokorelasyon yok"}])
                 st.subheader("Artıklarda Otokorelasyon")
                 st.caption(f"Model: {dep_v} ~ {' + '.join(indep_v)}  |  Gözlemler satır sırasına göre ele alınır  |  α = {alpha}")
@@ -954,7 +959,7 @@ with tab4:
             st.caption("Noktalar kesikli çizgiye ne kadar yakınsa dağılım normale o kadar yakındır.")
 
         if results_export:
-            st.download_button("⬇️ Excel'e Aktar", data=df_to_excel(results_export), file_name="dagilim_analizleri.xlsx",
+            st.download_button("⬇️ Excel'e Aktar", on_click="ignore", data=df_to_excel(results_export), file_name="dagilim_analizleri.xlsx",
                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 st.markdown(alt_bilgi_html(), unsafe_allow_html=True)

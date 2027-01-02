@@ -37,15 +37,29 @@ def _metin_tablo(metin: str) -> pd.DataFrame:
 
 
 def sayiya(s: pd.Series) -> pd.Series:
-    """Metin sütununu sayıya çevirir; '1.234,5' ve '1,234.5' biçimlerini tanır."""
+    """Metin sütununu sayıya çevirir; '1.234,5' (Türkçe) ve '1,234.5' (İngilizce) biçimlerini tanır.
+
+    Ayraç sütun düzeyinde belirlenir: hem nokta hem virgül içeren değerlerde sondaki ayraç ondalıktır;
+    yalnızca virgül varsa virgül ondalıktır; yalnızca nokta varsa ve değerler 1.234.567 gibi binlik
+    gruplanmışsa nokta binliktir, aksi halde ondalıktır.
+    """
     if pd.api.types.is_numeric_dtype(s):
         return s.astype(float)
     t = s.astype(str).str.strip().str.replace("\u00a0", "", regex=False).str.replace(" ", "", regex=False)
-    t = t.str.replace("%", "", regex=False)
+    t = t.str.replace("%", "", regex=False).str.replace("\u2212", "-", regex=False)
     t = t.where(~t.isin(["", "nan", "NaN", "None", "-", ".."]), None)
-    a = pd.to_numeric(t, errors="coerce")
-    b = pd.to_numeric(t.str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce")
-    return b if b.notna().sum() > a.notna().sum() else a
+    dolu = t.dropna()
+    iki = dolu[dolu.str.contains(".", regex=False) & dolu.str.contains(",", regex=False)]
+    if len(iki):
+        tr_bicim = (iki.str.rfind(",") > iki.str.rfind(".")).mean() >= 0.5
+    elif dolu.str.contains(",", regex=False).any():
+        tr_bicim = True
+    else:
+        noktali = dolu[dolu.str.contains(".", regex=False)]
+        tr_bicim = bool(len(noktali)) and noktali.str.fullmatch(r"-?\d{1,3}(\.\d{3})+").all() and (noktali.str.count(r"\.") >= 2).any()
+    if tr_bicim:
+        return pd.to_numeric(t.str.replace(".", "", regex=False).str.replace(",", ".", regex=False), errors="coerce").astype(float)
+    return pd.to_numeric(t.str.replace(",", "", regex=False), errors="coerce").astype(float)
 
 
 def sayisal_mi(s: pd.Series, esik: float = 0.8) -> bool:

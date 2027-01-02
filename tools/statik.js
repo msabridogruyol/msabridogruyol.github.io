@@ -378,7 +378,7 @@ ${tablo}
 
 <h2>Nasıl çalışır?</h2>
 <ul class="a-liste">
-  <li>"Aracı başlat" düğmesine bastığınızda Python ortamı (Pyodide) ve istatistik kütüphaneleri tarayıcınıza yüklenir. İlk açılış bağlantınıza göre 20–40 saniye sürebilir; sonraki açılışlarda dosyalar önbellekten gelir.</li>
+  <li>"Aracı başlat" düğmesine bastığınızda Python ortamı (Pyodide) ve istatistik kütüphaneleri tarayıcınıza yüklenir. İlk açılış bağlantınıza göre 30–60 saniye sürebilir; sonraki açılışlarda dosyalar önbellekten gelir.</li>
   <li>Testi ve değişkenleri seçip çalıştırdığınızda sonuç tablosu, grafikler ve Türkçe otomatik yorum birlikte gösterilir.</li>
   <li>Sonuç tablolarını Excel dosyası olarak indirebilirsiniz.</li>
 </ul>

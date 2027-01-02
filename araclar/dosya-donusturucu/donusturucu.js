@@ -450,7 +450,7 @@
       } else {
         var secili = (d.sayfalar || []).filter(function (x) { return x.secili; }).map(function (x) { return x.ad; });
         if (!secili.length) throw hata(ad + ': en az bir çalışma sayfası seçin.');
-        tablolar = await excelIs({ tur: 'tablo', veri: buf, sayfalar: secili });
+        tablolar = await excelIs({ tur: 'tablo', veri: buf, sayfalar: secili, trTarih: s.sayi === 'tr' });
       }
       if (s.sayi === 'tr') tablolar.forEach(trSayi);
       var dolu = tablolar.filter(function (t) { return t.satirlar.length; });

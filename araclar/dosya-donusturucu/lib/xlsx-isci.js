@@ -51,7 +51,7 @@ function sayfalar(wb) {
   return wb.SheetNames.map(function (ad) { return { ad: ad, gizli: !!gizli[ad], bos: !aralik(wb.Sheets[ad]) }; });
 }
 
-function tablo(ws) {
+function tablo(ws, trTarih) {
   var r = aralik(ws);
   if (!r) return { satirlar: [], sayisal: [], birlesik: [], genislik: [], kesildi: false };
   var kesildi = false;
@@ -61,7 +61,7 @@ function tablo(ws) {
     var s = [], n = [];
     for (var C = r.s.c; C <= r.e.c; C++) {
       var c = ws[XLSX.utils.encode_cell({ r: R, c: C })];
-      s.push(tarihMi(c) && !c.w ? tarihYaz(c.v) : hucreMetni(c));
+      s.push(tarihMi(c) && (trTarih || !c.w) ? tarihYaz(c.v) : hucreMetni(c));
       n.push(!!(c && c.t === 'n' && !tarihMi(c)));
     }
     satirlar.push(s); sayisal.push(n);
@@ -145,7 +145,7 @@ self.onmessage = function (e) {
     var wb = XLSX.read(m.veri, { type: 'array', cellDates: false, cellNF: true, cellStyles: false, codepage: 1254, sheetStubs: false, dense: false });
     var sonuc;
     if (m.tur === 'liste') sonuc = sayfalar(wb);
-    else if (m.tur === 'tablo') sonuc = m.sayfalar.map(function (ad) { var t = tablo(wb.Sheets[ad]); t.ad = ad; return t; });
+    else if (m.tur === 'tablo') sonuc = m.sayfalar.map(function (ad) { var t = tablo(wb.Sheets[ad], !!m.trTarih); t.ad = ad; return t; });
     else if (m.tur === 'csv') sonuc = m.sayfalar.map(function (ad) { return { ad: ad, csv: csv(wb.Sheets[ad], m.ayrac, m.ondalik) }; });
     else throw new Error('Bilinmeyen işlem');
     self.postMessage({ id: m.id, ok: true, sonuc: sonuc });

@@ -21,7 +21,17 @@
     var dugme = kutu.querySelector('.a-baslat');
     dugme.disabled = true;
     kutu.classList.add('is-yukleniyor');
-    durum.textContent = 'Python ortamı tarayıcınıza yükleniyor. İlk açılış 20–40 saniye sürebilir; sonraki açılışlar daha hızlıdır.';
+    var t0 = Date.now(), asama = 'Python ortamı tarayıcınıza yükleniyor';
+    function sure() { return Math.round((Date.now() - t0) / 1000); }
+    function yaz() { durum.textContent = asama + '… ' + sure() + ' sn. İlk açılış 30–60 saniye sürebilir; sonraki açılışlar daha hızlıdır.'; }
+    yaz();
+    var sayac = setInterval(yaz, 1000);
+    function hazir() {
+      clearInterval(sayac);
+      kutu.classList.remove('is-yukleniyor');
+      durum.textContent = 'Araç hazır (' + sure() + ' sn). Veri bölümünden dosyanızı yükleyebilir ya da örnek veriyle deneyebilirsiniz.';
+      setTimeout(function () { durum.textContent = ''; }, 15000);
+    }
 
     if (!document.querySelector('link[data-stlite]')) {
       var l = document.createElement('link');
@@ -40,12 +50,19 @@
         requirements: gereksinim,
         files: files,
         streamlitConfig: TEMA,
-        disableModuleAutoLoadToasts: true
+        disableModuleAutoLoadToasts: true,
+        disableProgressToasts: true
       }, sahne);
-      durum.textContent = 'Araç açılıyor… Yüklendiğinde Veri bölümünden dosyanızı yükleyebilir ya da örnek veriyi seçebilirsiniz.';
-      setTimeout(function () { durum.textContent = ''; }, 60000);
+      asama = 'Python paketleri kuruluyor';
+      // Uygulamanın ilk içeriği çizildiğinde hazır say
+      var gozcu = new MutationObserver(function () {
+        if (sahne.querySelector('[data-testid="stSidebar"], [data-testid="stMarkdownContainer"]')) { gozcu.disconnect(); hazir(); }
+      });
+      gozcu.observe(sahne, { childList: true, subtree: true });
+      setTimeout(function () { gozcu.disconnect(); if (kutu.classList.contains('is-yukleniyor')) hazir(); }, 180000);
       sahne.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }).catch(function () {
+      clearInterval(sayac);
       kutu.classList.remove('is-yukleniyor');
       dugme.disabled = false;
       durum.textContent = 'Araç yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin; kurumsal ağlarda cdn.jsdelivr.net erişimi kapalı olabilir.';

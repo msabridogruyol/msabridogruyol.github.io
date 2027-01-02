@@ -604,6 +604,11 @@ tasima_notu(st)
 # ─────────────────────────────────────────
 st.markdown("""
 <style>
+/* Dosya yükleme alanı: Streamlit'in İngilizce metinleri yerine Türkçe */
+[data-testid="stFileUploaderDropzone"] button [data-testid="stMarkdownContainer"] p { font-size: 0 !important; }
+[data-testid="stFileUploaderDropzone"] button [data-testid="stMarkdownContainer"] p::after { content: "Dosya seç"; font-size: 14px; }
+[data-testid="stFileUploaderDropzoneInstructions"] span { font-size: 0 !important; }
+[data-testid="stFileUploaderDropzoneInstructions"] span::after { content: "Dosya başına en fazla 200 MB · XLSX, XLS, CSV, TXT"; font-size: 13px; }
 /* ── GENEL ARKAPLAN ── */
 .stApp {
     background-color: #0E1526;
@@ -1189,7 +1194,7 @@ with tab1:
 
         if results_export:
             excel_bytes = df_to_excel(results_export)
-            st.download_button("⬇️ Excel'e Aktar", data=excel_bytes,
+            st.download_button("⬇️ Excel'e Aktar", on_click="ignore", data=excel_bytes,
                                file_name=f"duraganlık_{test_d}.xlsx",
                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
@@ -1367,7 +1372,7 @@ with tab2:
 
         if results_export:
             excel_bytes = df_to_excel(results_export)
-            st.download_button("⬇️ Excel'e Aktar", data=excel_bytes,
+            st.download_button("⬇️ Excel'e Aktar", on_click="ignore", data=excel_bytes,
                                file_name=f"nedensellik_{test_n}.xlsx",
                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
@@ -1536,7 +1541,7 @@ with tab3:
 
         if results_export:
             excel_bytes = df_to_excel(results_export)
-            st.download_button("⬇️ Excel'e Aktar", data=excel_bytes,
+            st.download_button("⬇️ Excel'e Aktar", on_click="ignore", data=excel_bytes,
                                file_name=f"esbütünlesme_{test_e}.xlsx",
                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
@@ -1905,7 +1910,7 @@ with tab4:
 
         if results_export:
             excel_bytes = df_to_excel(results_export)
-            st.download_button("⬇️ Excel'e Aktar", data=excel_bytes,
+            st.download_button("⬇️ Excel'e Aktar", on_click="ignore", data=excel_bytes,
                                file_name="tahmin_modelleri.xlsx",
                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
@@ -2004,7 +2009,7 @@ with tab5:
 
         if results_export:
             excel_bytes = df_to_excel(results_export)
-            st.download_button("⬇️ Excel'e Aktar", data=excel_bytes, file_name="panel_veri.xlsx",
+            st.download_button("⬇️ Excel'e Aktar", on_click="ignore", data=excel_bytes, file_name="panel_veri.xlsx",
                                mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet")
 
 st.markdown(alt_bilgi_html(), unsafe_allow_html=True)
