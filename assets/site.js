@@ -36,13 +36,13 @@
   }
   var UI = {
     tr: {
-      skip: 'İçeriğe geç', nav_about: 'Hakkımda', nav_exp: 'Deneyim', nav_ventures: 'Arkhedemia & Arkhebook',
+      skip: 'İçeriğe geç', nav_about: 'Hakkımda', nav_exp: 'Deneyim', nav_ventures: 'Kurduğum platformlar',
       nav_pubs: 'Yayınlar', nav_projects: 'Projeler', nav_contact: 'İletişim', nav_vk: 'Veri Köprüsü', nav_hp: 'Hak Pusulası',
       cta_pubs: 'Yayınlarım', cta_projects: 'Projelerim', k_pub: 'yayın ve çalışma makalesi', k_tub: 'TÜBİTAK projesinde bursiyer', k_plat: 'yayında platform ve uygulama', cta_cv: "CV'yi indir (PDF)", cta_cv_short: "CV'yi indir", cta_mail: 'E-posta gönder',
       band_kicker: 'Son yayın', band_all: 'Tüm yayınlar', band_read: 'Makaleyi oku', h_tools: 'Araçlar',
       h_about: 'Hakkımda', h_methods: 'Çalıştığım yöntemler', h_edu: 'Eğitim',
       h_exp: 'Deneyim', h_corporate: "Kiğılı'daki çalışma alanlarım", h_community: 'Topluluk ve gönüllülük',
-      h_ventures: 'Arkhedemia ve Arkhebook', sub_ventures: 'Kurucu ortağı olduğum dergi ve onun için geliştirdiğim okuma uygulaması.',
+      h_ventures: 'Kurduğum platformlar', sub_ventures: 'Kurucu ortağı olduğum dergi, onun için geliştirdiğim okuma uygulaması ve Bol-Dav için geliştirdiğim vakıf sistemi.',
       h_pubs: 'Yayınlar', scholar: 'Google Scholar profili', author_page: 'Arkhedemia yazar sayfası',
       h_projects: 'Projeler',
       h_research: 'Araştırma projeleri', sub_projects: 'Kendi geliştirdiğim açık erişimli siteler ve analiz araçları.', h_tools_apps: 'Analiz araçları',
@@ -57,13 +57,13 @@
       title: 'Mustafa Sabri Doğruyol | Organizasyonel Gelişim ve Veri Analitiği'
     },
     en: {
-      skip: 'Skip to content', nav_about: 'About', nav_exp: 'Experience', nav_ventures: 'Arkhedemia & Arkhebook',
+      skip: 'Skip to content', nav_about: 'About', nav_exp: 'Experience', nav_ventures: 'Platforms I built',
       nav_pubs: 'Publications', nav_projects: 'Projects', nav_contact: 'Contact', nav_vk: 'Veri Köprüsü', nav_hp: 'Hak Pusulası',
       cta_pubs: 'Publications', cta_projects: 'Projects', k_pub: 'publications and working papers', k_tub: 'TÜBİTAK projects as scholar', k_plat: 'live platforms and apps', cta_cv: 'Download CV (PDF)', cta_cv_short: 'Download CV', cta_mail: 'Send an email',
       band_kicker: 'Latest publication', band_all: 'All publications', band_read: 'Read the article', h_tools: 'Tools',
       h_about: 'About', h_methods: 'Methods I work with', h_edu: 'Education',
       h_exp: 'Experience', h_corporate: 'My work areas at Kiğılı', h_community: 'Community and volunteering',
-      h_ventures: 'Arkhedemia and Arkhebook', sub_ventures: 'The journal I co-founded, and the reading app I built for it.',
+      h_ventures: 'Platforms I built', sub_ventures: 'The journal I co-founded, the reading app I built for it, and the foundation system I built for Bol-Dav.',
       h_pubs: 'Publications', scholar: 'Google Scholar profile', author_page: 'Arkhedemia author page',
       h_projects: 'Projects',
       h_research: 'Research projects', sub_projects: 'Open-access sites and analysis tools I have built.', h_tools_apps: 'Analysis tools',
@@ -141,11 +141,11 @@
     }).join('');
 
     $('ventures').innerHTML = S.ventures.map(function (v) {
-      return '<article class="venture' + (v.key === 'arkhebook' ? ' venture--app' : '') + '">' +
+      return '<article class="venture' + (v.key === 'arkhebook' ? ' venture--app' : '') + (v.key === 'boldav' ? ' venture--genis' : '') + '">' +
         '<div class="venture__top"><img src="' + v.logo + '" alt="" width="64" height="64" loading="lazy"><div><h3>' + esc(v.name) + '</h3><p class="r">' + esc(t(v.role)) + '</p></div></div>' +
         '<p class="d">' + esc(t(v.desc)) + '</p><div class="venture__acts">' +
         v.actions.map(function (a) { var h = link(a.href); return '<a class="btn' + (a.primary ? ' btn--solid' : '') + '" href="' + h + '"' + ext(h) + '>' + esc(t(a.label)) + '</a>'; }).join('') +
-        '</div></article>';
+        '</div>' + (v.ozellikler ? '<ul class="venture__oz">' + v.ozellikler.map(function (o) { return '<li>' + esc(t(o)) + '</li>'; }).join('') + '</ul>' : '') + '</article>';
     }).join('');
 
     renderPubs();

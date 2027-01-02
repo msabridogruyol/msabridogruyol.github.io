@@ -21,6 +21,7 @@ window.SITE = {
     arkhebookPlay: "https://play.google.com/store/apps/details?id=com.arkhebook.app",
     arkhebookInfo: "https://arkhedemia-dergisi.vercel.app/uygulama",
     arkhebookApp: "https://apps.apple.com/tr/app/arkhebook-okuma-g%C3%BCnl%C3%BC%C4%9F%C3%BC/id6848018672?l=tr",
+    boldav: "https://www.boldav.org.tr/",
     kart: "kart/",
     cv: "cv.pdf"
   },
@@ -139,6 +140,27 @@ window.SITE = {
         { label: { tr: "Google Play'den indir", en: "Get it on Google Play" }, href: "arkhebookPlay", primary: true },
         { label: { tr: "App Store'dan indir", en: "Get it on the App Store" }, href: "arkhebookApp" },
         { label: { tr: "Uygulama sayfası", en: "App page" }, href: "arkhebookInfo" }
+      ]
+    },
+    {
+      key: "boldav",
+      logo: "img/logo-boldav.png",
+      name: "Bol-Dav web sitesi ve vakıf sistemi",
+      role: { tr: "Tasarım, yazılım ve veritabanı · Ocak 2027'den beri yayında", en: "Design, software and database · live since January 2027" },
+      desc: {
+        tr: "Bolvadinliler Dayanışma Vakfı'nın web sitesini ve arkasındaki sistemi baştan sona tasarlayıp geliştirdim; veritabanı bağlantıları dahil. Bursiyerler ve vakıf üyeleri sistemi kendi profilleriyle aktif olarak kullanıyor.",
+        en: "I designed and built the website of the Bolvadin Solidarity Foundation and the system behind it end to end, including the database connections. Scholarship holders and foundation members actively use it through their own profiles."
+      },
+      actions: [
+        { label: { tr: "Siteyi aç", en: "Open the site" }, href: "boldav", primary: true }
+      ],
+      ozellikler: [
+        { tr: "Bursiyer ve üye profilleri", en: "Scholarship holder and member profiles" },
+        { tr: "Burs başvurusu ve takip kodlu sorgulama", en: "Scholarship applications with tracking codes" },
+        { tr: "Veritabanından anlık burs rakamları ve bursiyer haritası", en: "Live scholarship figures and map from the database" },
+        { tr: "Haberler, etkinlikler, e-bülten ve galeri", en: "News, events, newsletter and gallery" },
+        { tr: "Mentorluk, mezunlar kürsüsü ve tercih rehberliği", en: "Mentoring, alumni profiles and university guidance" },
+        { tr: "Yönetim paneli ve güvenlik başlıkları", en: "Admin panel and security headers" }
       ]
     }
   ],
@@ -274,6 +296,6 @@ window.SITE = {
   community: [
     { years: "2022 – 2023", logo: "img/logo-vebet.png", role: { tr: "Kurucu başkan yardımcısı", en: "Founding vice-president" }, org: { tr: "Veri Bilimi ve Ekonometri Topluluğu (VEBET), AHBVÜ", en: "Data Science & Econometrics Society (VEBET), AHBVU" }, href: "https://veribilimveekonometri.com" },
     { years: "2019 – 2021", logo: "img/logo-riders.png", role: { tr: "Kurucu başkan", en: "Founding president" }, org: { tr: "AHBVÜ Riders Motosiklet Topluluğu", en: "AHBVU Riders Motorcycle Club" }, href: "" },
-    { years: { tr: "2019 – devam ediyor", en: "2019 – present" }, logo: "img/logo-boldav.png", role: { tr: "Gönüllü · başvuru ve burs yönetim sistemi", en: "Volunteer · application and scholarship system" }, org: { tr: "Bolvadinliler Dayanışma Vakfı (Bol-Dav)", en: "Bolvadin Solidarity Foundation (Bol-Dav)" }, href: "http://www.boldav.org.tr/" }
+    { years: { tr: "2019 – devam ediyor", en: "2019 – present" }, logo: "img/logo-boldav.png", role: { tr: "Gönüllü · web sitesi ve burs yönetim sistemi", en: "Volunteer · website and scholarship management system" }, org: { tr: "Bolvadinliler Dayanışma Vakfı (Bol-Dav)", en: "Bolvadin Solidarity Foundation (Bol-Dav)" }, href: "https://www.boldav.org.tr/" }
   ]
 };
