@@ -109,7 +109,37 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/pdf-sayfa-sirala/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/pdf-sikistir/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/pdf-sayfa-numarasi-filigran/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/pdf-imza-ekle/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/pdf-jpg-cevir/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/pdf-word-cevir/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -127,7 +157,67 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/excel-birlestir/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/excel-bol/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/json-excel-cevir/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/word-metin-cevir/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/heic-jpg-cevir/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/resim-kirp-dondur/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/gorsel-birlestir/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/fotograf-konum-bilgisi-sil/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/mp4-mp3-cevir/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/zip-olustur/</loc>
+    <lastmod>2027-01-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://msabridogruyol.com/araclar/dosya-donusturucu/zip-ac/</loc>
     <lastmod>2027-01-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

@@ -369,13 +369,13 @@
     "slug": "dosya-donusturucu",
     "tur": "js",
     "ad": "Dosya Dönüştürücü",
-    "baslik": "Excel'i PDF'e çevir, PDF birleştir: Dosya Dönüştürücü",
-    "aciklama": "Excel'i PDF'e, Word'ü PDF'e çevirin; PDF birleştirin, bölün, döndürün; CSV, Excel ve görsel dönüşümleri yapın. Ücretsiz, kayıtsız, dosyalar sunucuya yüklenmez.",
-    "giris": "İş hayatında en sık ihtiyaç duyulan dosya dönüşümleri tek sayfada. Dosyanızı bırakın, ayarı seçin, indirin. Dönüştürme tamamen tarayıcınızda yapılır; dosyalarınız hiçbir sunucuya gönderilmez.",
+    "baslik": "PDF, Excel, Word, görsel ve ses dönüştürücü: Dosya Dönüştürücü",
+    "aciklama": "Excel ve Word'ü PDF'e çevirin; PDF birleştirin, sıkıştırın, sıralayın, imza ekleyin; Excel birleştirip bölün; görselleri kırpın ve birleştirin; MP4'ü MP3'e çevirin. Ücretsiz, kayıtsız, dosyalar sunucuya yüklenmez.",
+    "giris": "İş hayatında en sık ihtiyaç duyulan dosya dönüşümleri ve düzenlemeleri tek sayfada: PDF, Excel, Word, görsel, ses ve ZIP. Dosyanızı bırakın, ayarı seçin, indirin. İşlemler tamamen tarayıcınızda yapılır; dosyalarınız hiçbir sunucuya gönderilmez.",
     "rakamlar": [
       [
-        "9",
-        "dönüşüm"
+        "24",
+        "işlem"
       ],
       [
         "0",
@@ -422,7 +422,8 @@
               "Hayır. Hücre değerleri ve sayı biçimleri aktarılır; renkler, yazı tipleri, grafikler ve resimler aktarılmaz."
             ]
           ]
-        }
+        },
+        "grup": "PDF'e çevir"
       },
       {
         "id": "word-pdf",
@@ -459,7 +460,8 @@
               "İçerik korunur; ancak üst ve alt bilgi, özel yazı tipleri ve hizalama gibi sayfa düzeni ayrıntıları birebir aktarılmaz."
             ]
           ]
-        }
+        },
+        "grup": "PDF'e çevir"
       },
       {
         "id": "gorsel-pdf",
@@ -496,7 +498,8 @@
               "Sabit bir sınır yoktur; çok sayıda yüksek çözünürlüklü görselde işlem süresi cihazınızın belleğine bağlıdır."
             ]
           ]
-        }
+        },
+        "grup": "PDF'e çevir"
       },
       {
         "id": "pdf-birlestir",
@@ -533,7 +536,8 @@
               "Hayır. Sayfalar yeniden sıkıştırılmadan olduğu gibi kopyalanır."
             ]
           ]
-        }
+        },
+        "grup": "PDF araçları"
       },
       {
         "id": "pdf-duzenle",
@@ -568,6 +572,159 @@
             [
               "Döndürme kaliteyi etkiler mi?",
               "Hayır. Sayfanın içeriği değişmez, yalnızca yönü güncellenir."
+            ]
+          ]
+        },
+        "grup": "PDF araçları"
+      },
+      {
+        "id": "pdf-sirala",
+        "grup": "PDF araçları",
+        "ad": "PDF sayfa sırala",
+        "bicim": [
+          [
+            "pdf",
+            "PDF"
+          ],
+          [
+            "pdf",
+            "SIRA"
+          ]
+        ],
+        "aciklama": "PDF sayfalarını sürükleyerek yeniden sıralar.",
+        "sayfa": {
+          "yol": "pdf-sayfa-sirala",
+          "baslik": "PDF Sayfa Sıralama: Sayfaların Yerini Değiştirin",
+          "h1": "PDF sayfalarını sırala",
+          "aciklama": "PDF sayfalarını küçük resimler üzerinde sürükleyerek yeniden sıralayın ve yeni sırayla kaydedin. Ücretsiz; dosyanız sunucuya yüklenmez.",
+          "giris": "Yanlış sırayla taranmış ya da birleştirilmiş belgelerin sayfalarını düzeltin. Küçük resimleri sürükleyip bırakın ya da oklarla taşıyın; tek tıkla sırayı tersine çevirebilirsiniz.",
+          "adimlar": [
+            "PDF dosyanızı alana bırakın; sayfaların küçük resimleri görünür.",
+            "Sayfaları sürükleyip bırakın ya da oklarla taşıyın.",
+            "Yeni sırayla kaydet düğmesine basın ve PDF'i indirin."
+          ],
+          "sss": [
+            [
+              "Telefondan sıralama yapabilir miyim?",
+              "Evet. Dokunmatik ekranlarda her sayfanın altındaki ← ve → oklarını kullanın."
+            ],
+            [
+              "Sıralama kaliteyi etkiler mi?",
+              "Hayır. Sayfalar yeniden sıkıştırılmadan olduğu gibi kopyalanır."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "pdf-sikistir",
+        "grup": "PDF araçları",
+        "ad": "PDF sıkıştır",
+        "bicim": [
+          [
+            "pdf",
+            "PDF"
+          ],
+          [
+            "pdf",
+            "KÜÇÜK"
+          ]
+        ],
+        "aciklama": "PDF dosyasının boyutunu küçültür; e-posta ve başvuru sistemlerinin dosya sınırına sığdırır.",
+        "sayfa": {
+          "yol": "pdf-sikistir",
+          "baslik": "PDF Sıkıştır: PDF Boyutunu Ücretsiz Küçültün",
+          "h1": "PDF sıkıştır",
+          "aciklama": "PDF dosyalarının boyutunu tarayıcınızda küçültün. E-posta ve e-Devlet gibi sistemlerin dosya sınırına sığdırın; dosyanız sunucuya yüklenmez.",
+          "giris": "Çok büyük olduğu için gönderilemeyen PDF'leri küçültün. Taranmış belgelerde ve fotoğraf içeren PDF'lerde boyut genellikle birkaç kat azalır. İşlem tarayıcınızda yapılır; belgeniz hiçbir sunucuya gönderilmez.",
+          "adimlar": [
+            "PDF dosyanızı alana bırakın.",
+            "Sıkıştırma seviyesini seçin: metnin seçilebilir kalması gerekiyorsa Hafif, en çok küçültme için Orta ya da Güçlü.",
+            "Sıkıştır düğmesine basın; eski ve yeni boyutu görüp dosyayı indirin."
+          ],
+          "sss": [
+            [
+              "Hangi seviyeyi seçmeliyim?",
+              "Taranmış belgeler ve fotoğraflı PDF'ler için Orta seviye çoğu durumda yeterlidir. Metnin seçilebilir ve aranabilir kalması gerekiyorsa Hafif seviyeyi seçin; bu seviyede küçülme daha az olur."
+            ],
+            [
+              "Sıkıştırma kaliteyi düşürür mü?",
+              "Orta ve güçlü seviyede sayfalar görsel olarak yeniden kaydedildiği için keskinlik biraz azalır ve metin seçilemez hale gelir. Hafif seviye içeriğe dokunmaz."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "pdf-numara",
+        "grup": "PDF araçları",
+        "ad": "Sayfa numarası ve filigran",
+        "bicim": [
+          [
+            "pdf",
+            "PDF"
+          ],
+          [
+            "pdf",
+            "1 2 3"
+          ]
+        ],
+        "aciklama": "PDF sayfalarına numara ve “TASLAK”, “GİZLİ” gibi filigran ekler.",
+        "sayfa": {
+          "yol": "pdf-sayfa-numarasi-filigran",
+          "baslik": "PDF'e Sayfa Numarası ve Filigran Ekle: Ücretsiz",
+          "h1": "PDF'e sayfa numarası ve filigran ekle",
+          "aciklama": "PDF dosyalarına sayfa numarası ve TASLAK, GİZLİ gibi Türkçe karakterli filigran ekleyin. Ücretsiz ve kayıtsız; dosyanız sunucuya yüklenmez.",
+          "giris": "Raporlarınıza ve tezlerinize sayfa numarası ekleyin ya da paylaşmadan önce belgeye filigran basın. Numaranın biçimini, konumunu ve başlangıç sayısını seçebilirsiniz. İşlem tarayıcınızda yapılır.",
+          "adimlar": [
+            "PDF dosyanızı alana bırakın.",
+            "Sayfa numarasının biçimini ve konumunu seçin; isterseniz filigran metnini yazın.",
+            "Ekle düğmesine basın ve yeni PDF'i indirin."
+          ],
+          "sss": [
+            [
+              "Numaralandırmayı 1'den farklı bir sayıdan başlatabilir miyim?",
+              "Evet. İlk numara alanına başlamak istediğiniz sayıyı yazın; örneğin kapak sayfası sayılmayacaksa 0 yazabilirsiniz."
+            ],
+            [
+              "Filigranda Türkçe karakter kullanabilir miyim?",
+              "Evet. Ğ, ş, ı, İ gibi harfler doğru görünür."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "pdf-imza",
+        "grup": "PDF araçları",
+        "ad": "PDF'e imza / kaşe ekle",
+        "bicim": [
+          [
+            "img",
+            "İMZA"
+          ],
+          [
+            "pdf",
+            "PDF"
+          ]
+        ],
+        "aciklama": "Taranmış imza, kaşe ya da logoyu PDF sayfalarına yerleştirir.",
+        "sayfa": {
+          "yol": "pdf-imza-ekle",
+          "baslik": "PDF'e İmza ve Kaşe Ekle: Ücretsiz, Kayıtsız",
+          "h1": "PDF'e imza ya da kaşe ekle",
+          "aciklama": "Taranmış imzanızı, kaşenizi ya da logonuzu PDF sayfalarına yerleştirin. Beyaz arka plan otomatik olarak saydam yapılır; dosyalarınız sunucuya yüklenmez.",
+          "giris": "Belgeyi yazdırıp imzalayıp yeniden taramadan imzanızı PDF'e ekleyin. Kâğıda attığınız imzanın fotoğrafını çekin, PDF ile birlikte bırakın; konumunu ve boyutunu seçin. Bu işlem görsel imzadır; e-imza ya da mobil imza yerine geçmez.",
+          "adimlar": [
+            "PDF dosyanızı ve imza ya da kaşe görselinizi birlikte alana bırakın.",
+            "Sayfaları, konumu ve genişliği seçin.",
+            "Ekle düğmesine basın ve imzalı PDF'i indirin."
+          ],
+          "sss": [
+            [
+              "Bu işlem e-imza yerine geçer mi?",
+              "Hayır. Görsel imza ekler; 5070 sayılı Kanun kapsamındaki güvenli elektronik imza ya da mobil imza yerine geçmez."
+            ],
+            [
+              "İmzamın arkası beyaz çıkıyor, ne yapmalıyım?",
+              "“Beyaz arka planı saydam yap” seçeneği işaretliyken kâğıdın beyazı otomatik olarak kaldırılır. En iyi sonuç için imzayı beyaz kâğıda koyu kalemle atıp iyi ışıkta fotoğraflayın."
             ]
           ]
         }
@@ -607,6 +764,45 @@
               "Fotoğraf içeren sayfalarda JPG daha küçük dosya verir; metin ve çizim ağırlıklı sayfalarda PNG daha keskin görünür."
             ]
           ]
+        },
+        "grup": "PDF araçları"
+      },
+      {
+        "id": "pdf-word",
+        "grup": "PDF araçları",
+        "ad": "PDF → Word",
+        "bicim": [
+          [
+            "pdf",
+            "PDF"
+          ],
+          [
+            "doc",
+            "DOCX"
+          ]
+        ],
+        "aciklama": "PDF'teki metni düzenlenebilir Word belgesine ya da düz metne aktarır.",
+        "sayfa": {
+          "yol": "pdf-word-cevir",
+          "baslik": "PDF'i Word'e Çevir: Ücretsiz, Kayıtsız, Türkçe",
+          "h1": "PDF'i Word'e çevir",
+          "aciklama": "PDF dosyasındaki metni düzenlenebilir Word (.docx) belgesine ya da düz metne çevirin. Türkçe karakterler korunur; dosyanız tarayıcınızda işlenir.",
+          "giris": "Bir PDF'teki metni yeniden yazmadan düzenlemek için Word belgesine aktarın. Başlıklar ve paragraflar ayrılır, satır sonlarındaki tireler birleştirilir. Dönüştürme tarayıcınızda yapılır; belge hiçbir sunucuya gönderilmez.",
+          "adimlar": [
+            "PDF dosyanızı alana bırakın.",
+            "Biçimi seçin: Word (.docx) ya da düz metin (.txt).",
+            "Dönüştür düğmesine basın ve belgeyi indirin."
+          ],
+          "sss": [
+            [
+              "Taranmış PDF'ler Word'e çevrilebilir mi?",
+              "Taranmış belgeler metin değil görüntü içerdiği için metin çıkmaz; bu belgeler için OCR (optik karakter tanıma) gerekir. Araç bu durumda sizi uyarır."
+            ],
+            [
+              "Tablolar ve görseller aktarılır mı?",
+              "Hayır. Metin ve paragraf yapısı aktarılır; tablolar düz metin olarak, görseller ise aktarılmaz."
+            ]
+          ]
         }
       },
       {
@@ -644,7 +840,8 @@
               "UTF-8 (BOM'lu) ya da Windows-1254 kodlamasını seçin; Excel ikisini de doğru açar."
             ]
           ]
-        }
+        },
+        "grup": "Excel ve veri"
       },
       {
         "id": "csv-excel",
@@ -679,6 +876,159 @@
             [
               "Birden fazla CSV tek Excel dosyasında toplanabilir mi?",
               "Evet. \"Tek Excel'de birleştir\" seçeneğini işaretlediğinizde her CSV aynı dosyada ayrı bir çalışma sayfası olur."
+            ]
+          ]
+        },
+        "grup": "Excel ve veri"
+      },
+      {
+        "id": "excel-birlestir",
+        "grup": "Excel ve veri",
+        "ad": "Excel birleştir",
+        "bicim": [
+          [
+            "xls",
+            "XLS+"
+          ],
+          [
+            "xls",
+            "XLS"
+          ]
+        ],
+        "aciklama": "Birden fazla Excel ya da CSV dosyasını tek dosyada toplar.",
+        "sayfa": {
+          "yol": "excel-birlestir",
+          "baslik": "Excel Birleştir: Birden Fazla Excel Dosyasını Tek Dosyada Toplayın",
+          "h1": "Excel dosyalarını birleştir",
+          "aciklama": "Birden fazla Excel ve CSV dosyasını tek dosyada birleştirin: başlıklarına göre tek tabloda alt alta ya da her biri ayrı sayfada. Ücretsiz; dosyalar sunucuya yüklenmez.",
+          "giris": "Şubelerden, aylardan ya da kişilerden gelen aynı yapıdaki tabloları tek tabloda toplayın. Sütunlar başlık adlarına göre eşleştirilir; sütun sırası farklı olsa da veriler doğru yere yazılır. İsterseniz her satırın hangi dosyadan geldiğini gösteren Kaynak sütunu eklenir.",
+          "adimlar": [
+            "Birleştirilecek Excel ya da CSV dosyalarını alana bırakın; gerekirse çalışma sayfalarını seçin.",
+            "Yöntemi seçin: tek tabloda alt alta ya da her tablo ayrı sayfa.",
+            "Birleştir düğmesine basın ve dosyayı indirin."
+          ],
+          "sss": [
+            [
+              "Sütunların sırası farklıysa ne olur?",
+              "Sütunlar başlık adına göre eşleştirildiği için sıra farkı sorun olmaz. Bir dosyada olup diğerinde olmayan sütunlar eklenir, eksik hücreler boş kalır."
+            ],
+            [
+              "Formüller korunur mu?",
+              "Formüllerin hesaplanmış değerleri aktarılır; formülün kendisi aktarılmaz."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "excel-bol",
+        "grup": "Excel ve veri",
+        "ad": "Excel böl",
+        "bicim": [
+          [
+            "xls",
+            "XLS"
+          ],
+          [
+            "xls",
+            "XLS÷"
+          ]
+        ],
+        "aciklama": "Excel'i sayfalara, bir sütundaki değerlere ya da satır sayısına göre ayrı dosyalara böler.",
+        "sayfa": {
+          "yol": "excel-bol",
+          "baslik": "Excel Böl: Tabloyu İl, Şube ya da Satır Sayısına Göre Ayırın",
+          "h1": "Excel dosyasını böl",
+          "aciklama": "Excel tablosunu bir sütundaki değerlere (il, şube, bölge), çalışma sayfalarına ya da satır sayısına göre ayrı dosyalara bölün. Ücretsiz; dosyanız sunucuya yüklenmez.",
+          "giris": "Tek bir büyük tabloyu her şube ya da il için ayrı dosyaya bölün; başlık satırı her dosyada tekrarlanır. Çok uzun tabloları belirli satır sayısına göre parçalayabilir, çok sayfalı dosyaları ayrı dosyalara ayırabilirsiniz.",
+          "adimlar": [
+            "Excel ya da CSV dosyanızı alana bırakın.",
+            "Bölme şeklini seçin; sütuna göre bölüyorsanız başlık adını (ör. İl) ya da sütun harfini yazın.",
+            "Böl düğmesine basın; dosyaları tek tek ya da tek ZIP olarak indirin."
+          ],
+          "sss": [
+            [
+              "Kaç dosyaya kadar bölünebilir?",
+              "En fazla 500 dosyaya bölünebilir."
+            ],
+            [
+              "Başlık satırı her dosyada olur mu?",
+              "Evet. Sütuna ve satır sayısına göre bölmede ilk satır her dosyaya başlık olarak eklenir."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "json",
+        "grup": "Excel ve veri",
+        "ad": "JSON ↔ Excel / CSV",
+        "bicim": [
+          [
+            "json",
+            "JSON"
+          ],
+          [
+            "xls",
+            "XLS"
+          ]
+        ],
+        "aciklama": "JSON dosyalarını tabloya, Excel ve CSV tablolarını JSON'a çevirir.",
+        "sayfa": {
+          "yol": "json-excel-cevir",
+          "baslik": "JSON'u Excel'e Çevir, Excel'i JSON'a Çevir: Ücretsiz",
+          "h1": "JSON ↔ Excel / CSV dönüştür",
+          "aciklama": "JSON dosyalarını Excel ya da CSV tablosuna, Excel ve CSV tablolarını JSON'a çevirin. İç içe alanlar sütunlara açılır; dosyanız sunucuya yüklenmez.",
+          "giris": "API'den ya da bir uygulamadan aldığınız JSON verisini Excel'de incelenebilir tabloya çevirin ya da tablonuzu yazılımda kullanılacak JSON biçimine dönüştürün. Dosya türü kendiliğinden tanınır.",
+          "adimlar": [
+            "JSON, Excel ya da CSV dosyanızı alana bırakın.",
+            "JSON için hedef biçimi, tablolar için JSON yapısını seçin.",
+            "Dönüştür düğmesine basın ve dosyayı indirin."
+          ],
+          "sss": [
+            [
+              "İç içe JSON nasıl tabloya çevrilir?",
+              "İç içe nesneler “adres.il” gibi noktalı sütun adlarına açılır; listeler virgülle birleştirilir ya da JSON metni olarak hücreye yazılır."
+            ],
+            [
+              "Tarihler JSON'a nasıl aktarılır?",
+              "Excel'deki tarih hücreleri gg.aa.yyyy biçiminde metin olarak aktarılır."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "word-metin",
+        "grup": "Excel ve veri",
+        "ad": "Word → metin / HTML",
+        "bicim": [
+          [
+            "doc",
+            "DOCX"
+          ],
+          [
+            "txt",
+            "TXT"
+          ]
+        ],
+        "aciklama": "Word belgesini düz metne, HTML'e ya da Markdown'a çevirir.",
+        "sayfa": {
+          "yol": "word-metin-cevir",
+          "baslik": "Word'ü Metne ve HTML'e Çevir: Ücretsiz",
+          "h1": "Word'ü metne ya da HTML'e çevir",
+          "aciklama": "Word (.docx) belgelerini düz metne, web sayfasına (HTML) ya da Markdown'a çevirin. Türkçe karakterler korunur; dosyanız sunucuya yüklenmez.",
+          "giris": "Word belgesindeki metni bir web sitesine, e-postaya ya da başka bir sisteme aktarmak için sade biçimlere çevirin. HTML çıktısında başlıklar, listeler, tablolar ve isterseniz görseller korunur.",
+          "adimlar": [
+            "Word (.docx) dosyanızı alana bırakın.",
+            "Biçimi seçin: düz metin, HTML ya da Markdown.",
+            "Dönüştür düğmesine basın ve dosyayı indirin."
+          ],
+          "sss": [
+            [
+              "Eski .doc dosyaları çevrilebilir mi?",
+              "Hayır. Dosyayı Word'de “Farklı kaydet → .docx” ile kaydedip yeniden deneyin."
+            ],
+            [
+              "HTML çıktısında görseller olur mu?",
+              "“Görselleri HTML'in içine göm” seçeneği açıksa görseller dosyanın içine gömülür; tek bir HTML dosyası yeterli olur."
             ]
           ]
         }
@@ -718,17 +1068,246 @@
               "Hayır. Dönüştürülen görsellerde konum gibi EXIF bilgileri yer almaz."
             ]
           ]
+        },
+        "grup": "Görsel"
+      },
+      {
+        "id": "gorsel-duzenle",
+        "grup": "Görsel",
+        "ad": "Kırp, döndür, boyutlandır",
+        "bicim": [
+          [
+            "img",
+            "JPG"
+          ],
+          [
+            "img",
+            "KIRP"
+          ]
+        ],
+        "aciklama": "Görselleri döndürür, aynalar, orana göre kırpar ve boyutlandırır.",
+        "sayfa": {
+          "yol": "resim-kirp-dondur",
+          "baslik": "Resim Kırp, Döndür ve Boyutlandır: Ücretsiz",
+          "h1": "Resmi kırp, döndür ve boyutlandır",
+          "aciklama": "Fotoğrafları döndürün, aynalayın, kare ya da 16:9 gibi oranlara kırpın ve boyutlandırın. Birden fazla görsele aynı ayarı uygulayın; görseller sunucuya yüklenmez.",
+          "giris": "Profil fotoğrafı için kare, sunum için 16:9, hikâye için 9:16 görsel hazırlayın. Yan çekilmiş fotoğrafları döndürün, çok büyük görselleri küçültün. Aynı ayar seçtiğiniz tüm görsellere uygulanır.",
+          "adimlar": [
+            "Görselleri alana bırakın.",
+            "Döndürme, aynalama, kırpma oranı ve boyutu seçin.",
+            "Uygula düğmesine basın ve görselleri indirin."
+          ],
+          "sss": [
+            [
+              "Kırpma nereden yapılır?",
+              "Seçtiğiniz oran görselin ortasından kırpılır."
+            ],
+            [
+              "Birden fazla görsel aynı anda işlenebilir mi?",
+              "Evet. Seçtiğiniz ayar tüm görsellere uygulanır; hepsini tek ZIP olarak indirebilirsiniz."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "gorsel-kolaj",
+        "grup": "Görsel",
+        "ad": "Görsel birleştir / kolaj",
+        "bicim": [
+          [
+            "img",
+            "JPG+"
+          ],
+          [
+            "img",
+            "KOLAJ"
+          ]
+        ],
+        "aciklama": "Görselleri yan yana, alt alta ya da ızgara halinde tek görselde birleştirir.",
+        "sayfa": {
+          "yol": "gorsel-birlestir",
+          "baslik": "Resim Birleştir: Fotoğrafları Yan Yana ya da Alt Alta Birleştirin",
+          "h1": "Görselleri birleştir",
+          "aciklama": "Fotoğrafları ve ekran görüntülerini yan yana, alt alta ya da ızgara halinde tek görselde birleştirin. Ücretsiz, kayıtsız; görselleriniz sunucuya yüklenmez.",
+          "giris": "Önce ve sonra fotoğraflarını yan yana koyun, ekran görüntülerini alt alta tek görselde toplayın ya da birkaç fotoğraftan kolaj yapın. Sırayı oklarla değiştirebilir, aralık ve zemin rengini seçebilirsiniz.",
+          "adimlar": [
+            "Görselleri alana bırakın ve sırasını oklarla ayarlayın.",
+            "Düzeni (yan yana, alt alta, ızgara), aralığı ve zemini seçin.",
+            "Birleştir düğmesine basın ve görseli indirin."
+          ],
+          "sss": [
+            [
+              "Farklı boyuttaki fotoğraflar nasıl birleştirilir?",
+              "Yan yana düzende tüm görseller aynı yüksekliğe, alt alta düzende aynı genişliğe getirilir; ızgarada her görsel kendi hücresine sığdırılır."
+            ],
+            [
+              "iPhone fotoğrafları (HEIC) kullanılabilir mi?",
+              "Evet. HEIC fotoğraflar tarayıcıda çözülür."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "exif-sil",
+        "grup": "Görsel",
+        "ad": "Konum ve cihaz bilgisini sil",
+        "bicim": [
+          [
+            "img",
+            "JPG"
+          ],
+          [
+            "img",
+            "GİZLİ"
+          ]
+        ],
+        "aciklama": "Fotoğraflardaki konum (GPS), cihaz ve tarih bilgisini siler.",
+        "sayfa": {
+          "yol": "fotograf-konum-bilgisi-sil",
+          "baslik": "Fotoğraftan Konum Bilgisini Sil (EXIF Temizle): Ücretsiz",
+          "h1": "Fotoğraftaki konum ve cihaz bilgisini sil",
+          "aciklama": "Fotoğraflardaki GPS konumu, telefon modeli ve çekim tarihi gibi gizli bilgileri (EXIF) silin. JPG ve PNG'de kalite değişmez; fotoğraflarınız sunucuya yüklenmez.",
+          "giris": "Telefonla çekilen fotoğraflar çoğu zaman çekildiği yerin konumunu ve cihaz bilgisini içinde taşır. Fotoğrafı paylaşmadan önce bu bilgileri silin. Araç hangi bilgilerin bulunup silindiğini gösterir.",
+          "adimlar": [
+            "Fotoğrafları alana bırakın.",
+            "Bilgileri sil düğmesine basın.",
+            "Temizlenmiş fotoğrafları indirin; hangi bilgilerin silindiği listede görünür."
+          ],
+          "sss": [
+            [
+              "Fotoğrafın kalitesi düşer mi?",
+              "JPG ve PNG'de görüntü verisine dokunulmaz, yalnızca bilgi blokları silinir; kalite değişmez. Yönlendirme bilgisi olan fotoğraflar doğru yöne çevrilip yüksek kalitede yeniden kaydedilir."
+            ],
+            [
+              "Sosyal medya bu bilgileri zaten silmiyor mu?",
+              "Birçok platform siler, ancak e-posta, bulut paylaşımı ve bazı mesajlaşma uygulamalarında dosya olduğu gibi gönderilir."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "ses",
+        "grup": "Ses ve arşiv",
+        "ad": "MP4 → MP3 (ses)",
+        "bicim": [
+          [
+            "ses",
+            "MP4"
+          ],
+          [
+            "ses",
+            "MP3"
+          ]
+        ],
+        "aciklama": "Videodaki sesi MP3 olarak çıkarır; ses dosyalarını MP3 ya da WAV'a çevirir.",
+        "sayfa": {
+          "yol": "mp4-mp3-cevir",
+          "baslik": "MP4'ü MP3'e Çevir: Videodan Sesi Ücretsiz Çıkarın",
+          "h1": "MP4'ü MP3'e çevir",
+          "aciklama": "Videodaki sesi MP3 olarak çıkarın; M4A, WAV, OGG ve WEBM dosyalarını MP3'e çevirin. Dilediğiniz bölümü kesebilirsiniz; dosyanız sunucuya yüklenmez.",
+          "giris": "Bir videonun ya da ses kaydının yalnızca sesine ihtiyacınız varsa MP3 olarak çıkarın. Kaliteyi, kanalı ve isterseniz başlangıç ile bitiş sürelerini seçin. Dönüştürme tarayıcınızda yapılır; büyük dosyalar cihazınızın belleğine göre biraz zaman alabilir.",
+          "adimlar": [
+            "Video ya da ses dosyanızı alana bırakın.",
+            "Biçimi (MP3 ya da WAV), kaliteyi ve isterseniz başlangıç ile bitiş süresini seçin.",
+            "Dönüştür düğmesine basın ve ses dosyasını indirin."
+          ],
+          "sss": [
+            [
+              "Hangi dosyalar desteklenir?",
+              "MP4, MOV, M4A, MP3, WAV, OGG, WEBM, AAC ve FLAC. Desteğin kapsamı tarayıcınıza göre değişebilir."
+            ],
+            [
+              "En fazla ne büyüklükte dosya işlenebilir?",
+              "Tarayıcıda en fazla 400 MB'lık dosya işlenebilir; uzun videolarda cihazınızın belleği sınırlayıcı olabilir."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "zip-olustur",
+        "grup": "Ses ve arşiv",
+        "ad": "ZIP oluştur",
+        "bicim": [
+          [
+            "txt",
+            "DOSYA"
+          ],
+          [
+            "zip",
+            "ZIP"
+          ]
+        ],
+        "aciklama": "Dosyaları tek bir ZIP arşivinde toplar.",
+        "sayfa": {
+          "yol": "zip-olustur",
+          "baslik": "ZIP Oluştur: Dosyaları Ücretsiz Sıkıştırın",
+          "h1": "ZIP dosyası oluştur",
+          "aciklama": "Birden fazla dosyayı tek bir ZIP arşivinde toplayın. Türkçe dosya adları korunur; dosyalarınız sunucuya yüklenmez.",
+          "giris": "E-postayla ya da bir sisteme tek dosya olarak yüklemek için belgelerinizi ZIP arşivinde toplayın. Metin ve tablo dosyaları sıkıştırılır; zaten sıkıştırılmış dosyalar (fotoğraf, PDF) olduğu gibi eklenir.",
+          "adimlar": [
+            "Dosyaları alana bırakın.",
+            "Arşiv adını ve sıkıştırma seviyesini seçin.",
+            "ZIP oluştur düğmesine basın ve arşivi indirin."
+          ],
+          "sss": [
+            [
+              "Türkçe dosya adları bozulur mu?",
+              "Hayır. Dosya adları UTF-8 olarak yazılır; Windows, macOS ve telefonlarda doğru görünür."
+            ],
+            [
+              "Parolalı ZIP oluşturulabilir mi?",
+              "Şu an hayır."
+            ]
+          ]
+        }
+      },
+      {
+        "id": "zip-ac",
+        "grup": "Ses ve arşiv",
+        "ad": "ZIP aç",
+        "bicim": [
+          [
+            "zip",
+            "ZIP"
+          ],
+          [
+            "txt",
+            "DOSYA"
+          ]
+        ],
+        "aciklama": "ZIP arşivindeki dosyaları listeler ve tek tek indirmenizi sağlar.",
+        "sayfa": {
+          "yol": "zip-ac",
+          "baslik": "ZIP Aç: Program Kurmadan ZIP Dosyasını Açın",
+          "h1": "ZIP dosyasını aç",
+          "aciklama": "Program kurmadan ZIP arşivini tarayıcınızda açın; içindeki dosyaları tek tek indirin. Telefonda da çalışır; dosyanız sunucuya yüklenmez.",
+          "giris": "Telefonda ya da program kurulamayan bir bilgisayarda ZIP arşivinin içini görün ve ihtiyacınız olan dosyayı indirin.",
+          "adimlar": [
+            "ZIP dosyanızı alana bırakın.",
+            "Aç düğmesine basın.",
+            "Listeden ihtiyacınız olan dosyaları indirin."
+          ],
+          "sss": [
+            [
+              "RAR ya da 7z açılabilir mi?",
+              "Hayır, yalnızca ZIP desteklenir."
+            ],
+            [
+              "Parolalı ZIP açılabilir mi?",
+              "Hayır. Parolalı arşivler için arşivleme programı gerekir."
+            ]
+          ]
         }
       }
     ],
     "nasil": [
-      "Üstteki kutucuklardan dönüşümü seçin, dosyanızı alana sürükleyin ya da bilgisayarınızdan seçin.",
+      "Üstteki kutucuklardan işlemi seçin, dosyanızı alana sürükleyin ya da bilgisayarınızdan seçin.",
       "Kâğıt boyutu, yön, sayfa seçimi gibi ayarları belirleyip dönüştür düğmesine basın.",
       "Hazır dosyayı indirin; birden fazla dosya oluştuysa hepsini tek ZIP olarak alabilirsiniz.",
       "Dönüştürme için gereken bileşenler ilk kullanımda bir kez yüklenir; sonraki kullanımlarda tarayıcı önbelleğinden gelir."
     ],
-    "bicim": "Excel (XLSX, XLSM, XLS), OpenDocument (ODS), CSV ve TSV; Word (DOCX); PDF; JPG, PNG, WEBP, GIF, BMP, AVIF ve iPhone HEIC görselleri. Türkçe karakterler PDF'te ve CSV'de doğru görünür; Windows-1254 kodlu eski CSV dosyaları da okunur.",
-    "sinirlar": "Excel → PDF dönüşümünde hücre değerleri ve sayı biçimleri aktarılır; hücre renkleri, yazı tipleri, grafikler ve resimler aktarılmaz. Word → PDF dönüşümünde metin, başlık, liste, tablo ve görseller korunur; sayfa düzeni, üst ve alt bilgi, hizalama ve özel yazı tipleri korunmaz. Eski Word biçimi (.doc) ile parola korumalı PDF ve Office dosyaları açılamaz. Çok büyük dosyalarda işlem hızı cihazınızın belleğine ve işlemcisine bağlıdır.",
+    "bicim": "Excel (XLSX, XLSM, XLS), OpenDocument (ODS), CSV, TSV ve JSON; Word (DOCX); PDF; JPG, PNG, WEBP, GIF, BMP, AVIF ve iPhone HEIC görselleri; MP4, MOV, M4A, MP3, WAV, OGG, WEBM, AAC ve FLAC ses/video dosyaları; ZIP. Türkçe karakterler PDF'te, CSV'de ve ZIP dosya adlarında doğru görünür; Windows-1254 kodlu eski CSV dosyaları da okunur.",
+    "sinirlar": "Excel → PDF dönüşümünde hücre değerleri ve sayı biçimleri aktarılır; hücre renkleri, yazı tipleri, grafikler ve resimler aktarılmaz. Word → PDF dönüşümünde metin, başlık, liste, tablo ve görseller korunur; sayfa düzeni, üst ve alt bilgi ve özel yazı tipleri korunmaz. PDF → Word dönüşümünde metin ve paragraflar aktarılır; tablolar ve görseller aktarılmaz, taranmış PDF'lerden metin çıkmaz. PDF'e eklenen imza görsel imzadır, e-imza yerine geçmez. Eski Word biçimi (.doc), parola korumalı PDF, Office ve ZIP dosyaları açılamaz. Çok büyük dosyalarda işlem hızı cihazınızın belleğine ve işlemcisine bağlıdır.",
     "sss": [
       [
         "Dosyalarım bir sunucuya yükleniyor mu?",

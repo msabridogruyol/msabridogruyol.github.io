@@ -943,6 +943,716 @@
     return cikti;
   }
 
+  /* ================= Yeni işlemler (2027) ================= */
+
+  /* ---------- Metni görsele çiz (Türkçe karakterler için; pdf-lib standart yazı tipleri ğ, ş, ı desteklemez) ---------- */
+  var metinGorselOnbellek = {};
+  async function metinGorselOlcu(PDFLib, belge, metin, ayar) {
+    var anahtar = [metin, ayar.punto, ayar.renk, ayar.kalin ? 1 : 0].join('|'), kayit = metinGorselOnbellek[anahtar];
+    if (kayit && kayit.belge === belge) return kayit;
+    var olcek = 4, punto = ayar.punto * olcek, font = (ayar.kalin ? '700 ' : '400 ') + punto + 'px "Noto Sans", "Segoe UI", Arial, sans-serif';
+    var c = document.createElement('canvas'), x = c.getContext('2d');
+    x.font = font;
+    var w = Math.ceil(x.measureText(metin).width + punto * 0.4), h = Math.ceil(punto * 1.45);
+    c.width = Math.max(1, w); c.height = Math.max(1, h);
+    x.font = font; x.fillStyle = ayar.renk || '#333'; x.textBaseline = 'middle';
+    x.fillText(metin, punto * 0.2, h / 2);
+    var g = await belge.embedPng(await (await kanvasBlob(c, 'image/png')).arrayBuffer());
+    kayit = { belge: belge, g: g, w: c.width / olcek, h: c.height / olcek };
+    metinGorselOnbellek[anahtar] = kayit;
+    return kayit;
+  }
+
+  /* ---------- PDF sıkıştır ---------- */
+  async function pdfHafif(PDFLib, buf, ad) {
+    var belge = await pdfLibAc(PDFLib, buf, ad);
+    uretici(belge, tabanAd(ad));
+    return belge.save({ useObjectStreams: true });
+  }
+  async function pdfGorselSikistir(PDFLib, buf, ad, a, ilerle, o0, o1) {
+    var pdf = await pdfjsAc(buf, ad), n = pdf.numPages, yeni = await PDFLib.PDFDocument.create();
+    for (var p = 1; p <= n; p++) {
+      ilerle(ad + ' › sayfa ' + p + ' / ' + n, o0 + (o1 - o0) * p / n);
+      var sayfa = await pdf.getPage(p), vp1 = sayfa.getViewport({ scale: 1 }), vp = sayfa.getViewport({ scale: a.dpi / 72 });
+      var c = kanvas(vp.width, vp.height), x = c.getContext('2d');
+      x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+      await sayfa.render({ canvasContext: x, viewport: vp }).promise;
+      var jpg = await (await kanvasBlob(c, 'image/jpeg', a.kalite)).arrayBuffer();
+      c.width = c.height = 0; sayfa.cleanup();
+      var g = await yeni.embedJpg(jpg), yp = yeni.addPage([vp1.width, vp1.height]);
+      yp.drawImage(g, { x: 0, y: 0, width: vp1.width, height: vp1.height });
+    }
+    pdf.destroy();
+    uretici(yeni, tabanAd(ad));
+    return yeni.save({ useObjectStreams: true });
+  }
+  async function pdfSikistir(dosyalar, s, ilerle, uyar) {
+    var PDFLib = await kutuphane('pdflib'), cikti = [], gorsele = false;
+    var AYAR = { orta: { dpi: 150, kalite: 0.72 }, guclu: { dpi: 110, kalite: 0.55 }, en: { dpi: 80, kalite: 0.45 } };
+    for (var i = 0; i < dosyalar.length; i++) {
+      var d = dosyalar[i], ad = d.dosya.name, buf = await d.dosya.arrayBuffer(), pay = 1 / dosyalar.length, yeniBayt, yontem = s.seviye;
+      if (s.seviye === 'hafif') { ilerle(ad + ' yeniden yapılandırılıyor…', i * pay); yeniBayt = await pdfHafif(PDFLib, buf, ad); }
+      else if (s.seviye === 'oto') {
+        // Önce metni koruyan yöntem; görsel sıkıştırma ancak belirgin biçimde daha küçükse seçilir (taranmış, fotoğraflı PDF'ler)
+        ilerle(ad + ' inceleniyor…', i * pay);
+        var hafif = await pdfHafif(PDFLib, buf.slice(0), ad);
+        var gorsel = await pdfGorselSikistir(PDFLib, buf.slice(0), ad, AYAR.orta, ilerle, (i + 0.1) * pay, (i + 1) * pay);
+        if (gorsel.byteLength < hafif.byteLength * 0.6) { yeniBayt = gorsel; yontem = 'orta'; } else { yeniBayt = hafif; yontem = 'hafif'; }
+      } else yeniBayt = await pdfGorselSikistir(PDFLib, buf, ad, AYAR[s.seviye], ilerle, i * pay, (i + 1) * pay);
+      var fark = 1 - yeniBayt.byteLength / buf.byteLength;
+      if (fark <= 0.01) {
+        uyar(ad + ': dosya zaten iyi sıkıştırılmış; bu seviyede küçülmediği için yeni dosya oluşturulmadı' + (s.seviye !== 'hafif' && s.seviye !== 'oto' ? '. Metin ağırlıklı PDF’lerde görsel sıkıştırma dosyayı büyütebilir; “Otomatik” seviyeyi deneyin.' : '.'));
+        continue;
+      }
+      if (yontem !== 'hafif') gorsele = true;
+      cikti.push({ ad: tabanAd(ad) + '_kucuk.pdf', blob: new Blob([yeniBayt], { type: 'application/pdf' }),
+        not: boyut(buf.byteLength) + ' → ' + boyut(yeniBayt.byteLength) + ' (%' + Math.round(fark * 100) + ' küçük' + (s.seviye === 'oto' ? (yontem === 'hafif' ? ', metin korundu' : ', görsel sıkıştırma') : '') + ')' });
+    }
+    if (gorsele) uyar('Görsel sıkıştırmada sayfalar görsele çevrilerek küçültülür; metin seçilemez ve aranamaz hale gelir. Metnin seçilebilir kalması gerekiyorsa “Hafif” seviyeyi kullanın.');
+    return cikti;
+  }
+
+  /* ---------- PDF → Word / metin ---------- */
+  function xmlKacis(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, ''); }
+  async function pdfMetinBloklari(pdf, ilerle, ad, oran0, oran1) {
+    var n = pdf.numPages, sayfalar = [];
+    for (var p = 1; p <= n; p++) {
+      ilerle(ad + ' › sayfa ' + p + ' / ' + n + ' okunuyor…', oran0 + (oran1 - oran0) * p / n);
+      var sayfa = await pdf.getPage(p), icerik = await sayfa.getTextContent();
+      var ogeler = icerik.items.filter(function (o) { return o.str !== undefined && (o.str.trim() || o.hasEOL); }).map(function (o) {
+        return { m: o.str, x: o.transform[4], y: o.transform[5], h: Math.abs(o.transform[3]) || o.height || 10, w: o.width || 0 };
+      });
+      sayfa.cleanup();
+      // Satırlara ayır
+      ogeler.sort(function (a, b) { return Math.abs(b.y - a.y) > Math.min(a.h, b.h) * 0.5 ? b.y - a.y : a.x - b.x; });
+      var satirlar = [];
+      ogeler.forEach(function (o) {
+        var son = satirlar[satirlar.length - 1];
+        if (son && Math.abs(son.y - o.y) <= Math.max(2, Math.min(son.h, o.h) * 0.5)) {
+          var bosluk = o.x - son.sonX;
+          if (bosluk > son.h * 0.15 && !/\s$/.test(son.m) && !/^\s/.test(o.m)) son.m += (bosluk > son.h * 2.5 ? '\t' : ' ');
+          son.m += o.m; son.sonX = o.x + o.w; son.h = Math.max(son.h, o.h);
+        } else satirlar.push({ m: o.m, x: o.x, y: o.y, h: o.h, sonX: o.x + o.w });
+      });
+      satirlar = satirlar.filter(function (l) { return l.m.trim(); });
+      // Paragraflar
+      var yukseklikler = satirlar.map(function (l) { return l.h; }).sort(function (a, b) { return a - b; });
+      var govdeH = yukseklikler.length ? yukseklikler[Math.floor(yukseklikler.length / 2)] : 10;
+      var paragraflar = [], simdi = null;
+      satirlar.forEach(function (l, k) {
+        var onceki = satirlar[k - 1];
+        var aralik = onceki ? onceki.y - l.y : 0;
+        var baslik = l.h > govdeH * 1.25;
+        var yeni = !simdi || aralik > Math.max(onceki.h, l.h) * 1.65 || baslik !== simdi.baslik || (onceki && /[.:!?]$/.test(onceki.m.trim()) && l.x > onceki.x + govdeH);
+        if (yeni) { simdi = { m: l.m.trim(), baslik: baslik, h: l.h }; paragraflar.push(simdi); }
+        else {
+          var sonKarakter = simdi.m.slice(-1);
+          if (sonKarakter === '-' && /[a-zçğıöşü]/i.test(l.m.trim()[0] || '')) simdi.m = simdi.m.slice(0, -1) + l.m.trim();
+          else simdi.m += ' ' + l.m.trim();
+        }
+      });
+      sayfalar.push({ paragraflar: paragraflar, govdeH: govdeH });
+    }
+    return sayfalar;
+  }
+  async function docxYap(sayfalar, baslik) {
+    var f = await kutuphane('fflate'), enc = new TextEncoder(), govde = [];
+    sayfalar.forEach(function (sp, i) {
+      sp.paragraflar.forEach(function (p) {
+        var buyuk = p.baslik ? Math.min(48, Math.max(26, Math.round(p.h / sp.govdeH * 22))) : 22;
+        var parcalar = p.m.split('\t').map(function (m, k) { return (k ? '<w:r><w:tab/></w:r>' : '') + '<w:r><w:rPr>' + (p.baslik ? '<w:b/>' : '') + '<w:sz w:val="' + buyuk + '"/></w:rPr><w:t xml:space="preserve">' + xmlKacis(m) + '</w:t></w:r>'; }).join('');
+        govde.push('<w:p><w:pPr>' + (p.baslik ? '<w:keepNext/>' : '') + '<w:spacing w:after="' + (p.baslik ? 120 : 160) + '"/></w:pPr>' + parcalar + '</w:p>');
+      });
+      if (i < sayfalar.length - 1) govde.push('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
+    });
+    var belge = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + govde.join('') +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1417" w:right="1417" w:bottom="1417" w:left="1417" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>';
+    var stiller = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="22"/><w:lang w:val="tr-TR"/></w:rPr></w:rPrDefault></w:docDefaults></w:styles>';
+    var d = {
+      '[Content_Types].xml': enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>'),
+      '_rels/.rels': enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>'),
+      'word/_rels/document.xml.rels': enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'),
+      'word/document.xml': enc.encode(belge),
+      'word/styles.xml': enc.encode(stiller),
+      'docProps/core.xml': enc.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>' + xmlKacis(baslik) + '</dc:title><dc:creator>Dosya Dönüştürücü — msabridogruyol.com</dc:creator></cp:coreProperties>')
+    };
+    return new Blob([f.zipSync(d, { level: 6 })], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
+  }
+  async function pdfWord(dosyalar, s, ilerle, uyar) {
+    var cikti = [];
+    for (var i = 0; i < dosyalar.length; i++) {
+      var d = dosyalar[i], ad = d.dosya.name, pdf = await pdfjsAc(await d.dosya.arrayBuffer(), ad);
+      var sayfalar = await pdfMetinBloklari(pdf, ilerle, ad, i / dosyalar.length, (i + 0.85) / dosyalar.length);
+      pdf.destroy();
+      var karakter = sayfalar.reduce(function (t, sp) { return t + sp.paragraflar.reduce(function (u, p) { return u + p.m.length; }, 0); }, 0);
+      if (!karakter) throw hata(ad + ': bu PDF’te seçilebilir metin yok. Taranmış (görüntü) bir belge olabilir; bu tür belgelerden metin çıkarmak için OCR gerekir.');
+      var bosSayfa = sayfalar.filter(function (sp) { return !sp.paragraflar.length; }).length;
+      if (bosSayfa) uyar(ad + ': ' + bosSayfa + ' sayfada metin bulunamadı (görsel ya da taranmış sayfa olabilir).');
+      if (s.bicim === 'txt') {
+        var metin = sayfalar.map(function (sp) { return sp.paragraflar.map(function (p) { return p.m; }).join('\r\n\r\n'); }).join('\r\n\r\n\f\r\n');
+        cikti.push({ ad: tabanAd(ad) + '.txt', blob: new Blob(['\uFEFF' + metin], { type: 'text/plain;charset=utf-8' }), not: sayfalar.length + ' sayfa · ' + karakter.toLocaleString('tr-TR') + ' karakter' });
+      } else {
+        ilerle(ad + ' Word belgesi yazılıyor…', (i + 0.9) / dosyalar.length);
+        cikti.push({ ad: tabanAd(ad) + '.docx', blob: await docxYap(sayfalar, tabanAd(ad)), not: sayfalar.length + ' sayfa · ' + karakter.toLocaleString('tr-TR') + ' karakter' });
+      }
+    }
+    uyar('Metin ve paragraf yapısı aktarılır; tablolar, görseller, sütun düzeni ve yazı tipleri aktarılmaz. Karmaşık sayfalarda satır sırası değişebilir; çıktıyı kontrol edin.');
+    return cikti;
+  }
+
+  /* ---------- Sayfa numarası ve filigran ---------- */
+  async function pdfNumaraFiligran(dosyalar, s, ilerle, uyar) {
+    if (!s.numara && !String(s.filigran || '').trim()) throw hata('Sayfa numarası seçeneğini işaretleyin ya da filigran metni yazın.');
+    var PDFLib = await kutuphane('pdflib'), cikti = [], bas = parseInt(s.baslangic, 10);
+    if (!(bas >= 0)) bas = 1;
+    for (var i = 0; i < dosyalar.length; i++) {
+      var d = dosyalar[i], ad = d.dosya.name, belge = await pdfLibAc(PDFLib, await d.dosya.arrayBuffer(), ad);
+      var sayfalar = belge.getPages(), n = sayfalar.length, fil = String(s.filigran || '').trim(), filG = null;
+      if (fil) filG = await metinGorselOlcu(PDFLib, belge, fil, { punto: 60, renk: s.renk === 'kirmizi' ? '#b3261e' : '#6b7280', kalin: true });
+      for (var k = 0; k < n; k++) {
+        if (k % 10 === 0) ilerle(ad + ' › sayfa ' + (k + 1) + ' / ' + n, (i + k / n) / dosyalar.length);
+        var sp = sayfalar[k], w = sp.getWidth(), h = sp.getHeight(), don = (sp.getRotation().angle % 360 + 360) % 360;
+        var gw = (don === 90 || don === 270) ? h : w, gh = (don === 90 || don === 270) ? w : h;
+        // Görünen koordinatı (döndürülmüş sayfada) gerçek koordinata çevir
+        var yerles = function (g, x, y, gen, yuk, aci, opak) {
+          var xx = x, yy = y, rot = aci || 0;
+          if (don === 90) { xx = w - y; yy = x; rot += 90; }
+          else if (don === 180) { xx = w - x; yy = h - y; rot += 180; }
+          else if (don === 270) { xx = y; yy = h - x; rot += 270; }
+          sp.drawImage(g, { x: xx, y: yy, width: gen, height: yuk, rotate: PDFLib.degrees(rot), opacity: opak == null ? 1 : opak });
+        };
+        if (filG) {
+          var capraz = s.yon !== 'yatay', hedef = Math.min(gw, gh) * (capraz ? 1.05 : 0.8), o = hedef / filG.w, fw = filG.w * o, fh = filG.h * o;
+          var aci = capraz ? Math.atan2(gh, gw) * 180 / Math.PI : 0, r = aci * Math.PI / 180;
+          // merkez etrafında döndürülmüş dikdörtgenin sol alt köşesi
+          var cx = gw / 2, cy = gh / 2, x0 = cx - (fw / 2) * Math.cos(r) + (fh / 2) * Math.sin(r), y0 = cy - (fw / 2) * Math.sin(r) - (fh / 2) * Math.cos(r);
+          yerles(filG.g, x0, y0, fw, fh, aci, (+s.opaklik || 20) / 100);
+        }
+        if (s.numara) {
+          var no = bas + k, son = bas + n - 1;
+          var yazi = s.bicim === 'bolu' ? no + ' / ' + son : s.bicim === 'sayfa' ? 'Sayfa ' + no : s.bicim === 'sayfabolu' ? 'Sayfa ' + no + ' / ' + son : String(no);
+          var ng = await metinGorselOlcu(PDFLib, belge, yazi, { punto: 10, renk: '#444' });
+          var m = 28, nx = s.konum === 'sag' ? gw - m - ng.w : s.konum === 'sol' ? m : (gw - ng.w) / 2;
+          var ny = s.ust ? gh - m - ng.h * 0.6 : m - ng.h * 0.4;
+          yerles(ng.g, nx, ny, ng.w, ng.h);
+        }
+      }
+      uretici(belge, tabanAd(ad));
+      cikti.push({ ad: tabanAd(ad) + (s.numara && fil ? '_numarali_filigranli' : s.numara ? '_numarali' : '_filigranli') + '.pdf', blob: new Blob([await belge.save()], { type: 'application/pdf' }), not: n + ' sayfa' });
+    }
+    return cikti;
+  }
+
+  /* ---------- PDF sayfa sırala ---------- */
+  async function pdfSirala(dosyalar, s, ilerle) {
+    var d = dosyalar[0], dz = d.duzen;
+    if (!dz) throw hata('Sayfalar henüz yüklenmedi; biraz bekleyip yeniden deneyin.');
+    var PDFLib = await kutuphane('pdflib'), kaynak = await pdfLibAc(PDFLib, await d.dosya.arrayBuffer(), d.dosya.name);
+    ilerle('Sayfalar yeni sıraya diziliyor…', 0.3);
+    var yeni = await PDFLib.PDFDocument.create(), kopya = await yeni.copyPages(kaynak, dz.sira);
+    kopya.forEach(function (p) { yeni.addPage(p); });
+    uretici(yeni, tabanAd(d.dosya.name));
+    var degisti = dz.sira.some(function (v, k) { return v !== k; });
+    return [{ ad: tabanAd(d.dosya.name) + '_sirali.pdf', blob: new Blob([await yeni.save()], { type: 'application/pdf' }), not: dz.sira.length + ' sayfa' + (degisti ? '' : ' (sıra değişmedi)') }];
+  }
+
+  /* ---------- PDF'e imza / görsel ekle ---------- */
+  async function imzaHazirla(dosya, saydam) {
+    var g = await gorselAc(dosya), b = gorselBoyut(g), o = Math.min(1, 1600 / Math.max(b.w, b.h));
+    var c = ciz(g, b.w * o, b.h * o, false);
+    if (g.close) g.close();
+    if (saydam) {
+      var x = c.getContext('2d'), v = x.getImageData(0, 0, c.width, c.height), p = v.data;
+      for (var i = 0; i < p.length; i += 4) {
+        var parlak = (p[i] * 0.299 + p[i + 1] * 0.587 + p[i + 2] * 0.114);
+        if (parlak > 235) p[i + 3] = 0;
+        else if (parlak > 200) p[i + 3] = Math.round(p[i + 3] * (235 - parlak) / 35);
+      }
+      x.putImageData(v, 0, 0);
+    }
+    var blob = await kanvasBlob(c, 'image/png');
+    return { bayt: await blob.arrayBuffer(), w: c.width, h: c.height };
+  }
+  async function pdfImza(dosyalar, s, ilerle) {
+    var pdfD = dosyalar.filter(function (d) { return uzanti(d.dosya.name) === 'pdf'; }), imD = dosyalar.filter(function (d) { return uzanti(d.dosya.name) !== 'pdf'; });
+    if (pdfD.length !== 1 || imD.length !== 1) throw hata('Bir PDF ve bir imza/kaşe görseli (PNG ya da JPG) seçin.');
+    var PDFLib = await kutuphane('pdflib');
+    ilerle('İmza görseli hazırlanıyor…', 0.1);
+    var im = await imzaHazirla(imD[0].dosya, s.saydam), belge = await pdfLibAc(PDFLib, await pdfD[0].dosya.arrayBuffer(), pdfD[0].dosya.name);
+    var g = await belge.embedPng(im.bayt), sayfalar = belge.getPages(), n = sayfalar.length, hedef;
+    if (s.sayfa === 'son') hedef = [n];
+    else if (s.sayfa === 'ilk') hedef = [1];
+    else if (s.sayfa === 'tum') hedef = Array.from({ length: n }, function (_, k) { return k + 1; });
+    else hedef = [].concat.apply([], aralikCoz(s.aralik, n));
+    ilerle('Görsel sayfalara yerleştiriliyor…', 0.5);
+    hedef.forEach(function (no) {
+      var sp = sayfalar[no - 1], w = sp.getWidth(), h = sp.getHeight(), don = (sp.getRotation().angle % 360 + 360) % 360;
+      var gw = (don === 90 || don === 270) ? h : w, gh = (don === 90 || don === 270) ? w : h;
+      var iw = gw * (+s.genislik || 25) / 100, ih = iw * im.h / im.w, m = 36, k = s.konum;
+      var x = /sol/.test(k) ? m : /sag/.test(k) ? gw - m - iw : (gw - iw) / 2;
+      var y = /ust/.test(k) ? gh - m - ih : /alt/.test(k) ? m : (gh - ih) / 2;
+      var xx = x, yy = y, rot = 0;
+      if (don === 90) { xx = w - y; yy = x; rot = 90; } else if (don === 180) { xx = w - x; yy = h - y; rot = 180; } else if (don === 270) { xx = y; yy = h - x; rot = 270; }
+      sp.drawImage(g, { x: xx, y: yy, width: iw, height: ih, rotate: PDFLib.degrees(rot) });
+    });
+    uretici(belge, tabanAd(pdfD[0].dosya.name));
+    return [{ ad: tabanAd(pdfD[0].dosya.name) + '_imzali.pdf', blob: new Blob([await belge.save()], { type: 'application/pdf' }), not: hedef.length + ' sayfaya eklendi' }];
+  }
+
+  /* ---------- Tablo okuma (Excel ham değerler, CSV çözümleme) ---------- */
+  var XLSX_TUR = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+  async function tablolariOku(d) {
+    var ad = d.dosya.name;
+    if (/^(csv|tsv|txt)$/.test(uzanti(ad))) {
+      var metin = metinCoz(await d.dosya.arrayBuffer()), ay = uzanti(ad) === 'tsv' ? '\t' : ayracBul(metin), satirlar = csvCoz(metin, ay);
+      var od = ondalikBul(satirlar, ay), tarihler = [];
+      var aoa = satirlar.map(function (r, ri) {
+        if (ri === 0) return r;
+        return r.map(function (v, ci) { var t = tarihTani(v); if (t) { tarihler.push([ri, ci, t.zaman]); return t.seri; } var n = sayiTani(v, od); return n === null ? v : n; });
+      });
+      return [{ ad: tabanAd(ad), aoa: aoa, tarihler: tarihler }];
+    }
+    var secili = (d.sayfalar || []).filter(function (x) { return x.secili; }).map(function (x) { return x.ad; });
+    if (!secili.length) throw hata(ad + ': en az bir çalışma sayfası seçin.');
+    var sonuc = await excelIs({ tur: 'ham', veri: await d.dosya.arrayBuffer(), sayfalar: secili });
+    return sonuc.filter(function (t) { return t.aoa.length; });
+  }
+  function hucreMetin(v) { return v == null ? '' : String(v).trim(); }
+  function sutunBul(baslik, ifade) {
+    var q = String(ifade || '').trim();
+    if (!q) return -1;
+    var kucuk = function (s) { return s.toLocaleLowerCase('tr-TR'); };
+    var i = baslik.findIndex(function (b) { return kucuk(hucreMetin(b)) === kucuk(q); });
+    if (i >= 0) return i;
+    if (/^[A-Za-z]{1,3}$/.test(q)) { var n = 0; q.toUpperCase().split('').forEach(function (c) { n = n * 26 + c.charCodeAt(0) - 64; }); return n - 1; }
+    if (/^\d+$/.test(q)) return +q - 1;
+    return -1;
+  }
+  async function excelYaz(sayfalar) { return new Blob([await excelIs({ tur: 'yaz', sayfalar: sayfalar })], { type: XLSX_TUR }); }
+  function csvYaz(t) {
+    var ts = {}; (t.tarihler || []).forEach(function (rc) { ts[rc[0] + ':' + rc[1]] = rc[2]; });
+    var satir = t.aoa.map(function (r, ri) {
+      return r.map(function (v, ci) {
+        if ((ri + ':' + ci) in ts && typeof v === 'number') v = seriTarih(v, ts[ri + ':' + ci]);
+        else if (typeof v === 'number') v = String(v).replace('.', ',');
+        else if (typeof v === 'boolean') v = v ? 'DOĞRU' : 'YANLIŞ';
+        v = v == null ? '' : String(v);
+        return /[;"\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+      }).join(';');
+    });
+    return new Blob(['\uFEFF' + satir.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8' });
+  }
+  function seriTarih(seri, saatli) {
+    var t = new Date(Math.round((seri - 25569) * 86400000)), iki = function (n) { return (n < 10 ? '0' : '') + n; };
+    var s = iki(t.getUTCDate()) + '.' + iki(t.getUTCMonth() + 1) + '.' + t.getUTCFullYear();
+    return saatli ? s + ' ' + iki(t.getUTCHours()) + ':' + iki(t.getUTCMinutes()) : s;
+  }
+
+  /* ---------- Excel birleştir ---------- */
+  async function excelBirlestir(dosyalar, s, ilerle, uyar) {
+    var hepsi = [];
+    for (var i = 0; i < dosyalar.length; i++) {
+      ilerle(dosyalar[i].dosya.name + ' okunuyor…', i / dosyalar.length * 0.7);
+      var t = await tablolariOku(dosyalar[i]);
+      t.forEach(function (x) { x.dosya = tabanAd(dosyalar[i].dosya.name); x.tamAd = dosyalar.length > 1 || t.length > 1 ? (t.length > 1 ? x.dosya + ' - ' + x.ad : x.dosya) : x.ad; if (x.kesildi) uyar(x.dosya + ' › ' + x.ad + ': satır sınırı nedeniyle tablo kısaltıldı.'); });
+      hepsi = hepsi.concat(t);
+    }
+    if (hepsi.length < 2) throw hata('Birleştirmek için en az iki dolu çalışma sayfası gerekiyor (birden fazla dosya ya da birden fazla sayfa seçin).');
+    ilerle('Birleştiriliyor…', 0.8);
+    if (s.yontem === 'sayfa') {
+      var blob = await excelYaz(hepsi.map(function (t) { return { ad: t.tamAd, aoa: t.aoa, tarihler: t.tarihler }; }));
+      return [{ ad: guvenliAd(s.ad || 'birlesik').replace(/\.xlsx$/i, '') + '.xlsx', blob: blob, not: hepsi.length + ' çalışma sayfası' }];
+    }
+    // Alt alta: başlıklara göre eşleştir
+    var baslikVar = s.baslik, basliklar = [], anahtar = {}, satirlar = [], tarihler = [];
+    var ekle = function (b) { var k = hucreMetin(b).toLocaleLowerCase('tr-TR') || ('__' + basliklar.length); if (!(k in anahtar)) { anahtar[k] = basliklar.length; basliklar.push(hucreMetin(b) || ('Sütun ' + (basliklar.length + 1))); } return anahtar[k]; };
+    if (s.kaynak) ekle('Kaynak');
+    hepsi.forEach(function (t) {
+      var bas = baslikVar ? t.aoa[0] : t.aoa[0].map(function (_, k) { return 'Sütun ' + (k + 1); });
+      var harita = bas.map(function (b) { return ekle(b); });
+      var tset = {}; (t.tarihler || []).forEach(function (rc) { tset[rc[0] + ':' + rc[1]] = rc[2]; });
+      t.aoa.slice(baslikVar ? 1 : 0).forEach(function (r, ri0) {
+        var ri = ri0 + (baslikVar ? 1 : 0), yeni = [];
+        if (s.kaynak) yeni[0] = t.tamAd;
+        r.forEach(function (v, ci) {
+          var hedef = harita[ci]; if (hedef == null) return;
+          yeni[hedef] = v;
+          if ((ri + ':' + ci) in tset) tarihler.push([satirlar.length + 1, hedef, tset[ri + ':' + ci]]);
+        });
+        if (yeni.some(function (v) { return v !== '' && v != null; })) satirlar.push(yeni);
+      });
+    });
+    satirlar = satirlar.map(function (r) { var o = []; for (var k = 0; k < basliklar.length; k++) o.push(r[k] == null ? '' : r[k]); return o; });
+    var tablo = { ad: 'Birleşik', aoa: [basliklar].concat(satirlar), tarihler: tarihler };
+    var adB = guvenliAd(s.ad || 'birlesik').replace(/\.(xlsx|csv)$/i, '');
+    if (s.cikti === 'csv') return [{ ad: adB + '.csv', blob: csvYaz(tablo), not: satirlar.length.toLocaleString('tr-TR') + ' satır · ' + basliklar.length + ' sütun' }];
+    return [{ ad: adB + '.xlsx', blob: await excelYaz([tablo]), not: satirlar.length.toLocaleString('tr-TR') + ' satır · ' + basliklar.length + ' sütun' }];
+  }
+
+  /* ---------- Excel böl ---------- */
+  async function excelBol(dosyalar, s, ilerle, uyar) {
+    var d = dosyalar[0], tablolar = await tablolariOku(d), cikti = [], taban = tabanAd(d.dosya.name);
+    var yaz = async function (t, ad) { return s.cikti === 'csv' ? { ad: ad + '.csv', blob: csvYaz(t) } : { ad: ad + '.xlsx', blob: await excelYaz([t]) }; };
+    if (s.yontem === 'sayfa') {
+      if (tablolar.length < 2) throw hata('Bu dosyada bölünecek birden fazla dolu çalışma sayfası yok. Bir sütuna ya da satır sayısına göre bölmeyi deneyin.');
+      for (var i = 0; i < tablolar.length; i++) { ilerle(tablolar[i].ad + ' yazılıyor…', i / tablolar.length); var o = await yaz(tablolar[i], taban + '_' + guvenliAd(tablolar[i].ad)); o.not = (tablolar[i].aoa.length - 1).toLocaleString('tr-TR') + ' satır'; cikti.push(o); }
+      return cikti;
+    }
+    if (tablolar.length > 1) uyar('Birden fazla çalışma sayfası seçildi; yalnızca ilk sayfa ("' + tablolar[0].ad + '") bölündü.');
+    var t = tablolar[0], bas = t.aoa[0], govde = t.aoa.slice(1), tset = {};
+    (t.tarihler || []).forEach(function (rc) { tset[rc[0] + ':' + rc[1]] = rc[2]; });
+    var parcaYap = function (indeksler) {
+      var aoa = [bas], tr = [];
+      (t.tarihler || []).forEach(function (rc) { if (rc[0] === 0) tr.push(rc); });
+      indeksler.forEach(function (ri, k) { aoa.push(govde[ri]); bas.forEach(function (_, ci) { if (((ri + 1) + ':' + ci) in tset) tr.push([k + 1, ci, tset[(ri + 1) + ':' + ci]]); }); });
+      return { ad: t.ad, aoa: aoa, tarihler: tr };
+    };
+    var gruplar = [];
+    if (s.yontem === 'sutun') {
+      var ci = sutunBul(bas, s.sutun);
+      if (ci < 0 || ci >= bas.length) throw hata('"' + (s.sutun || '') + '" sütunu bulunamadı. Başlık adını (ör. İl) ya da sütun harfini (ör. B) yazın.');
+      var sira = [], harita = {};
+      govde.forEach(function (r, ri) { var v = hucreMetin(typeof r[ci] === 'number' && ((ri + 1) + ':' + ci) in tset ? seriTarih(r[ci]) : r[ci]) || '(boş)'; if (!(v in harita)) { harita[v] = []; sira.push(v); } harita[v].push(ri); });
+      if (sira.length > 500) throw hata('"' + bas[ci] + '" sütununda ' + sira.length + ' farklı değer var; en fazla 500 dosyaya bölünebilir.');
+      gruplar = sira.map(function (v) { return { ad: taban + '_' + guvenliAd(v), ind: harita[v] }; });
+    } else {
+      var adet = parseInt(s.satir, 10);
+      if (!(adet > 0)) throw hata('Her dosyadaki satır sayısını yazın (ör. 1000).');
+      for (var b0 = 0, k = 1; b0 < govde.length; b0 += adet, k++) gruplar.push({ ad: taban + '_' + String(k).padStart(String(Math.ceil(govde.length / adet)).length, '0'), ind: Array.from({ length: Math.min(adet, govde.length - b0) }, function (_, j) { return b0 + j; }) });
+      if (gruplar.length > 500) throw hata('Bu ayarla ' + gruplar.length + ' dosya oluşuyor; satır sayısını artırın (en fazla 500 dosya).');
+    }
+    for (var g = 0; g < gruplar.length; g++) {
+      if (g % 5 === 0) ilerle('Dosyalar yazılıyor (' + (g + 1) + '/' + gruplar.length + ')…', g / gruplar.length);
+      var o2 = await yaz(parcaYap(gruplar[g].ind), gruplar[g].ad); o2.not = gruplar[g].ind.length.toLocaleString('tr-TR') + ' satır'; cikti.push(o2);
+    }
+    return cikti;
+  }
+
+  /* ---------- JSON ↔ Excel/CSV ---------- */
+  function duzlestir(o, on, hedef) {
+    Object.keys(o).forEach(function (k) {
+      var v = o[k], ad = on ? on + '.' + k : k;
+      if (v && typeof v === 'object' && !Array.isArray(v)) duzlestir(v, ad, hedef);
+      else if (Array.isArray(v)) hedef[ad] = v.every(function (x) { return x == null || typeof x !== 'object'; }) ? v.join(', ') : JSON.stringify(v);
+      else hedef[ad] = v;
+    });
+    return hedef;
+  }
+  function jsonSatirlar(veri) {
+    if (Array.isArray(veri)) return veri;
+    if (veri && typeof veri === 'object') {
+      var diziler = Object.keys(veri).filter(function (k) { return Array.isArray(veri[k]) && veri[k].some(function (x) { return x && typeof x === 'object'; }); });
+      if (diziler.length) return veri[diziler[0]];
+      var degerler = Object.keys(veri).map(function (k) { return veri[k]; });
+      if (degerler.length && degerler.every(function (x) { return x && typeof x === 'object' && !Array.isArray(x); })) return Object.keys(veri).map(function (k) { var o = { 'anahtar': k }; Object.keys(veri[k]).forEach(function (a) { o[a] = veri[k][a]; }); return o; });
+      return [veri];
+    }
+    return [{ deger: veri }];
+  }
+  async function jsonDonustur(dosyalar, s, ilerle, uyar) {
+    var cikti = [];
+    for (var i = 0; i < dosyalar.length; i++) {
+      var d = dosyalar[i], ad = d.dosya.name;
+      ilerle(ad + ' dönüştürülüyor…', i / dosyalar.length);
+      if (uzanti(ad) === 'json') {
+        var veri;
+        try { veri = JSON.parse(metinCoz(await d.dosya.arrayBuffer())); }
+        catch (e) { throw hata(ad + ' okunamadı: geçerli bir JSON değil (' + (e.message || '').slice(0, 80) + ').'); }
+        var satir = jsonSatirlar(veri), sutunlar = [], gor = {};
+        var duz = satir.map(function (r) { var o = r && typeof r === 'object' && !Array.isArray(r) ? duzlestir(r, '', {}) : Array.isArray(r) ? r.reduce(function (a, v, k) { a['Sütun ' + (k + 1)] = v && typeof v === 'object' ? JSON.stringify(v) : v; return a; }, {}) : { deger: r }; Object.keys(o).forEach(function (k) { if (!gor[k]) { gor[k] = 1; sutunlar.push(k); } }); return o; });
+        if (sutunlar.length > 16000) throw hata(ad + ': çok fazla sütun çıktı (' + sutunlar.length + ').');
+        var aoa = [sutunlar].concat(duz.map(function (o) { return sutunlar.map(function (k) { var v = o[k]; return v == null ? '' : typeof v === 'boolean' ? (v ? 'true' : 'false') : v; }); }));
+        var t = { ad: tabanAd(ad), aoa: aoa, tarihler: [] };
+        cikti.push(s.hedef === 'csv' ? { ad: tabanAd(ad) + '.csv', blob: csvYaz(t), not: duz.length.toLocaleString('tr-TR') + ' kayıt · ' + sutunlar.length + ' sütun' } : { ad: tabanAd(ad) + '.xlsx', blob: await excelYaz([t]), not: duz.length.toLocaleString('tr-TR') + ' kayıt · ' + sutunlar.length + ' sütun' });
+      } else {
+        var tablolar = await tablolariOku(d), sonuc = {};
+        tablolar.forEach(function (tb) {
+          var ts = {}; (tb.tarihler || []).forEach(function (rc) { ts[rc[0] + ':' + rc[1]] = rc[2]; });
+          var cevir = function (v, ri, ci) { return (ri + ':' + ci) in ts && typeof v === 'number' ? seriTarih(v, ts[ri + ':' + ci]) : v; };
+          if (s.yapi === 'dizi') sonuc[tb.ad] = tb.aoa.map(function (r, ri) { return r.map(function (v, ci) { return cevir(v, ri, ci); }); });
+          else {
+            var bas = tb.aoa[0].map(function (b, k) { return hucreMetin(b) || 'sutun' + (k + 1); });
+            sonuc[tb.ad] = tb.aoa.slice(1).map(function (r, ri) { var o = {}; bas.forEach(function (b, ci) { var v = cevir(r[ci], ri + 1, ci); o[b] = v === '' ? null : v; }); return o; });
+          }
+        });
+        var anahtarlar = Object.keys(sonuc), cik = anahtarlar.length === 1 ? sonuc[anahtarlar[0]] : sonuc;
+        var metin = JSON.stringify(cik, null, s.girinti ? 2 : 0);
+        cikti.push({ ad: tabanAd(ad) + '.json', blob: new Blob([metin], { type: 'application/json' }), not: (Array.isArray(cik) ? cik.length.toLocaleString('tr-TR') + ' kayıt' : anahtarlar.length + ' sayfa') + ' · ' + boyut(metin.length) });
+      }
+    }
+    return cikti;
+  }
+
+  /* ---------- Word → metin / HTML / Markdown ---------- */
+  async function wordMetin(dosyalar, s, ilerle, uyar) {
+    var mammoth = await kutuphane('mammoth'), cikti = [];
+    for (var i = 0; i < dosyalar.length; i++) {
+      var ad = dosyalar[i].dosya.name;
+      if (uzanti(ad) === 'doc') throw hata(ad + ': eski Word biçimi (.doc) tarayıcıda okunamıyor. Dosyayı Word’de “Farklı kaydet → .docx” ile kaydedip yeniden deneyin.');
+      ilerle(ad + ' okunuyor…', i / dosyalar.length);
+      var buf = await dosyalar[i].dosya.arrayBuffer(), sonuc;
+      try {
+        if (s.bicim === 'txt') sonuc = await mammoth.extractRawText({ arrayBuffer: buf });
+        else if (s.bicim === 'md') sonuc = await mammoth.convertToMarkdown({ arrayBuffer: buf });
+        else sonuc = await mammoth.convertToHtml({ arrayBuffer: buf }, { styleMap: ['u => u', 'strike => s'], convertImage: s.gorsel ? mammoth.images.imgElement(function (r) { return r.read('base64').then(function (b) { return { src: 'data:' + r.contentType + ';base64,' + b }; }); }) : mammoth.images.imgElement(function () { return Promise.resolve({ src: '' }); }) });
+      } catch (e) { throw hata(ad + ' okunamadı: dosya bozuk, parola korumalı ya da geçerli bir .docx değil.'); }
+      var metin = sonuc.value, tur = 'text/plain;charset=utf-8', uz = s.bicim;
+      if (s.bicim === 'txt') metin = '\uFEFF' + metin.replace(/\n{3,}/g, '\n\n').replace(/\n/g, '\r\n');
+      else if (s.bicim === 'md') { metin = metin.replace(/\\([.\-()!#])/g, '$1'); tur = 'text/markdown;charset=utf-8'; }
+      else {
+        if (!s.gorsel) metin = metin.replace(/<img src=""[^>]*>/g, '');
+        metin = '<!DOCTYPE html>\n<html lang="tr">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>' + xmlKacis(tabanAd(ad)) + '</title>\n<style>body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1b2233}table{border-collapse:collapse}td,th{border:1px solid #bbb;padding:.3rem .5rem}img{max-width:100%;height:auto}</style>\n</head>\n<body>\n' + metin + '\n</body>\n</html>\n';
+        tur = 'text/html;charset=utf-8';
+      }
+      cikti.push({ ad: tabanAd(ad) + '.' + uz, blob: new Blob([metin], { type: tur }) });
+    }
+    return cikti;
+  }
+
+  /* ---------- Görsel birleştir / kolaj ---------- */
+  async function gorselKolaj(dosyalar, s, ilerle) {
+    var gorseller = [];
+    for (var i = 0; i < dosyalar.length; i++) { ilerle(dosyalar[i].dosya.name + ' açılıyor…', i / dosyalar.length * 0.6); var g = await gorselAc(dosyalar[i].dosya); gorseller.push({ g: g, b: gorselBoyut(g) }); }
+    var bosluk = +s.bosluk || 0, yerler = [], W, H;
+    if (s.duzen === 'yatay') {
+      var h = Math.min.apply(null, gorseller.map(function (x) { return x.b.h; })), x0 = bosluk;
+      h = Math.max(200, Math.min(h, 4000));
+      gorseller.forEach(function (x) { var w = x.b.w * h / x.b.h; yerler.push([x, x0, bosluk, w, h]); x0 += w + bosluk; });
+      W = x0; H = h + 2 * bosluk;
+    } else if (s.duzen === 'dikey') {
+      var w1 = Math.min.apply(null, gorseller.map(function (x) { return x.b.w; })), y0 = bosluk;
+      w1 = Math.max(200, Math.min(w1, 4000));
+      gorseller.forEach(function (x) { var hh = x.b.h * w1 / x.b.w; yerler.push([x, bosluk, y0, w1, hh]); y0 += hh + bosluk; });
+      W = w1 + 2 * bosluk; H = y0;
+    } else {
+      var n = gorseller.length, sut = Math.ceil(Math.sqrt(n)), sat = Math.ceil(n / sut), hucre = 1200;
+      gorseller.forEach(function (x, k) {
+        var o = Math.min(hucre / x.b.w, hucre / x.b.h), w = x.b.w * o, hh = x.b.h * o, cx = bosluk + (k % sut) * (hucre + bosluk), cy = bosluk + Math.floor(k / sut) * (hucre + bosluk);
+        yerler.push([x, cx + (hucre - w) / 2, cy + (hucre - hh) / 2, w, hh]);
+      });
+      W = sut * hucre + (sut + 1) * bosluk; H = sat * hucre + (sat + 1) * bosluk;
+    }
+    var enB = +s.enBuyuk || 0, olcek = Math.min(1, (enB || 12000) / Math.max(W, H), Math.sqrt(60e6 / (W * H)));
+    var c = kanvas(W * olcek, H * olcek), x = c.getContext('2d'), saydam = s.zemin === 'saydam' && s.bicim === 'png';
+    if (!saydam) { x.fillStyle = s.zemin === 'siyah' ? '#000' : '#fff'; x.fillRect(0, 0, c.width, c.height); }
+    x.imageSmoothingQuality = 'high';
+    ilerle('Görsel oluşturuluyor…', 0.75);
+    yerler.forEach(function (y) { x.drawImage(y[0].g, y[1] * olcek, y[2] * olcek, y[3] * olcek, y[4] * olcek); if (y[0].g.close) y[0].g.close(); });
+    var blob = await kanvasBlob(c, s.bicim === 'png' ? 'image/png' : 'image/jpeg', 0.9);
+    var not = c.width + '×' + c.height + ' · ' + boyut(blob.size);
+    c.width = c.height = 0;
+    return [{ ad: 'kolaj.' + (s.bicim === 'png' ? 'png' : 'jpg'), blob: blob, not: not }];
+  }
+
+  /* ---------- Kırp, döndür, yeniden boyutlandır ---------- */
+  async function gorselDuzenle(dosyalar, s, ilerle, uyar) {
+    var TUR = { jpg: 'image/jpeg', png: 'image/png', webp: 'image/webp' }, cikti = [];
+    var ORAN = { '1:1': 1, '4:3': 4 / 3, '3:4': 3 / 4, '16:9': 16 / 9, '9:16': 9 / 16, '3:2': 3 / 2, '2:3': 2 / 3 };
+    for (var i = 0; i < dosyalar.length; i++) {
+      var d = dosyalar[i];
+      ilerle(d.dosya.name + ' işleniyor…', i / dosyalar.length);
+      var g = await gorselAc(d.dosya), b = gorselBoyut(g), sx = 0, sy = 0, sw = b.w, sh = b.h, aci = +s.dondur || 0;
+      if (ORAN[s.kirp]) {
+        var hedefOran = ORAN[s.kirp];
+        if (aci === 90 || aci === 270) hedefOran = 1 / hedefOran;   // döndürme sonrası oran tutsun
+        if (sw / sh > hedefOran) { var yw = sh * hedefOran; sx = (sw - yw) / 2; sw = yw; } else { var yh = sw / hedefOran; sy = (sh - yh) / 2; sh = yh; }
+      }
+      var dik = aci === 90 || aci === 270, ow = dik ? sh : sw, oh = dik ? sw : sh, en = +s.enBuyuk || 0, o = en && Math.max(ow, oh) > en ? en / Math.max(ow, oh) : 1;
+      var c = kanvas(ow * o, oh * o), x = c.getContext('2d');
+      var bicim = s.bicim === 'ayni' ? ({ png: 'png', webp: 'webp' }[uzanti(d.dosya.name)] || 'jpg') : s.bicim;
+      if (bicim === 'jpg') { x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); }
+      x.imageSmoothingQuality = 'high';
+      x.translate(c.width / 2, c.height / 2);
+      x.rotate(aci * Math.PI / 180);
+      x.scale(s.cevir === 'yatay' ? -1 : 1, s.cevir === 'dikey' ? -1 : 1);
+      var dw = sw * o, dh = sh * o;
+      x.drawImage(g, sx, sy, sw, sh, -dw / 2, -dh / 2, dw, dh);
+      if (g.close) g.close();
+      var blob = await kanvasBlob(c, TUR[bicim], (+s.kalite) / 100), uz = blob.type === TUR[bicim] ? bicim : (blob.type === 'image/png' ? 'png' : 'jpg');
+      cikti.push({ ad: tabanAd(d.dosya.name) + '_duzenlenmis.' + uz, blob: blob, not: b.w + '×' + b.h + ' → ' + c.width + '×' + c.height + ' · ' + boyut(blob.size) });
+      c.width = c.height = 0;
+    }
+    return cikti;
+  }
+
+  /* ---------- Konum ve cihaz bilgisini sil (EXIF) ---------- */
+  function exifOku(u8) {
+    // JPEG APP1 Exif bölümünden GPS, marka, model ve tarih var mı?
+    var bilgi = { gps: false, cihaz: '', tarih: '' };
+    try {
+      var i = 2;
+      while (i < u8.length - 4 && u8[i] === 0xFF) {
+        var tip = u8[i + 1], uz = (u8[i + 2] << 8) | u8[i + 3];
+        if (tip === 0xE1 && u8[i + 4] === 0x45 && u8[i + 5] === 0x78 && u8[i + 6] === 0x69 && u8[i + 7] === 0x66) {
+          var t = i + 10, le = u8[t] === 0x49, r16 = function (p) { return le ? u8[p] | (u8[p + 1] << 8) : (u8[p] << 8) | u8[p + 1]; }, r32 = function (p) { return le ? (u8[p] | (u8[p + 1] << 8) | (u8[p + 2] << 16) | (u8[p + 3] << 24)) >>> 0 : ((u8[p] << 24) | (u8[p + 1] << 16) | (u8[p + 2] << 8) | u8[p + 3]) >>> 0; };
+          var ifd = t + r32(t + 4), n = r16(ifd), marka = '', model = '';
+          var metin = function (e) { var say = r32(e + 4), ofs = say > 4 ? t + r32(e + 8) : e + 8, s = ''; for (var k = 0; k < say - 1 && k < 64; k++) s += String.fromCharCode(u8[ofs + k]); return s.trim(); };
+          for (var k = 0; k < n; k++) {
+            var e = ifd + 2 + k * 12, etiket = r16(e);
+            if (etiket === 0x8825) bilgi.gps = true;
+            else if (etiket === 0x010F) marka = metin(e);
+            else if (etiket === 0x0110) model = metin(e);
+            else if (etiket === 0x0132) bilgi.tarih = metin(e);
+          }
+          bilgi.cihaz = model.indexOf(marka) === 0 ? model : (marka + ' ' + model).trim();
+          return bilgi;
+        }
+        if (tip === 0xDA) break;
+        i += 2 + uz;
+      }
+    } catch (e) { /* okunamazsa bilgi boş kalır */ }
+    return bilgi;
+  }
+  function jpegTemizle(u8) {
+    var parca = [u8.subarray(0, 2)], i = 2, silinen = 0;
+    while (i < u8.length - 4) {
+      if (u8[i] !== 0xFF) return null;
+      var tip = u8[i + 1];
+      if (tip === 0xDA) { parca.push(u8.subarray(i)); break; }
+      var uz = (u8[i + 2] << 8) | u8[i + 3];
+      var sil = tip === 0xE1 || tip === 0xED || tip === 0xFE || (tip >= 0xE3 && tip <= 0xEF);   // Exif/XMP, IPTC, yorum, diğer uygulama blokları (ICC renk profili APP2 korunur)
+      if (sil) silinen++; else parca.push(u8.subarray(i, i + 2 + uz));
+      i += 2 + uz;
+    }
+    return { blob: new Blob(parca, { type: 'image/jpeg' }), silinen: silinen };
+  }
+  function pngTemizle(u8) {
+    var parca = [u8.subarray(0, 8)], i = 8, silinen = 0, SIL = { tEXt: 1, zTXt: 1, iTXt: 1, eXIf: 1, tIME: 1 };
+    while (i < u8.length) {
+      var uz = ((u8[i] << 24) | (u8[i + 1] << 16) | (u8[i + 2] << 8) | u8[i + 3]) >>> 0, tip = String.fromCharCode(u8[i + 4], u8[i + 5], u8[i + 6], u8[i + 7]);
+      if (SIL[tip]) silinen++; else parca.push(u8.subarray(i, i + 12 + uz));
+      i += 12 + uz;
+      if (tip === 'IEND') break;
+    }
+    return { blob: new Blob(parca, { type: 'image/png' }), silinen: silinen };
+  }
+  async function exifSil(dosyalar, s, ilerle, uyar) {
+    var cikti = [];
+    for (var i = 0; i < dosyalar.length; i++) {
+      var d = dosyalar[i], ad = d.dosya.name, u8 = new Uint8Array(await d.dosya.arrayBuffer()), uz = uzanti(ad), sonuc = null, not = '', bilgi = null;
+      ilerle(ad + ' temizleniyor…', i / dosyalar.length);
+      if (u8[0] === 0xFF && u8[1] === 0xD8) {
+        bilgi = exifOku(u8);
+        if (jpegYon(u8.buffer) > 1) {   // yönlendirme bilgisi silinince fotoğraf yan dönmesin: yönü uygulayarak yeniden kaydet
+          var g = await gorselAc(d.dosya), b = gorselBoyut(g), c = ciz(g, b.w, b.h, true); if (g.close) g.close();
+          sonuc = { blob: await kanvasBlob(c, 'image/jpeg', 0.95), silinen: 1 }; c.width = c.height = 0;
+          not = 'yön uygulanıp yeniden kaydedildi';
+        } else sonuc = jpegTemizle(u8);
+      } else if (u8[0] === 0x89 && u8[1] === 0x50) sonuc = pngTemizle(u8);
+      if (!sonuc) {   // WEBP, HEIC ve diğerleri: yeniden kodlayarak tüm bilgiyi at
+        var g2 = await gorselAc(d.dosya), b2 = gorselBoyut(g2), saydamOlabilir = uz === 'webp' || uz === 'png', c2 = ciz(g2, b2.w, b2.h, !saydamOlabilir); if (g2.close) g2.close();
+        var tur = uz === 'webp' ? 'image/webp' : 'image/jpeg';
+        sonuc = { blob: await kanvasBlob(c2, tur, 0.95), silinen: 1 }; c2.width = c2.height = 0;
+        uz = tur === 'image/webp' ? 'webp' : 'jpg'; not = 'yeniden kaydedildi';
+      }
+      var parcalar = [];
+      if (bilgi && bilgi.gps) parcalar.push('konum bilgisi silindi');
+      if (bilgi && bilgi.cihaz) parcalar.push('cihaz (' + bilgi.cihaz + ') silindi');
+      if (!parcalar.length) parcalar.push(sonuc.silinen ? 'üst veri silindi' : 'silinecek bilgi bulunamadı');
+      if (not) parcalar.push(not);
+      var yeniUz = sonuc.blob.type === 'image/png' ? 'png' : sonuc.blob.type === 'image/webp' ? 'webp' : 'jpg';
+      cikti.push({ ad: tabanAd(ad) + '_temiz.' + yeniUz, blob: sonuc.blob, not: parcalar.join(' · ') });
+    }
+    return cikti;
+  }
+
+  /* ---------- ZIP oluştur / aç ---------- */
+  async function zipOlustur(dosyalar, s, ilerle) {
+    var f = await kutuphane('fflate'), o = {}, adlar = tekilAdlar(dosyalar.map(function (d) { return { ad: d.dosya.name }; })), toplam = 0;
+    var seviye = { normal: 6, hizli: 1, yok: 0 }[s.sikistirma];
+    for (var i = 0; i < dosyalar.length; i++) {
+      ilerle(dosyalar[i].dosya.name + ' ekleniyor…', i / dosyalar.length * 0.8);
+      var u8 = new Uint8Array(await dosyalar[i].dosya.arrayBuffer()); toplam += u8.length;
+      var sikisik = /\.(zip|rar|7z|gz|jpe?g|png|webp|heic|mp[34]|m4a|mov|avi|mkv|docx|xlsx|pptx|pdf)$/i.test(adlar[i]);
+      o[adlar[i]] = [u8, { level: sikisik ? 0 : seviye }];
+    }
+    ilerle('ZIP oluşturuluyor…', 0.85);
+    var z = await new Promise(function (ok, red) { f.zip(o, function (e, v) { if (e) red(e); else ok(v); }); });
+    var ad = guvenliAd(s.ad || 'arsiv').replace(/\.zip$/i, '');
+    return [{ ad: ad + '.zip', blob: new Blob([z], { type: 'application/zip' }), not: dosyalar.length + ' dosya · ' + boyut(toplam) + ' → ' + boyut(z.length) }];
+  }
+  function zipAdCoz(ad) {
+    // UTF-8 bayrağı olmadan yazılmış adlar fflate'te Latin-1 görünür; baytlar geçerli UTF-8 ise düzelt
+    if (!/[\u0080-\u00ff]/.test(ad)) return ad;
+    try { var b = new Uint8Array(Array.prototype.map.call(ad, function (c) { return c.charCodeAt(0) & 255; })); return new TextDecoder('utf-8', { fatal: true }).decode(b); }
+    catch (e) { return ad; }
+  }
+  async function zipAc(dosyalar, s, ilerle, uyar) {
+    var f = await kutuphane('fflate'), cikti = [];
+    for (var i = 0; i < dosyalar.length; i++) {
+      var ad = dosyalar[i].dosya.name, icerik;
+      ilerle(ad + ' açılıyor…', i / dosyalar.length);
+      var zb = new Uint8Array(await dosyalar[i].dosya.arrayBuffer());
+      try { icerik = f.unzipSync(zb); }
+      catch (e) { throw hata(ad + ' açılamadı: dosya bozuk, parola korumalı ya da desteklenmeyen bir sıkıştırma yöntemi kullanıyor.'); }
+      var adlar = Object.keys(icerik).filter(function (k) { return !/\/$/.test(k) && !/(^|\/)(__MACOSX|\.DS_Store)/.test(k); });
+      if (adlar.length > 1000) { uyar(ad + ': ' + adlar.length + ' dosya var; ilk 1000 dosya gösterildi.'); adlar = adlar.slice(0, 1000); }
+      adlar.forEach(function (k) {
+        var tam = zipAdCoz(k), parca = tam.split('/'), kisa = parca.pop();
+        cikti.push({ ad: guvenliAd(kisa) || 'dosya', blob: new Blob([icerik[k]]), not: (parca.length ? parca.join('/') + '/ · ' : '') + boyut(icerik[k].length) });
+      });
+      if (!adlar.length) uyar(ad + ': ZIP boş.');
+    }
+    return cikti;
+  }
+
+  /* ---------- Ses dönüştür (MP4 → MP3 vb.) ---------- */
+  function saniyeCoz(v) {
+    var s = String(v || '').trim().replace(',', '.');
+    if (!s) return null;
+    var p = s.split(':').map(Number);
+    if (p.some(isNaN)) throw hata('Süre anlaşılamadı: "' + v + '". Örnek: 90 ya da 1:30');
+    return p.reduce(function (t, x) { return t * 60 + x; }, 0);
+  }
+  function wavYap(kanallar, hiz) {
+    var n = kanallar[0].length, k = kanallar.length, buf = new ArrayBuffer(44 + n * k * 2), v = new DataView(buf), p = 0;
+    var yaz = function (s) { for (var i = 0; i < s.length; i++) v.setUint8(p++, s.charCodeAt(i)); };
+    yaz('RIFF'); v.setUint32(p, 36 + n * k * 2, true); p += 4; yaz('WAVE'); yaz('fmt '); v.setUint32(p, 16, true); p += 4;
+    v.setUint16(p, 1, true); p += 2; v.setUint16(p, k, true); p += 2; v.setUint32(p, hiz, true); p += 4; v.setUint32(p, hiz * k * 2, true); p += 4; v.setUint16(p, k * 2, true); p += 2; v.setUint16(p, 16, true); p += 2;
+    yaz('data'); v.setUint32(p, n * k * 2, true); p += 4;
+    for (var i = 0; i < n; i++) for (var c = 0; c < k; c++) { var x = Math.max(-1, Math.min(1, kanallar[c][i])); v.setInt16(p, x < 0 ? x * 0x8000 : x * 0x7FFF, true); p += 2; }
+    return new Blob([buf], { type: 'audio/wav' });
+  }
+  function mp3Kodla(sol, sag, hiz, kbps, ilerle) {
+    return new Promise(function (ok, red) {
+      var w = new Worker(LIB + 'ses-isci.js');
+      w.onmessage = function (e) {
+        if (e.data.ilerleme != null) { ilerle(e.data.ilerleme); return; }
+        w.terminate();
+        if (e.data.ok) ok(e.data.blob); else red(hata('MP3 kodlanamadı: ' + e.data.hata));
+      };
+      w.onerror = function () { w.terminate(); red(hata('MP3 kodlayıcı yüklenemedi. İnternet bağlantınızı kontrol edip yeniden deneyin.')); };
+      var aktar = [sol.buffer]; if (sag) aktar.push(sag.buffer);
+      w.postMessage({ sol: sol, sag: sag, hiz: hiz, kbps: kbps }, aktar);
+    });
+  }
+  async function sesDonustur(dosyalar, s, ilerle, uyar) {
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) throw hata('Tarayıcınız ses işlemeyi desteklemiyor. Güncel Chrome, Edge, Firefox ya da Safari kullanın.');
+    var bas = saniyeCoz(s.bas), bit = saniyeCoz(s.bit), cikti = [];
+    for (var i = 0; i < dosyalar.length; i++) {
+      var d = dosyalar[i], ad = d.dosya.name, pay = 1 / dosyalar.length;
+      if (d.dosya.size > 400 * 1048576) throw hata(ad + ': dosya çok büyük (' + boyut(d.dosya.size) + '). Tarayıcıda en fazla 400 MB işlenebilir.');
+      ilerle(ad + ' çözülüyor…', i * pay + 0.05 * pay);
+      var ctx, ses;
+      try { ctx = new Ctx({ sampleRate: 44100 }); } catch (e) { ctx = new Ctx(); }
+      try { ses = await ctx.decodeAudioData(await d.dosya.arrayBuffer()); }
+      catch (e) { ctx.close && ctx.close(); throw hata(ad + ': ses çözülemedi. Dosyada ses kanalı olmayabilir ya da bu biçim tarayıcınızda desteklenmiyor olabilir.'); }
+      ctx.close && ctx.close();
+      var hiz = ses.sampleRate, n = ses.length, a = bas != null ? Math.floor(bas * hiz) : 0, b = bit != null ? Math.floor(bit * hiz) : n;
+      a = Math.max(0, Math.min(a, n)); b = Math.max(a, Math.min(b, n));
+      if (b - a < hiz * 0.05) throw hata(ad + ': seçilen aralıkta ses yok. Başlangıç ve bitiş sürelerini kontrol edin (ses ' + Math.round(n / hiz) + ' saniye).');
+      var sol = ses.getChannelData(0).slice(a, b), sag = ses.numberOfChannels > 1 ? ses.getChannelData(1).slice(a, b) : null;
+      if (s.kanal === 'mono' && sag) { for (var k = 0; k < sol.length; k++) sol[k] = (sol[k] + sag[k]) / 2; sag = null; }
+      var sure = (b - a) / hiz, dk = Math.floor(sure / 60), sn = Math.round(sure % 60), sureMetin = dk + ':' + (sn < 10 ? '0' : '') + sn;
+      var blob;
+      if (s.bicim === 'wav') { ilerle(ad + ' WAV yazılıyor…', i * pay + 0.6 * pay); blob = wavYap(sag ? [sol, sag] : [sol], hiz); }
+      else blob = await mp3Kodla(sol, sag, hiz, +s.kbps, function (o) { ilerle(ad + ' MP3’e kodlanıyor… %' + Math.round(o * 100), i * pay + (0.15 + 0.85 * o) * pay); });
+      cikti.push({ ad: tabanAd(ad) + '.' + (s.bicim === 'wav' ? 'wav' : 'mp3'), blob: blob, not: sureMetin + ' · ' + boyut(blob.size) });
+    }
+    return cikti;
+  }
+
   /* ================= Dönüşüm tanımları ================= */
   var EXCEL = '.xlsx,.xlsm,.xls,.ods';
   var GORSEL = '.jpg,.jpeg,.png,.webp,.gif,.bmp,.heic,.heif,.avif';
@@ -1019,24 +1729,154 @@
         { ad: 'bicim', etiket: 'Biçim', tur: 'secim', secenekler: [['jpg', 'JPG'], ['png', 'PNG'], ['webp', 'WEBP']] },
         { ad: 'enBuyuk', etiket: 'En uzun kenar', tur: 'secim', secenekler: [['0', 'Orijinal'], ['3840', '3840 px'], ['2560', '2560 px'], ['1920', '1920 px'], ['1280', '1280 px'], ['800', '800 px']] },
         { ad: 'kalite', etiket: 'Kalite', tur: 'aralik', vars: 85, min: 40, max: 100, goster: { bicim: ['jpg', 'webp'] } }]
+    }    ,
+    'pdf-sikistir': {
+      baslik: 'PDF sıkıştır', aciklama: 'PDF dosyasının boyutunu küçültür. Otomatik seviye dosyaya en uygun yöntemi seçer: metin ağırlıklı PDF’lerde metni korur, taranmış ve fotoğraflı PDF’lerde sayfaları görsel olarak yeniden sıkıştırır.',
+      kabul: '.pdf', kabulMetin: 'PDF', coklu: true, dugme: 'Sıkıştır', calis: pdfSikistir,
+      secenekler: [{ ad: 'seviye', etiket: 'Seviye', tur: 'secim', secenekler: [['oto', 'Otomatik (önerilen)'], ['hafif', 'Hafif (metin seçilebilir kalır)'], ['orta', 'Orta (150 dpi)'], ['guclu', 'Güçlü (110 dpi)'], ['en', 'En küçük (80 dpi)']] }]
+    },
+    'pdf-word': {
+      baslik: 'PDF → Word / metin', aciklama: 'PDF’teki metni düzenlenebilir Word (.docx) belgesine ya da düz metne (.txt) aktarır. Başlıklar ve paragraflar korunur.',
+      kabul: '.pdf', kabulMetin: 'PDF', coklu: true, dugme: 'Dönüştür', calis: pdfWord,
+      secenekler: [{ ad: 'bicim', etiket: 'Biçim', tur: 'secim', secenekler: [['docx', 'Word (.docx)'], ['txt', 'Düz metin (.txt)']] }]
+    },
+    'pdf-numara': {
+      baslik: 'Sayfa numarası ve filigran', aciklama: 'PDF sayfalarına numara ve isteğe bağlı olarak “TASLAK”, “GİZLİ” gibi bir filigran ekler. Türkçe karakterler desteklenir.',
+      kabul: '.pdf', kabulMetin: 'PDF', coklu: true, dugme: 'Ekle', calis: pdfNumaraFiligran,
+      secenekler: [
+        { ad: 'numara', etiket: 'Sayfa numarası ekle', tur: 'onay', vars: true },
+        { ad: 'bicim', etiket: 'Biçim', tur: 'secim', secenekler: [['sade', '1'], ['bolu', '1 / 10'], ['sayfa', 'Sayfa 1'], ['sayfabolu', 'Sayfa 1 / 10']], goster: { numara: true } },
+        { ad: 'konum', etiket: 'Konum', tur: 'secim', secenekler: [['orta', 'Ortada'], ['sag', 'Sağda'], ['sol', 'Solda']], goster: { numara: true } },
+        { ad: 'ust', etiket: 'Sayfanın üstüne yaz', tur: 'onay', vars: false, goster: { numara: true } },
+        { ad: 'baslangic', etiket: 'İlk numara', tur: 'metin', vars: '1', goster: { numara: true } },
+        { ad: 'filigran', etiket: 'Filigran metni (boş bırakılabilir)', tur: 'metin', vars: '', yer: 'ör. TASLAK' },
+        { ad: 'yon', etiket: 'Filigran yönü', tur: 'secim', secenekler: [['capraz', 'Çapraz'], ['yatay', 'Yatay']] },
+        { ad: 'renk', etiket: 'Filigran rengi', tur: 'secim', secenekler: [['gri', 'Gri'], ['kirmizi', 'Kırmızı']] },
+        { ad: 'opaklik', etiket: 'Filigran yoğunluğu (%)', tur: 'aralik', vars: 20, min: 5, max: 60 }]
+    },
+    'pdf-sirala': {
+      baslik: 'PDF sayfa sırala', aciklama: 'Sayfaları sürükleyerek ya da oklarla yeniden sıralayın; yeni sırayla kaydedin.',
+      kabul: '.pdf', kabulMetin: 'PDF', coklu: false, duzen: true, sirala: true, dugme: 'Yeni sırayla kaydet', calis: pdfSirala,
+      secenekler: []
+    },
+    'pdf-imza': {
+      baslik: 'PDF’e imza ya da kaşe ekle', aciklama: 'Taranmış imzanızı, kaşenizi ya da logonuzu PDF sayfalarına yerleştirir. Beyaz arka plan otomatik olarak saydam yapılabilir.',
+      kabul: '.pdf,.png,.jpg,.jpeg,.webp', kabulMetin: 'Bir PDF ve bir görsel (PNG, JPG)', coklu: true, enAz: 2, dugme: 'Ekle', calis: pdfImza,
+      secenekler: [
+        { ad: 'sayfa', etiket: 'Sayfalar', tur: 'secim', secenekler: [['son', 'Son sayfa'], ['ilk', 'İlk sayfa'], ['tum', 'Tüm sayfalar'], ['aralik', 'Belirli sayfalar']] },
+        { ad: 'aralik', etiket: 'Sayfa aralığı', tur: 'metin', vars: '', yer: 'ör. 1, 3-5', goster: { sayfa: 'aralik' } },
+        { ad: 'konum', etiket: 'Konum', tur: 'secim', secenekler: [['sag-alt', 'Sağ alt'], ['sol-alt', 'Sol alt'], ['orta-alt', 'Alt orta'], ['sag-ust', 'Sağ üst'], ['sol-ust', 'Sol üst'], ['orta', 'Sayfa ortası']] },
+        { ad: 'genislik', etiket: 'Genişlik (sayfanın %’si)', tur: 'aralik', vars: 25, min: 8, max: 70 },
+        { ad: 'saydam', etiket: 'Beyaz arka planı saydam yap', tur: 'onay', vars: true }]
+    },
+    'excel-birlestir': {
+      baslik: 'Excel birleştir', aciklama: 'Birden fazla Excel ya da CSV dosyasını tek dosyada toplar: ya her tablo ayrı sayfaya ya da hepsi başlıklarına göre tek tabloda alt alta.',
+      kabul: EXCEL + ',.csv,.tsv', kabulMetin: 'XLSX, XLS, ODS, CSV', coklu: true, sirali: true, sayfaSec: true, dugme: 'Birleştir', calis: excelBirlestir,
+      secenekler: [
+        { ad: 'yontem', etiket: 'Yöntem', tur: 'secim', secenekler: [['alt', 'Tek tabloda alt alta (başlıklara göre)'], ['sayfa', 'Her tablo ayrı çalışma sayfası']] },
+        { ad: 'baslik', etiket: 'İlk satır başlık', tur: 'onay', vars: true, goster: { yontem: 'alt' } },
+        { ad: 'kaynak', etiket: '“Kaynak” sütunu ekle (hangi dosyadan geldiği)', tur: 'onay', vars: true, goster: { yontem: 'alt' } },
+        { ad: 'cikti', etiket: 'Çıktı', tur: 'secim', secenekler: [['xlsx', 'Excel (.xlsx)'], ['csv', 'CSV']], goster: { yontem: 'alt' } },
+        { ad: 'ad', etiket: 'Dosya adı', tur: 'metin', vars: 'birlesik', yer: 'birlesik' }]
+    },
+    'excel-bol': {
+      baslik: 'Excel böl', aciklama: 'Bir Excel dosyasını çalışma sayfalarına, bir sütundaki değerlere (ör. il, şube) ya da belirli satır sayısına göre ayrı dosyalara böler.',
+      kabul: EXCEL + ',.csv,.tsv', kabulMetin: 'XLSX, XLS, ODS, CSV', coklu: false, sayfaSec: true, dugme: 'Böl', calis: excelBol,
+      secenekler: [
+        { ad: 'yontem', etiket: 'Bölme şekli', tur: 'secim', secenekler: [['sutun', 'Bir sütundaki değere göre'], ['sayfa', 'Her çalışma sayfası ayrı dosya'], ['satir', 'Belirli satır sayısına göre']] },
+        { ad: 'sutun', etiket: 'Sütun (başlık adı ya da harfi)', tur: 'metin', vars: '', yer: 'ör. İl ya da B', goster: { yontem: 'sutun' } },
+        { ad: 'satir', etiket: 'Her dosyadaki satır sayısı', tur: 'metin', vars: '1000', goster: { yontem: 'satir' } },
+        { ad: 'cikti', etiket: 'Çıktı', tur: 'secim', secenekler: [['xlsx', 'Excel (.xlsx)'], ['csv', 'CSV']] }]
+    },
+    'json': {
+      baslik: 'JSON ↔ Excel / CSV', aciklama: 'JSON dosyalarını Excel ya da CSV tablosuna, Excel ve CSV tablolarını JSON’a çevirir. İç içe alanlar “adres.il” gibi sütunlara açılır.',
+      kabul: '.json,' + EXCEL + ',.csv,.tsv', kabulMetin: 'JSON, XLSX, XLS, CSV', coklu: true, sayfaSec: true, dugme: 'Dönüştür', calis: jsonDonustur,
+      secenekler: [
+        { ad: 'hedef', etiket: 'JSON dosyaları için hedef', tur: 'secim', secenekler: [['xlsx', 'Excel (.xlsx)'], ['csv', 'CSV']] },
+        { ad: 'yapi', etiket: 'Tablolar için JSON yapısı', tur: 'secim', secenekler: [['nesne', 'Nesne listesi (başlıklar alan adı)'], ['dizi', 'Satır dizileri']] },
+        { ad: 'girinti', etiket: 'Okunaklı (girintili) JSON', tur: 'onay', vars: true }]
+    },
+    'word-metin': {
+      baslik: 'Word → metin / HTML', aciklama: 'Word (.docx) belgesini düz metne, web sayfasına (HTML) ya da Markdown’a çevirir.',
+      kabul: '.docx,.doc', kabulMetin: 'DOCX', coklu: true, dugme: 'Dönüştür', calis: wordMetin,
+      secenekler: [
+        { ad: 'bicim', etiket: 'Biçim', tur: 'secim', secenekler: [['txt', 'Düz metin (.txt)'], ['html', 'Web sayfası (.html)'], ['md', 'Markdown (.md)']] },
+        { ad: 'gorsel', etiket: 'Görselleri HTML’in içine göm', tur: 'onay', vars: true, goster: { bicim: 'html' } }]
+    },
+    'gorsel-kolaj': {
+      baslik: 'Görsel birleştir / kolaj', aciklama: 'Birden fazla görseli yan yana, alt alta ya da ızgara halinde tek görselde birleştirir. Sırayı oklarla değiştirebilirsiniz.',
+      kabul: GORSEL, kabulMetin: 'JPG, PNG, WEBP, HEIC, GIF, BMP', coklu: true, sirali: true, enAz: 2, dugme: 'Birleştir', calis: gorselKolaj,
+      secenekler: [
+        { ad: 'duzen', etiket: 'Düzen', tur: 'secim', secenekler: [['yatay', 'Yan yana'], ['dikey', 'Alt alta'], ['izgara', 'Izgara']] },
+        { ad: 'bosluk', etiket: 'Aralık', tur: 'secim', secenekler: [['0', 'Yok'], ['10', 'İnce'], ['30', 'Orta'], ['60', 'Geniş']] },
+        { ad: 'zemin', etiket: 'Zemin', tur: 'secim', secenekler: [['beyaz', 'Beyaz'], ['siyah', 'Siyah'], ['saydam', 'Saydam (PNG)']] },
+        { ad: 'enBuyuk', etiket: 'En uzun kenar', tur: 'secim', secenekler: [['4000', '4000 px'], ['0', 'Sınırsız'], ['2000', '2000 px'], ['1200', '1200 px']] },
+        { ad: 'bicim', etiket: 'Biçim', tur: 'secim', secenekler: [['jpg', 'JPG'], ['png', 'PNG']] }]
+    },
+    'gorsel-duzenle': {
+      baslik: 'Kırp, döndür, yeniden boyutlandır', aciklama: 'Görselleri döndürür, aynalar, ortadan seçtiğiniz orana kırpar ve boyutlandırır. Birden fazla görsele aynı ayar uygulanır.',
+      kabul: GORSEL, kabulMetin: 'JPG, PNG, WEBP, HEIC, GIF, BMP', coklu: true, dugme: 'Uygula', calis: gorselDuzenle,
+      secenekler: [
+        { ad: 'dondur', etiket: 'Döndür', tur: 'secim', secenekler: [['0', 'Döndürme'], ['90', '90° sağa'], ['270', '90° sola'], ['180', '180°']] },
+        { ad: 'cevir', etiket: 'Aynala', tur: 'secim', secenekler: [['yok', 'Yok'], ['yatay', 'Yatay'], ['dikey', 'Dikey']] },
+        { ad: 'kirp', etiket: 'Kırp (ortadan)', tur: 'secim', secenekler: [['yok', 'Kırpma'], ['1:1', 'Kare 1:1'], ['4:3', '4:3'], ['3:4', '3:4'], ['16:9', '16:9'], ['9:16', '9:16 (hikâye)'], ['3:2', '3:2'], ['2:3', '2:3']] },
+        { ad: 'enBuyuk', etiket: 'En uzun kenar', tur: 'secim', secenekler: [['0', 'Orijinal'], ['3840', '3840 px'], ['2560', '2560 px'], ['1920', '1920 px'], ['1280', '1280 px'], ['1080', '1080 px'], ['800', '800 px'], ['500', '500 px']] },
+        { ad: 'bicim', etiket: 'Biçim', tur: 'secim', secenekler: [['ayni', 'Aynı biçim'], ['jpg', 'JPG'], ['png', 'PNG'], ['webp', 'WEBP']] },
+        { ad: 'kalite', etiket: 'Kalite', tur: 'aralik', vars: 90, min: 40, max: 100, goster: { bicim: ['ayni', 'jpg', 'webp'] } }]
+    },
+    'exif-sil': {
+      baslik: 'Konum ve cihaz bilgisini sil', aciklama: 'Fotoğraflardaki konum (GPS), telefon modeli, çekim tarihi gibi gizli bilgileri siler. JPG ve PNG’de görüntü yeniden sıkıştırılmaz, kalite değişmez.',
+      kabul: '.jpg,.jpeg,.png,.webp,.heic,.heif', kabulMetin: 'JPG, PNG, WEBP, HEIC', coklu: true, dugme: 'Bilgileri sil', calis: exifSil,
+      secenekler: []
+    },
+    'zip-olustur': {
+      baslik: 'ZIP oluştur', aciklama: 'Seçtiğiniz dosyaları tek bir ZIP arşivinde toplar. Türkçe dosya adları korunur.',
+      kabul: '*', kabulMetin: 'Her türlü dosya', coklu: true, dugme: 'ZIP oluştur', calis: zipOlustur,
+      secenekler: [
+        { ad: 'ad', etiket: 'Arşiv adı', tur: 'metin', vars: 'arsiv', yer: 'arsiv' },
+        { ad: 'sikistirma', etiket: 'Sıkıştırma', tur: 'secim', secenekler: [['normal', 'Normal'], ['hizli', 'Hızlı'], ['yok', 'Sıkıştırmadan (yalnızca topla)']] }]
+    },
+    'zip-ac': {
+      baslik: 'ZIP aç', aciklama: 'ZIP arşivinin içindeki dosyaları listeler; dilediğinizi tek tek indirebilirsiniz.',
+      kabul: '.zip', kabulMetin: 'ZIP', coklu: true, dugme: 'Aç', calis: zipAc,
+      secenekler: []
+    },
+    'ses': {
+      baslik: 'Ses dönüştür (MP4 → MP3)', aciklama: 'Videodaki sesi MP3 olarak çıkarır; M4A, WAV, OGG, WEBM ve diğer ses dosyalarını MP3 ya da WAV’a çevirir. İsterseniz belirli bir bölümünü kesip alabilirsiniz.',
+      kabul: '.mp4,.m4a,.mov,.mp3,.wav,.ogg,.oga,.opus,.webm,.weba,.aac,.flac,.3gp', kabulMetin: 'MP4, MOV, M4A, MP3, WAV, OGG, WEBM, AAC, FLAC', coklu: true, dugme: 'Dönüştür', calis: sesDonustur,
+      secenekler: [
+        { ad: 'bicim', etiket: 'Biçim', tur: 'secim', secenekler: [['mp3', 'MP3'], ['wav', 'WAV (sıkıştırmasız)']] },
+        { ad: 'kbps', etiket: 'Kalite', tur: 'secim', secenekler: [['192', '192 kbps (önerilen)'], ['320', '320 kbps (en yüksek)'], ['128', '128 kbps'], ['96', '96 kbps (konuşma)']], goster: { bicim: 'mp3' } },
+        { ad: 'kanal', etiket: 'Kanal', tur: 'secim', secenekler: [['ayni', 'Aynı (stereo ise stereo)'], ['mono', 'Mono']] },
+        { ad: 'bas', etiket: 'Başlangıç (isteğe bağlı)', tur: 'metin', vars: '', yer: 'ör. 0:30' },
+        { ad: 'bit', etiket: 'Bitiş (isteğe bağlı)', tur: 'metin', vars: '', yer: 'ör. 2:15' }]
     }
+
   };
 
   /* ================= Arayüz ================= */
   var nav = kok.querySelector('.d-kisayollar');
+  // Telefonda 24 işlemlik menü araca ulaşmayı zorlaştırmasın: açılır-kapanır seçici
+  var menuDugme = el('button', { type: 'button', class: 'd-menu-dugme', 'aria-expanded': 'false', 'aria-controls': 'd-kisayollar' });
+  nav.id = 'd-kisayollar';
+  nav.parentNode.insertBefore(menuDugme, nav);
+  function menuAc(acik) { menuDugme.setAttribute('aria-expanded', acik ? 'true' : 'false'); nav.classList.toggle('is-acik', acik); }
+  menuDugme.addEventListener('click', function () { menuAc(menuDugme.getAttribute('aria-expanded') !== 'true'); });
   var alan = kok.querySelector('.d-alan');
   var etkin = null, sayac = 0;
 
   function ac(id, odak) {
     if (!D[id]) id = 'excel-pdf';
     var spec = D[id];
+    menuDugme.replaceChildren(el('span', { class: 'd-not', text: 'İşlem' }), el('b', { text: spec.baslik }), el('span', { class: 'd-menu-ok', 'aria-hidden': 'true', text: '▾' }));
+    menuAc(false);
     nav.querySelectorAll('a').forEach(function (a) {
       if (a.getAttribute('data-d') === id) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     if (etkin && etkin.sonucUrl) etkin.sonucUrl.forEach(URL.revokeObjectURL);
     etkin = { id: id, spec: spec, dosyalar: [], sonucUrl: [], calisiyor: false };
 
-    var girdi = el('input', { type: 'file', accept: spec.kabul, multiple: spec.coklu ? true : null, class: 'd-gizli', tabindex: '-1', 'aria-hidden': 'true' });
+    var girdi = el('input', { type: 'file', accept: spec.kabul === '*' ? null : spec.kabul, multiple: spec.coklu ? true : null, class: 'd-gizli', tabindex: '-1', 'aria-hidden': 'true' });
     var birak = el('div', { class: 'd-birak', role: 'button', tabindex: '0', 'aria-label': 'Dosya seç ya da buraya bırak' },
       el('strong', { text: spec.coklu ? 'Dosyaları buraya bırakın' : 'Dosyayı buraya bırakın' }),
       el('span', null, 'ya da ', el('u', { text: 'bilgisayarınızdan seçin' })),
@@ -1090,11 +1930,11 @@
     function dosyaEkle(listeF) {
       var kabul = spec.kabul.split(','), red = [];
       Array.prototype.forEach.call(listeF, function (f) {
-        if (kabul.indexOf('.' + uzanti(f.name)) < 0) { red.push(f.name); return; }
+        if (spec.kabul !== '*' && kabul.indexOf('.' + uzanti(f.name)) < 0) { red.push(f.name); return; }
         if (!spec.coklu) etkin.dosyalar = [];
         var d = { no: ++sayac, dosya: f };
         etkin.dosyalar.push(d);
-        if (spec.sayfaSec && !/^(csv|tsv|txt)$/.test(uzanti(f.name))) sayfaListesi(d);
+        if (spec.sayfaSec && /^(xlsx|xlsm|xls|ods)$/.test(uzanti(f.name))) sayfaListesi(d);
         if (spec.duzen) duzenYukle(d);
       });
       durum.textContent = red.length ? red.join(', ') + ' bu dönüşümde desteklenmiyor (' + spec.kabulMetin + ' bekleniyor).' : '';
@@ -1115,9 +1955,51 @@
         var pdf = await pdfjsAc(await d.dosya.arrayBuffer(), d.dosya.name);
         if (etkin.dosyalar[0] !== d) return;
         var n = pdf.numPages;
-        d.duzen = { sayfalar: Array.from({ length: n }, function (_, k) { return { no: k + 1, secili: true, dondur: 0 }; }) };
-        duzenCiz(d, pdf);
+        d.duzen = { sayfalar: Array.from({ length: n }, function (_, k) { return { no: k + 1, secili: true, dondur: 0 }; }), sira: Array.from({ length: n }, function (_, k) { return k; }) };
+        if (spec.sirala) siralaCiz(d, pdf); else duzenCiz(d, pdf);
       } catch (e) { duzen.replaceChildren(el('p', { class: 'd-hata', text: e.message })); d.hata = e.message; ciz_(); }
+    }
+    function siralaCiz(d, pdf) {
+      var dz = d.duzen, n = dz.sira.length, surukle = null;
+      var izgara = el('div', { class: 'd-izgara d-izgara--sira' }), kucukler = [];
+      for (var k = 0; k < n; k++) kucukler.push(el('canvas', { class: 'd-kucuk', width: 1, height: 1, 'aria-hidden': 'true' }));
+      function tasi(i, j) { if (j < 0 || j >= n || i === j) return; var v = dz.sira.splice(i, 1)[0]; dz.sira.splice(j, 0, v); yenile(); }
+      function yenile() {
+        izgara.replaceChildren();
+        dz.sira.forEach(function (kaynak, i) {
+          var fig = el('figure', { class: 'is-secili', draggable: 'true', 'data-i': i },
+            el('div', { class: 'd-kucuk-kap' }, kucukler[kaynak]),
+            el('figcaption', null,
+              el('button', { type: 'button', class: 'd-dondur', 'aria-label': (i + 1) + '. sırayı sola taşı', text: '←', disabled: i === 0 ? true : null, onclick: function () { tasi(i, i - 1); } }),
+              el('span', { class: 'd-sira-no', text: (i + 1) + (kaynak !== i ? ' (s.' + (kaynak + 1) + ')' : '') }),
+              el('button', { type: 'button', class: 'd-dondur', 'aria-label': (i + 1) + '. sırayı sağa taşı', text: '→', disabled: i === n - 1 ? true : null, onclick: function () { tasi(i, i + 1); } })));
+          fig.addEventListener('dragstart', function (e) { surukle = i; fig.classList.add('is-surukleniyor'); e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', String(i)); } catch (x) { /* yok */ } });
+          fig.addEventListener('dragend', function () { fig.classList.remove('is-surukleniyor'); surukle = null; });
+          fig.addEventListener('dragover', function (e) { if (surukle !== null) { e.preventDefault(); e.stopPropagation(); fig.classList.add('is-hedef'); } });
+          fig.addEventListener('dragleave', function () { fig.classList.remove('is-hedef'); });
+          fig.addEventListener('drop', function (e) { if (surukle === null) return; e.preventDefault(); e.stopPropagation(); fig.classList.remove('is-hedef'); tasi(surukle, i); });
+          izgara.appendChild(fig);
+        });
+        ozet.textContent = n + ' sayfa' + (dz.sira.some(function (v, k) { return v !== k; }) ? ' · sıra değişti' : '');
+      }
+      var ozet = el('span', { class: 'd-not' });
+      var arac = el('div', { class: 'd-duzen-arac' },
+        el('button', { type: 'button', class: 'd-ikincil', text: 'Sırayı tersine çevir', onclick: function () { dz.sira.reverse(); yenile(); } }),
+        el('button', { type: 'button', class: 'd-ikincil', text: 'Baştaki sıraya dön', onclick: function () { dz.sira.sort(function (a, b) { return a - b; }); yenile(); } }),
+        el('span', { class: 'd-not', text: 'Sayfaları sürükleyip bırakın ya da oklarla taşıyın.' }), ozet);
+      duzen.replaceChildren(arac, izgara);
+      yenile(); ciz_();
+      (async function () {
+        for (var i = 0; i < Math.min(n, 400); i++) {
+          if (etkin.dosyalar[0] !== d) return;
+          try {
+            var sayfa = await pdf.getPage(i + 1), vp0 = sayfa.getViewport({ scale: 1 }), vp = sayfa.getViewport({ scale: 220 / Math.max(vp0.width, vp0.height) });
+            var cv = kucukler[i]; cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+            var x = cv.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, cv.width, cv.height);
+            await sayfa.render({ canvasContext: x, viewport: vp }).promise; sayfa.cleanup();
+          } catch (e) { /* küçük resim çizilemezse numara yeterli */ }
+        }
+      })();
     }
     function duzenCiz(d, pdf) {
       var dz = d.duzen, n = dz.sayfalar.length;

@@ -637,3 +637,11 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+==================================================================
+lamejs 1.2.1 (lame.min.js) — MP3 kodlayıcı, LAME projesinin JavaScript aktarımı
+Kaynak: https://github.com/zhuker/lamejs
+Lisans: GNU Lesser General Public License v3.0 (LGPL-3.0)
+Dosya değiştirilmeden, ayrı bir dosya olarak kullanılır; dilediğiniz sürümüyle değiştirebilirsiniz.
+Lisans metni: https://www.gnu.org/licenses/lgpl-3.0.txt
+==================================================================

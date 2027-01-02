@@ -258,8 +258,8 @@ window.SITE = {
     {
       key: "donusturucu", icon: "donustur",
       title: { tr: "Dosya Dönüştürücü", en: "File Converter" },
-      desc: { tr: "Excel'i ve Word'ü PDF'e çevirme, PDF birleştirme, bölme ve döndürme, CSV ve görsel dönüşümleri. Dosyalar sunucuya yüklenmez; dönüştürme tarayıcıda yapılır.", en: "Convert Excel and Word to PDF; merge, split and rotate PDFs; CSV and image conversions. Files are never uploaded; everything runs in the browser." },
-      tags: ["Excel → PDF", "PDF birleştir", "9 dönüşüm"],
+      desc: { tr: "PDF birleştirme, sıkıştırma, sıralama ve imza ekleme; Excel ve Word'ü PDF'e, PDF'i Word'e çevirme; Excel birleştirip bölme; görsel kırpma ve birleştirme; MP4'ten MP3'e ses. Dosyalar sunucuya yüklenmez; işlemler tarayıcıda yapılır.", en: "Merge, compress, reorder and sign PDFs; convert Excel and Word to PDF and PDF to Word; merge and split Excel files; crop and combine images; extract MP3 from MP4. Files are never uploaded; everything runs in the browser." },
+      tags: ["PDF sıkıştır", "Excel birleştir", "MP4 → MP3", "24 işlem"],
       href: "araclar/dosya-donusturucu/",
       cta: { tr: "Aracı aç", en: "Open the tool" }
     }

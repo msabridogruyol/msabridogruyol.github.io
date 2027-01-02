@@ -236,7 +236,9 @@ function jsArac(a, kanonik, diger, dizin) {
   };
   const sss = { '@type': 'FAQPage', '@id': kanonik + '#sss', mainEntity: a.sss.map(q => ({ '@type': 'Question', name: q[0], acceptedAnswer: { '@type': 'Answer', text: q[1] } })) };
   const ld = { '@context': 'https://schema.org', '@graph': [app, sss] };
-  const kis = a.donusumler.map(d => `  <a href="#${d.id}" data-d="${d.id}"><span class="d-bicim">${d.bicim.map((b, k) => (k ? '<s aria-hidden="true">→</s>' : '') + `<i data-b="${b[0]}">${esc(b[1])}</i>`).join('')}</span><b>${esc(d.ad)}</b></a>`).join('\n');
+  const kisa = d => `  <a href="#${d.id}" data-d="${d.id}"><span class="d-bicim">${d.bicim.map((b, k) => (k ? '<s aria-hidden="true">→</s>' : '') + `<i data-b="${b[0]}">${esc(b[1])}</i>`).join('')}</span><b>${esc(d.ad)}</b></a>`;
+  const gruplar = [...new Set(a.donusumler.map(d => d.grup || 'Diğer'))];
+  const kis = gruplar.map(g => `<div class="d-grup" role="group" aria-label="${esc(g)}"><h3>${esc(g)}</h3><div class="d-grup-izgara">\n${a.donusumler.filter(d => (d.grup || 'Diğer') === g).map(kisa).join('\n')}\n</div></div>`).join('\n');
   const govde = `<main class="a-wrap" id="main">
 <p class="a-ust"><a href="../">Araçlar</a> · Ücretsiz · Tarayıcıda çalışır</p>
 <h1>${esc(a.ad)}</h1>
@@ -252,9 +254,7 @@ ${kis}
 </section>
 
 <h2>Neler yapabilirsiniz?</h2>
-<ul class="a-testler">
-${a.donusumler.map(d => `  <li><b><a href="${d.sayfa ? d.sayfa.yol + '/' : '#' + d.id}">${esc(d.sayfa ? d.sayfa.h1 : d.ad)}</a></b><span>${esc(d.aciklama)}</span></li>`).join('\n')}
-</ul>
+${gruplar.map(g => `<h3>${esc(g)}</h3>\n<ul class="a-testler">\n${a.donusumler.filter(d => (d.grup || 'Diğer') === g).map(d => `  <li><b><a href="${d.sayfa ? d.sayfa.yol + '/' : '#' + d.id}">${esc(d.sayfa ? d.sayfa.h1 : d.ad)}</a></b><span>${esc(d.aciklama)}</span></li>`).join('\n')}\n</ul>`).join('\n')}
 
 <h2>Nasıl çalışır?</h2>
 <ul class="a-liste">

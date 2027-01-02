@@ -77,6 +77,27 @@ function tablo(ws, trTarih) {
   return { satirlar: satirlar, sayisal: sayisal, birlesik: birlesik, genislik: genislik, kesildi: kesildi };
 }
 
+// Ham değerler: sayılar sayı, tarihler seri numarası (konumları 'tarihler' listesinde) olarak döner.
+function ham(ws, ad) {
+  var r = aralik(ws), aoa = [], tarihler = [];
+  if (!r) return { ad: ad, aoa: aoa, tarihler: tarihler, kesildi: false };
+  var kesildi = false;
+  if (r.e.r - r.s.r + 1 > EN_FAZLA_SATIR * 4) { r.e.r = r.s.r + EN_FAZLA_SATIR * 4 - 1; kesildi = true; }
+  for (var R = r.s.r; R <= r.e.r; R++) {
+    var s = [];
+    for (var C = r.s.c; C <= r.e.c; C++) {
+      var c = ws[XLSX.utils.encode_cell({ r: R, c: C })];
+      if (!c || c.v == null) { s.push(''); continue; }
+      if (tarihMi(c)) { tarihler.push([R - r.s.r, C - r.s.c, c.v % 1 !== 0]); s.push(c.v); }
+      else if (c.t === 'n' || c.t === 'b') s.push(c.v);
+      else if (c.t === 'e') s.push(hucreMetni(c));
+      else s.push(String(c.v));
+    }
+    aoa.push(s);
+  }
+  return { ad: ad, aoa: aoa, tarihler: tarihler, kesildi: kesildi };
+}
+
 function csvAlan(v, ayrac) {
   if (v === '' || v == null) return '';
   if (v.indexOf(ayrac) >= 0 || v.indexOf('"') >= 0 || v.indexOf('\n') >= 0 || v.indexOf('\r') >= 0) return '"' + v.replace(/"/g, '""') + '"';
@@ -146,6 +167,7 @@ self.onmessage = function (e) {
     var sonuc;
     if (m.tur === 'liste') sonuc = sayfalar(wb);
     else if (m.tur === 'tablo') sonuc = m.sayfalar.map(function (ad) { var t = tablo(wb.Sheets[ad], !!m.trTarih); t.ad = ad; return t; });
+    else if (m.tur === 'ham') sonuc = m.sayfalar.map(function (ad) { return ham(wb.Sheets[ad], ad); });
     else if (m.tur === 'csv') sonuc = m.sayfalar.map(function (ad) { return { ad: ad, csv: csv(wb.Sheets[ad], m.ayrac, m.ondalik) }; });
     else throw new Error('Bilinmeyen işlem');
     self.postMessage({ id: m.id, ok: true, sonuc: sonuc });
