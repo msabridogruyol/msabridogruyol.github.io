@@ -25,8 +25,9 @@
     function sure() { return Math.round((Date.now() - t0) / 1000); }
     var perde = document.createElement('div');
     perde.className = 'a-perde'; perde.setAttribute('role', 'status'); perde.setAttribute('aria-live', 'polite');
-    sahne.appendChild(perde);
+    kutu.appendChild(perde);
     function yaz() {
+      perde.style.top = sahne.offsetTop + 'px'; perde.style.height = (sahne.offsetHeight || 0) + 'px';
       durum.textContent = asama + '… ' + sure() + ' sn. İlk açılış 30–60 saniye sürebilir; sonraki açılışlar daha hızlıdır.';
       perde.innerHTML = '<span class="a-perde__donen" aria-hidden="true"></span><strong>' + asama + '…</strong><span>' + sure() + ' sn · İlk açılış 30–60 saniye sürebilir.</span>';
     }
@@ -61,7 +62,7 @@
         disableProgressToasts: true
       }, sahne);
       asama = 'Python paketleri kuruluyor';
-      sahne.appendChild(perde); yaz();
+      yaz();
       // Uygulamanın ilk içeriği çizildiğinde hazır say
       var gozcu = new MutationObserver(function () {
         if (sahne.querySelector('[data-testid="stSidebar"], [data-testid="stMarkdownContainer"]')) { gozcu.disconnect(); hazir(); }
