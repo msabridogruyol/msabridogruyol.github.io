@@ -26,6 +26,8 @@ const KONSOL = '<script>try{console.log("%cmsabridogruyol.com","font:700 15px sy
 const DISLA_KLASOR = new Set(['.git', '.github', 'tools', 'supabase', 'node_modules', '_site',
   'veri-koprusu/araclar', 'veri-koprusu/src', 'hak-pusulasi/araclar']);
 const DISLA_AD = /^(README\.md|LICENSE|_config\.yml|package(-lock)?\.json|\.gitignore|\.DS_Store)$|\.(py|pyc|md|sql|sh|bat|ps1)$/i;
+// Tarayıcıda çalışan araçların Python kaynağı yayında kalmalı (stlite bu dosyaları indirip çalıştırır)
+const YAYINDA_PY = /^araclar\/[^/]+\/app\/[^/]+\.py$/;
 // Zaten küçültülmüş ya da dokunulmaması gereken üçüncü taraf dosyalar
 const DOKUNMA = /(^|\/)(vendor|lib)\/|\.min\.(js|css)$/;
 
@@ -34,7 +36,7 @@ function gez(d, out = []) {
     const r = d ? d + '/' + e.name : e.name;
     if (DISLA_KLASOR.has(r) || e.isSymbolicLink()) continue;
     if (e.isDirectory()) { if (e.name !== '__pycache__') gez(r, out); }
-    else if (!DISLA_AD.test(e.name)) out.push(r);
+    else if (!DISLA_AD.test(e.name) || YAYINDA_PY.test(r)) out.push(r);
   }
   return out;
 }
