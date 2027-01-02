@@ -4,7 +4,7 @@
     "ad": "Ekonometrik Test Paketi",
     "baslik": "Ekonometrik Test Paketi: ADF, Granger, Johansen, ARDL",
     "aciklama": "Durağanlık, nedensellik, eşbütünleşme, tahmin ve panel veri testlerini kurulum yapmadan tarayıcıda çalıştırın. Sonuçlar Türkçe yorumlanır; ücretsizdir.",
-    "giris": "Zaman serisi verinizi yükleyin; 25 ekonometrik testi tek arayüzde çalıştırın. Araç her testin sonucunu hipotez, p-değeri ve kritik değerlerle birlikte Türkçe olarak yorumlar ve tüm tabloları Excel'e aktarır.",
+    "giris": "Zaman serisi verinizi yükleyin; 25 ekonometrik testi tek arayüzde çalıştırın. Araç her sonucu durum, bulgu, sonuç ve öneri başlıklarıyla Türkçe yorumlar; durağanlık testlerinden sonra hangi modele geçileceğini önerir, etki-tepki ve artık tanı grafikleri çizer, tez ve makaleler için raporlama cümlesi hazırlar. Tüm tablolar Excel'e aktarılabilir.",
     "rakamlar": [
       [
         "25",
@@ -24,6 +24,7 @@
       "ortak.py": "app/ortak.py",
       "veri.py": "app/veri.py",
       "ekonometri.py": "app/ekonometri.py",
+      "analiz.py": "app/analiz.py",
       "profil_daire.png": "app/profil_daire.png"
     },
     "girisDosyasi": "app.py",
@@ -198,7 +199,7 @@
     "ad": "İstatistik Analiz Paketi",
     "baslik": "İstatistik Analiz Paketi: t-testi, ANOVA, regresyon",
     "aciklama": "Tanımlayıcı istatistik, hipotez testleri, regresyon ve dağılım analizlerini tarayıcıda çalıştırın. Sonuçlar Türkçe yorumlanır; veriler cihazdan çıkmaz.",
-    "giris": "Verinizi yükleyin; tanımlayıcı istatistikten hipotez testlerine, regresyondan dağılım tanılarına kadar 24 analizi tek arayüzde çalıştırın. Sonuçlar Türkçe yorumlanır, grafikler ve tablolar Excel'e aktarılabilir.",
+    "giris": "Verinizi yükleyin; tanımlayıcı istatistikten hipotez testlerine, regresyondan dağılım tanılarına kadar 24 analizi tek arayüzde çalıştırın. Her sonuç durum, bulgu, sonuç ve öneri başlıklarıyla Türkçe yorumlanır; varsayımlar otomatik kontrol edilir, etki büyüklükleri ve güven aralıkları verilir, APA biçiminde raporlama cümlesi hazırlanır. Tablolar Excel'e aktarılabilir.",
     "rakamlar": [
       [
         "24",
@@ -217,6 +218,7 @@
       "statistics_app.py": "app/statistics_app.py",
       "ortak.py": "app/ortak.py",
       "veri.py": "app/veri.py",
+      "analiz.py": "app/analiz.py",
       "profil_daire.png": "app/profil_daire.png"
     },
     "girisDosyasi": "statistics_app.py",

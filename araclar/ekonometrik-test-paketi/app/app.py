@@ -5,6 +5,7 @@ import streamlit as st
 from ortak import ornek_veri, ornek_panel, alt_bilgi_html, tasima_notu
 from veri import veri_paneli
 import ekonometri as E
+import analiz as A
 import io
 from itertools import permutations
 # ─────────────────────────────────────────
@@ -961,6 +962,166 @@ def yorum_goster(baslik, satirlar, not_=None):
     st.markdown("---")
 
 
+def gelecek_index(idx, h):
+    """Öngörü dönemleri için gözlem ekseniyle uyumlu etiketler (tarih ya da sıra numarası)."""
+    try:
+        if isinstance(idx, pd.DatetimeIndex) and len(idx) > 2:
+            frek = idx.freq or pd.infer_freq(idx)
+            if frek is not None:
+                return list(pd.date_range(idx[-1], periods=h + 1, freq=frek)[1:].astype(str))
+            adim = idx[-1] - idx[-2]
+            return [str(idx[-1] + adim * (k + 1)) for k in range(h)]
+        if not pd.api.types.is_numeric_dtype(idx) and len(idx) > 2:
+            ornek = str(idx[-1])
+            dt = pd.to_datetime(pd.Index(idx).astype(str), errors="raise")
+            frek = pd.infer_freq(dt)
+            if frek is not None:
+                yeni = pd.date_range(dt[-1], periods=h + 1, freq=frek)[1:]
+                if "Q" in ornek.upper():
+                    return list(yeni.to_period("Q").astype(str))
+                bicim = {4: "%Y", 7: "%Y-%m"}.get(len(ornek), "%Y-%m-%d")
+                return list(yeni.strftime(bicim))
+        if pd.api.types.is_numeric_dtype(idx) and len(idx) > 1:
+            adim = idx[-1] - idx[-2]
+            return [str(idx[-1] + adim * (k + 1)) for k in range(h)]
+    except Exception:
+        pass
+    return [str(i) for i in range(len(idx), len(idx) + h)]
+
+
+@st.cache_data(show_spinner=False)
+def _entegrasyon_tablosu(veri_json, alpha_):
+    from statsmodels.tsa.stattools import adfuller, kpss
+    veri = pd.read_json(io.StringIO(veri_json))
+    satir = []
+    for var in veri.columns:
+        s = veri[var].dropna()
+        seriler = [s, s.diff().dropna(), s.diff().diff().dropna()]
+        p_adf, p_kpss = [], []
+        for x in seriler:
+            try:
+                p_adf.append(float(adfuller(x, autolag="AIC", regression="c")[1]))
+            except Exception:
+                p_adf.append(np.nan)
+            try:
+                p_kpss.append(float(kpss(x, regression="c", nlags="auto")[1]))
+            except Exception:
+                p_kpss.append(np.nan)
+        d_adf = next((d for d, p in enumerate(p_adf) if p <= alpha_), 3)
+        d_kpss = next((d for d, p in enumerate(p_kpss) if p > alpha_), 3)
+        satir.append({"Değişken": var, "ADF p (düzey)": round(p_adf[0], 4), "ADF p (1. fark)": round(p_adf[1], 4),
+                      "KPSS p (düzey)": round(p_kpss[0], 4), "KPSS p (1. fark)": round(p_kpss[1], 4),
+                      "ADF'ye göre": f"I({d_adf})" if d_adf < 3 else "I(>2)", "KPSS'ye göre": f"I({d_kpss})" if d_kpss < 3 else "I(>2)",
+                      "_d": max(d_adf, d_kpss), "_tutarli": d_adf == d_kpss})
+    return pd.DataFrame(satir)
+
+
+def duraganlik_haritasi(variables):
+    """ADF + KPSS birlikte: her değişkenin entegrasyon derecesi ve sonraki adım önerisi."""
+    veri = pd.DataFrame({k: v for k, v in variables.items()})
+    if veri.empty:
+        return
+    with st.spinner("Karar haritası hazırlanıyor (ADF + KPSS, düzey ve farklar)..."):
+        tab = _entegrasyon_tablosu(veri.to_json(), alpha)
+    tab["Sonuç"] = [("🟢 " if t else "🟡 ") + (f"I({d})" if d < 3 else "I(>2)") + ("" if t else " (testler çelişkili; temkinli karar)")
+                    for d, t in zip(tab["_d"], tab["_tutarli"])]
+    st.subheader("Karar haritası: entegrasyon dereceleri")
+    st.caption("ADF (H₀: birim kök) ve KPSS (H₀: durağan) birlikte değerlendirildi. İki test farklı sonuç verirse daha yüksek derece (temkinli karar) esas alınır.")
+    st.dataframe(tab.drop(columns=["_d", "_tutarli"]), width="stretch", hide_index=True)
+    dereceler = dict(zip(tab["Değişken"], tab["_d"]))
+    d_set = set(dereceler.values())
+    grup = {d: [v for v, x in dereceler.items() if x == d] for d in sorted(d_set)}
+    bul = [f"**I({d})**: {', '.join(v)}" if d < 3 else f"**I(>2)**: {', '.join(v)}" for d, v in grup.items()]
+    celiski = tab.loc[~tab["_tutarli"], "Değişken"].tolist()
+    if d_set == {0}:
+        sonuc = "Tüm seriler düzeyde durağan."
+        oneri = ["Serileri düzeyde kullanın: VAR, Granger nedensellik ve klasik regresyon uygundur.", "Durağan serilerde eşbütünleşme testine gerek yoktur."]
+    elif d_set == {1}:
+        sonuc = "Tüm seriler birinci dereceden bütünleşik, I(1)."
+        oneri = ["Eşbütünleşme sekmesinde uzun dönem ilişkiyi sınayın: iki değişken için Engle-Granger, daha fazlası için Johansen.",
+                 "Eşbütünleşme varsa VECM, yoksa farkı alınmış serilerle VAR kurun.",
+                 "Nedensellik için Toda-Yamamoto (d_max = 1) ya da hata düzeltme modeline dayalı nedensellik uygundur."]
+    elif d_set <= {0, 1}:
+        sonuc = "Seriler karma: bir kısmı I(0), bir kısmı I(1)."
+        oneri = ["Bu durumda Johansen ve Engle-Granger uygun değildir; uzun dönem ilişki için **ARDL sınır testi** kullanın.",
+                 "Nedensellik için Toda-Yamamoto testi entegrasyon derecesinden bağımsız olarak uygulanabilir (d_max = 1)."]
+    else:
+        sonuc = "En az bir seri I(2) ya da daha yüksek dereceden bütünleşik."
+        oneri = [f"I(2) seriler ({', '.join(v for v, x in dereceler.items() if x >= 2)}) ARDL sınır testini geçersiz kılar; bu serileri farkı alınmış haliyle kullanmayı düşünün.",
+                 "Nedensellik için Toda-Yamamoto testini d_max = 2 ile uygulayın.",
+                 "I(2) sonuç bazen yapısal kırılmadan kaynaklanır; Zivot-Andrews ya da Fourier testleriyle doğrulayın."]
+    A.yorum_karti("Durağanlık sonucu ve sonraki adım",
+                  durum=f"{len(tab)} serinin entegrasyon derecesi ADF ve KPSS testleriyle düzeyde ve farklarda belirlendi (α = {alpha}).",
+                  bulgular=bul, sonuc=sonuc, oneri=oneri,
+                  uyari=(f"{', '.join(celiski)} için ADF ve KPSS farklı sonuç verdi. Seri sınırda olabilir ya da yapısal kırılma içerebilir; Zivot-Andrews veya Fourier testleriyle kontrol edin." if celiski else None),
+                  rapor="Serilerin durağanlığı ADF ve KPSS birim kök testleriyle sınanmıştır. " + " ".join(
+                      f"{', '.join(v)} {'serisi' if len(v) == 1 else 'serileri'} {'düzeyde durağan, I(0)' if d == 0 else f'{d}. farkında durağan, I({d})'} bulunmuştur." for d, v in grup.items() if d < 3))
+    with st.expander("Otokorelasyon grafikleri (ACF / PACF): düzey ve birinci fark"):
+        st.caption("Durağan olmayan serilerde ACF çok yavaş söner; birinci farkta hızla sönüyorsa seri I(1)'dir. Kırmızı çubuklar ±1,96/√n bandının dışındadır.")
+        for var in list(veri.columns)[:6]:
+            s_ = veri[var].dropna()
+            c1_, c2_ = st.columns(2)
+            with c1_:
+                A.ciz(A.acf_pacf_fig(s_, f"{var} (düzey)", min(24, len(s_) // 3)))
+            with c2_:
+                A.ciz(A.acf_pacf_fig(s_.diff().dropna(), f"Δ{var}", min(24, len(s_) // 3)))
+
+
+def yon_ozeti(df_res, test_adi):
+    """Nedensellik sonuçlarından yön haritası: çift yönlü / tek yönlü / yok."""
+    if "X → Y" not in df_res.columns or "p-value" not in df_res.columns:
+        return
+    d = df_res[["X → Y", "p-value"]].copy()
+    d["p"] = pd.to_numeric(d["p-value"], errors="coerce")
+    d = d.dropna(subset=["p"])
+    if d.empty:
+        return
+    d[["x", "y"]] = d["X → Y"].str.split(" → ", n=1, expand=True)
+    anl = {(r.x, r.y): r.p for r in d.itertuples() if r.p <= alpha}
+    tum = {(r.x, r.y): r.p for r in d.itertuples()}
+    cift, tek, yok = [], [], []
+    goruldu = set()
+    for (x, y), p in tum.items():
+        if (y, x) in goruldu:
+            continue
+        goruldu.add((x, y))
+        ters = tum.get((y, x))
+        a1, a2 = (x, y) in anl, (y, x) in anl
+        if a1 and a2:
+            cift.append(f"{x} ⇄ {y}")
+        elif a1:
+            tek.append(f"{x} → {y} ({A.pe(p)})")
+        elif a2:
+            tek.append(f"{y} → {x} ({A.pe(ters)})")
+        else:
+            yok.append(f"{x} – {y}")
+    degiskenler = sorted(set(d["x"]) | set(d["y"]))
+    if len(degiskenler) >= 3:
+        m = pd.DataFrame(np.nan, index=degiskenler, columns=degiskenler)
+        for (x, y), p in tum.items():
+            m.loc[x, y] = p
+        fig = go.Figure(go.Heatmap(z=m.values, x=[f"→ {c}" for c in m.columns], y=m.index, zmin=0, zmax=min(1, alpha * 4),
+                                   colorscale=[[0, "#CDAE7A"], [0.25, "#7a6a4a"], [1, "#18223A"]],
+                                   text=m.map(lambda v: "" if pd.isna(v) else (f"{v:.3f}" + (" ✓" if v <= alpha else ""))).values,
+                                   texttemplate="%{text}", textfont=dict(color="#F3F3F4", size=11),
+                                   hovertemplate="%{y} %{x}: p = %{z:.4f}<extra></extra>", colorbar=dict(title="p", thickness=12, tickfont=dict(color="#A4A7AA"))))
+        A.tema(fig, max(260, 70 + 44 * len(degiskenler)), title=dict(text="Nedensellik yön matrisi (satır: neden, sütun: sonuç; açık renk = anlamlı)", font=dict(size=12, color="#D6D7DA")))
+        fig.update_yaxes(automargin=True, autorange="reversed")
+        fig.update_layout(margin=dict(l=12, r=16, t=44, b=40))
+        A.ciz(fig)
+    A.yorum_karti(f"Nedensellik yönleri ({test_adi})",
+                  durum=f"{len(tum)} yönlü ilişki sınandı (H₀: X, Y'nin nedeni değildir; α = {alpha}).",
+                  bulgular=([f"**Çift yönlü**: {', '.join(cift)}"] if cift else []) + ([f"**Tek yönlü**: {', '.join(tek)}"] if tek else [])
+                           + ([f"**Nedensellik yok**: {', '.join(yok)}"] if yok else []),
+                  sonuc=(f"{len(cift)} çift yönlü, {len(tek)} tek yönlü ilişki bulundu." if cift or tek else "Hiçbir yönde anlamlı nedensellik bulunamadı."),
+                  oneri=["Granger nedenselliği 'öngörü gücü' anlamındadır: X'in geçmişi Y'yi tahmin etmeye katkı sağlıyor demektir, ekonomik anlamda nedensellik kanıtı değildir."]
+                        + (["Sonuçlar gecikme seçimine duyarlıdır; AIC ve BIC ile ayrı ayrı çalıştırıp tutarlılığı kontrol edin."] if test_adi != "Toda-Yamamoto" else []),
+                  rapor=f"{test_adi} nedensellik testi sonuçlarına göre " + (
+                      "; ".join([f"{c.split(' ⇄ ')[0]} ile {c.split(' ⇄ ')[1]} arasında çift yönlü" for c in cift]
+                                + [f"{t.split(' (')[0].split(' → ')[0]} değişkeninden {t.split(' (')[0].split(' → ')[1]} değişkenine doğru tek yönlü" for t in tek])
+                      + " nedensellik ilişkisi tespit edilmiştir." if cift or tek else "değişkenler arasında anlamlı bir nedensellik ilişkisi tespit edilememiştir."))
+
+
 @st.cache_data(show_spinner=False)
 def fadf_onbellek(degerler, k, det, pmax):
     return E.fadf(np.array(degerler), k, det, pmax, tekrar=600)
@@ -996,7 +1157,11 @@ def df_to_excel(results_dict: dict) -> bytes:
                 karar_val = str(df.iloc[row_num].get("Karar", ""))
                 fmt = fmt_green if "Ret" in karar_val or "Var" in karar_val or "Durağan" in karar_val and "Değil" not in karar_val else fmt_red if "Değil" in karar_val or "Edilemedi" in karar_val else fmt_normal
                 for col_num in range(len(df.columns)):
-                    ws.write(row_num + 2, col_num, df.iloc[row_num, col_num], fmt)
+                    v_ = df.iloc[row_num, col_num]
+                    if v_ is None or (isinstance(v_, float) and not np.isfinite(v_)):
+                        ws.write_blank(row_num + 2, col_num, None, fmt)
+                    else:
+                        ws.write(row_num + 2, col_num, v_, fmt)
     return buf.getvalue()
 
 # ─────────────────────────────────────────
@@ -1192,6 +1357,10 @@ with tab1:
             results_export["FADF"] = df_fadf
             results_export["FKPSS"] = df_fkpss
 
+        try:
+            duraganlik_haritasi(VARIABLES)
+        except Exception as e_:
+            st.info(f"Karar haritası oluşturulamadı: {e_}")
         if results_export:
             excel_bytes = df_to_excel(results_export)
             st.download_button("⬇️ Excel'e Aktar", on_click="ignore", data=excel_bytes,
@@ -1370,6 +1539,11 @@ with tab2:
             yorum_goster("Frekans Alanında Nedensellik", sat, "Eğrinin α çizgisinin altında kaldığı frekanslarda nedensellik anlamlıdır.")
             results_export["Breitung-Candelon"] = df_res
 
+        if test_n in ("Granger", "Toda-Yamamoto", "Hsiao") and len(pairs) > 1:
+            try:
+                yon_ozeti(df_res, test_n)
+            except Exception:
+                pass
         if results_export:
             excel_bytes = df_to_excel(results_export)
             st.download_button("⬇️ Excel'e Aktar", on_click="ignore", data=excel_bytes,
@@ -1657,7 +1831,7 @@ with tab4:
                     x=series.index.astype(str), y=series.values,
                     name="Gözlem", line=dict(color="#CDAE7A", width=1.5)
                 ))
-                fc_idx = [str(i) for i in range(len(series), len(series)+forecast_h)]
+                fc_idx = gelecek_index(series.index, forecast_h)
                 fig.add_trace(go.Scatter(
                     x=fc_idx, y=fc_mean.values,
                     name="Öngörü", line=dict(color="#f3b235", width=2, dash="dash")
@@ -1683,7 +1857,7 @@ with tab4:
                 # Artık grafiği
                 resid = fit.resid
                 fig2 = go.Figure(go.Scatter(
-                    x=series.index.astype(str), y=resid.values,
+                    x=series.index.astype(str)[max(d_order, 1):], y=resid.values[max(d_order, 1):],
                     mode="lines", line=dict(color="#3A4D7A", width=1),
                     name="Artıklar"
                 ))
@@ -1703,9 +1877,34 @@ with tab4:
                 r_ = resid.dropna().iloc[max(d_order, 1):]
                 lb_lag = max(1, min(10, len(r_) // 5))
                 lb_p = float(acorr_ljungbox(r_, lags=[lb_lag], return_df=True)["lb_pvalue"].iloc[0])
-                st.markdown(f"**Artık otokorelasyonu (Ljung-Box, {lb_lag} gecikme):** p = {p_yaz(lb_p)}. "
-                            + ("Artıklarda anlamlı otokorelasyon yok; model yeterli görünüyor." if lb_p > alpha
-                               else "Artıklarda otokorelasyon var; model sırası artırılmalı ya da mevsimsellik eklenmeli."))
+                from scipy import stats as _sst
+                jb_p = float(_sst.jarque_bera(r_)[1]) if len(r_) > 7 else np.nan
+                try:
+                    arch_p = float(acorr_ljungbox(r_ ** 2, lags=[lb_lag], return_df=True)["lb_pvalue"].iloc[0])
+                except Exception:
+                    arch_p = np.nan
+                son = float(series.iloc[-1]); fc_son = float(fc_mean.iloc[-1])
+                deg = (fc_son / son - 1) * 100 if son != 0 else np.nan
+                gen0 = float(fc_ci.iloc[0, 1] - fc_ci.iloc[0, 0]); genh = float(fc_ci.iloc[-1, 1] - fc_ci.iloc[-1, 0])
+                prm_t = pd.DataFrame({"Parametre": fit.params.index, "Katsayı": np.round(fit.params.values, 4),
+                                      "Std. hata": np.round(fit.bse.values, 4), "p-value": np.round(fit.pvalues.values, 4)})
+                anlamsiz = [k for k, v in fit.pvalues.items() if (k.startswith("ar.") or k.startswith("ma.")) and v > alpha]
+                A.yorum_karti(f"{model_name} modeli: {var_arima}",
+                              durum=f"{len(series)} gözlemlik seri için {model_name} tahmin edildi" + (" (p ve q, AIC'ye göre 0–3 aralığında otomatik seçildi)." if (not sarima_on and arima_oto) else "."),
+                              bulgular=[f"Artıklarda otokorelasyon (Ljung-Box, {lb_lag} gecikme): {A.pe(lb_p)} → " + ("yok, model dinamikleri yakalıyor." if lb_p > alpha else "**var**, model eksik kalıyor."),
+                                        (f"Artık normalliği (Jarque-Bera): {A.pe(jb_p)} → " + ("normal." if jb_p > alpha else "normal değil; güven aralıkları yaklaşık olarak yorumlanmalı.")) if np.isfinite(jb_p) else None,
+                                        (f"Artıklarda oynaklık kümelenmesi (artık² Ljung-Box): {A.pe(arch_p)} → " + ("yok." if arch_p > alpha else "**var**; varyans için ARCH/GARCH modeli düşünülebilir.")) if np.isfinite(arch_p) else None,
+                                        f"Öngörü: son gözlem {son:.4f}, {forecast_h}. dönem öngörüsü {fc_son:.4f}" + (f" (%{deg:+.1f})." if np.isfinite(deg) else ".")
+                                        + f" %95 güven aralığının genişliği 1. dönemde {gen0:.3f}, {forecast_h}. dönemde {genh:.3f}; belirsizlik ufuk uzadıkça artıyor."],
+                              sonuc=("Model yeterli görünüyor; öngörüler kullanılabilir." if lb_p > alpha else "Model yeterli değil; öngörüleri kullanmadan önce model sırasını değiştirin."),
+                              oneri=([f"Anlamsız terimler ({', '.join(anlamsiz)}) modeli gereksiz karmaşıklaştırıyor; daha küçük bir model (daha düşük p veya q) deneyin ve AIC'yi karşılaştırın."] if anlamsiz else [])
+                                    + (["Artık ACF'sinde belirli gecikmelerde (ör. 12) sıçrama varsa SARIMA ile mevsimsellik ekleyin."] if lb_p <= alpha else []),
+                              rapor=f"{var_arima} serisi için {model_name} modeli tahmin edilmiştir (AIC = {A.tr(fit.aic)}, BIC = {A.tr(fit.bic)}). "
+                                    f"Ljung-Box testi artıklarda {'otokorelasyon bulunmadığını' if lb_p > alpha else 'otokorelasyon bulunduğunu'} göstermektedir, Q({lb_lag}) {A.p_tr(lb_p)}.")
+                st.subheader("Model parametreleri")
+                st.dataframe(prm_t, width="stretch", hide_index=True)
+                A.ciz(A.artik_paneli(fit.fittedvalues.iloc[max(d_order, 1):], r_, "Artık tanı grafikleri"))
+                results_export["ARIMA_Parametreler"] = prm_t
 
                 # Öngörü tablosu
                 fc_df = pd.DataFrame({
@@ -1759,7 +1958,7 @@ with tab4:
                             x=s.index.astype(str), y=s.values,
                             name=var, line=dict(color=PALETTE[i % len(PALETTE)], width=1.5)
                         ))
-                        fc_idx = [str(j) for j in range(len(s), len(s)+forecast_h_var)]
+                        fc_idx = gelecek_index(s.index, forecast_h_var)
                         fig.add_trace(go.Scatter(
                             x=fc_idx, y=fc_df[var].values,
                             name=f"{var} (öngörü)",
@@ -1778,6 +1977,61 @@ with tab4:
                     st.subheader("Öngörü Tablosu")
                     st.dataframe(fc_df.round(4), width="stretch", hide_index=True)
                     results_export["VAR_Öngörü"] = fc_df.round(4)
+
+                    # Etki-tepki ve varyans ayrıştırması
+                    from plotly.subplots import make_subplots
+                    h_irf = 10
+                    irf = fit.irf(h_irf)
+                    oi = irf.orth_irfs
+                    try:
+                        se = irf.stderr(orth=True)
+                    except Exception:
+                        se = np.zeros_like(oi)
+                    k_ = len(selected_var_vars)
+                    fig = make_subplots(rows=k_, cols=k_, shared_xaxes=True, horizontal_spacing=0.05, vertical_spacing=0.07,
+                                        subplot_titles=[f"{selected_var_vars[j]} şoku → {selected_var_vars[i]}" for i in range(k_) for j in range(k_)])
+                    kalici = []
+                    for i in range(k_):
+                        for j in range(k_):
+                            y_, e_ = oi[:, i, j], 1.96 * se[:, i, j]
+                            xx = list(range(h_irf + 1))
+                            fig.add_trace(go.Scatter(x=xx + xx[::-1], y=list(y_ + e_) + list((y_ - e_)[::-1]), fill="toself",
+                                                     fillcolor="rgba(205,174,122,0.15)", line=dict(width=0), hoverinfo="skip"), i + 1, j + 1)
+                            fig.add_trace(go.Scatter(x=xx, y=y_, mode="lines", line=dict(color=A.ALTIN, width=2),
+                                                     hovertemplate="%{x}. dönem: %{y:.4f}<extra></extra>"), i + 1, j + 1)
+                            fig.add_hline(y=0, line_color=A.GRI, line_width=1, row=i + 1, col=j + 1)
+                            if i != j:
+                                anl_d = [t for t in range(1, h_irf + 1) if abs(y_[t]) > e_[t] > 0]
+                                if anl_d:
+                                    kalici.append(f"{selected_var_vars[j]} şoku {selected_var_vars[i]} üzerinde {anl_d[0]}. dönemde "
+                                                  f"{'pozitif' if y_[anl_d[0]] > 0 else 'negatif'} ve anlamlı bir tepki yaratıyor ({len(anl_d)} dönem anlamlı).")
+                    A.tema(fig, 230 * k_ + 40, showlegend=False, title=dict(text="Etki-tepki fonksiyonları (ortogonal, Cholesky sırası: değişken seçim sırası; gölge: %95 GA)",
+                                                                             font=dict(size=12, color="#D6D7DA")))
+                    fig.update_annotations(font=dict(size=10))
+                    fig.update_layout(margin=dict(l=44, r=16, t=80, b=36))
+                    st.subheader("Etki-tepki analizi")
+                    A.ciz(fig)
+                    fevd = fit.fevd(h_irf).decomp
+                    fig = go.Figure()
+                    for j in range(k_):
+                        fig.add_trace(go.Bar(y=selected_var_vars, x=fevd[:, -1, j] * 100, name=f"{selected_var_vars[j]} şoku", orientation="h",
+                                             marker_color=A.PALET[j % len(A.PALET)], text=[f"%{v:.0f}" if v >= 5 else "" for v in fevd[:, -1, j] * 100],
+                                             textposition="inside"))
+                    A.tema(fig, 90 + 46 * k_, barmode="stack", xaxis_title="Öngörü hatası varyansındaki pay (%)",
+                           title=dict(text=f"Varyans ayrıştırması ({h_irf}. dönem): her değişkendeki belirsizliğin kaynağı", font=dict(size=12, color="#D6D7DA")))
+                    fig.update_yaxes(automargin=True)
+                    A.ciz(fig)
+                    fevd_df = pd.DataFrame(fevd[:, -1, :] * 100, index=selected_var_vars, columns=[f"{v} şoku (%)" for v in selected_var_vars]).round(2)
+                    results_export["VAR_FEVD"] = fevd_df.reset_index().rename(columns={"index": "Değişken"})
+                    dis = [f"{selected_var_vars[i]}: öngörü belirsizliğinde diğer değişkenlerin şoklarının payı %{100 - fevd[i, -1, i] * 100:.0f}"
+                           + f" (en büyük katkı {selected_var_vars[int(np.argmax([fevd[i, -1, j] if j != i else -1 for j in range(k_)]))]})." for i in range(k_)]
+                    A.yorum_karti(f"VAR({opt_lag}) modeli",
+                                  durum=f"{k_} değişkenli VAR modeli {opt_lag} gecikmeyle (AIC) {len(data_var)} gözlem üzerinde tahmin edildi.",
+                                  bulgular=["Model " + ("kararlı: şokların etkisi zamanla sönümlenir." if fit.is_stable() else "**kararlı değil**: etki-tepki fonksiyonları yorumlanmamalı.")]
+                                           + (kalici or ["Hiçbir değişkenin şoku diğerleri üzerinde %95 güvenle anlamlı bir tepki yaratmıyor."]) + dis,
+                                  sonuc="Etki-tepki grafiklerinde gölgeli bant sıfırı içermiyorsa o dönemdeki tepki anlamlıdır.",
+                                  oneri=["Ortogonal etki-tepki sonuçları değişken sırasına duyarlıdır: en dışsal (diğerlerinden en az etkilenen) değişkeni ilk sıraya koyun ve sırayı değiştirerek sağlamlığı kontrol edin.",
+                                         "VAR modeli durağan seriler gerektirir; seriler I(1) ise farklarını kullanın ya da eşbütünleşme varsa VECM'e geçin."])
 
                 except Exception as e:
                     st.error(f"VAR hatası: {e}")
@@ -1808,7 +2062,39 @@ with tab4:
                         columns=[f"ECT_{i+1}" for i in range(vecm_r)]
                     ).round(4)
                     st.subheader("Hata Düzeltme Katsayıları (α)")
-                    st.dataframe(alpha_df, width="stretch")
+                    try:
+                        p_alpha = np.asarray(fit.pvalues_alpha)
+                    except Exception:
+                        p_alpha = np.full(alpha_df.shape, np.nan)
+                    alpha_tab = alpha_df.copy()
+                    for j_ in range(vecm_r):
+                        alpha_tab[f"ECT_{j_ + 1} p"] = np.round(p_alpha[:, j_], 4)
+                    st.dataframe(alpha_tab, width="stretch")
+                    beta = np.asarray(fit.beta)
+                    b1 = beta[:, 0] / beta[0, 0] if beta[0, 0] != 0 else beta[:, 0]
+                    uzun = f"{selected_vecm_vars[0]} = " + " ".join(f"{'+' if -b > 0 else '−'} {abs(b):.4f}·{v}" for b, v in zip(b1[1:], selected_vecm_vars[1:]))
+                    st.markdown(f"**Uzun dönem ilişki (1. eşbütünleşme vektörü, {selected_vecm_vars[0]}'e göre normalize):** {uzun}")
+                    ayar = []
+                    for i_, v in enumerate(selected_vecm_vars):
+                        a_, pa_ = float(fit.alpha[i_, 0]), float(p_alpha[i_, 0])
+                        if pa_ <= alpha and a_ < 0 and -1 < a_:
+                            yo = np.log(0.5) / np.log(1 + a_)
+                            ayar.append(f"**{v}**: α = {a_:.4f} ({A.pe(pa_)}), negatif ve anlamlı → dengeden sapmaların her dönem yaklaşık %{abs(a_) * 100:.1f} kadarı düzeltiliyor; yarı ömür ≈ {yo:.1f} dönem.")
+                        elif pa_ <= alpha:
+                            ayar.append(f"**{v}**: α = {a_:.4f} ({A.pe(pa_)}), anlamlı ama {'pozitif: bu değişken dengeden uzaklaşıyor' if a_ > 0 else '−1’den küçük: aşırı düzeltme (salınım)'}.")
+                        else:
+                            ayar.append(f"**{v}**: α = {a_:.4f} ({A.pe(pa_)}), anlamsız → bu değişken dengeye uyum sağlamıyor (zayıf dışsal).")
+                    uyan = [v for v, a_, pa_ in zip(selected_vecm_vars, fit.alpha[:, 0], p_alpha[:, 0]) if pa_ <= alpha and a_ < 0]
+                    A.yorum_karti("VECM: uzun dönem denge ve uyum",
+                                  durum=f"{len(selected_vecm_vars)} değişkenli VECM, {vecm_r} eşbütünleşme ilişkisi ve {vecm_k} gecikmeli farkla tahmin edildi.",
+                                  bulgular=[f"Uzun dönem ilişki: {uzun}."] + ayar,
+                                  sonuc=(f"Dengeye uyumu sağlayan değişken(ler): {', '.join(uyan)}. Kısa dönem sapmalar bu değişkenlerin hareketiyle giderilir." if uyan
+                                         else "Hiçbir değişkende negatif ve anlamlı hata düzeltme katsayısı yok; eşbütünleşme ilişkisi zayıf olabilir."),
+                                  oneri=["Eşbütünleşme rankını Johansen testiyle belirleyin (Eşbütünleşme sekmesi).",
+                                         "α'sı anlamsız değişkenler zayıf dışsaldır: uzun dönem ilişkiyi yönlendiren, ama dengeye uyum sağlamayan değişkenlerdir."],
+                                  rapor=f"VECM sonuçlarına göre hata düzeltme terimi katsayısı " + "; ".join(
+                                      f"{v} denkleminde {A.tr(float(fit.alpha[i_, 0]), 4)} ({A.p_tr(p_alpha[i_, 0])})" for i_, v in enumerate(selected_vecm_vars)) + " olarak bulunmuştur.")
+                    results_export["VECM_Alpha"] = alpha_tab.reset_index().rename(columns={"index": "Değişken"})
 
                     # Öngörü grafiği
                     fig = go.Figure()
@@ -1818,7 +2104,7 @@ with tab4:
                             x=s.index.astype(str), y=s.values,
                             name=var, line=dict(color=PALETTE[i % len(PALETTE)], width=1.5)
                         ))
-                        fc_idx = [str(j) for j in range(len(s), len(s)+forecast_h_vecm)]
+                        fc_idx = gelecek_index(s.index, forecast_h_vecm)
                         fig.add_trace(go.Scatter(
                             x=fc_idx, y=fc_df[var].values,
                             name=f"{var} (öngörü)",
@@ -1903,6 +2189,39 @@ with tab4:
                 st.subheader("Model Parametreleri")
                 st.dataframe(params_df, width="stretch", hide_index=True)
                 results_export["GARCH_Parametreler"] = params_df
+
+                from statsmodels.stats.diagnostic import acorr_ljungbox
+                z_ = (res.resid / res.conditional_volatility).dropna()
+                lg_ = max(1, min(10, len(z_) // 5))
+                lb_z2 = float(acorr_ljungbox(z_ ** 2, lags=[lg_], return_df=True)["lb_pvalue"].iloc[0])
+                omega = float(res.params.get("omega", np.nan))
+                uzun_vol = np.sqrt(omega / (1 - _a - _b)) if 0 < _a + _b < 1 else np.nan
+                h_v = 10
+                fv = np.sqrt(res.forecast(horizon=h_v, reindex=False).variance.values[-1])
+                fig = go.Figure(go.Scatter(x=list(range(1, h_v + 1)), y=fv, mode="lines+markers", line=dict(color=A.AMBER, width=2), name="Öngörülen volatilite"))
+                if np.isfinite(uzun_vol):
+                    fig.add_hline(y=uzun_vol, line_color=A.ALTIN, line_dash="dash", annotation_text=f"uzun dönem ortalama {uzun_vol:.3f}")
+                A.tema(fig, 260, showlegend=False, xaxis_title="Dönem", yaxis_title="Koşullu std. sapma",
+                       title=dict(text=f"Volatilite öngörüsü ({h_v} dönem): uzun dönem ortalamaya yakınsama", font=dict(size=12, color="#D6D7DA")))
+                A.ciz(fig)
+                a_anl = [k_ for k_, v in res.pvalues.items() if k_.startswith("alpha") and v <= alpha]
+                b_anl = [k_ for k_, v in res.pvalues.items() if k_.startswith("beta") and v <= alpha]
+                son_vol = float(cond_vol.iloc[-1])
+                A.yorum_karti(f"GARCH({garch_p}, {garch_q}) modeli: {var_garch}",
+                              durum=f"{len(returns)} gözlemlik {'getiri' if garch_tur.startswith('Seviye') else ''} serisinin koşullu varyansı modellendi ({garch_dist} dağılım).",
+                              bulgular=[f"ARCH etkisi (α): {'anlamlı' if a_anl else 'anlamsız'}; yeni şoklar oynaklığı {'bir sonraki dönemde artırıyor.' if a_anl else 'belirgin biçimde etkilemiyor.'}",
+                                        f"GARCH etkisi (β): {'anlamlı' if b_anl else 'anlamsız'}; geçmiş oynaklık {'bugüne taşınıyor (oynaklık kümelenmesi).' if b_anl else 'bugünü belirgin biçimde etkilemiyor.'}",
+                                        f"Kalıcılık α + β = {_a + _b:.3f}" + (f"; şokun etkisinin yarıya inmesi ≈ {np.log(0.5) / np.log(_a + _b):.1f} dönem." if 0 < _a + _b < 1 else "; süreç durağan değil."),
+                                        f"Son dönem volatilitesi {son_vol:.3f}" + ((f", uzun dönem ortalaması {uzun_vol:.3f}: oynaklık uzun dönem ortalamasına yakın." if abs(son_vol / uzun_vol - 1) < 0.02 else
+                                          f", uzun dönem ortalaması {uzun_vol:.3f}: oynaklık şu an ortalamanın {'üzerinde' if son_vol > uzun_vol else 'altında'} ve {'azalması' if son_vol > uzun_vol else 'artması'} bekleniyor.") if np.isfinite(uzun_vol) else "."),
+                                        f"Standartlaştırılmış artık²'lerde kalan ARCH etkisi (Ljung-Box): {A.pe(lb_z2)} → " + ("yok, model varyans dinamiğini yakalıyor." if lb_z2 > alpha else "**var**, model sırasını artırın.")],
+                              sonuc=("Oynaklık kümelenmesi var ve GARCH modeli bunu başarıyla yakalıyor." if (a_anl or b_anl) and lb_z2 > alpha
+                                     else "Oynaklık dinamiği zayıf ya da model yetersiz; sonuçları temkinli yorumlayın."),
+                              oneri=(["Kalıcılık 1'e çok yakın: şoklar çok uzun süre etkili; IGARCH ya da yapısal kırılma olasılığını değerlendirin."] if _a + _b > 0.98 else [])
+                                    + (["Kalın kuyruklar için Student-t dağılımını deneyin ve AIC'yi karşılaştırın."] if garch_dist == "normal" else []),
+                              rapor=f"GARCH({garch_p}, {garch_q}) modelinde kalıcılık parametresi (α + β) {A.tr(_a + _b, 3)} olarak bulunmuştur; "
+                                    + ("bu değer oynaklık şoklarının kalıcı olduğuna işaret etmektedir." if _a + _b > 0.9 else "oynaklık şokları görece hızlı sönümlenmektedir."))
+                results_export["GARCH_Volatilite_Ongoru"] = pd.DataFrame({"Dönem": range(1, h_v + 1), "Volatilite": np.round(fv, 4)})
 
             except Exception as e:
                 st.error(f"GARCH hatası: {e}")
